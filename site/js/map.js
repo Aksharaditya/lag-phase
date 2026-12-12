@@ -39,14 +39,18 @@
   // How the marks look and move. Times are in days on the map clock, with a
   // floor in real seconds so the red is still visible at fast speeds.
   var LOOK = {
-    darkAlpha: 0.5,        // the unreported dot: barely there
-    ringAlpha: 0.2,        // the faint ring that widens while an outbreak waits
-    ringStartDays: 3,      // waits shorter than this get no ring
-    ringGrowth: 0.9,       // ring radius grows with the square root of days waited
-    ringMax: 6,            // ...up to this many mark-widths
-    flashDays: 1,          // the brighter flash when it is reported...
-    flashSeconds: 0.3,     // ...lasts at least this long in real time
-    fadeDays: 56,          // then it settles and fades over about eight weeks...
+    darkLow: 0.3,          // the unreported dot breathes between these opacities...
+    darkHigh: 0.72,
+    pulseSeconds: 2.8,     // ...once every this many seconds (real time, while playing)
+    ringAlpha: 0.2,        // the faint ring that widens while an outbreak waits,
+    ringStartDays: 3,      //   from this many days on,
+    ringGrowth: 0.9,       //   radius growing with the square root of days waited,
+    ringMax: 6,            //   up to this many mark-widths; stronger after 2 and 6 weeks
+    flashDays: 1,          // the report moment...
+    flashSeconds: 0.55,    // ...lasts at least this long in real time:
+    snap: 0.35,            //   this share closes the waiting ring onto the mark,
+    bloom: 7,              //   then a red glow this many mark-widths across fades out
+    fadeDays: 56,          // then it settles to dull red and fades over about eight weeks...
     fadeSeconds: 1.2,      // ...or at least this long in real time
     litAlpha: 0.9
   };
@@ -55,9 +59,12 @@
   var DEFAULT_SPREAD = 0.15;   // degrees, for state-centre points when the state outline is unknown
   var FADE_STEPS = 12;         // fading marks are drawn in this many opacity steps, one path each
   var RING_STEPS = 6;
+  var RING_AGES = [14, 42];    // days: the waiting ring gets stronger past each
+  var RING_WEIGHT = [0.6, 1, 1.6];
 
   var FALLBACK = {
-    bg: '#0a0808', ink: '#a8a29e', dim: '#6b6460', red: '#8f1d1d', redHot: '#c1272d', line: '#241c1c'
+    bg: '#0a0808', ink: '#a8a29e', dim: '#6b6460', red: '#8f1d1d', redHot: '#c1272d', line: '#241c1c',
+    lift: '#120d0d'
   };
 
   // ------------------------------------------------------------------ dates
@@ -414,8 +421,24 @@
     function v(name, fb) { var x = cs.getPropertyValue(name).trim(); return x || fb; }
     return {
       bg: v('--bg', FALLBACK.bg), ink: v('--ink', FALLBACK.ink), dim: v('--dim', FALLBACK.dim),
-      red: v('--red', FALLBACK.red), redHot: v('--red-hot', FALLBACK.redHot), line: v('--line', FALLBACK.line)
+      red: v('--red', FALLBACK.red), redHot: v('--red-hot', FALLBACK.redHot), line: v('--line', FALLBACK.line),
+      lift: v('--lift', FALLBACK.lift)
     };
+  }
+
+  function rgba(rgb, a) { return 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + a + ')'; }
+
+  // A soft round glow, drawn once and stamped for each report.
+  function makeGlow(rgb) {
+    var c = document.createElement('canvas');
+    c.width = c.height = 64;
+    var g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, rgba(rgb, 0.85));
+    gr.addColorStop(0.22, rgba(rgb, 0.35));
+    gr.addColorStop(1, rgba(rgb, 0));
+    g.fillStyle = gr;
+    g.fillRect(0, 0, 64, 64);
+    return c;
   }
 
   function getJSON(url) {
@@ -458,12 +481,15 @@
     var cssW = 1, cssH = 1, dpr = 1, W = 1, H = 1, base = 2, proj = null;
     var px = null, py = null, rad = null;
     var win = [0, 0], tm = { flash: 1, fade: 1 }, ll = [0, 0];
-    var flashList = null, fadeList = null, fadeStep = null;   // scratch, allocated once
+    var darkList = null, flashList = null, fadeList = null, fadeStep = null;   // scratch, allocated once
+    var pulse = 0, idleTimer = 0;
+    var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var lastHudDay = NaN, hudDirty = true, lastDark = -1, lastReported = -1;
     var pointer = { inside: false, x: 0, y: 0, touch: false }, lastPointerType = 'mouse';
     var hoverId = -1, tipDay = NaN, pinned = -1, pinX = 0, pinY = 0, dragging = false;
     var pal = readPalette(root);
     var redRGB = rgbOf(pal.red, FALLBACK.red);
+    var glow = makeGlow(rgbOf(pal.redHot, FALLBACK.redHot));
 
     // ---- DOM
     root.classList.add('lp-map');
@@ -482,19 +508,18 @@
     var octx = outlineCanvas.getContext('2d');
     var ctx = marksCanvas.getContext('2d');
 
+    // The title card: date, the count of outbreaks still dark, what it means, the running total.
     var hud = el('div', 'lp-hud');
     var dateEl = el('div', 'lp-date', '');
-    var countWrap = el('div', 'lp-count');
-    var darkNum = el('span', 'lp-count-num', '');
-    var darkLbl = el('span', 'lp-count-label', 'outbreaks under way, not yet reported');
-    countWrap.appendChild(darkNum);
-    countWrap.appendChild(darkLbl);
+    var darkNum = el('div', 'lp-count-num', '');
+    var darkLbl = el('div', 'lp-count-label', 'outbreaks under way, not yet reported');
     var totalWrap = el('div', 'lp-total');
     var repNum = el('span', 'lp-total-num', '');
     totalWrap.appendChild(repNum);
     totalWrap.appendChild(document.createTextNode(' reported so far'));
     hud.appendChild(dateEl);
-    hud.appendChild(countWrap);
+    hud.appendChild(darkNum);
+    hud.appendChild(darkLbl);
     hud.appendChild(totalWrap);
     if (opt.hud) stage.appendChild(hud);
 
@@ -555,6 +580,7 @@
       px = new Float32Array(model.n);
       py = new Float32Array(model.n);
       rad = new Float32Array(model.n);
+      darkList = new Int32Array(model.n);
       flashList = new Int32Array(model.n);
       fadeList = new Int32Array(model.n);
       fadeStep = new Uint8Array(model.n);
@@ -663,18 +689,40 @@
       allBtn = button('ALL INDIA', function () { focus(null); });
       allBtn.hidden = true;
 
-      var row1 = el('div', 'lp-row lp-row-time');
-      row1.appendChild(playBtn);
-      row1.appendChild(labelled(scrub, 'Date'));
-      var row2 = el('div', 'lp-row lp-row-pick');
-      row2.appendChild(labelled(speedSel, 'Speed'));
-      row2.appendChild(labelled(diseaseSel, 'Disease'));
-      row2.appendChild(labelled(stateSel, 'State'));
-      row2.appendChild(blindBtn);
-      row2.appendChild(allBtn);
-      bar.appendChild(row1);
-      bar.appendChild(row2);
+      // One line: play, the years, then the pickers. It fades away while the map plays untouched.
+      var scrubField = labelled(scrub, 'Date');
+      scrubField.classList.add('lp-field-scrub');
+      bar.appendChild(playBtn);
+      bar.appendChild(scrubField);
+      bar.appendChild(labelled(speedSel, 'Speed'));
+      bar.appendChild(labelled(diseaseSel, 'Disease'));
+      bar.appendChild(labelled(stateSel, 'State'));
+      bar.appendChild(blindBtn);
+      bar.appendChild(allBtn);
       root.appendChild(bar);
+      root.addEventListener('pointermove', wake);
+      root.addEventListener('pointerdown', wake);
+      root.addEventListener('focusin', wake);
+    }
+
+    // Controls show on any movement, touch or key, and hide again after a quiet spell while playing.
+    function wake() {
+      if (!bar) return;
+      root.classList.remove('lp-idle');
+      clearTimeout(idleTimer);
+      idleTimer = playing ? setTimeout(sleep, 2600) : 0;
+    }
+
+    function sleep() {
+      idleTimer = 0;
+      if (!playing || pinned >= 0 || dragging) return;
+      var a = document.activeElement;
+      if (a && a !== document.body && bar.contains(a)) {
+        var keyboard = false;
+        try { keyboard = a.matches(':focus-visible'); } catch (e) { keyboard = false; }
+        if (keyboard) return;   // someone is using the controls from the keyboard
+      }
+      root.classList.add('lp-idle');
     }
 
     function syncControls() {
@@ -708,19 +756,23 @@
       outlineCanvas.width = W; outlineCanvas.height = H;
       marksCanvas.width = W; marksCanvas.height = H;
 
-      var edge = Math.max(12, Math.min(cssW, cssH) * 0.05);
+      // Keep the map clear of the title card above, the controls below and,
+      // on tall screens, the legend.
+      var edge = Math.max(12, Math.min(cssW, cssH) * 0.04);
       var pad = [edge, edge, edge, edge];
-      if (cssW / cssH < 1.1) {   // tall screens: keep the map clear of the counters and the legend
-        if (opt.hud) pad[0] = Math.max(edge, hud.offsetTop + hud.offsetHeight + 12);
-        if (opt.legend) pad[2] = Math.max(edge, cssH - legend.offsetTop + 12);
-      }
+      var tall = cssW / cssH < 1.1;
+      var barH = bar ? bar.offsetHeight : 0;
+      legend.style.bottom = bar ? (barH + 8) + 'px' : '';
+      pad[2] = edge + barH;
+      if (opt.hud && (!compact || tall)) pad[0] = Math.max(edge, hud.offsetTop + hud.offsetHeight + edge * 0.6);
+      if (opt.legend && tall) pad[2] = Math.max(pad[2], cssH - legend.offsetTop + 12);
       for (var i = 0; i < 4; i++) pad[i] *= dpr;
       proj = fitProjection(bounds, W, H, pad);
       if (focusPlace >= 0) {
         centreOn(proj, focusLL[0], focusLL[1], opt.focusZoom, pad[3] + (W - pad[1] - pad[3]) / 2, pad[0] + (H - pad[0] - pad[2]) / 2);
       }
 
-      base = Math.min(3.2, Math.max(1.3, Math.min(cssW, cssH) / 300)) * dpr;
+      base = Math.min(3.6, Math.max(1.4, Math.min(cssW, cssH) / 270)) * dpr;
       for (var j = 0; j < model.n; j++) {
         px[j] = projectX(proj, model.lon[j]);
         py[j] = projectY(proj, model.lat[j]);
@@ -751,16 +803,31 @@
     function drawOutline() {
       octx.setTransform(1, 0, 0, 1, 0, 0);
       octx.clearRect(0, 0, W, H);
-      traceLand(octx);
-      octx.globalAlpha = 0.35;
-      octx.fillStyle = pal.line;
-      octx.fill('evenodd');
       octx.globalAlpha = 1;
+      octx.lineJoin = 'round';
+
+      // 1. A dull red edge with a low glow. It is stroked under the land, so only
+      //    the outer half shows: the coast and the border, not the state lines.
+      traceLand(octx);
+      octx.save();
+      octx.shadowColor = rgba(redRGB, 0.5);
+      octx.shadowBlur = 24 * dpr;
+      octx.strokeStyle = rgba(redRGB, 0.75);
+      octx.lineWidth = 2.2 * dpr;
+      octx.stroke();
+      octx.restore();
+
+      // 2. The land, one shade above the background.
+      octx.fillStyle = pal.lift;
+      octx.fill('evenodd');
+
+      // 3. Blind-spot shading, if on.
       if (blindOn && blind) drawBlindspots();
+
+      // 4. State lines, faint.
       traceLand(octx);
       octx.strokeStyle = pal.line;
       octx.lineWidth = dpr;
-      octx.lineJoin = 'round';
       octx.stroke();
       var name = filter.state >= 0 ? model.states[filter.state] : null;
       if (name && featureByName[name]) {
@@ -820,6 +887,7 @@
       if (running()) {
         if (lastNow) advance(Math.min(0.1, (now - lastNow) / 1000));
         lastNow = now;
+        pulse = (now / 1000) * TAU / look.pulseSeconds;
       } else {
         lastNow = 0;
       }
@@ -831,7 +899,7 @@
       clock += dt * speed;
       if (clock >= endDay) {
         if (opt.loop) clock = loopStart;
-        else { clock = endDay; playing = false; syncControls(); }
+        else { clock = endDay; playing = false; syncControls(); wake(); }
       }
     }
 
@@ -869,6 +937,14 @@
       return rad[i] + base * Math.min(look.ringMax, look.ringGrowth * Math.sqrt(days));
     }
 
+    // Progress 0..1 through the flare after the ring has shut, or -1 while it is still closing.
+    function flashAfterSnap(i, t, snap) {
+      var p = (t - model.start[i] - model.delay[i]) / tm.flash;
+      var s = model.delay[i] >= look.ringStartDays ? snap : 0;
+      if (p < s) return -1;
+      return s < 1 ? (p - s) / (1 - s) : 1;
+    }
+
     function drawMarks() {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, W, H);
@@ -883,52 +959,65 @@
       windowFor(index, t, index.maxDelay + Math.ceil(tm.fade) + 1, win);
       var lo = win[0], hi = win[1], ids = index.ids, S = model.start, Dl = model.delay;
       var M = 24 * dpr, xMin = -M, xMax = W + M, yMin = -M, yMax = H + M;   // skip marks off the canvas (when zoomed in)
-      var i, k, id, x, y, r, rep, age, since, nFlash = 0, nFade = 0, step;
+      var i, k, g, id, x, y, r, rep, age, since, nDark = 0, nFlash = 0, nFade = 0, step, any;
 
-      // 1. Unreported outbreaks: one dim dot each, all in one path.
-      ctx.globalAlpha = look.darkAlpha;
-      ctx.fillStyle = pal.dim;
-      ctx.beginPath();
+      // Sort what is visible into: still dark, being reported now, settling.
       for (i = lo; i < hi; i++) {
         id = ids[i];
-        rep = S[id] + Dl[id];
         x = px[id]; y = py[id];
         if (x < xMin || x > xMax || y < yMin || y > yMax) continue;
-        if (t < rep) {
-          r = rad[id];
-          ctx.moveTo(x + r, y);
-          ctx.arc(x, y, r, 0, TAU);
-          continue;
-        }
-        // Sort the reported ones into the flash list or a fade step while we are here.
+        rep = S[id] + Dl[id];
+        if (t < rep) { darkList[nDark++] = id; continue; }
         since = t - rep;
         if (since >= tm.fade) continue;
         if (since < tm.flash) { flashList[nFlash++] = id; continue; }
         var q = (since - tm.flash) / (tm.fade - tm.flash);
-        step = Math.min(FADE_STEPS - 1, ((1 - q) * (1 - q) * FADE_STEPS) | 0);
         fadeList[nFade] = id;
-        fadeStep[nFade] = step;
+        fadeStep[nFade] = Math.min(FADE_STEPS - 1, ((1 - q) * (1 - q) * FADE_STEPS) | 0);
         nFade++;
       }
-      ctx.fill();
 
-      // 2. The longer one waits, the wider its faint ring.
-      ctx.globalAlpha = look.ringAlpha;
+      // 1. Still dark: dim dots that breathe slowly, in four groups out of step
+      //    with each other so the map never pulses as one.
+      ctx.fillStyle = pal.dim;
+      for (g = 0; g < 4; g++) {
+        any = false;
+        ctx.beginPath();
+        for (k = 0; k < nDark; k++) {
+          id = darkList[k];
+          if ((id & 3) !== g) continue;
+          x = px[id]; y = py[id]; r = rad[id];
+          ctx.moveTo(x + r, y);
+          ctx.arc(x, y, r, 0, TAU);
+          any = true;
+        }
+        if (!any) continue;
+        ctx.globalAlpha = reduced ? (look.darkLow + look.darkHigh) / 2
+          : look.darkLow + (look.darkHigh - look.darkLow) * (0.5 + 0.5 * Math.sin(pulse + g * 1.5708));
+        ctx.fill();
+      }
+
+      // 2. The longer one waits, the wider its faint ring, and the stronger
+      //    once it has waited past two and six weeks.
       ctx.strokeStyle = pal.dim;
       ctx.lineWidth = dpr;
-      ctx.beginPath();
-      for (i = lo; i < hi; i++) {
-        id = ids[i];
-        if (t >= S[id] + Dl[id]) continue;
-        age = t - S[id];
-        if (age < look.ringStartDays) continue;
-        x = px[id]; y = py[id];
-        if (x < xMin || x > xMax || y < yMin || y > yMax) continue;
-        r = waitRing(id, age);
-        ctx.moveTo(x + r, y);
-        ctx.arc(x, y, r, 0, TAU);
+      for (g = 0; g < 3; g++) {
+        any = false;
+        ctx.beginPath();
+        for (k = 0; k < nDark; k++) {
+          id = darkList[k];
+          age = t - S[id];
+          if (age < look.ringStartDays) continue;
+          if ((age < RING_AGES[0] ? 0 : age < RING_AGES[1] ? 1 : 2) !== g) continue;
+          x = px[id]; y = py[id]; r = waitRing(id, age);
+          ctx.moveTo(x + r, y);
+          ctx.arc(x, y, r, 0, TAU);
+          any = true;
+        }
+        if (!any) continue;
+        ctx.globalAlpha = Math.min(1, look.ringAlpha * RING_WEIGHT[g]);
+        ctx.stroke();
       }
-      ctx.stroke();
 
       // 3. Reported, settling: dull red, fading, one path per opacity step
       //    (filled dot = delay measured, hollow ring = listed as late).
@@ -955,46 +1044,81 @@
         }
       }
 
-      // 4. Just reported: the waiting ring snaps shut in hot red...
+      // 4. The report moment. An outbreak that waited closes its waiting ring
+      //    onto itself, speeding up as it shuts; at the instant it shuts (or at
+      //    once, for a short wait) a red glow blooms and the mark flares, then
+      //    both settle into the dull red above.
+      var snap = reduced ? 0 : look.snap;
+
+      // 4a. Closing rings, still dark at the centre.
       ctx.strokeStyle = pal.redHot;
-      ctx.lineWidth = dpr;
+      ctx.lineWidth = 1.2 * dpr;
       for (step = 0; step < RING_STEPS; step++) {
-        var anyRing = false;
+        any = false;
         ctx.beginPath();
         for (k = 0; k < nFlash; k++) {
           id = flashList[k];
-          if (Dl[id] < look.ringStartDays) continue;
-          var p = (t - S[id] - Dl[id]) / tm.flash;
-          if (Math.min(RING_STEPS - 1, (p * RING_STEPS) | 0) !== step) continue;
-          var r0 = waitRing(id, Dl[id]), rr = r0 + (rad[id] - r0) * p;
+          if (Dl[id] < look.ringStartDays || snap <= 0) continue;
+          var u = (t - S[id] - Dl[id]) / tm.flash / snap;
+          if (u >= 1 || Math.min(RING_STEPS - 1, (u * RING_STEPS) | 0) !== step) continue;
+          var r0 = waitRing(id, Dl[id]), rr = r0 + (rad[id] - r0) * u * u * u;
           x = px[id]; y = py[id];
           ctx.moveTo(x + rr, y);
           ctx.arc(x, y, rr, 0, TAU);
-          anyRing = true;
+          any = true;
         }
-        if (!anyRing) continue;
-        ctx.globalAlpha = 0.6 * (1 - (step + 0.5) / RING_STEPS);
+        if (!any) continue;
+        ctx.globalAlpha = 0.3 + 0.6 * (step + 0.5) / RING_STEPS;
         ctx.stroke();
       }
+      ctx.fillStyle = pal.dim;
+      ctx.globalAlpha = look.darkHigh;
+      any = false;
+      ctx.beginPath();
+      for (k = 0; k < nFlash; k++) {
+        id = flashList[k];
+        if (flashAfterSnap(id, t, snap) >= 0) continue;
+        x = px[id]; y = py[id]; r = rad[id];
+        ctx.moveTo(x + r, y);
+        ctx.arc(x, y, r, 0, TAU);
+        any = true;
+      }
+      if (any) ctx.fill();
 
-      // ...and the mark flashes bright, then shrinks to its size.
+      // 4b. The glow, in opacity steps, under the flare.
+      for (step = 0; step < RING_STEPS && !reduced; step++) {
+        any = false;
+        for (k = 0; k < nFlash; k++) {
+          id = flashList[k];
+          var v = flashAfterSnap(id, t, snap);
+          if (v < 0 || Math.min(RING_STEPS - 1, (v * RING_STEPS) | 0) !== step) continue;
+          if (!any) { ctx.globalAlpha = 0.85 * Math.pow(1 - (step + 0.5) / RING_STEPS, 2); any = true; }
+          var gs = rad[id] * look.bloom * (1 - 0.35 * v);
+          ctx.drawImage(glow, px[id] - gs, py[id] - gs, 2 * gs, 2 * gs);
+        }
+      }
+
+      // 4c. The flare: hot red, large at first, shrinking to the mark's size.
       ctx.globalAlpha = look.litAlpha;
       ctx.fillStyle = pal.redHot;
+      ctx.strokeStyle = pal.redHot;
       ctx.lineWidth = 1.4 * dpr;
       for (var pass2 = 0; pass2 < 2; pass2++) {
-        var late2 = pass2 === 1, any2 = false;
+        var late2 = pass2 === 1;
+        any = false;
         ctx.beginPath();
         for (k = 0; k < nFlash; k++) {
           id = flashList[k];
           if ((model.late[id] === 1) !== late2) continue;
-          var p2 = (t - S[id] - Dl[id]) / tm.flash;
-          var size = rad[id] * (1 + 0.7 * (1 - p2));
+          var v2 = flashAfterSnap(id, t, snap);
+          if (v2 < 0) continue;
+          var size = rad[id] * (1 + 1.1 * (1 - v2) * (1 - v2));
           x = px[id]; y = py[id];
           ctx.moveTo(x + size, y);
           ctx.arc(x, y, size, 0, TAU);
-          any2 = true;
+          any = true;
         }
-        if (!any2) continue;
+        if (!any) continue;
         if (late2) ctx.stroke(); else ctx.fill();
       }
 
@@ -1212,12 +1336,14 @@
       playing = true;
       lastNow = 0;
       syncControls();
+      wake();
       ensureLoop();
     }
 
     function pause() {
       playing = false;
       syncControls();
+      wake();
       requestDraw();
     }
 
