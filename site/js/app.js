@@ -397,6 +397,32 @@
     if (a && /^https?:\/\//.test(String(url || ''))) a.href = url;
   }
 
+  /* ---------- two findings, each shown only when the data has it ---------- */
+
+  function fillFindings() {
+    var pub = main.querySelector('[data-slot="main:publication"]');
+    if (pub) {
+      var p = S.publication || {};
+      pub.hidden = !(LP.isNum(p.reports_with_a_usable_date) && p.reports_with_a_usable_date > 0 && LP.isNum(p.median_days_at_least));
+    }
+
+    var same = main.querySelector('[data-slot="main:same-day"]');
+    if (!same) return;
+    var periods = (LP.get(S, 'same_day.by_period') || []).filter(function (x) {
+      return LP.isNum(LP.get(x, 'slow_onset_diseases.same_day_pct'));
+    });
+    if (periods.length < 2) { same.hidden = true; return; }
+    var ends = { first: periods[0], last: periods[periods.length - 1] };
+    all('[data-same]', same).forEach(function (n) {
+      n.textContent = LP.format(LP.get(ends, n.getAttribute('data-same')), n.getAttribute('data-f'));
+    });
+    all('[data-list]', same).forEach(function (n) {
+      var items = LP.get(S, n.getAttribute('data-list'));
+      n.textContent = Array.isArray(items) && items.length ? items.join('; ') : LP.DASH;
+    });
+    same.hidden = false;
+  }
+
   /* ---------- the blind-spot section ---------- */
 
   function fillBlindSection(B) {
@@ -435,6 +461,7 @@
     S = s;
     rows = (s.by_district || []).filter(function (r) { return r && r.name && r.state; });
     fillReceipts();
+    fillFindings();
     fillCountry();
     fromAddress();
 

@@ -228,8 +228,13 @@
 .band-end, .band-n { font: 12px/1.4 var(--mono); color: var(--quiet); }
 .band-n { margin-top: .2rem; }
 
-/* slots Main Chat will fill */
-.slot { max-width: 46rem; }
+/* how to read the blind-spot figure, under the scorecard */
+.card-read { max-width: 52rem; margin: 1.2rem 0 0; }
+
+/* two findings, shown when the data has them */
+.slot { max-width: 46rem; padding-left: 1.4rem; border-left: 2px solid var(--red); }
+.slot p { margin: 0; }
+.slot .slot-small { margin-top: .9rem; font: 13px/1.6 var(--mono); color: var(--quiet); }
 
 /* ---------- 4. onward ---------- */
 .onward h2 { margin: 0 0 1rem; }
