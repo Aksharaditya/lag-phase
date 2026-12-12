@@ -1,0 +1,201 @@
+/* Lag Phase: helpers shared by every page.
+   No libraries and no outside requests. Every number comes from site/data/ when the page loads.
+   The pure functions at the top can be checked with Node: require('./site/js/site.js'). */
+(function (root) {
+  'use strict';
+
+  var LP = {};
+  var DASH = '–';
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var DAY_MS = 86400000;
+
+  LP.DASH = DASH;
+  LP.NOT_STATED = 'Not stated';
+
+  /* 'all.late_share_pct' or 'first_week.0' -> the value inside obj, or undefined. */
+  LP.get = function (obj, path) {
+    return String(path).split('.').reduce(function (o, k) {
+      return o == null ? undefined : o[k];
+    }, obj);
+  };
+
+  LP.isNum = function (v) { return typeof v === 'number' && isFinite(v); };
+
+  /* A number with Indian digit grouping (1,23,456); a dash when there is no value. */
+  LP.num = function (v) {
+    if (v == null || v === '') return DASH;
+    if (LP.isNum(v)) return v.toLocaleString('en-IN');
+    return String(v);
+  };
+
+  /* "2 days", "1 day", "at least 14 days". */
+  LP.days = function (v, atLeast) {
+    if (!LP.isNum(v)) return DASH;
+    return (atLeast ? 'at least ' : '') + LP.num(v) + (v === 1 ? ' day' : ' days');
+  };
+
+  /* How a [data-n] value is written.
+     f = 'raw'  : as stored (for years: 2009, not 2,009)
+     f = 'week' : [2016, 18] -> "week 18 of 2016" (arrays are treated this way by default)
+     unit = 'day': adds " day" or " days" */
+  LP.format = function (v, f, unit) {
+    if (v == null || v === '') return DASH;
+    if (f === 'raw') return String(v);
+    if (f === 'week' || (Array.isArray(v) && v.length === 2)) return 'week ' + v[1] + ' of ' + v[0];
+    if (Array.isArray(v)) return v.join(', ');
+    if (unit === 'day') return LP.days(v);
+    return LP.num(v);
+  };
+
+  /* Days since day_zero -> a UTC Date. */
+  LP.dayToDate = function (day, dayZero) {
+    var p = String(dayZero).split('-').map(Number);
+    return new Date(Date.UTC(p[0], p[1] - 1, p[2]) + day * DAY_MS);
+  };
+
+  /* A Date or 'YYYY-MM-DD' -> "31 Jan 2014". */
+  LP.fmtDate = function (d) {
+    if (d == null || d === '') return DASH;
+    if (typeof d === 'string') {
+      var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d);
+      if (!m) return d;
+      return Number(m[3]) + ' ' + MONTHS[Number(m[2]) - 1] + ' ' + m[1];
+    }
+    return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+  };
+
+  /* A report file and page -> the government's PDF link, opened at that page. */
+  LP.sourceUrl = function (source, page, reports) {
+    var url = reports && reports[source];
+    if (!url) return null;
+    return page ? url + '#page=' + page : url;
+  };
+
+  /* A ref like "2015_11 p5" -> the PDF link. Official codes (JH/SBG/2022/13/104) give null. */
+  LP.refUrl = function (ref, reports) {
+    var m = /^(\d{4}_\d{2})\s*p\s*(\d+)$/.exec(String(ref || '').trim());
+    if (!m) return null;
+    return LP.sourceUrl(m[1] + '.pdf', m[2], reports);
+  };
+
+  /* The reference shown for a case in summary.json: the official code, else "file pN". */
+  LP.caseRef = function (c) {
+    if (c.uid) return c.uid;
+    var f = String(c.source || '').replace(/\.pdf$/i, '');
+    return f + (c.page ? ' p' + c.page : '');
+  };
+
+  LP.diseaseName = function (d) { return d ? d : LP.NOT_STATED; };
+
+  /* Sort rows by a key. dir = -1 for highest first. Empty values always go last. */
+  LP.sortRows = function (rows, key, dir) {
+    return rows.slice().sort(function (a, b) {
+      var x = a[key], y = b[key];
+      var xe = x == null || x === '', ye = y == null || y === '';
+      if (xe || ye) return xe === ye ? 0 : (xe ? 1 : -1);
+      if (typeof x === 'string' || typeof y === 'string') {
+        return dir * String(x).localeCompare(String(y), 'en', { sensitivity: 'base' });
+      }
+      return dir * (x - y);
+    });
+  };
+
+  /* The n rows with the highest value of key (rows with no value are skipped). */
+  LP.topBy = function (rows, key, n) {
+    return LP.sortRows(rows.filter(function (r) { return LP.isNum(r[key]); }), key, -1).slice(0, n);
+  };
+
+  /* Every outbreak in outbreaks.json that belongs to one row of the league table, longest delay first.
+     tab: 'states' | 'districts' | 'diseases'; item: a row of by_state / by_district / by_disease. */
+  LP.casesFor = function (O, tab, item) {
+    var c = {};
+    O.columns.forEach(function (name, i) { c[name] = i; });
+    var test;
+    if (tab === 'states') {
+      var si = O.states.indexOf(item.name);
+      test = function (p) { return p[c.state] === si; };
+    } else if (tab === 'districts') {
+      var di = O.states.indexOf(item.state);
+      if (c.district_matched != null) {
+        test = function (p) { return p[c.state] === di && p[c.district_matched] === item.name; };
+      } else {
+        // outbreaks.json keeps each district's spelling from the report ("Purulia"), while the
+        // table uses the matched name ("Puruliya"). Both share the district's centre, so match on
+        // state + centre. Points drawn at the centre of their state are never a district's.
+        test = function (p) {
+          return p[c.state] === di && p[c.placed_at_state_centre] !== 1 &&
+            Math.abs(p[c.lat] - item.lat) < 0.006 && Math.abs(p[c.lon] - item.lon) < 0.006;
+        };
+      }
+    } else {
+      test = function (p) { return LP.diseaseName(O.diseases[p[c.disease]]) === item.name; };
+    }
+    return O.points.filter(test).sort(function (a, b) { return b[c.delay] - a[c.delay]; });
+  };
+
+  /* One outbreak point -> a plain object, using the column names in the file. */
+  LP.point = function (O, p) {
+    var o = {};
+    O.columns.forEach(function (name, i) { o[name] = p[i]; });
+    o.stateName = O.states[o.state];
+    o.diseaseName = LP.diseaseName(O.diseases[o.disease]);
+    o.startDate = LP.dayToDate(o.start_day, O.day_zero);
+    return o;
+  };
+
+  /* ---------- page helpers (browser only) ---------- */
+
+  var cache = {};
+  LP.load = function (name) {
+    if (!cache[name]) {
+      cache[name] = fetch('data/' + name).then(function (r) {
+        if (!r.ok) throw new Error(name + ': ' + r.status);
+        return r.json();
+      });
+    }
+    return cache[name];
+  };
+
+  /* Fill every [data-n] inside root from the data object. */
+  LP.fill = function (rootEl, data) {
+    rootEl.querySelectorAll('[data-n]').forEach(function (el) {
+      el.textContent = LP.format(LP.get(data, el.getAttribute('data-n')), el.getAttribute('data-f'), el.getAttribute('data-unit'));
+    });
+  };
+
+  /* Put a dash in every [data-n] still waiting, and show the page's load-error line. */
+  LP.failed = function () {
+    document.querySelectorAll('[data-n]').forEach(function (el) { el.textContent = DASH; });
+    var e = document.getElementById('load-error');
+    if (e) e.hidden = false;
+  };
+
+  LP.reducedMotion = function () {
+    return !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  };
+
+  /* Fade each part of a .screen in as it scrolls into view. Off for reduced motion. */
+  LP.reveal = function () {
+    if (!('IntersectionObserver' in root) || LP.reducedMotion()) return;
+    var items = [];
+    document.querySelectorAll('.screen').forEach(function (s) {
+      if (s.hasAttribute('data-no-reveal')) return;
+      Array.prototype.forEach.call(s.children, function (el, i) {
+        if (el.classList.contains('cue') || el.tagName === 'TEMPLATE') return;
+        el.setAttribute('data-reveal', '');
+        el.style.transitionDelay = Math.min(i, 5) * 140 + 'ms';
+        items.push(el);
+      });
+    });
+    document.documentElement.classList.add('lp-reveal');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  };
+
+  root.LP = LP;
+  if (typeof module === 'object' && module.exports) module.exports = LP;
+})(typeof window !== 'undefined' ? window : globalThis);

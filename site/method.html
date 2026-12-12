@@ -5,27 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How we read it | Lag Phase</title>
 <link rel="stylesheet" href="css/site.css">
-<style>
-/* Fallback look, used until the shared stylesheet (css/site.css) exists. Same palette: red and black, no white. */
-:root { --bg:#0a0808; --ink:#a8a29e; --dim:#6b6460; --red:#8f1d1d; --line:#241c1c; }
-body { background:var(--bg); color:var(--ink); font:17px/1.6 Georgia, 'Times New Roman', serif; margin:0; }
-main.method { max-width:44rem; margin:0 auto; padding:4rem 16px 6rem; }
-.method h1 { font-size:2.2rem; line-height:1.15; color:var(--ink); margin:0 0 .5rem; font-weight:normal; }
-.method h2 { font-size:1.25rem; color:var(--red); margin:3rem 0 .6rem; font-weight:normal; letter-spacing:.02em; }
-.method p, .method li { max-width:40rem; }
-.method .lede { color:var(--dim); margin-bottom:2.5rem; }
-.method code, .method .n, .method td, .method th { font-family:ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size:.9em; }
-.method .n { color:var(--red); }
-.method table { border-collapse:collapse; width:100%; margin:1rem 0; }
-.method th, .method td { text-align:left; padding:.4rem .6rem .4rem 0; border-bottom:1px solid var(--line); vertical-align:top; }
-.method th { color:var(--dim); font-weight:normal; }
-.method td.num { text-align:right; color:var(--red); white-space:nowrap; }
-.method a { color:var(--ink); }
-.method .scroll { overflow-x:auto; }
-.method .note { color:var(--dim); font-size:.92em; }
-</style>
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0808">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0808'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23c1272d'/%3E%3C/svg%3E">
 </head>
 <body>
+
+<header class="site-head">
+  <a class="brand" href="index.html">Lag Phase</a>
+  <nav aria-label="Pages">
+    <a href="index.html">The story</a>
+    <a href="table.html">The table</a>
+    <a href="method.html" aria-current="page">How we read it</a>
+  </nav>
+</header>
 <main class="method">
 
 <h1>How we read it</h1>
@@ -85,6 +78,16 @@ main.method { max-width:44rem; margin:0 auto; padding:4rem 16px 6rem; }
 <p>The code that downloads, reads and counts is public, and so is the table of every row with the report file and page number it was read from. Pick any outbreak on this site, open that report on the IDSP site, and turn to that page.</p>
 
 </main>
+
+<footer class="site-foot">
+  <nav aria-label="Site">
+    <a href="index.html">The story</a>
+    <a href="table.html">The table</a>
+    <a href="method.html">How we read it</a>
+    <a href="https://idsp.mohfw.gov.in/index4.php?lang=1&amp;level=0&amp;linkid=406&amp;lid=3689">Source: IDSP weekly outbreak reports, Government of India</a>
+    <a href="https://github.com/Aksharaditya/lag-phase">Code and data</a>
+  </nav>
+</footer>
 <script>
 // Every number on this page is read from the data file. None is typed in.
 fetch('data/summary.json').then(r => r.json()).then(s => {
