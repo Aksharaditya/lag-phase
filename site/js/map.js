@@ -47,17 +47,21 @@
     ringGrowth: 0.9,       //   radius growing with the square root of days waited,
     ringMax: 6,            //   up to this many mark-widths; stronger after 2 and 6 weeks
     flashDays: 1,          // the report moment...
-    flashSeconds: 0.5,     // ...lasts at least this long in real time:
-    snap: 0.35,            //   this share closes the waiting ring onto the mark,
+    flashSeconds: 0.6,     // ...lasts at least this long in real time:
+    snap: 0.25,            //   this share pulls the waiting ring and its haze into the mark,
     bloom: 6,              //   then a red glow this many mark-widths across fades out
     bloomAlpha: 0.75,
-    fadeDays: 56,          // then it settles to dull red and fades over about eight weeks...
-    fadeSeconds: 1.2,      // ...or at least this long in real time
+    shock: 12,             //   and a thin shockwave runs out this many mark-widths
+    shockAlpha: 0.65,
+    fadeDays: 28,          // then it settles to dull red and fades over about four weeks...
+    fadeSeconds: 0.9,      // ...or at least this long in real time
     litAlpha: 0.9,
     aura: 0.3,             // the red haze round reported outbreaks, strongest at the report
     auraSize: 9,           //   this many mark-widths across
-    ash: 0.18,             // the grey haze round outbreaks still waiting, spreading as they wait
-    ashSize: 2.4           //   this many times the waiting ring
+    ash: 0.2,              // the fog-grey haze round outbreaks still waiting, spreading as they wait
+    ashSize: 2.8,          //   this many times the waiting ring
+    camZoom: 0.045,        // while playing, the whole map pushes in this much and back out...
+    camSeconds: 32         // ...once every this many seconds
   };
 
   var AURA_SCALE = 4;          // the haze is drawn at a quarter of the size and stretched: soft and cheap
@@ -497,9 +501,13 @@
     var hoverId = -1, tipDay = NaN, pinned = -1, pinX = 0, pinY = 0, dragging = false;
     var pal = readPalette(root);
     var redRGB = rgbOf(pal.red, FALLBACK.red);
-    var glow = makeGlow(rgbOf(pal.redHot, FALLBACK.redHot));
+    // The flare's glow is added light, so it is kept nearly pure red: where many
+    // land at once it burns brighter red, never towards white.
+    var hotRGB = rgbOf(pal.redHot, FALLBACK.redHot);
+    var glow = makeGlow([hotRGB[0], Math.round(hotRGB[1] * 0.3), Math.round(hotRGB[2] * 0.3)]);
     var hazeRed = makeGlow(redRGB, HAZE);
-    var hazeAsh = makeGlow(rgbOf(pal.dim, FALLBACK.dim), HAZE);
+    var hazeAsh = makeGlow(rgbOf(pal.ink, FALLBACK.ink), HAZE);
+    var camS = 1, camTx = 0, camTy = 0, playT = 0;
     var auraCanvas = document.createElement('canvas'), actx = auraCanvas.getContext('2d');
 
     // ---- DOM
@@ -517,7 +525,11 @@
     stage.appendChild(outlineCanvas);
     stage.appendChild(marksCanvas);
     stage.appendChild(el('div', 'lp-grain'));
-    var octx = outlineCanvas.getContext('2d');
+    // The outline is drawn once into a hidden canvas and copied each frame
+    // through the camera, so the slow push-in costs one copy, not a redraw.
+    var oview = outlineCanvas.getContext('2d');
+    var outlineCache = document.createElement('canvas');
+    var octx = outlineCache.getContext('2d');
     var ctx = marksCanvas.getContext('2d');
 
     // The title card: date, the count of outbreaks still dark, what it means, the running total.
@@ -767,6 +779,7 @@
       W = Math.max(1, Math.round(cssW * dpr));
       H = Math.max(1, Math.round(cssH * dpr));
       outlineCanvas.width = W; outlineCanvas.height = H;
+      outlineCache.width = W; outlineCache.height = H;
       marksCanvas.width = W; marksCanvas.height = H;
       auraCanvas.width = Math.max(1, Math.ceil(W / AURA_SCALE));
       auraCanvas.height = Math.max(1, Math.ceil(H / AURA_SCALE));
@@ -860,6 +873,28 @@
         octx.stroke();
         octx.globalAlpha = 1;
       }
+      blitOutline();
+    }
+
+    function blitOutline() {
+      oview.setTransform(1, 0, 0, 1, 0, 0);
+      oview.clearRect(0, 0, W, H);
+      oview.setTransform(camS, 0, 0, camS, camTx, camTy);
+      oview.drawImage(outlineCache, 0, 0);
+    }
+
+    // A slow push-in and back out while playing, centred on the map. It holds
+    // still when paused, for reduced motion, and on a focused district.
+    function updateCamera() {
+      if (reduced || focusPlace >= 0 || !proj || !(look.camZoom > 0)) {
+        if (camS !== 1) { camS = 1; camTx = camTy = 0; blitOutline(); }
+        return;
+      }
+      var z = 1 + look.camZoom * (0.5 - 0.5 * Math.cos(playT * TAU / look.camSeconds));
+      camS = z;
+      camTx = proj.cx * (1 - z);
+      camTy = proj.cy * (1 - z);
+      blitOutline();
     }
 
     // Soft dull-red patches at district centres, stronger where a slow report
@@ -907,9 +942,12 @@
     function frame(now) {
       rafId = 0;
       if (running()) {
-        if (lastNow) advance(Math.min(0.1, (now - lastNow) / 1000));
+        var dt = lastNow ? Math.min(0.1, (now - lastNow) / 1000) : 0;
         lastNow = now;
-        pulse = (now / 1000) * TAU / look.pulseSeconds;
+        playT += dt;   // real seconds of playing: drives the breathing and the camera, so neither jumps after a pause
+        advance(dt);
+        pulse = playT * TAU / look.pulseSeconds;
+        updateCamera();
       } else {
         lastNow = 0;
       }
@@ -973,13 +1011,25 @@
           actx.drawImage(hazeAsh, px[id] * s - R, py[id] * s - R, 2 * R, 2 * R);
         }
       }
-      if (look.aura > 0) {
-        actx.globalAlpha = look.aura;
-        for (k = 0; k < nFlash; k++) {
-          id = flashList[k];
-          R = rad[id] * look.auraSize * s;
+      var snap = reduced ? 0 : look.snap;
+      for (k = 0; k < nFlash; k++) {
+        id = flashList[k];
+        var v = flashAfterSnap(id, t, snap);
+        if (v < 0) {
+          // Being reported: its grey haze is sucked into the mark, faster as it goes.
+          if (!(look.ash > 0)) continue;
+          var u = (t - model.start[id] - model.delay[id]) / tm.flash / snap;
+          R = waitRing(id, model.delay[id]) * look.ashSize * (1 - u * u * u) * s;
+          actx.globalAlpha = look.ash;
+          actx.drawImage(hazeAsh, px[id] * s - R, py[id] * s - R, 2 * R, 2 * R);
+        } else if (look.aura > 0) {
+          // Just reported: the red haze swells out from it.
+          R = rad[id] * look.auraSize * (0.6 + 0.4 * v) * s;
+          actx.globalAlpha = look.aura;
           actx.drawImage(hazeRed, px[id] * s - R, py[id] * s - R, 2 * R, 2 * R);
         }
+      }
+      if (look.aura > 0) {
         for (k = 0; k < nFade; k++) {
           id = fadeList[k];
           actx.globalAlpha = look.aura * (fadeStep[k] + 0.5) / FADE_STEPS;
@@ -1004,6 +1054,7 @@
     function drawMarks() {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, W, H);
+      ctx.setTransform(camS, 0, 0, camS, camTx, camTy);
       if (index.n) drawOutbreaks();
       drawFocus();
       ctx.globalAlpha = 1;
@@ -1145,7 +1196,9 @@
       }
       if (any) ctx.fill();
 
-      // 4b. The glow, in opacity steps, under the flare.
+      // 4b. The glow, in opacity steps, under the flare. Added light, so reports
+      //     landing together burn brighter.
+      ctx.globalCompositeOperation = 'lighter';
       for (step = 0; step < RING_STEPS && !reduced; step++) {
         any = false;
         for (k = 0; k < nFlash; k++) {
@@ -1156,6 +1209,30 @@
           var gs = rad[id] * look.bloom * (1 - 0.35 * v);
           ctx.drawImage(glow, px[id] - gs, py[id] - gs, 2 * gs, 2 * gs);
         }
+      }
+      ctx.globalCompositeOperation = 'source-over';
+
+      // 4b'. The shockwave: a thin ring running outward from the moment of report,
+      //      fast at first, thinning as it goes.
+      ctx.strokeStyle = pal.redHot;
+      ctx.lineWidth = dpr;
+      for (step = 0; step < RING_STEPS && !reduced && look.shock > 0; step++) {
+        any = false;
+        ctx.beginPath();
+        for (k = 0; k < nFlash; k++) {
+          id = flashList[k];
+          var vs = flashAfterSnap(id, t, snap);
+          if (vs < 0 || Math.min(RING_STEPS - 1, (vs * RING_STEPS) | 0) !== step) continue;
+          var e = 1 - (1 - vs) * (1 - vs) * (1 - vs);
+          var R2 = rad[id] + base * look.shock * e;
+          x = px[id]; y = py[id];
+          ctx.moveTo(x + R2, y);
+          ctx.arc(x, y, R2, 0, TAU);
+          any = true;
+        }
+        if (!any) continue;
+        ctx.globalAlpha = look.shockAlpha * Math.pow(1 - (step + 0.5) / RING_STEPS, 1.5);
+        ctx.stroke();
       }
 
       // 4c. The flare: hot red, large at first, shrinking to the mark's size.
@@ -1224,7 +1301,7 @@
     }
 
     function updateHover() {
-      var id = hitTest(pointer.x * dpr, pointer.y * dpr);
+      var id = hitTest((pointer.x * dpr - camTx) / camS, (pointer.y * dpr - camTy) / camS);
       var D = Math.floor(clock);
       if (id !== hoverId || (id >= 0 && D !== tipDay)) {
         hoverId = id;
@@ -1332,7 +1409,7 @@
       if (!ready || tip.contains(e.target)) return;
       pointer.touch = lastPointerType === 'touch';
       pointerAt(e);
-      var id = hitTest(pointer.x * dpr, pointer.y * dpr);
+      var id = hitTest((pointer.x * dpr - camTx) / camS, (pointer.y * dpr - camTy) / camS);
       if (id >= 0) pin(id); else unpin();
     }
 
@@ -1484,6 +1561,7 @@
       pinned = -1;
       hoverId = -1;
       hideTip();
+      if (focusPlace >= 0) { camS = 1; camTx = camTy = 0; }   // a focused district holds still
       syncControls();
       resize();
       return ok;
