@@ -15,12 +15,12 @@ FIRST_YEAR_ON_PAGE = 2026      # the listing starts with the newest year and goe
 def curl(url, out):
     return subprocess.run(['curl', '-s', '-L', '-m', '90', '-A', UA, '-o', out, url]).returncode
 
-def listing(cache):
+def listing(cache, first_year=FIRST_YEAR_ON_PAGE):
     path = os.path.join(cache, 'listing.html')
     if not os.path.exists(path) or os.path.getsize(path) < 50000:
         curl(LISTING, path)
     page = open(path, errors='replace').read()
-    reports, year, prev = [], FIRST_YEAR_ON_PAGE, 0
+    reports, year, prev = [], first_year, 0
     for href, text in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', page, flags=re.S | re.I):
         href = html.unescape(href)
         if '.pdf' not in href.lower() and 'drive.google' not in href.lower():

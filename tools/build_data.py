@@ -132,6 +132,33 @@ DISTRICT_ALIASES = {
     'baswada': 'banswara', 'lakimpurkheri': 'kheri', 'orraiya': 'auraiya', 'hoogly': 'hugli',
     'khargaon': 'khargonewestnimar', 'nimach': 'neemuch', 'vijayapur': 'bijapur', 'kalburgi': 'gulbarga',
     'purulia': 'puruliya', 'malda': 'maldah', 'haridwar': 'hardwar', 'angul': 'anugul',
+    # Districts created or renamed after the 2021 boundary file: placed at the district they were carved from
+    'dharashiv': 'osmanabad', 'chhatrapatisambhajinagar': 'aurangabad', 'srisathyasai': 'anantapur',
+    'ananthapuramu': 'anantapur', 'nandyal': 'kurnool', 'tirupati': 'chittoor', 'allurisitharamaraju': 'visakhapatnam',
+    'anakapalli': 'visakhapatnam', 'kakinada': 'eastgodavari', 'konaseema': 'eastgodavari', 'palnadu': 'guntur',
+    'bapatla': 'guntur', 'eluru': 'westgodavari', 'ntr': 'krishna', 'parvathipurammanyam': 'vizianagaram',
+    'vijayanagar': 'bellary', 'vijayanagara': 'bellary', 'bajali': 'barpeta', 'tamulpur': 'baksa',
+    'sribhumi': 'karimganj', 'easternwestkhasihills': 'westkhasihills', 'sarangarhbilaigarh': 'raigarh',
+    'sakti': 'janjgirchampa', 'mohlamanpurambagarhchouki': 'rajnandgaon', 'khairgarhchhuikhadangandai': 'rajnandgaon',
+    'kumurambheemasifabad': 'adilabad', 'kothagudem': 'bhadradri', 'jogulambagadwal': 'mahabubnagar',
+    'warangalurban': 'warangalu', 'gyalshing': 'westdistrict', 'soreng': 'westdistrict', 'pakyong': 'eastdistrict',
+    'noklak': 'tuensang', 'panchsheelnagar': 'hapur', 'agarmalwa': 'agar',
+    # More spellings found in the full read
+    'baster': 'bastar', 'bhabhua': 'kaimurbhabua', 'bhabua': 'kaimurbhabua', 'medinipurwest': 'paschimmedinipur',
+    'medinipureast': 'purbamedinipur', 'westmidnapur': 'paschimmedinipur', 'midnaporeeast': 'purbamedinipur',
+    'aizwal': 'aizawl', 'aizwalwest': 'aizawl', 'aizwaleast': 'aizawl', 'aizawlwest': 'aizawl', 'aizawleast': 'aizawl',
+    'ferozepur': 'firozpur', 'singhrouli': 'singrauli', 'sheopurkalan': 'sheopur', 'kalaburgi': 'gulbarga',
+    'raibareilly': 'raebareli', 'kanpur': 'kanpurnagar', 'burdhaman': 'barddhaman',
+    'north24pargana': 'northtwentyfourparganas', 'north24pargans': 'northtwentyfourparganas',
+    'south24paragana': 'southtwentyfourparganas', 'southparganas': 'southtwentyfourparganas',
+    'diamondharbour': 'southtwentyfourparganas', 'basirhat': 'northtwentyfourparganas',
+    'eastimphal': 'imphaleast', 'westimphal': 'imphalwest', 'nawapara': 'nuapada', 'wchamparan': 'pashchimchamparan',
+    'dinajpurdakshin': 'dakshindinajpur', 'balurghat': 'dakshindinajpur', 'jantiahills': 'westjaintiahills',
+    'jangir': 'janjgirchampa', 'purnea': 'purnia', 'davengere': 'davanagere', 'mehasana': 'mahesana',
+    'cuddapha': 'kadapaysr', 'jahanbad': 'jehanabad', 'nagerkoil': 'kanniyakumari', 'pudukottai': 'pudukkottai',
+    'villupuram': 'viluppuram', 'peramballur': 'perambalur', 'wyanad': 'wayanad', 'sindudurng': 'sindhudurg',
+    'karbianglog': 'karbianglongeast', 'dadraandnagarhaveli': 'dadranagarhaveli', 'dadarnagarhaveli': 'dadranagarhaveli',
+    'dnhaveli': 'dadranagarhaveli',
 }
 GENERIC = {'east', 'west', 'north', 'south', 'central', 'eastdistrict', 'westdistrict', 'northdistrict',
            'southdistrict', 'northeast', 'northwest', 'southeast', 'southwest'}
@@ -140,8 +167,22 @@ SPLITS = {('Andhra Pradesh', 'Telangana'), ('Jammu and Kashmir', 'Ladakh'),
           ('Dadra and Nagar Haveli and Daman and Diu', 'Gujarat')}
 
 
+# "All districts", "Multiple districts": a season's running total for a whole state (for example the 2015
+# influenza tallies). It has no single start, so no delay is worked out and its deaths are not added to any sum.
+MANY_DISTRICTS = re.compile(r'\b(all|multiple|many|several|various)\s+(the\s+)?districts?\b|whole\s+state|state\s*wide', re.I)
+
+
 def key(s):
     return re.sub(r'[^a-z0-9]', '', s.lower())
+
+
+def pdf_date(text):
+    """'D:20151005123000+05'30'' -> date, or None."""
+    m = re.match(r'(?:D:)?(\d{4})(\d{2})(\d{2})', text or '')
+    try:
+        return dt.date(int(m[1]), int(m[2]), int(m[3])) if m else None
+    except ValueError:
+        return None
 
 
 def disease_group(raw):
@@ -183,10 +224,13 @@ class Places:
 
     def _find(self, state, district):
         # "Tapi (Surat)", "Alwar, Sikar, Jaipur": try the whole name, then its first part, then the bracket.
-        tries = [district, re.split(r'[(,&/]| - | – ', district)[0]]
+        tries = [district, re.split(r'[(,&/]|\s*[-–]\s+', district)[0]]
         inner = re.search(r'\(([^)]+)\)', district)
         if inner:
             tries.append(inner[1])
+        words = district.split()
+        if len(words) > 1 and len(words[0]) >= 5:           # "Amravati Amravati Amravati": merged cells repeated
+            tries.append(words[0])
         here = self.by_state.get(state, {})
         for name in tries:
             k = key(name)
@@ -246,8 +290,23 @@ def describe(rows):
 
 def main():
     places = Places()
-    raw = list(csv.DictReader(open(os.path.join(DATA, 'outbreaks_raw.csv'))))
-    files = [json.loads(line) for line in open(os.path.join(DATA, 'outbreaks_raw_files.jsonl'))]
+    raw_path = os.environ.get('LAG_PHASE_RAW', os.path.join(DATA, 'outbreaks_raw.csv'))   # another reading, for comparing
+    with open(raw_path) as fh:
+        raw = list(csv.DictReader(fh))
+    # Report order (a stable sort keeps the order of rows inside each report). Reports recovered later
+    # are at the end of the raw file, and the repeat-listing rule below needs the earliest report first.
+    raw.sort(key=lambda r: (int(r['year']), int(r['week'])))
+    files = [json.loads(line) for line in open(raw_path[:-4] + '_files.jsonl')]
+
+    # One link on the government list opens another week's report (2018 week 15 opens the 2016 week 15 file).
+    # A file reached through a link already used for an earlier week is not that week's report: its rows are
+    # kept in the table but left out of every sum.
+    wrong_link, first_use = {}, {}
+    for e in sorted(json.load(open(os.path.join(DATA, 'reports.json'))), key=lambda e: (e['year'], e['week'])):
+        if e['url'] in first_use and e.get('file'):
+            wrong_link[e['file']] = first_use[e['url']]
+        else:
+            first_use[e['url']] = f"{e['year']} week {e['week']}"
 
     rows, seen = [], {}
     for r in raw:
@@ -270,10 +329,14 @@ def main():
         r = dict(r, state=state)
 
         kind, why, delay, delay_min = 'left_out', '', None, None
-        if group == 'Other' and (len(r['disease']) > 60 or re.search(r'\d\d[./]\d\d|under contro', r['disease'], re.I)):
+        if r['source'] in wrong_link:
+            why = 'the government link for this week opens another week\'s report'
+        elif group == 'Other' and (len(r['disease']) > 60 or re.search(r'\d\d[./]\d\d|under contro', r['disease'], re.I)):
             why = 'row could not be read cleanly'           # pieces of other cells ended up in the disease cell
         elif not r['state']:
             why = 'no state'
+        elif MANY_DISTRICTS.search(r['district']) or len(re.split(r',|/|&| and ', r['district'])) >= 3:
+            why = 'covers many districts: a running tally, not one outbreak'
         elif 'start_month_only' in flags:
             why = 'start given as a month only'
         elif start is None:
@@ -326,11 +389,17 @@ def main():
             'delay_days': delay if kind == 'on_time' else None,
             'delay_min_days': delay_min if kind == 'late' else None,
             'left_out_because': why, 'flags': ';'.join(sorted(flags)), 'source': r['source'], 'page': r['page'],
+            'comment': r.get('comment', ''),
         })
 
     fields = list(rows[0])
     with open(os.path.join(DATA, 'outbreaks.csv'), 'w', newline='') as fh:
         w = csv.DictWriter(fh, fieldnames=fields)
+        w.writeheader()
+        w.writerows(rows)
+
+    with open(os.path.join(ROOT, 'site', 'data', 'lag-phase-outbreaks.csv'), 'w', newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=fields)           # the same table, where the site can offer it for download
         w.writeheader()
         w.writerows(rows)
 
@@ -347,8 +416,11 @@ def main():
     for r in used:
         if r['match'] in ('exact', 'other_state', 'close'):
             by_district[(r['state'], r['district_matched'])].append(r)
-    districts = [dict(describe(g), name=k[1], state=k[0], lat=g[0]['lat'], lon=g[0]['lon'])
-                 for k, g in by_district.items() if len(g) >= 15]
+    # Every placed district, so that any district can be looked up. Rankings should use only districts
+    # with at least `district_rank_min` outbreaks: a district with three outbreaks has no stable share.
+    districts = [dict(describe(g), name=k[1], state=k[0], lat=g[0]['lat'], lon=g[0]['lon'],
+                      first_year=min(r['year'] for r in g), last_year=max(r['year'] for r in g))
+                 for k, g in by_district.items()]
 
     def case_file(r):
         return {k: r[k] for k in ('uid', 'state', 'district', 'disease', 'cases', 'deaths', 'start_date',
@@ -365,8 +437,74 @@ def main():
     listed = json.load(open(os.path.join(DATA, 'reports.json')))
     have = {f['file'] for f in files}
     missing = sorted((e['year'], e['week']) for e in listed if not e.get('file') or e['file'] not in have)
+    # The third clock: how long after the week ended was the report itself made? Each PDF carries the date
+    # it was created. A report cannot be published before it is made, so this is a floor on publication.
+    week_of = {e['file']: (e['year'], e['week']) for e in listed if e.get('file')}
+    made = collections.defaultdict(list)
+    for f in files:
+        created = pdf_date(f.get('created', ''))
+        if not created or f['file'] not in week_of:
+            continue
+        y, w = week_of[f['file']]
+        try:
+            monday = dt.date.fromisocalendar(y, w, 1)
+        except ValueError:
+            monday = dt.date.fromisocalendar(y, 52, 1) + dt.timedelta(days=7 * (w - 52))
+        gap = (created - (monday + dt.timedelta(days=6))).days
+        if 0 <= gap <= 730:                                 # made before its own week ended, or years later: not usable
+            made[y].append(gap)
+    all_gaps = [g for v in made.values() for g in v]
+    publication = {
+        'about': ('Days from the end of a report week to the creation date stored inside that report\'s PDF. '
+                  'A floor on when the report could have been published.'),
+        'reports_with_a_usable_date': len(all_gaps),
+        'median_days_at_least': st.median(all_gaps) if all_gaps else None,
+        'by_year': [{'name': y, 'reports': len(v), 'median_days_at_least': st.median(v)} for y, v in sorted(made.items())],
+    }
+
+    # Same-day rows, split by how fast the disease shows itself. A food poisoning is noticed within hours.
+    # Measles, dengue or hepatitis build up over days, so "started and reported on the same day" is harder to explain.
+    def same_day(rows_):
+        on = [r for r in rows_ if r['kind'] == 'on_time']
+        return {'on_time': len(on), 'same_day': sum(r['delay_days'] == 0 for r in on),
+                'same_day_pct': pct(sum(r['delay_days'] == 0 for r in on), len(on))}
+    slow_onset = {'Measles', 'Dengue', 'Chickenpox', 'Hepatitis A or E, jaundice', 'Malaria', 'Mumps', 'Chikungunya',
+                  'Scrub typhus', 'Typhoid', 'Leptospirosis', 'Rubella', 'Japanese encephalitis'}
+    same_day_table = []
+    for label, lo, hi in (('2009 to 2014', 2009, 2014), ('2015 to 2020', 2015, 2020), ('2021 to 2023', 2021, 2023),
+                          ('2024 onwards', 2024, 9999)):
+        part = [r for r in used if lo <= r['year'] <= hi]
+        same_day_table.append({'years': label,
+                               'food_poisoning': same_day([r for r in part if r['disease_group'] == 'Food poisoning']),
+                               'slow_onset_diseases': same_day([r for r in part if r['disease_group'] in slow_onset]),
+                               'all': same_day(part)})
+
+    # Receipts: the checks a visitor can hold the numbers against.
+    import unittest
+    try:
+        with open(os.devnull, 'w') as null:
+            res = unittest.TextTestRunner(stream=null).run(unittest.defaultTestLoader.discover(os.path.join(ROOT, 'tests')))
+        tests = {'run': res.testsRun, 'failed': len(res.failures) + len(res.errors)}
+    except Exception:
+        tests = None
+    check_path = os.path.join(DATA, 'check_result.json')
+    check = json.load(open(check_path)) if os.path.exists(check_path) else None
+    ours = sum(1 for r in used if 2018 <= r['year'] <= 2023)
+    receipts = {
+        'tests': tests,
+        'check_against_original_pages': check,
+        'outside_count': {
+            'what': 'All outbreaks in the weekly reports of 2018 to 2023, as counted by an independent published study',
+            'source': 'Kaviprawin M. et al., The Lancet Regional Health - Southeast Asia, 2025',
+            'url': 'https://doi.org/10.1016/j.lansea.2025.100601',
+            'their_count': 6948, 'our_count': ours,
+            'difference_pct': round(100.0 * (ours - 6948) / 6948, 1),
+        },
+    }
+
     summary = {
         'made_on': dt.date.today().isoformat(),
+        'receipts': receipts,
         'reports_listed': len(listed),
         'reports_read': len(files),
         'reports_missing_at_source': [f'{y} week {w}' for y, w in missing],
@@ -375,6 +513,8 @@ def main():
                                      sorted(listed, key=lambda e: (e['year'], e['week']))
                                      if e.get('archive_url') and e.get('file') in have],
         'reports_with_no_outbreak_rows': sum(1 for f in files if not f.get('rows')),
+        'reports_with_a_wrong_link': [f"{week_of[f][0]} week {week_of[f][1]} (the link opens {v})"
+                                      for f, v in sorted(wrong_link.items()) if f in week_of],
         'reports_unreadable': [f['file'] for f in files if f.get('error')],
         'rows_read': len(rows),
         'rows_used': len(used),
@@ -386,7 +526,10 @@ def main():
         'by_year': sorted(table('year', 1), key=lambda d: d['name']),
         'by_state': table('state', 30),
         'by_disease': table('disease_group', 30),
+        'district_rank_min': 15,
         'by_district': sorted(districts, key=lambda d: -d['outbreaks']),
+        'publication': publication,
+        'same_day': {'slow_onset_diseases': sorted(slow_onset), 'by_period': same_day_table},
         'longest_late': [case_file(r) for r in longest_late],
         'longest_on_time': [case_file(r) for r in longest_on],
         'deadliest_late': [case_file(r) for r in deadliest_late],
@@ -408,6 +551,10 @@ def main():
     states = sorted({r['state'] for r in used})
     groups = sorted({r['disease_group'] for r in used})
     si, gi = {s: i for i, s in enumerate(states)}, {g: i for i, g in enumerate(groups)}
+    report_files = sorted({r['source'] for r in used})
+    ri = {f: i for i, f in enumerate(report_files)}
+    placed = sorted({(r['state'], r['district_matched']) for r in used if r['match'] in ('exact', 'other_state', 'close')})
+    pi = {k: i for i, k in enumerate(placed)}
     points = []
     for r in sorted(used, key=lambda r: r['start_date']):
         if r['lat'] is None:
@@ -417,14 +564,17 @@ def main():
         points.append([day, r['delay_min_days'] if late else r['delay_days'], int(late),
                        round(r['lat'], 2), round(r['lon'], 2), si[r['state']], gi[r['disease_group']],
                        r['cases'] or 0, r['deaths'] or 0, int(r['match'] == 'state_centre'),
-                       r['district'], r['uid'] or r['source'].replace('.pdf', '') + ' p' + str(r['page'])])
+                       r['district'], r['uid'] or r['source'].replace('.pdf', '') + ' p' + str(r['page']),
+                       ri[r['source']], int(r['page']), pi.get((r['state'], r['district_matched']), -1)])
     os.makedirs(os.path.join(ROOT, 'site', 'data'), exist_ok=True)
     with open(os.path.join(ROOT, 'site', 'data', 'outbreaks.json'), 'w') as fh:
         json.dump({
             'about': 'One list per outbreak. delay is in days; when late is 1 it is a floor (at least).',
             'columns': ['start_day', 'delay', 'late', 'lat', 'lon', 'state', 'disease', 'cases', 'deaths',
-                        'placed_at_state_centre', 'district', 'ref'],
-            'day_zero': EPOCH.isoformat(), 'states': states, 'diseases': groups, 'points': points,
+                        'placed_at_state_centre', 'district', 'ref', 'report', 'page', 'place'],
+            'day_zero': EPOCH.isoformat(), 'states': states, 'diseases': groups, 'reports': report_files,
+            'places': [{'state': s_, 'name': d_} for s_, d_ in placed],
+            'points': points,
         }, fh, separators=(',', ':'))
 
     with open(os.path.join(ROOT, 'site', 'data', 'reports.json'), 'w') as fh:    # link to each original report

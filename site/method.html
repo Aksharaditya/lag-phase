@@ -26,6 +26,7 @@
 
 <h2>The source</h2>
 <p>India's Integrated Disease Surveillance Programme (IDSP) publishes a report of disease outbreaks for every week since 2009. The programme's site lists <span class="n" data-n="reports_listed">…</span> weekly reports. We read <span class="n" data-n="reports_read">…</span> of them, from <span class="n" data-n="first_week">…</span> to <span class="n" data-n="last_week">…</span>. <span class="n" data-n="reports_with_no_outbreak_rows">…</span> of those hold no outbreak table. <span class="n" id="archived-n">…</span> of the links on the government listing no longer return a file; we read those reports from the copy saved by the Internet Archive's Wayback Machine (<span class="n" id="archived">…</span>). Reports we could not get from either place: <span class="n" id="missing">…</span>.</p>
+<p>One problem on the government list itself: <span class="n" id="wrong-link">…</span>. The file behind such a link is not that week's report, so its rows are left out of every sum.</p>
 
 <h2>Two kinds of row, never mixed</h2>
 <p>Each report lists outbreaks in two places.</p>
@@ -46,6 +47,9 @@
 <li>State and district cells merged across several outbreaks.</li>
 <li>Disease names that wrap onto two or three lines.</li>
 <li>A start given only as a month ("January 2011"). These rows are kept and counted, but no delay is worked out for them.</li>
+<li>In many reports from 2019 on, the table finder returns a tall merged cell twice: the cell, and a smaller box inside it. Left alone, the second copy of the start date is taken for the reporting date and the outbreak looks as if it was reported the day it began. The reader drops the inner copy. We found this fault by checking rows against their pages, fixed it, and read all the reports again.</li>
+<li>The same outbreak is sometimes printed again in a later report, often with a new case count, or first in the weekly list and later on the late list. Same state, district, disease and start date in a later report is counted once, as first listed.</li>
+<li>Some rows are a whole state's running total for a season ("All districts"). They have no single start, so no delay is worked out and their cases and deaths are not added to any sum.</li>
 </ul>
 
 <h2>What was left out, and why</h2>
@@ -60,8 +64,34 @@
 <h2>Diseases</h2>
 <p>The reports spell diseases many ways ("Acute Diarrhoeal Disease", "Acute Diarrheal Disease", "ADD", "Acute Gastroenteritis"). We group them under one name each; the original wording is kept in the data file. A question mark or the word "suspected" in the report is kept as a separate marker.</p>
 
+<h2>The third clock: when the report itself was made</h2>
+<p>Start to reporting is one delay. There is another: how long after a week ends does the country's report for that week exist at all? Each report is a PDF, and a PDF stores the date it was created. For <span class="n" data-n="publication.reports_with_a_usable_date">…</span> reports that date is usable. Half of them were created at least <span class="n" data-n="publication.median_days_at_least">…</span> days after the week they describe had ended. A report cannot be on the website before it is created, so this is a floor on publication.</p>
+<div class="scroll"><table id="publication"><tr><th>Year of the report</th><th>Reports with a usable date</th><th>Half were created at least this many days after the week ended</th></tr></table></div>
+<p class="note">The newest report on the government list when this site was last built (<span class="n" data-n="made_on" data-f="raw">…</span>) covers <span class="n" data-n="last_week">…</span>. This is why the site is a record of how fast reporting has been, and not a warning of what is happening now.</p>
+
+<h2>Reported the day it began</h2>
+<p>An outbreak "reported on the day it started" is easy to believe for food poisoning: people fall ill within hours of one meal. It is harder to believe for measles, dengue, chickenpox or hepatitis, where cases build up over days before anyone can call it an outbreak. So we split the same-day share by kind of disease and by period.</p>
+<div class="scroll"><table id="same-day"><tr><th>Reports of</th><th>Food poisoning: same-day share</th><th>Slow-building diseases: same-day share</th><th>All outbreaks with both dates</th></tr></table></div>
+<p>Two readings fit a rising same-day share for slow-building diseases. Either detection really became that fast, or the start date is now often set to the day the outbreak was entered into the reporting system (the digital system came in during 2021). The reports alone cannot settle it. If the second is true, the delays printed in recent reports are too short, and the improvement since 2021 is smaller than it looks.</p>
+<p class="note">Slow-building diseases here: <span id="slow-list">…</span>.</p>
+
+<h2>The blind-spot score, and the test it had to pass</h2>
+<p>The score answers one question: in which districts is the next outbreak most likely to take more than <span class="n bs" data-b="mark_days">…</span> days from start to report? It is a district's past share of such outbreaks, pulled towards its state's share when the district has few outbreaks on record, with older years counting less. The disease is then taken into account, because some diseases are slow to be noticed everywhere. Late-list outbreaks whose floor is <span class="n bs" data-b="mark_days">…</span> days or less cannot be judged either way and are left out; <span class="n bs" data-b="outbreaks_judged">…</span> outbreaks are judged.</p>
+<p>A score like this is easy to make and easy to fool yourself with, so it was tested on years it had not seen. The settings were chosen on 2017 to 2019 using only reports up to 2016. The score was then built from reports up to <span class="n bs" data-b="test.trained_through">…</span> and checked once against <span class="n bs" data-b="test.tested_on.0">…</span> to <span class="n bs" data-b="test.tested_on.1">…</span>: <span class="n bs" data-b="test.test_outbreaks">…</span> outbreaks, of which <span class="n bs" data-b="test.test_slow_pct">…</span>% took more than <span class="n bs" data-b="mark_days">…</span> days.</p>
+<div class="scroll"><table id="bands"><tr><th>Districts, by score from reports up to the cut-off</th><th>Districts</th><th>Their outbreaks in the unseen years</th><th>Share that took more than 7 days</th></tr></table></div>
+<p>Result: an outbreak that turned out slow had a higher score than one that did not <span class="n bs" data-b="test.auc" data-f="pct">…</span>% of the time (a coin toss gives 50%; knowing only the state gives <span class="n bs" data-b="test.auc_using_the_state_alone" data-f="pct">…</span>%). That is a real signal and a modest one. The score also predicted that <span class="n bs" data-b="test.predicted_slow_pct">…</span>% of those outbreaks would be slow, and <span class="n bs" data-b="test.test_slow_pct">…</span>% were: the whole country reported faster after <span class="n bs" data-b="test.trained_through">…</span>. So the score is good for ranking places and poor as a percentage, and the site shows it as "times the country's share". The same test from two earlier cut-offs:</p>
+<div class="scroll"><table id="cutoffs"><tr><th>Built from reports up to</th><th>Tested on</th><th>Outbreaks</th><th>Highest fifth against lowest fifth</th><th>Ranked right, % of the time</th></tr></table></div>
+<p class="note">It predicts slow reporting. It does not predict disease, and it is not an early warning of an outbreak.</p>
+
+<div id="keeps-section" hidden><!-- shown only once the weekly job has run and written data/status.json -->
+<h2>It keeps reading</h2>
+<p id="keeps">Every week an automatic job looks at the government list for reports it has not read, reads them with the same reader, runs the tests, works out every number again and publishes the site. On every change to the code, a second job rebuilds all the numbers from the raw rows and fails if any number in the repository is not exactly what the code produces. <span id="status"></span></p>
+</div>
+
 <h2>How we checked the reading</h2>
 <p id="check">The check against the original pages is under way. Its result, with every row that did not match, will be published here before the numbers are called final.</p>
+<p><span class="n" data-n="receipts.tests.run">…</span> automatic tests cover the parts that are easy to get wrong (date formats, week numbers, disease names, district spellings, the sums); <span class="n" data-n="receipts.tests.failed">…</span> are failing.</p>
+<p>An outside count: an independent study of these same reports, published in <a href="https://doi.org/10.1016/j.lansea.2025.100601">The Lancet Regional Health - Southeast Asia</a> in 2025, counted <span class="n" data-n="receipts.outside_count.their_count">…</span> outbreaks in the reports of 2018 to 2023. Our reader counts <span class="n" data-n="receipts.outside_count.our_count">…</span> for the same years, a difference of <span class="n" data-n="receipts.outside_count.difference_pct">…</span>%. The two counts were made separately and by different rules (we count an outbreak printed in two reports once, and we read some reports from the web archive), so they are not expected to match exactly.</p>
 
 <h2>What these numbers cannot tell you</h2>
 <ul>
@@ -108,6 +138,25 @@ fetch('data/summary.json').then(r => r.json()).then(s => {
     });
   };
   document.getElementById('missing').textContent = (s.reports_missing_at_source || []).join('; ') || 'none';
+  document.getElementById('wrong-link').textContent = (s.reports_with_a_wrong_link || []).join('; ') || 'none found';
+  const row = (id, cells) => { const tr = document.getElementById(id).insertRow(); cells.forEach((c, i) => { const td = tr.insertCell(); td.textContent = c == null ? '(not available)' : c; if (i) td.className = 'num'; }); };
+  ((s.publication || {}).by_year || []).forEach(y => row('publication', [y.name, y.reports, y.median_days_at_least]));
+  const sd = s.same_day || {};
+  const share = g => g.on_time ? g.same_day_pct + '% (' + g.same_day.toLocaleString('en-IN') + ' of ' + g.on_time.toLocaleString('en-IN') + ')' : null;
+  (sd.by_period || []).forEach(p => row('same-day', [p.years, share(p.food_poisoning), share(p.slow_onset_diseases), share(p.all)]));
+  document.getElementById('slow-list').textContent = (sd.slow_onset_diseases || []).join(', ').toLowerCase();
+  const c = (s.receipts || {}).check_against_original_pages;
+  if (c && c.checked) {
+    const el = document.getElementById('check');
+    el.textContent = c.checked.toLocaleString('en-IN') + ' rows were drawn at random, the same number from every year, and each was compared with its original page' + (c.checked_by ? ' (' + c.checked_by + ')' : '') + '. ' + c.rows_all_ok.toLocaleString('en-IN') + ' matched the page in every field checked (' + (Math.round(1000 * c.rows_all_ok / c.checked) / 10) + '%). ';
+    const parts = Object.entries(c.fields || {}).filter(([, v]) => v.checked).map(([k, v]) => k + ' ' + v.match + ' of ' + v.checked);
+    el.textContent += 'Field by field: ' + parts.join('; ') + '.';
+    if ((c.not_matched || []).length) {
+      const ul = document.createElement('ul');
+      c.not_matched.forEach(w => { const li = document.createElement('li'); li.textContent = w.source + ' page ' + w.page + ', ' + w.state + ', ' + w.district + ', ' + w.disease + ': ' + w.problems.join('; ') + (w.note ? ' (' + w.note + ')' : ''); ul.appendChild(li); });
+      const p2 = document.createElement('p'); p2.textContent = 'Rows that did not match:'; el.after(p2); p2.after(ul);
+    }
+  }
   document.getElementById('archived-n').textContent = (s.reports_from_web_archive || []).length;
   document.getElementById('archived').textContent = (s.reports_from_web_archive || []).join('; ') || 'none';
   fill('left-out', s.rows_left_out);
@@ -121,6 +170,23 @@ fetch('data/summary.json').then(r => r.json()).then(s => {
 }).catch(() => {
   document.querySelectorAll('[data-n]').forEach(el => { el.textContent = '(data not loaded)'; });
 });
+fetch('data/blindspot.json').then(r => r.json()).then(b => {
+  const get = path => path.split('.').reduce((o, k) => (o == null ? o : o[k]), b);
+  document.querySelectorAll('.bs').forEach(el => {
+    let v = get(el.dataset.b);
+    if (el.dataset.f === 'pct' && typeof v === 'number') v = Math.round(1000 * v) / 10;
+    else if (typeof v === 'number' && v > 3000) v = v.toLocaleString('en-IN');
+    el.textContent = v == null ? '(not available)' : v;
+  });
+  const row = (id, cells) => { const tr = document.getElementById(id).insertRow(); cells.forEach((c, i) => { const td = tr.insertCell(); td.textContent = c == null ? '(not available)' : c; if (i) td.className = 'num'; }); };
+  const names = ['Lowest fifth of scores', 'Second fifth', 'Middle fifth', 'Fourth fifth', 'Highest fifth of scores'];
+  b.test.bands_lowest_to_highest_score.forEach((x, i) => row('bands', [names[i], x.districts, x.outbreaks.toLocaleString('en-IN'), x.slow_pct + '%']));
+  [...b.same_test_from_earlier_cut_offs, b.test].forEach(t => row('cutoffs', [t.trained_through, t.tested_on.join(' to '), t.test_outbreaks.toLocaleString('en-IN'), t.top_band_vs_bottom_band + ' times as often slow', Math.round(1000 * t.auc) / 10 + '%']));
+}).catch(() => { document.querySelectorAll('.bs').forEach(el => { el.textContent = '(data not loaded)'; }); });
+fetch('data/status.json').then(r => r.json()).then(t => {
+  document.getElementById('keeps-section').hidden = false;
+  document.getElementById('status').textContent = 'Last check: ' + t.checked_on + '. ' + (t.listing_reached ? (t.new_reports.length ? 'New reports read: ' + t.new_reports.join(', ') + '.' : 'No new reports were on the list.') : 'The government list could not be reached that day; nothing was changed.');
+}).catch(() => {});
 </script>
 </body>
 </html>

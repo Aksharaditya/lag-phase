@@ -145,6 +145,24 @@ def refill(page, table):
         for j, b in enumerate(trow.cells):
             if b and j < len(raw[i]) and raw[i][j] and b[3] < bottom - 3 and b[1] < bottom:
                 raw[i][j] = page.get_text('text', clip=pymupdf.Rect(b[0], b[1], b[2], bottom))
+    # In some reports (many from 2019 on) the table finder returns a cell twice: once as the tall merged
+    # cell and once as a smaller box inside it. Two cells of one row never share the same stretch of the
+    # page from left to right, so the second copy is dropped (the longer text is kept). Left in, the copies
+    # made the reader take the second copy of the start date for the reporting date.
+    for i, trow in enumerate(table.rows):
+        kept = []
+        for j, b in enumerate(trow.cells):
+            if not b or j >= len(raw[i]) or not clean(raw[i][j]):
+                continue
+            for x0, x1, k in kept:
+                overlap = min(b[2], x1) - max(b[0], x0)
+                if overlap > 0.7 * min(b[2] - b[0], x1 - x0):
+                    if len(clean(raw[i][j])) > len(clean(raw[i][k])):
+                        raw[i][k] = raw[i][j]
+                    raw[i][j] = ''
+                    break
+            else:
+                kept.append((b[0], b[2], j))
     return raw
 
 
@@ -253,7 +271,10 @@ def parse_file(args):
                         flags.add('late_row_started_in_report_week')
                     elif lag_min > 730:
                         flags.add('lag_over_two_years')
-                status = next((c for c in after if 'under' in c.lower() or 'control' in c.lower()), '')
+                status = next((c for c in after if len(c) < 40 and ('under' in c.lower() or 'control' in c.lower())), '')
+                comment = max((c for c in after if c != status), key=len, default='')   # "Comments / action taken"
+                if len(comment) < 25:
+                    comment = ''
                 rows.append({
                     'year': year, 'week': week, 'section': section, 'uid': uid, 'state': state,
                     'district': district, 'disease': disease, 'cases': cases, 'deaths': deaths,
@@ -262,12 +283,16 @@ def parse_file(args):
                     'week_start': week_start.isoformat(), 'week_end': week_end.isoformat(),
                     'lag_days': lag, 'lag_min_days': lag_min, 'status': status,
                     'flags': ';'.join(sorted(flags)), 'source': os.path.basename(path), 'page': pno,
+                    'comment': comment,
                 })
-    return rows, {'file': os.path.basename(path), 'pages': len(doc), 'rows': len(rows)}
+    meta = doc.metadata or {}                               # when the PDF itself says it was made and last saved
+    return rows, {'file': os.path.basename(path), 'pages': len(doc), 'rows': len(rows),
+                  'created': meta.get('creationDate') or '', 'modified': meta.get('modDate') or ''}
 
 
 FIELDS = ['year', 'week', 'section', 'uid', 'state', 'district', 'disease', 'cases', 'deaths', 'start_date',
-          'report_date', 'week_start', 'week_end', 'lag_days', 'lag_min_days', 'status', 'flags', 'source', 'page']
+          'report_date', 'week_start', 'week_end', 'lag_days', 'lag_min_days', 'status', 'flags', 'source', 'page',
+          'comment']
 COOL_ABOVE_C = 68          # this laptop has no working fan: pause when the CPU gets warm
 RESUME_BELOW_C = 60
 COOL_SECONDS = 3
