@@ -592,9 +592,10 @@ def main():
     except Exception:
         tests = None
     # The check against the original pages. Round 1 was run on the table as first built; it found slips, which
-    # were repaired; round 2 then checked fresh rows of the repaired table. The headline is the latest round.
+    # were repaired; round 2 then checked fresh rows of the repaired table; round 3 checked fresh rows again
+    # after the reader itself was improved and every report was read once more. The headline is the latest round.
     rounds = []
-    for name in ('check_result.json', 'check_result_round2.json'):
+    for name in ('check_result.json', 'check_result_round2.json', 'check_result_round3.json'):
         path = os.path.join(DATA, name)
         if os.path.exists(path):
             rounds.append(json.load(open(path)))

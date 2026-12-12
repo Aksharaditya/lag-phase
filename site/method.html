@@ -16,8 +16,10 @@
   <nav aria-label="Pages">
     <a href="index.html">The story</a>
     <a href="app.html">The tool</a>
+    <a href="map.html">The map</a>
     <a href="table.html">The table</a>
     <a href="method.html" aria-current="page">How we read it</a>
+    <a href="data/lag-phase-outbreaks.csv" download>Download the data</a>
   </nav>
 </header>
 <main class="method">
@@ -94,7 +96,7 @@
 <h2>How we checked the reading</h2>
 <p>The reader's work was checked against the original pages by a second reader that did not see what the reader had got. Rows were drawn at random, the same number from every year so that every layout of the report is tested. For each row the second reader was given only the report, the page, the district and the disease, and had to find the row in a picture of the page and write down the state, both dates, the cases and the deaths as printed. A picture of the page is a different route from the reader's table finder, so the two do not share their mistakes. The second reader was an AI model (named below). Its answers and the comparison are in the public data files.</p>
 <div id="check"><p>The check against the original pages is under way. Its result, with every row that did not match, will be published here before the numbers are called final.</p></div>
-<p id="check-story" hidden>The first round was run on the table as first built. Its misses were not wrong dates; they were slips in which cell a value landed in: a starred count such as <code>*17 / 15</code> or a mistyped date such as <code>27..07.09</code> left stuck to the disease name, a disease name cut off after its first line, a district that landed in the disease column, and a state carried down from the row above when the state cell could not be read. Rules for each kind of slip were then added, and every row they touch carries a flag in the data file. From 2016 on each outbreak has a code that begins with its state, and that code is now used to catch a misread state. The second round then drew fresh rows, none from a page used in the first, from the repaired table.</p>
+<p id="check-story" hidden>The first round was run on the table as first built. Its misses were not wrong dates; they were slips in which cell a value landed in: a starred count such as <code>*17 / 15</code> or a mistyped date such as <code>27..07.09</code> left stuck to the disease name, a disease name cut off after its first line, a district that landed in the disease column, and a state carried down from the row above when the state cell could not be read. Rules for each kind of slip were then added, and every row they touch carries a flag in the data file. From 2016 on each outbreak has a code that begins with its state, and that code is now used to catch a misread state. The second round then drew fresh rows, none from a page used in the first, from the repaired table. It showed where the reader itself was weakest: in some reports a district or disease name that wraps onto three lines is taller than its row, the table finder gives that row no cell for it, and the name was lost (and with it, sometimes, the state printed beside a group of rows). The reader was changed to pick up any words that lie in a row but in no cell, all the reports were read again, and a third round drew fresh rows once more.</p>
 <p><span class="n" data-n="receipts.tests.run">…</span> automatic tests cover the parts that are easy to get wrong (date formats, week numbers, disease names, district spellings, the sums); <span class="n" data-n="receipts.tests.failed">…</span> are failing.</p>
 <p>An outside count: an independent study of these same reports, published in <a href="https://doi.org/10.1016/j.lansea.2025.100601">The Lancet Regional Health - Southeast Asia</a> in 2025, counted <span class="n" data-n="receipts.outside_count.their_count">…</span> outbreaks in the reports of 2018 to 2023. Our reader counts <span class="n" data-n="receipts.outside_count.our_count">…</span> for the same years, a difference of <span class="n" data-n="receipts.outside_count.difference_pct">…</span>%. The two counts were made separately and by different rules (we count an outbreak printed in two reports once, and we read some reports from the web archive), so they are not expected to match exactly.</p>
 
@@ -117,6 +119,8 @@
 <footer class="site-foot">
   <nav aria-label="Site">
     <a href="index.html">The story</a>
+    <a href="app.html">The tool</a>
+    <a href="map.html">The map</a>
     <a href="table.html">The table</a>
     <a href="method.html">How we read it</a>
     <a href="data/lag-phase-outbreaks.csv" download>Download the data</a>
@@ -160,7 +164,7 @@ fetch('data/summary.json').then(r => r.json()).then(s => {
     rounds.forEach((c, i) => {
       const p1 = document.createElement('p');
       const strong = document.createElement('strong');
-      strong.textContent = (rounds.length > 1 ? 'Round ' + (i + 1) + (i ? ', after the repairs' : ', the table as first built') + '. ' : '');
+      strong.textContent = (rounds.length > 1 ? 'Round ' + (i + 1) + [', the table as first built', ', after the repairs', ', after the reader was improved and every report read again'][Math.min(i, 2)] + '. ' : '');
       p1.appendChild(strong);
       const parts = Object.entries(c.fields || {}).filter(([, v]) => v.checked).map(([k, v]) => k + ' ' + v.match + ' of ' + v.checked);
       p1.appendChild(document.createTextNode(c.checked.toLocaleString('en-IN') + ' rows checked' + (c.checked_by ? ' (second reader: ' + c.checked_by + ')' : '') + '. ' + c.rows_all_ok.toLocaleString('en-IN') + ' matched the page in every field (' + (Math.round(1000 * c.rows_all_ok / c.checked) / 10) + '%). Field by field: ' + parts.join('; ') + '.'));

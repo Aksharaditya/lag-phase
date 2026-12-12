@@ -213,3 +213,92 @@ class Sums(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class Counting(unittest.TestCase):
+    def test_a_whole_state_tally_is_not_one_outbreak(self):
+        for text in ('All districts', 'All Districts', 'Multiple districts', 'Whole state'):
+            self.assertTrue(bd.MANY_DISTRICTS.search(text), text)
+        for text in ('Allahabad', 'Bongaigaon', 'East Singhbhum'):
+            self.assertFalse(bd.MANY_DISTRICTS.search(text), text)
+
+    def test_the_date_stored_inside_a_report(self):
+        self.assertEqual(bd.pdf_date("D:20151005123000+05'30'"), D(2015, 10, 5))
+        self.assertEqual(bd.pdf_date('20110506172704'), D(2011, 5, 6))
+        self.assertIsNone(bd.pdf_date(''))
+        self.assertIsNone(bd.pdf_date('D:20151345'))
+
+    def test_shares_and_tenths(self):
+        self.assertEqual(bd.pct(1, 3), 33.3)
+        self.assertIsNone(bd.pct(1, 0))
+        self.assertEqual(bd.quantile([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 0.9), 10)
+        self.assertIsNone(bd.quantile([], 0.9))
+
+
+class SecondReading(unittest.TestCase):
+    """The tools that compare the reader with the blind second reading."""
+
+    @classmethod
+    def setUpClass(cls):
+        import blind_check
+        import score_check
+        cls.bc, cls.sc = blind_check, score_check
+
+    def test_states_are_the_same_under_old_names(self):
+        self.assertTrue(self.bc.same_state('Orissa', 'Odisha'))
+        self.assertTrue(self.bc.same_state('Jammu &amp; Kashmir', 'Jammu and Kashmir'))
+        self.assertTrue(self.bc.same_state('Dadra and Nagar Haveli', 'Dadra and Nagar Haveli and Daman and Diu'))
+        self.assertFalse(self.bc.same_state('Tamil Nadu', 'Rajasthan'))
+        self.assertFalse(self.bc.same_state('', 'Rajasthan'))
+
+    def test_a_serial_number_on_the_page_is_a_date(self):
+        week_date = D(2026, 10, 2)
+        printed = str((D(2026, 2, 10) - SERIAL_ZERO).days)      # 2 October saved as 10 February
+        self.assertEqual(self.bc.as_date(printed, week_date.isoformat()), '2026-10-02')
+        self.assertEqual(self.bc.as_date(printed, '2026-02-10'), '2026-02-10')
+        self.assertEqual(self.bc.as_date('none', ''), 'none')
+        self.assertEqual(self.bc.as_date('2015-05-01', '2015-05-01'), '2015-05-01')
+
+    def test_counts_compare_as_numbers(self):
+        self.assertEqual(self.bc.num('00'), '0')
+        self.assertEqual(self.bc.num('*17'), '17')
+        self.assertEqual(self.bc.num(''), '')
+
+    def test_dates_written_several_ways_compare_equal(self):
+        for text in ('2015-05-01', '01-05-2015', '1/5/15', '01.05.15'):
+            self.assertEqual(self.sc.norm_date(text), '2015-05-01', text)
+        self.assertEqual(self.sc.norm_date('none'), '')
+        self.assertEqual(self.sc.norm_date(''), '')
+
+
+class BlindSpot(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import blindspot
+        cls.bs = blindspot
+
+    def test_what_counts_as_slow(self):
+        self.assertEqual(self.bs.outcome({'kind': 'on_time', 'delay_days': '8'}), 1)
+        self.assertEqual(self.bs.outcome({'kind': 'on_time', 'delay_days': '7'}), 0)
+        self.assertEqual(self.bs.outcome({'kind': 'late', 'delay_min_days': '20'}), 1)
+        self.assertIsNone(self.bs.outcome({'kind': 'late', 'delay_min_days': '5'}))      # could be either: left out
+        self.assertIsNone(self.bs.outcome({'kind': 'left_out'}))
+
+    def test_ranking_score(self):
+        self.assertEqual(self.bs.auc([(0.9, 1), (0.8, 1), (0.2, 0), (0.1, 0)]), 1.0)
+        self.assertEqual(self.bs.auc([(0.1, 1), (0.2, 1), (0.8, 0), (0.9, 0)]), 0.0)
+        self.assertEqual(self.bs.auc([(0.5, 1), (0.5, 0)]), 0.5)
+        self.assertIsNone(self.bs.auc([(0.5, 1), (0.6, 1)]))
+
+    def test_disease_moves_the_chance_the_right_way(self):
+        base = self.bs.combine(0.2, 0.1, 0.1)
+        self.assertAlmostEqual(base, 0.2, places=6)                 # a disease at the country's share changes nothing
+        self.assertGreater(self.bs.combine(0.2, 0.3, 0.1), 0.2)
+        self.assertLess(self.bs.combine(0.2, 0.05, 0.1), 0.2)
+
+    def test_a_district_with_two_slow_outbreaks_is_not_called_certain(self):
+        rows = [{'year': 2020, 'state': 'A', 'district': 'x', 'group': 'g', 'slow': 1}] * 2 + \
+               [{'year': 2020, 'state': 'A', 'district': 'y', 'group': 'g', 'slow': 0}] * 60
+        p_nat, p_state, score, p_group = self.bs.fit(rows, 2020)
+        self.assertLess(score[('A', 'x')][0], 0.5)
+        self.assertGreater(score[('A', 'x')][0], score[('A', 'y')][0])
