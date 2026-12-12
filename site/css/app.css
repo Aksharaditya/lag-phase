@@ -207,6 +207,23 @@
   text-wrap: balance;
 }
 .blind-text p { margin: 0; max-width: 40rem; }
+.blind-text > p + p, .blind-text > template + p { margin-top: 16px; }
+.blind-years-box { margin-top: 16px; }
+.blind-years {
+  border-collapse: collapse;
+  font: 14px/20px var(--mono);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.blind-years th, .blind-years td {
+  padding: 8px 0 8px 20px;
+  border-bottom: 1px solid var(--line);
+  font-weight: normal;
+  text-align: right;
+  white-space: nowrap;
+}
+.blind-years tr > :first-child { padding-left: 0; text-align: left; }
+.blind-years thead th { font: 12px/16px var(--sans); color: var(--quiet); vertical-align: bottom; white-space: normal; }
 @media (min-width: 1000px) {
   .blind { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; }
 }
@@ -270,6 +287,8 @@
 .same-rows th { padding-right: 40px; text-align: left; }
 .same-rows td { text-align: right; }
 .slot .slot-small { margin-top: 16px; font: 13px/20px var(--sans); color: var(--quiet); }
+.slot .stepline { margin: 8px 0 16px; }
+.slot p + p { margin-top: 16px; }
 
 /* ---------- 4. onward ---------- */
 .onward h2 { margin: 0 0 8px; }

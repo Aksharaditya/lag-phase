@@ -281,12 +281,12 @@
     <p class="ba-label">On-time outbreaks with no gap between start and report, %</p>
     <div class="ba-plot" data-series="on_time_same_day_pct"></div>
   </figure>
-  <p class="aside" data-slot="main-chat:2021-line">Before <span class="n" data-n="reporting_system_change_year" data-f="raw">…</span>, <span class="n" data-n="before_change.late_share_pct">…</span>% of outbreaks were on the late list. From <span class="n" data-n="reporting_system_change_year" data-f="raw">…</span> on, when the new real-time reporting system came in, <span class="n" data-n="since_change.late_share_pct">…</span>%. Over the same years, the share of on-time outbreaks with no gap at all between start and report went from <span class="n" data-n="before_change.on_time_same_day_pct">…</span>% to <span class="n" data-n="since_change.on_time_same_day_pct">…</span>%. Faster reporting, or start dates written down as the day of reporting: the record cannot say which.</p>
+  <p class="aside" data-slot="main-chat:2021-line">Before <span class="n" data-n="reporting_system_change_year" data-f="raw">…</span>, <span class="n" data-n="before_change.late_share_pct">…</span>% of outbreaks were on the late list. From <span class="n" data-n="reporting_system_change_year" data-f="raw">…</span> on, when the new real-time reporting system came in, <span class="n" data-n="since_change.late_share_pct">…</span>%. Over the same years, the share of on-time outbreaks with no gap at all between start and report went from <span class="n" data-n="before_change.on_time_same_day_pct">…</span>% to <span class="n" data-n="since_change.on_time_same_day_pct">…</span>%. The change came within a few months of 2023, in every kind of disease at once, together with a change in how the weekly lists were put together. That points to how start dates are now written down more than to outbreaks being caught on day one. If so, on-time delays since mid-2023 understate how long outbreaks ran before anyone noticed.</p>
 </section>
 
-<!-- 11. Where it is slowest: the five states with the highest share (only states with at least state_rank_min outbreaks, when summary.json gives that number). -->
+<!-- 11. Where most outbreaks took over a week: the five states with the highest share (only states with at least state_rank_min outbreaks, when summary.json gives that number). Never call a state "the slowest": the order depends on the years counted. -->
 <section class="screen" id="slowest">
-  <h2>Where it is slowest</h2>
+  <h2>Where most outbreaks took over a week</h2>
   <p class="caption">Share of outbreaks that took more than 7 days</p>
   <ol class="slow" id="slow-list"></ol>
   <template id="slow-item">
@@ -321,11 +321,12 @@
 </section>
 
 <!-- 13. Deaths. Hidden until summary.json holds deaths_checked. Text by Main Chat. -->
-<section class="screen deaths" id="deaths" hidden data-needs="deaths_checked.deaths,deaths_checked.deaths_in_late,deaths_checked.late_share_of_deaths_pct">
+<section class="screen deaths" id="deaths" hidden data-needs="deaths_checked.deaths,deaths_checked.deaths_in_late,deaths_checked.late_share_of_deaths_pct,late_deaths_like_with_like.times">
   <div class="toll-text" data-slot="main-chat:deaths-line">
     <p class="say">These reports count <span class="n" data-n="deaths_checked.deaths">…</span> deaths.</p>
     <p class="say toll-line"><span class="toll" data-n="deaths_checked.deaths_in_late">…</span> of them were in outbreaks that reached the record late.</p>
     <p class="say">That is <span class="n" data-n="deaths_checked.late_share_of_deaths_pct">…</span>% of the deaths, in <span class="n" data-n="all.late_share_pct">…</span>% of the outbreaks.</p>
+    <p class="aside">Part of that gap is that late listing was commoner in earlier years and for deadlier diseases. Compared with on-time outbreaks of the same year and disease, late-listed ones recorded <span class="n" data-n="late_deaths_like_with_like.times">…</span> times the deaths.</p>
     <p class="say">The record does not show whether the delay cost lives; it shows where they were lost while nobody above the district knew.</p>
   </div>
 </section>
@@ -333,13 +334,14 @@
 <!-- 13b. The longer it waited: share of outbreaks with at least one death, by how long they took to
      reach the record (summary.deaths_by_delay). Bars drawn by LP.stepBars in js/site.js.
      Hidden until summary.json holds the steps. Text by Main Chat: do not reword. -->
-<section class="screen waited" id="waited" hidden aria-labelledby="waited-title" data-needs="deaths_by_delay.all.0.with_a_death_pct,deaths_by_delay.all.6.with_a_death_pct,deaths_by_delay.only_outbreaks_with_both_dates_printed.0.with_a_death_pct,deaths_by_delay.only_outbreaks_with_both_dates_printed.3.with_a_death_pct">
+<section class="screen waited" id="waited" hidden aria-labelledby="waited-title" data-needs="deaths_by_delay.all.0.with_a_death_pct,deaths_by_delay.all.3.with_a_death_pct,deaths_by_delay.only_outbreaks_with_both_dates_printed.0.with_a_death_pct,deaths_by_delay.only_outbreaks_with_both_dates_printed.3.with_a_death_pct,deaths_by_delay.all_without_encephalitis.6.with_a_death_pct">
   <h2 id="waited-title">The longer it waited</h2>
   <figure class="steps" id="waited-chart" data-n-word="n =" data-suffix="%" aria-labelledby="waited-title"></figure>
   <div class="waited-text" data-slot="main-chat:deaths-by-delay">
-    <p class="say">Of the outbreaks reported within a day, <span class="n" data-n="deaths_by_delay.all.0.with_a_death_pct">…</span>% had at least one death. Of those that took more than 60 days to reach the record, <span class="n" data-n="deaths_by_delay.all.6.with_a_death_pct">…</span>%. At every longer delay the share is higher than it is within a day.</p>
-    <p class="aside">It holds when only outbreaks with both dates printed are counted: <span class="n" data-n="deaths_by_delay.only_outbreaks_with_both_dates_printed.0.with_a_death_pct">…</span>% within a day, <span class="n" data-n="deaths_by_delay.only_outbreaks_with_both_dates_printed.3.with_a_death_pct">…</span>% at 8 to 14 days.</p>
-    <p class="aside">This shows what goes together, not what caused what. A place far from a hospital is also far from a reporting desk, and a late listing counts deaths up to the day it was written. Late-listed outbreaks are placed by their floor, so some belong further right.</p>
+    <p class="say">Of the outbreaks reported within a day, <span class="n" data-n="deaths_by_delay.all.0.with_a_death_pct">…</span>% had at least one death. Of those that took one to two weeks to reach the record, <span class="n" data-n="deaths_by_delay.all.3.with_a_death_pct">…</span>%. After that the share stays about level.</p>
+    <p class="aside">It holds when only outbreaks with both dates printed are counted (<span class="n" data-n="deaths_by_delay.only_outbreaks_with_both_dates_printed.0.with_a_death_pct">…</span>% within a day, <span class="n" data-n="deaths_by_delay.only_outbreaks_with_both_dates_printed.3.with_a_death_pct">…</span>% at 8 to 14 days), and inside single diseases.</p>
+    <p class="aside">The last bar stands higher mostly because of encephalitis outbreaks, which nearly always record a death. Without them it is <span class="n" data-n="deaths_by_delay.all_without_encephalitis.6.with_a_death_pct">…</span>%.</p>
+    <p class="aside">This shows what goes together, not what caused what. Deaths are counted up to the day an outbreak is written down, so a later report has had more days to record one, and a place far from a hospital is also far from a reporting desk. Late-listed outbreaks are placed by their floor, so some belong further right.</p>
   </div>
 </section>
 

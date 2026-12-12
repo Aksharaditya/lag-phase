@@ -288,6 +288,53 @@
     return true;
   };
 
+  /* A small step line over time: one flat step per item of a list (for example
+     same_day.by_quarter_since_2021), as inline SVG fitted to the container's width. Each year's
+     first item gets the year under it (the year is the first four characters of the label);
+     the first and last values are printed. A plain table carries every value for screen readers.
+     opts: { value: field for the height, label: field naming the item, suffix: after values ("%") }.
+     Returns false (and draws nothing) when fewer than two items have a value. */
+  LP.stepLine = function (el, items, opts) {
+    opts = opts || {};
+    var key = opts.value || 'same_day_pct', lab = opts.label || 'quarter';
+    var suffix = opts.suffix != null ? opts.suffix : '%';
+    var pts = (items || []).filter(function (r) { return r && LP.isNum(r[key]); });
+    if (!el || pts.length < 2) return false;
+    var esc = function (s) {
+      return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; });
+    };
+    var W = Math.max(280, Math.floor(el.clientWidth || 560)), H = 156;
+    var padL = 0, padR = 56, padT = 24, padB = 28, base = H - padB;
+    var top = Math.max.apply(null, pts.map(function (r) { return r[key]; })) || 1;
+    var step = (W - padL - padR) / pts.length;
+    var y = function (v) { return +(padT + (base - padT) * (1 - v / top)).toFixed(1); };
+    var line = '', ticks = '', years = '', last = '';
+    pts.forEach(function (r, i) {
+      var x0 = +(padL + i * step).toFixed(1), x1 = +(x0 + step).toFixed(1), yy = y(r[key]);
+      line += (i === 0 ? 'M' + x0 + ' ' + yy : 'V' + yy) + 'H' + x1;
+      var yr = String(r[lab] == null ? '' : r[lab]).slice(0, 4);
+      if (yr && yr !== last) {
+        if (i > 0) ticks += '<line class="sl-tick" x1="' + x0 + '" x2="' + x0 + '" y1="' + padT + '" y2="' + (base + 4) + '"/>';
+        years += '<text class="sl-yr" x="' + (x0 + 2) + '" y="' + (H - 8) + '">' + esc(yr) + '</text>';
+        last = yr;
+      }
+    });
+    var first = pts[0], end = pts[pts.length - 1];
+    var svg = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true" focusable="false">' +
+      '<line class="sl-base" x1="' + padL + '" x2="' + (W - padR) + '" y1="' + base + '" y2="' + base + '"/>' + ticks +
+      '<path class="sl-area" d="' + line + 'V' + base + 'H' + padL + 'Z"/>' +
+      '<path class="sl-line" d="' + line + '"/>' + years +
+      '<text class="sl-v" x="' + padL + '" y="' + (y(first[key]) - 8) + '">' + esc(LP.num(first[key]) + suffix) + '</text>' +
+      '<text class="sl-v" x="' + (W - padR + 8) + '" y="' + (y(end[key]) + 4) + '">' + esc(LP.num(end[key]) + suffix) + '</text>' +
+      '</svg>';
+    var rows = pts.map(function (r) {
+      return '<tr><th scope="row">' + esc(r[lab]) + '</th><td>' + esc(LP.num(r[key]) + suffix) + '</td></tr>';
+    }).join('');
+    var box = el.querySelector('.stepline-plot') || el;
+    box.innerHTML = svg + '<table class="vh"><tbody>' + rows + '</tbody></table>';
+    return true;
+  };
+
   LP.reducedMotion = function () {
     return !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
   };

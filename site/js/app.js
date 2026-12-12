@@ -420,6 +420,13 @@
     if (pub) {
       var p = S.publication || {};
       pub.hidden = !(LP.isNum(p.reports_with_a_usable_date) && p.reports_with_a_usable_date > 0 && LP.isNum(p.median_days_at_least));
+      // the newest year, split into its two halves: shown only when both halves have a median
+      var newest = $('pub-newest');
+      if (newest) {
+        newest.hidden = !(LP.get(p, 'newest_year.year') != null &&
+          LP.isNum(LP.get(p, 'newest_year.weeks_1_to_26.median_days_at_least')) &&
+          LP.isNum(LP.get(p, 'newest_year.weeks_27_on.median_days_at_least')));
+      }
     }
 
     var same = main.querySelector('[data-slot="main:same-day"]');
@@ -442,6 +449,13 @@
       n.textContent = Array.isArray(items) && items.length ? items.join('; ') : LP.DASH;
     });
     same.hidden = false;
+
+    // quarter by quarter since 2021 (every disease), drawn by LP.stepLine; hidden without two quarters
+    var q = $('same-quarters');
+    if (q) {
+      q.hidden = false;   // visible first, so the chart can measure its width
+      q.hidden = !LP.stepLine(q, LP.get(S, 'same_day.by_quarter_since_2021'), { value: 'same_day_pct', label: 'quarter' });
+    }
   }
 
   /* ---------- the blind-spot section ---------- */
@@ -455,6 +469,8 @@
       var b = n.getAttribute('data-band') === 'highest' ? highest : lowest;
       n.textContent = b ? LP.num(b.slow_pct) : LP.DASH;
     });
+
+    fillBlindYears(B);
 
     var box = $('bands'), tpl = $('band-item');
     if (!box || !tpl) return;
@@ -472,6 +488,32 @@
     });
   }
 
+  /* The two limits and the year-by-year table: shown together, and only when blindspot.json has
+     both gaps (plain and allowing for disease) and at least one row of test.by_test_year. */
+  function fillBlindYears(B) {
+    var lim = $('blind-limits'), wrap = $('blind-years-box'), box = $('blind-years'), tpl = $('blind-year-row');
+    if (!lim || !wrap || !box || !tpl) return;
+    var years = LP.get(B, 'test.by_test_year');
+    var list = Array.isArray(years) ? years.filter(function (y) { return y && y.year != null; }) : [];
+    var ok = list.length > 0 &&
+      LP.isNum(LP.get(B, 'test.top_band_vs_bottom_band_allowing_for_disease')) &&
+      LP.isNum(LP.get(B, 'test.top_band_vs_bottom_band'));
+    box.textContent = '';
+    if (ok) {
+      list.forEach(function (y) {
+        var tr = tpl.content.firstElementChild.cloneNode(true);
+        all('[data-k]', tr).forEach(function (n) {
+          var v = y[n.getAttribute('data-k')];
+          if (n.getAttribute('data-type') === 'raw') { n.textContent = v == null ? LP.DASH : String(v); return; }
+          n.textContent = LP.isNum(v) ? LP.num(v) + (n.getAttribute('data-suffix') || '') : LP.DASH;
+        });
+        box.appendChild(tr);
+      });
+    }
+    lim.hidden = !ok;
+    wrap.hidden = !ok;
+  }
+
   /* ---------- the longer it waited ---------- */
 
   /* Shown only when the data has every step its sentences use; the bars come from LP.stepBars. */
@@ -480,9 +522,10 @@
     if (!box) return;
     var need = [
       'deaths_by_delay.all.0.with_a_death_pct',
-      'deaths_by_delay.all.6.with_a_death_pct',
+      'deaths_by_delay.all.3.with_a_death_pct',
       'deaths_by_delay.only_outbreaks_with_both_dates_printed.0.with_a_death_pct',
-      'deaths_by_delay.only_outbreaks_with_both_dates_printed.3.with_a_death_pct'
+      'deaths_by_delay.only_outbreaks_with_both_dates_printed.3.with_a_death_pct',
+      'deaths_by_delay.all_without_encephalitis.6.with_a_death_pct'
     ];
     var ok = need.every(function (p) { return LP.isNum(LP.get(S, p)); });
     box.hidden = !(ok && LP.stepBars($('waited-chart'), LP.get(S, 'deaths_by_delay.all')));

@@ -265,6 +265,16 @@ code { font-family: var(--mono); font-size: .9em; }
 .step-n { margin-top: 4px; font: clamp(11px, .4vw + 9px, 12px)/1.3 var(--mono); color: var(--quiet); font-variant-numeric: tabular-nums; }
 @media (max-width: 600px) { .steps { --plot-h: 180px; } .steps-list { gap: 4px; } }
 
+/* step line (LP.stepLine in js/site.js): a small neutral line of steps over time */
+.stepline { width: 100%; max-width: 40rem; margin: 0; }
+.stepline figcaption { margin: 0 0 8px; font: 14px/1.4 var(--sans); color: var(--quiet); }
+.stepline svg { display: block; overflow: visible; max-width: 100%; height: auto; }
+.stepline .sl-base, .stepline .sl-tick { stroke: var(--line); stroke-width: 1; }
+.stepline .sl-area { fill: var(--lift); }
+.stepline .sl-line { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.stepline text { font: 12px var(--mono); fill: var(--quiet); }
+.stepline .sl-v { font-size: 13px; fill: var(--white); }
+
 /* where it is slowest: red only on the figure, the bar stays neutral */
 .slow { list-style: none; margin: 0; padding: 0; width: 100%; max-width: 52rem; text-align: left; }
 .slow li {

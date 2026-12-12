@@ -205,7 +205,18 @@
   <section class="blind" id="blind-spot" aria-labelledby="blind-title" data-from="blindspot">
     <div class="blind-text">
       <h2 id="blind-title">Can the past tell us where reporting will be slow next?</h2>
-      <p>We scored every district using reports up to <span class="n" data-n="test.trained_through" data-f="raw">…</span>, then checked the score against <span class="n" data-n="test.tested_on.0" data-f="raw">…</span> to <span class="n" data-n="test.tested_on.1" data-f="raw">…</span>, years it had never seen. In the fifth of districts with the highest scores, <span class="n"><span data-band="highest">…</span>%</span> of outbreaks went on to take more than <span class="n" data-n="mark_days" data-unit="day">…</span>. In the fifth with the lowest scores, <span class="n"><span data-band="lowest">…</span>%</span>. The score ranks places better than chance (AUC <span class="n" data-n="test.auc">…</span>; a coin toss is 0.5) but its percentages run high because the whole country reported faster after <span class="n" data-n="test.trained_through" data-f="raw">…</span>, so we show it as times the country's share. It predicts slow reporting, not disease.</p>
+      <p>We scored every district using reports up to <span class="n" data-n="test.trained_through" data-f="raw">…</span>, then checked the score against <span class="n" data-n="test.tested_on.0" data-f="raw">…</span> to <span class="n" data-n="test.tested_on.1" data-f="raw">…</span>, years it had never seen. In the fifth of districts with the highest scores, <span class="n"><span data-band="highest">…</span>%</span> of outbreaks went on to take more than <span class="n" data-n="mark_days" data-unit="day">…</span>; in the fifth with the lowest scores, <span class="n"><span data-band="lowest">…</span>%</span>.</p>
+      <!-- Shown only when blindspot.json has both gaps (js/app.js). -->
+      <p id="blind-limits" hidden>Two limits, stated plainly. Most of the ranking comes from the kind of disease, not the place: allowing for disease, the gap is <span class="n" data-n="test.top_band_vs_bottom_band_allowing_for_disease">…</span> times, not <span class="n" data-n="test.top_band_vs_bottom_band">…</span>. And the gap is widest in the first unseen year.</p>
+      <!-- One row per year of test.by_test_year; shown only when the data has it. -->
+      <div class="scroll blind-years-box" id="blind-years-box" hidden>
+        <table class="blind-years">
+          <thead><tr><th scope="col">Year</th><th scope="col" class="num">Outbreaks</th><th scope="col" class="num">Highest fifth</th><th scope="col" class="num">Lowest fifth</th><th scope="col" class="num">Highest vs lowest</th></tr></thead>
+          <tbody id="blind-years"></tbody>
+        </table>
+      </div>
+      <template id="blind-year-row"><tr><th scope="row"><span data-k="year" data-type="raw"></span></th><td class="num"><span data-k="outbreaks"></span></td><td class="num"><span data-k="highest_fifth_slow_pct" data-suffix="%"></span></td><td class="num"><span data-k="lowest_fifth_slow_pct" data-suffix="%"></span></td><td class="num"><span data-k="highest_vs_lowest" data-suffix=" times"></span></td></tr></template>
+      <p>The score's percentages run high because the whole country reported faster after <span class="n" data-n="test.trained_through" data-f="raw">…</span>, so we show it as times the country's share. It predicts slow reporting, not disease.</p>
     </div>
 
     <figure class="bands" aria-labelledby="bands-cap">
@@ -231,9 +242,10 @@
     <h2 id="waited-title">The longer it waited</h2>
     <figure class="steps" id="waited-chart" data-n-word="n =" data-suffix="%" aria-labelledby="waited-title"></figure>
     <div class="waited-text">
-      <p>Of the outbreaks reported within a day, <span class="n" data-n="deaths_by_delay.all.0.with_a_death_pct">…</span>% had at least one death. Of those that took more than 60 days to reach the record, <span class="n" data-n="deaths_by_delay.all.6.with_a_death_pct">…</span>%. At every longer delay the share is higher than it is within a day.</p>
-      <p class="slot-small">It holds when only outbreaks with both dates printed are counted: <span class="n" data-n="deaths_by_delay.only_outbreaks_with_both_dates_printed.0.with_a_death_pct">…</span>% within a day, <span class="n" data-n="deaths_by_delay.only_outbreaks_with_both_dates_printed.3.with_a_death_pct">…</span>% at 8 to 14 days.</p>
-      <p class="slot-small">This shows what goes together, not what caused what. A place far from a hospital is also far from a reporting desk, and a late listing counts deaths up to the day it was written. Late-listed outbreaks are placed by their floor, so some belong further right.</p>
+      <p>Of the outbreaks reported within a day, <span class="n" data-n="deaths_by_delay.all.0.with_a_death_pct">…</span>% had at least one death. Of those that took one to two weeks to reach the record, <span class="n" data-n="deaths_by_delay.all.3.with_a_death_pct">…</span>%. After that the share stays about level.</p>
+      <p class="slot-small">It holds when only outbreaks with both dates printed are counted (<span class="n" data-n="deaths_by_delay.only_outbreaks_with_both_dates_printed.0.with_a_death_pct">…</span>% within a day, <span class="n" data-n="deaths_by_delay.only_outbreaks_with_both_dates_printed.3.with_a_death_pct">…</span>% at 8 to 14 days), and inside single diseases.</p>
+      <p class="slot-small">The last bar stands higher mostly because of encephalitis outbreaks, which nearly always record a death. Without them it is <span class="n" data-n="deaths_by_delay.all_without_encephalitis.6.with_a_death_pct">…</span>%.</p>
+      <p class="slot-small">This shows what goes together, not what caused what. Deaths are counted up to the day an outbreak is written down, so a later report has had more days to record one, and a place far from a hospital is also far from a reporting desk. Late-listed outbreaks are placed by their floor, so some belong further right.</p>
     </div>
   </section>
 
@@ -243,6 +255,8 @@
        every period is then listed in the order of the data, with a dash where there is no share. -->
   <section class="slot" data-slot="main:publication" data-from="summary" hidden>
     <p>The reports themselves arrive late. Half were created at least <span class="n" data-n="publication.median_days_at_least" data-unit="day">…</span> after the week they cover had ended, going by the creation date stored inside each file (<span class="n" data-n="publication.reports_with_a_usable_date">…</span> reports carry one).</p>
+    <!-- Shown only when summary.publication.newest_year has both halves (js/app.js). -->
+    <p id="pub-newest" hidden>In <span class="n" data-n="publication.newest_year.year" data-f="raw">…</span> so far: at least <span class="n" data-n="publication.newest_year.weeks_1_to_26.median_days_at_least" data-unit="day">…</span> for the first half of the year, at least <span class="n" data-n="publication.newest_year.weeks_27_on.median_days_at_least" data-unit="day">…</span> for the weeks after.</p>
   </section>
   <section class="slot" data-slot="main:same-day" hidden>
     <p>Some zero-day outbreaks are believable: food poisoning shows itself within hours. Measles, dengue and malaria do not. Yet for diseases that take days to show, the share of on-time outbreaks with start and report on the same date has climbed:</p>
@@ -250,7 +264,11 @@
     <template id="same-row">
       <tr><th scope="row"><span data-k="years"></span>:</th><td data-k="slow_onset_diseases.same_day_pct" data-type="pct"></td></tr>
     </template>
-    <p>The record cannot say whether reporting became that fast or the start date is now written as the day of reporting.</p>
+    <figure class="stepline" id="same-quarters" hidden>
+      <figcaption>On-time outbreaks of every disease with start and report on the same date, %, by quarter</figcaption>
+      <div class="stepline-plot"></div>
+    </figure>
+    <p>The change came within a few months of 2023, in every kind of disease at once, together with a change in how the weekly lists were put together. That points to how start dates are now written down more than to outbreaks being caught on day one. If so, on-time delays since mid-2023 understate how long outbreaks ran before anyone noticed.</p>
     <p class="slot-small">Diseases counted as taking days to show: <span data-list="same_day.slow_onset_diseases">…</span>.</p>
   </section>
 
