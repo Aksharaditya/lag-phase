@@ -355,6 +355,9 @@ def main():
     }
     with open(os.path.join(DATA, 'summary.json'), 'w') as fh:
         json.dump(summary, fh, indent=1)
+    os.makedirs(os.path.join(ROOT, 'site', 'data'), exist_ok=True)
+    with open(os.path.join(ROOT, 'site', 'data', 'summary.json'), 'w') as fh:
+        json.dump(summary, fh, separators=(',', ':'))     # the copy the pages read
 
     missing = collections.Counter((r['state'], r['district']) for r in used if r['match'] in ('state_centre', 'none'))
     with open(os.path.join(DATA, 'unmatched_districts.csv'), 'w', newline='') as fh:
