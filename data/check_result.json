@@ -1,0 +1,121 @@
+{
+ "checked_by": "Claude Opus, reading a picture of each page, without seeing what the reader got",
+ "sampled": 180,
+ "checked": 180,
+ "rows_all_ok": 174,
+ "fields": {
+  "start date": {
+   "match": 180,
+   "checked": 180
+  },
+  "reporting date": {
+   "match": 179,
+   "checked": 180
+  },
+  "state": {
+   "match": 178,
+   "checked": 180
+  },
+  "district": {
+   "match": 179,
+   "checked": 180
+  },
+  "disease": {
+   "match": 176,
+   "checked": 180
+  },
+  "cases": {
+   "match": 178,
+   "checked": 180
+  },
+  "deaths": {
+   "match": 178,
+   "checked": 180
+  }
+ },
+ "by_kind": {
+  "left_out": 4,
+  "late": 43,
+  "on_time": 133
+ },
+ "not_matched": [
+  {
+   "source": "2009_31.pdf",
+   "page": "2",
+   "state": "Madhya Pradesh",
+   "district": "Burhanpur",
+   "disease": "Acute Diarrhoeal Disease 36/ 0 27..07.09",
+   "kind": "left_out",
+   "problems": [
+    "reporting date: page 2009-07-27, reader none",
+    "disease",
+    "cases",
+    "deaths"
+   ],
+   "note": "page deaths 0, reader blank. page cases 36, reader blank. Page prints disease as 'Acute Diarrhoeal Disease'; question disease has cases/date junk stuck to it. Start date printed with a double dot '27..07.09'."
+  },
+  {
+   "source": "2009_31.pdf",
+   "page": "5",
+   "state": "Chhattisgarh",
+   "district": "Bilaspur",
+   "disease": "Acute Encephalitis Syndrome ? *17 / 15",
+   "kind": "late",
+   "problems": [
+    "disease",
+    "cases",
+    "deaths"
+   ],
+   "note": "page deaths 15, reader blank. page cases 17, reader blank. Reported-late section. Page prints disease 'Acute Encephalitis Syndrome ?'; question disease has '*17 / 15' junk stuck to it. Cases printed as '*17' (asterisk footnote: no. of cases being ascertained)."
+  },
+  {
+   "source": "2012_28.pdf",
+   "page": "7",
+   "state": "Himachal Pradesh",
+   "district": "",
+   "disease": "",
+   "kind": "late",
+   "problems": [
+    "district",
+    "disease"
+   ],
+   "note": "Question district and disease blank; page prints district Mandi, disease Acute Diarrhoeal Disease (xxvi). Found via state + row_on_page 1. Reported-late section, no reporting date column."
+  },
+  {
+   "source": "2012_37.pdf",
+   "page": "10",
+   "state": "",
+   "district": "",
+   "disease": "Chikungunya",
+   "kind": "left_out",
+   "problems": [
+    "state"
+   ],
+   "note": "page state West Bengal, reader blank. Page 10, reported-late section, 'lii Chikungunya'. State/district cells blank on page 10; they are a merged cell continuing from page 9 (West Bengal, Nadia), and the comment says District Nadia."
+  },
+  {
+   "source": "2014_39.pdf",
+   "page": "9",
+   "state": "Rajasthan",
+   "district": "Thiruvannamalai",
+   "disease": "Chikungunya",
+   "kind": "on_time",
+   "problems": [
+    "state"
+   ],
+   "note": "page state Tamil Nadu, reader Rajasthan. Page prints state as Tamil Nadu, not Rajasthan as in the question."
+  },
+  {
+   "source": "2020_04.pdf",
+   "page": "3",
+   "state": "Chhattisgarh",
+   "district": "Dhamtari",
+   "disease": "Acute",
+   "kind": "on_time",
+   "problems": [
+    "disease"
+   ],
+   "note": "Printed disease is 'Acute Diarrheal Disease' (wrapped over 3 lines); question text truncated to 'Acute'. CT/DHM/2020/04/0049."
+  }
+ ]
+}

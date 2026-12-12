@@ -23,8 +23,10 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-YN = ['seen_district_ok', 'seen_disease_ok', 'seen_cases_ok', 'seen_deaths_ok']
-NAMES = {'start': 'start date', 'report': 'reporting date', 'seen_district_ok': 'district',
+ROUND = int(os.environ.get('LAG_PHASE_CHECK_ROUND', '1'))
+SUFFIX = '' if ROUND == 1 else '_round%d' % ROUND
+YN = ['seen_state_ok', 'seen_district_ok', 'seen_disease_ok', 'seen_cases_ok', 'seen_deaths_ok']
+NAMES = {'start': 'start date', 'report': 'reporting date', 'seen_state_ok': 'state', 'seen_district_ok': 'district',
          'seen_disease_ok': 'disease', 'seen_cases_ok': 'cases', 'seen_deaths_ok': 'deaths'}
 
 
@@ -50,8 +52,10 @@ def norm_date(text):
 
 
 def main(write_json=False):
-    path = os.path.join(ROOT, 'data', 'check_sample.csv')
+    path = os.path.join(ROOT, 'data', 'check_sample%s.csv' % SUFFIX)
     rows = list(csv.DictReader(open(path)))
+    for r in rows:
+        r.setdefault('seen_state_ok', '')
     checked = [r for r in rows if any((r[k] or '').strip() for k in ['seen_start', 'seen_report'] + YN)]
     tally = {k: [0, 0] for k in ['start', 'report'] + YN}             # field: [matched, checked]
     wrong = []
@@ -101,8 +105,8 @@ def main(write_json=False):
                                                          w['kind'], '; '.join(w['problems']),
                                                          ' [' + w['note'] + ']' if w['note'] else ''))
     if write_json:
-        out = os.path.join(ROOT, 'data', 'check_result.json')
-        by_path = os.path.join(ROOT, 'data', 'check_by.json')
+        out = os.path.join(ROOT, 'data', 'check_result%s.json' % SUFFIX)
+        by_path = os.path.join(ROOT, 'data', 'check_by%s.json' % SUFFIX)
         who = json.load(open(by_path)).get('checked_by', '') if os.path.exists(by_path) else ''
         json.dump({'checked_by': who, 'sampled': len(rows), 'checked': len(checked), 'rows_all_ok': rows_all_ok,
                    'fields': {NAMES[k]: {'match': tally[k][0], 'checked': tally[k][1]} for k in tally},

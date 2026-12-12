@@ -247,6 +247,14 @@ class Places:
         if near:
             r = here[near[0]]
             return r[0], r[2], r[3], 'close'
+        # Not in this state under any spelling. If exactly one district in the whole country is a close match
+        # and its name is long enough to be unmistakable, the state cell was misread, not the district.
+        if len(k) >= 7:
+            once = [n for n, recs in self.by_name.items() if len(recs) == 1 and n not in GENERIC]
+            far = difflib.get_close_matches(k, once, n=2, cutoff=0.9)
+            if len(far) == 1:
+                r = self.by_name[far[0]][0]
+                return r[0], r[2], r[3], 'other_state:' + r[1]
         if state in self.states:
             return '', self.states[state][0], self.states[state][1], 'state_centre'
         return '', None, None, 'none'
@@ -332,10 +340,50 @@ def main():
                 flags.add('state_corrected_from_code:' + (r['state'] or 'none'))
                 flags.discard('no_state')
                 r = dict(r, state=by_code)
-        start = dt.date.fromisoformat(r['start_date']) if r['start_date'] else None
-        report = dt.date.fromisoformat(r['report_date']) if r['report_date'] else None
         week_start = dt.date.fromisoformat(r['week_start'])
         week_end = dt.date.fromisoformat(r['week_end'])
+
+        # Repairs for slips the check against the original pages found in the reader. Each is flagged.
+        # 1. "Acute Diarrhoeal Disease 36/ 0 27..07.09": a mistyped date or a starred count ("*17 / 15")
+        #    was not recognised, so the count (and the date) stayed stuck to the disease name.
+        if not r['cases']:
+            m = re.match(r'^(.*?[A-Za-z)?])\s*[*#]?\s*(\d+)\s*[#*]?\s*/\s*(\d+)\s*[#*]?\s*(.*)$', r['disease'])
+            if m:
+                tail = re.sub(r'\D', '', m[4])
+                r = dict(r, disease=m[1].strip(), cases=m[2], deaths=m[3])
+                flags.add('count_was_in_disease_cell')
+                flags.discard('no_case_count')
+                if len(tail) == 6 and r['section'] == 'main' and r['start_date'] and not r['report_date']:
+                    try:                                    # the stuck date is the start; the date read as start is the report
+                        stuck = dt.date(2000 + int(tail[4:]), int(tail[2:4]), int(tail[:2]))
+                    except ValueError:
+                        stuck = None
+                    if stuck and 0 <= (dt.date.fromisoformat(r['start_date']) - stuck).days <= 365:
+                        r = dict(r, report_date=r['start_date'], start_date=stuck.isoformat())
+                        flags.add('start_date_was_in_disease_cell')
+                        flags.discard('no_report_date')
+        # 2. A row with one name where two were expected: the reader took it for the disease and carried the
+        #    district down from the row above. If that name is a district of the state, it is the district.
+        if 'district_carried' in flags and r['disease'].strip() and disease_group(r['disease']) == 'Other' \
+                and places.find(r['state'], r['disease'])[3] in ('exact', 'close'):
+            r = dict(r, district=r['disease'], disease='')
+            flags.add('district_was_in_disease_cell')
+        # 3. A disease name cut off after its first line ("Acute", "Food"): completed from the comment if it is clear.
+        short = key(r['disease'])
+        if short == 'food':
+            r = dict(r, disease='Food Poisoning')
+            flags.add('disease_name_completed')
+        elif short == 'acute':
+            c = r.get('comment', '').lower()
+            full = ('Acute Diarrhoeal Disease' if re.search(r'loose|diarr|stool|vomit|gastro', c) else
+                    'Acute Encephalitis Syndrome' if re.search(r'enceph|sensorium|convuls', c) else
+                    'Acute Respiratory Illness' if re.search(r'respirat|cough|breath', c) else '')
+            if full:
+                r = dict(r, disease=full)
+                flags.add('disease_name_completed')
+
+        start = dt.date.fromisoformat(r['start_date']) if r['start_date'] else None
+        report = dt.date.fromisoformat(r['report_date']) if r['report_date'] else None
         cases, deaths = to_int(r['cases']), to_int(r['deaths'])
         group = disease_group(r['disease'])
         name, lat, lon, how = places.find(r['state'], r['district'])
@@ -528,12 +576,19 @@ def main():
         tests = {'run': res.testsRun, 'failed': len(res.failures) + len(res.errors)}
     except Exception:
         tests = None
-    check_path = os.path.join(DATA, 'check_result.json')
-    check = json.load(open(check_path)) if os.path.exists(check_path) else None
+    # The check against the original pages. Round 1 was run on the table as first built; it found slips, which
+    # were repaired; round 2 then checked fresh rows of the repaired table. The headline is the latest round.
+    rounds = []
+    for name in ('check_result.json', 'check_result_round2.json'):
+        path = os.path.join(DATA, name)
+        if os.path.exists(path):
+            rounds.append(json.load(open(path)))
+    check = dict(rounds[-1], round=len(rounds)) if rounds else None
     ours = sum(1 for r in used if 2018 <= r['year'] <= 2023)
     receipts = {
         'tests': tests,
         'check_against_original_pages': check,
+        'check_rounds': rounds,
         'outside_count': {
             'what': 'All outbreaks in the weekly reports of 2018 to 2023, as counted by an independent published study',
             'source': 'Kaviprawin M. et al., The Lancet Regional Health - Southeast Asia, 2025',
