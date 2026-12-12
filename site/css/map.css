@@ -1,21 +1,22 @@
 /*
   Lag Phase: the outbreak map (site/js/map.js).
-  Everything is scoped under .lp-map. Colours come from the shared palette in
-  css/site.css (--bg, --ink, --dim, --red, --red-hot, --line, --mono, --quiet,
-  --lift) with fallbacks. No white anywhere.
+  Scoped under .lp-map. Colours come from the shared palette in css/site.css,
+  with fallbacks: --bg, --lift (land), --line (state lines), --white (the one
+  off-white: the count and every outbreak not yet reported), --ink and --quiet
+  (text), --red and --red-hot (reports only).
+
+  Direction: a case file on a night desk. Dark paper, pale ink, one red stamp.
+  The map is the only rich thing on screen; everything around it stays quiet.
 */
 
-/* The site's display face (Anton, SIL Open Font Licence, site/fonts/Anton-OFL.txt),
-   for the big count only. Same name as in story.css, so the browser loads it once. */
-@font-face {
-  font-family: 'Anton';
-  src: url('../fonts/Anton-Regular.ttf') format('truetype');
-  font-display: swap;
-}
-
 .lp-map {
-  --lp-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --lp-white: var(--white, #ece6dc);
+  --lp-text: var(--ink, #a8a29e);
+  --lp-muted: var(--quiet, #857d78);
+  --lp-hair: rgba(236, 230, 220, 0.1);
+  --lp-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --lp-mono: var(--mono, ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace);
+  --lp-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -24,7 +25,8 @@
   min-height: 320px;
   overflow: hidden;
   background: var(--bg, #0a0808);
-  color: var(--ink, #a8a29e);
+  color: var(--lp-text);
+  font-family: var(--lp-sans);
   color-scheme: dark;
   -webkit-tap-highlight-color: transparent;
 }
@@ -45,58 +47,15 @@
   display: block;
 }
 
-/* A soft vignette: the corners sink into the dark. */
-.lp-stage::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 50% 55%, transparent 55%, var(--bg, #0a0808) 100%);
-  opacity: 0.7;
-}
+/* The one entrance: the map fades in once its data has arrived. */
+.lp-outline { opacity: 0; transition: opacity 500ms var(--lp-ease); }
+.lp-ready .lp-outline { opacity: 1; }
 
-/* The map rises out of the dark once the data has arrived, then its burning
-   edge breathes slowly; the breathing holds still whenever the map is paused. */
-.lp-outline { opacity: 0; }
-.lp-ready .lp-outline {
-  opacity: 1;
-  animation: lp-in 1.8s var(--lp-ease-out) both, lp-breathe 7s ease-in-out 1.8s infinite;
-  animation-play-state: running, paused;
-}
-.lp-ready.lp-playing .lp-outline { animation-play-state: running, running; }
-
-@keyframes lp-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes lp-breathe {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.72; }
-}
-
-/* Film grain in dull red, over the map and under the words. It drifts only while playing. */
-.lp-grain {
-  position: absolute;
-  inset: -40%;
-  pointer-events: none;
-  opacity: 0.16;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.56 0 0 0 0 0.11 0 0 0 0 0.11 0 0 0 0.9 -0.2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: lp-grain 0.8s steps(5) infinite;
-  animation-play-state: paused;
-}
-.lp-playing .lp-grain { animation-play-state: running; }
-
-@keyframes lp-grain {
-  0% { transform: translate(0, 0); }
-  20% { transform: translate(-3%, 2%); }
-  40% { transform: translate(2%, -4%); }
-  60% { transform: translate(-4%, -1%); }
-  80% { transform: translate(3%, 3%); }
-  100% { transform: translate(0, 0); }
-}
-
-/* ---- the title card: date, the count still dark, what it means */
+/* ---- the count: date, number, four words */
 
 .lp-hud {
   position: absolute;
-  top: clamp(16px, 4.5vh, 52px);
+  top: 32px;
   left: 50%;
   z-index: 1;
   width: max-content;
@@ -105,82 +64,58 @@
   text-align: center;
   pointer-events: none;
 }
-.lp-ready .lp-hud { animation: lp-rise 900ms var(--lp-ease-out) 300ms both; }
 
-/* Wide screens: the title card stands at the left, a little above the middle. */
+/* Wide screens: the count stands at the left of the map, a little above the middle. */
 .lp-side .lp-hud {
-  top: 42%;
-  left: clamp(20px, 5vw, 72px);
-  max-width: min(18rem, 30%);
+  top: 44%;
+  left: clamp(24px, 5vw, 80px);
+  max-width: min(20rem, 28%);
   transform: translateY(-50%);
   text-align: left;
 }
-.lp-side .lp-date { padding-left: 0; }
-.lp-side .lp-count-label { max-width: 14em; }
-
-@keyframes lp-rise {
-  from { opacity: 0; translate: 0 8px; }
-  to { opacity: 1; translate: 0 0; }
-}
 
 .lp-date {
-  padding-left: 0.32em;   /* balances the letter spacing so the date sits centred */
   font-family: var(--lp-mono);
-  font-size: clamp(0.8rem, 1.3vw, 1.05rem);
-  letter-spacing: 0.32em;
-  color: var(--quiet, #857d78);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--lp-muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .lp-count-num {
-  margin-top: 0.15em;
-  font-family: 'Anton', var(--lp-mono);
+  margin-top: 8px;
+  font-family: var(--lp-mono);
   font-weight: 400;
-  font-size: clamp(3.5rem, 10vw, 8.5rem);
-  line-height: 0.95;
-  letter-spacing: 0.01em;
-  color: var(--ink, #a8a29e);
+  font-size: clamp(56px, 7vw, 104px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--lp-white);
   font-variant-numeric: tabular-nums;
-  text-rendering: geometricPrecision;
-  -webkit-font-smoothing: antialiased;
 }
 
 .lp-count-label {
-  margin-top: 0.6em;
-  font-size: clamp(0.82rem, 1.2vw, 0.98rem);
-  letter-spacing: 0.04em;
-  color: var(--quiet, #857d78);
-}
-
-.lp-total {
-  margin-top: 0.45em;
-  font-size: 0.78rem;
-  color: var(--quiet, #857d78);
-}
-
-.lp-total-num {
-  font-family: var(--lp-mono);
-  color: var(--red-hot, #c1272d);
-  font-variant-numeric: tabular-nums;
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--lp-text);
 }
 
 /* ---- legend */
 
 .lp-legend {
   position: absolute;
-  left: clamp(16px, 3.5vw, 48px);
-  bottom: clamp(12px, 3vh, 32px);
+  left: clamp(24px, 5vw, 80px);
+  bottom: 24px;
   z-index: 1;
-  max-width: min(24rem, 80%);
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: var(--quiet, #857d78);
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--lp-muted);
   pointer-events: none;
 }
 
-.lp-legend-row { display: flex; align-items: baseline; gap: 0.6em; }
-.lp-legend-row + .lp-legend-row { margin-top: 0.25em; }
+.lp-legend-row { display: flex; align-items: center; gap: 8px; }
+.lp-legend-row + .lp-legend-row { margin-top: 8px; }
 
 .lp-swatch {
   flex: none;
@@ -188,14 +123,13 @@
   height: 8px;
   border-radius: 50%;
   box-sizing: border-box;
-  transform: translateY(-1px);
 }
-.lp-swatch-dark { background: var(--dim, #6b6460); opacity: 0.7; }
+.lp-swatch-dark { background: var(--lp-white); opacity: 0.88; }
 .lp-swatch-ontime { background: var(--red, #8f1d1d); }
 .lp-swatch-late { border: 1.5px solid var(--red, #8f1d1d); }
-.lp-swatch-blind { width: 12px; height: 12px; background: radial-gradient(circle, var(--red, #8f1d1d), transparent 70%); }
+.lp-swatch-blind { background: var(--red, #8f1d1d); opacity: 0.4; }
 
-/* ---- hover text */
+/* ---- hover text: a case-file card */
 
 .lp-tip {
   position: absolute;
@@ -203,30 +137,32 @@
   left: 0;
   z-index: 4;
   display: none;
-  max-width: min(22rem, calc(100% - 16px));
-  padding: 0.6em 0.8em;
+  max-width: min(320px, calc(100% - 16px));
+  padding: 12px 16px;
   font-family: var(--lp-mono);
-  font-size: 0.75rem;
-  line-height: 1.55;
-  color: var(--ink, #a8a29e);
-  background: var(--bg, #0a0808);
-  border: 1px solid var(--line, #241c1c);
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--lp-text);
+  background: var(--lift, #120d0d);
+  border: 1px solid var(--lp-hair);
+  border-radius: 8px;
   pointer-events: none;
 }
 .lp-tip-on { display: block; }
 .lp-tip-text { white-space: pre-line; }
+.lp-tip-text::first-line { color: var(--lp-white); }
 
-/* Pinned by a click or tap: it stays, and its report link can be followed. */
-.lp-tip-pinned { pointer-events: auto; border-color: var(--dim, #6b6460); }
+.lp-tip-pinned { pointer-events: auto; }
 
 .lp-tip-link {
   display: block;
-  margin-top: 0.5em;
-  color: var(--red-hot, #c1272d);
+  margin-top: 8px;
+  color: var(--lp-white);
   text-decoration: underline;
-  text-underline-offset: 0.2em;
+  text-decoration-color: var(--red-hot, #c1272d);
+  text-underline-offset: 4px;
 }
-.lp-tip-hint { margin-top: 0.35em; color: var(--quiet, #857d78); }
+.lp-tip-hint { margin-top: 4px; color: var(--lp-muted); }
 
 /* ---- the focused district's name, beside its ring */
 
@@ -236,9 +172,8 @@
   left: 0;
   z-index: 1;
   font-family: var(--lp-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  color: var(--ink, #a8a29e);
+  font-size: 12px;
+  color: var(--lp-white);
   white-space: nowrap;
   pointer-events: none;
 }
@@ -251,15 +186,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2rem;
+  padding: 32px;
   text-align: center;
   font-family: var(--lp-mono);
-  font-size: 0.85rem;
-  color: var(--quiet, #857d78);
+  font-size: 13px;
+  color: var(--lp-muted);
 }
-.lp-msg-error { color: var(--ink, #a8a29e); }
+.lp-msg-error { color: var(--lp-text); }
 
-/* ---- controls: one quiet line along the bottom, gone while the map plays untouched */
+/* ---- controls: one quiet line along the bottom, out of the way while the map plays */
 
 .lp-controls {
   position: absolute;
@@ -270,19 +205,18 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1rem;
-  padding: 1.4rem clamp(16px, 3.5vw, 48px) 0.85rem;
-  background: linear-gradient(to top, var(--bg, #0a0808) 45%, transparent);
-  font-size: 0.8rem;
-  transition: opacity 200ms var(--lp-ease-out), transform 200ms var(--lp-ease-out);
+  gap: 8px 12px;
+  padding: 24px clamp(24px, 5vw, 80px) 16px;
+  background: linear-gradient(to top, var(--bg, #0a0808) 50%, transparent);
+  font-size: 13px;
+  transition: opacity 200ms var(--lp-ease), transform 200ms var(--lp-ease);
 }
 
-/* Hiding is unhurried; coming back on a touch or a key is quick. */
 .lp-idle .lp-controls {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(8px);
   pointer-events: none;
-  transition-duration: 700ms;
+  transition-duration: 400ms;
 }
 .lp-idle .lp-stage { cursor: none; }
 
@@ -291,71 +225,73 @@
 
 .lp-btn {
   flex: none;
-  padding: 0.45em 0.8em;
-  font-family: var(--lp-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  color: var(--quiet, #857d78);
+  height: 32px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--lp-text);
   background: transparent;
-  border: 1px solid var(--line, #241c1c);
-  border-radius: 0;
+  border: 1px solid var(--lp-hair);
+  border-radius: 8px;
   cursor: pointer;
-  transition: color 150ms ease, border-color 150ms ease;
+  transition: color 150ms var(--lp-ease), border-color 150ms var(--lp-ease), background-color 150ms var(--lp-ease), transform 150ms var(--lp-ease);
 }
-.lp-btn:first-child { min-width: 6.2em; color: var(--ink, #a8a29e); }
-.lp-btn[aria-pressed="true"] { color: var(--red-hot, #c1272d); border-color: var(--red, #8f1d1d); }
+.lp-btn:first-child { min-width: 72px; color: var(--bg, #0a0808); background: var(--lp-white); border-color: transparent; }
+.lp-btn:active { transform: scale(0.97); }
+.lp-btn[aria-pressed="true"] { color: var(--lp-white); border-color: var(--red, #8f1d1d); }
 
 .lp-select {
-  max-width: 9rem;
-  padding: 0.4em 0.2em;
+  height: 32px;
+  max-width: 10rem;
+  padding: 0 8px;
   font: inherit;
-  font-size: 0.78rem;
-  color: var(--quiet, #857d78);
+  font-size: 13px;
+  color: var(--lp-text);
   background: transparent;
-  border: 0;
-  border-bottom: 1px solid var(--line, #241c1c);
-  border-radius: 0;
+  border: 1px solid var(--lp-hair);
+  border-radius: 8px;
   cursor: pointer;
-  transition: color 150ms ease, border-color 150ms ease;
+  transition: color 150ms var(--lp-ease), border-color 150ms var(--lp-ease);
 }
-.lp-select option { color: var(--ink, #a8a29e); background: var(--bg, #0a0808); }
+.lp-select option { color: var(--lp-text); background: var(--bg, #0a0808); }
 
 @media (hover: hover) and (pointer: fine) {
-  .lp-tip-link:hover { color: var(--ink, #a8a29e); }
-  .lp-btn:hover { color: var(--ink, #a8a29e); border-color: var(--red, #8f1d1d); }
-  .lp-select:hover { color: var(--ink, #a8a29e); border-color: var(--dim, #6b6460); }
+  .lp-tip-link:hover { text-decoration-color: var(--lp-white); }
+  .lp-btn:hover { color: var(--lp-white); border-color: rgba(236, 230, 220, 0.24); }
+  .lp-btn:first-child:hover { color: var(--bg, #0a0808); background: #ffffff; }
+  .lp-select:hover { color: var(--lp-white); border-color: rgba(236, 230, 220, 0.24); }
 }
 
 .lp-scrub {
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
-  height: 28px;
+  height: 32px;
   margin: 0;
   background: transparent;
   cursor: pointer;
 }
-.lp-scrub::-webkit-slider-runnable-track { height: 1px; background: var(--dim, #6b6460); }
-.lp-scrub::-moz-range-track { height: 1px; background: var(--dim, #6b6460); }
+.lp-scrub::-webkit-slider-runnable-track { height: 2px; border-radius: 2px; background: var(--lp-hair); }
+.lp-scrub::-moz-range-track { height: 2px; border-radius: 2px; background: var(--lp-hair); }
 .lp-scrub::-webkit-slider-thumb {
   -webkit-appearance: none;
-  width: 11px;
-  height: 11px;
+  width: 12px;
+  height: 12px;
   margin-top: -5px;
   border: 0;
   border-radius: 50%;
-  background: var(--red-hot, #c1272d);
+  background: var(--lp-white);
 }
 .lp-scrub::-moz-range-thumb {
-  width: 11px;
-  height: 11px;
+  width: 12px;
+  height: 12px;
   border: 0;
   border-radius: 50%;
-  background: var(--red-hot, #c1272d);
+  background: var(--lp-white);
 }
 
 .lp-map :focus { outline: none; }
-.lp-map :focus-visible { outline: 2px solid var(--red-hot, #c1272d); outline-offset: 2px; }
+.lp-map :focus-visible { outline: 2px solid var(--lp-white); outline-offset: 2px; }
 
 .lp-sr {
   position: absolute;
@@ -367,35 +303,31 @@
 }
 
 @media (pointer: coarse) {
-  .lp-scrub { height: 36px; }
-  .lp-scrub::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -10px; }
+  .lp-btn, .lp-select { height: 40px; }
+  .lp-scrub { height: 40px; }
+  .lp-scrub::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -9px; }
   .lp-scrub::-moz-range-thumb { width: 20px; height: 20px; }
 }
 
 /* Phones: the years get their own line on top; the rest wraps below. */
 @media (max-width: 640px) {
-  .lp-controls { gap: 0.4rem 0.6rem; padding: 1.2rem 12px 0.7rem; }
+  .lp-hud { top: 24px; }
+  .lp-controls { gap: 8px; padding: 24px 16px 12px; }
   .lp-field-scrub { order: -1; flex-basis: 100%; }
   .lp-controls .lp-field:not(.lp-field-scrub) { flex: 1 1 28%; }
   .lp-controls .lp-select { width: 100%; max-width: none; }
-  .lp-legend { font-size: 0.7rem; }
+  .lp-legend { left: 16px; }
 }
 
-/* ---- compact embed: small counters at the top left, no legend, no controls */
+/* ---- compact embed: a small count at the top left, no legend, no controls */
 
 .lp-compact { min-height: 200px; }
-.lp-compact .lp-hud { top: 10px; left: 12px; transform: none; text-align: left; }
-.lp-compact.lp-ready .lp-hud { animation: none; }
-.lp-compact .lp-date { padding-left: 0; font-size: 0.72rem; letter-spacing: 0.18em; }
-.lp-compact .lp-count-num { font-size: 2rem; }
-.lp-compact .lp-count-label { margin-top: 0.3em; font-size: 0.72rem; }
-.lp-compact .lp-total { display: none; }
+.lp-compact .lp-hud { top: 12px; left: 12px; transform: none; text-align: left; }
+.lp-compact .lp-date { font-size: 12px; line-height: 16px; }
+.lp-compact .lp-count-num { margin-top: 4px; font-size: 32px; }
+.lp-compact .lp-count-label { margin-top: 4px; font-size: 12px; line-height: 16px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .lp-ready .lp-outline { animation: lp-in 0.4s ease both; }
-  .lp-grain { animation: none; }
-  .lp-ready .lp-hud { animation: lp-fade 0.4s ease both; }
   .lp-controls, .lp-idle .lp-controls { transform: none; }
+  .lp-btn:active { transform: none; }
 }
-
-@keyframes lp-fade { from { opacity: 0; } to { opacity: 1; } }

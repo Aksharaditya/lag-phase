@@ -34,33 +34,33 @@
 
   var TAU = Math.PI * 2;
   var DEG = Math.PI / 180;
-  var MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   // How the marks look and move. Times are in days on the map clock, with a
   // floor in real seconds so the red is still visible at fast speeds.
   var LOOK = {
-    darkLow: 0.3,          // the unreported dot breathes between these opacities...
-    darkHigh: 0.72,
-    pulseSeconds: 2.8,     // ...once every this many seconds (real time, while playing)
-    ringAlpha: 0.2,        // the faint ring that widens while an outbreak waits,
+    darkLow: 0.88,         // the unreported mark: pale, steady (set darkLow below darkHigh to make it breathe)
+    darkHigh: 0.88,
+    pulseSeconds: 2.8,
+    ringAlpha: 0.22,        // the faint ring that widens while an outbreak waits,
     ringStartDays: 3,      //   from this many days on,
     ringGrowth: 0.9,       //   radius growing with the square root of days waited,
     ringMax: 6,            //   up to this many mark-widths; stronger after 2 and 6 weeks
     flashDays: 1,          // the report moment...
     flashSeconds: 0.6,     // ...lasts at least this long in real time:
     snap: 0.25,            //   this share pulls the waiting ring and its haze into the mark,
-    bloom: 6,              //   then a red glow this many mark-widths across fades out
+    bloom: 0,              //   optional red glow, this many mark-widths across (off: no decoration)
     bloomAlpha: 0.75,
-    shock: 12,             //   and a thin shockwave runs out this many mark-widths
-    shockAlpha: 0.65,
+    shock: 7,              //   and a thin shockwave runs out this many mark-widths
+    shockAlpha: 0.5,
     fadeDays: 28,          // then it settles to dull red and fades over about four weeks...
     fadeSeconds: 0.9,      // ...or at least this long in real time
     litAlpha: 0.9,
-    aura: 0.3,             // the red haze round reported outbreaks, strongest at the report
+    aura: 0,               // optional red haze round reported outbreaks, strongest at the report
     auraSize: 9,           //   this many mark-widths across
-    ash: 0.2,              // the fog-grey haze round outbreaks still waiting, spreading as they wait
+    ash: 0,                // optional grey haze round outbreaks still waiting, spreading as they wait
     ashSize: 2.8,          //   this many times the waiting ring
-    camZoom: 0.045,        // while playing, the whole map pushes in this much and back out...
+    camZoom: 0,            // optional: while playing, the whole map pushes in this much and back out...
     camSeconds: 32         // ...once every this many seconds
   };
 
@@ -75,7 +75,7 @@
 
   var FALLBACK = {
     bg: '#0a0808', ink: '#a8a29e', dim: '#6b6460', red: '#8f1d1d', redHot: '#c1272d', line: '#241c1c',
-    lift: '#120d0d'
+    lift: '#120d0d', white: '#ece6dc'
   };
 
   // ------------------------------------------------------------------ dates
@@ -433,7 +433,7 @@
     return {
       bg: v('--bg', FALLBACK.bg), ink: v('--ink', FALLBACK.ink), dim: v('--dim', FALLBACK.dim),
       red: v('--red', FALLBACK.red), redHot: v('--red-hot', FALLBACK.redHot), line: v('--line', FALLBACK.line),
-      lift: v('--lift', FALLBACK.lift)
+      lift: v('--lift', FALLBACK.lift), white: v('--white', FALLBACK.white)
     };
   }
 
@@ -502,6 +502,7 @@
     var hoverId = -1, tipDay = NaN, pinned = -1, pinX = 0, pinY = 0, dragging = false;
     var pal = readPalette(root);
     var redRGB = rgbOf(pal.red, FALLBACK.red);
+    var whiteRGB = rgbOf(pal.white, FALLBACK.white);
     // The flare's glow is added light, so it is kept nearly pure red: where many
     // land at once it burns brighter red, never towards white.
     var hotRGB = rgbOf(pal.redHot, FALLBACK.redHot);
@@ -525,7 +526,6 @@
     marksCanvas.setAttribute('aria-label', 'Map of India. Each outbreak appears as a dark mark on the day it started and turns red on the day it was reported.');
     stage.appendChild(outlineCanvas);
     stage.appendChild(marksCanvas);
-    stage.appendChild(el('div', 'lp-grain'));
     // The outline is drawn once into a hidden canvas and copied each frame
     // through the camera, so the slow push-in costs one copy, not a redraw.
     var oview = outlineCanvas.getContext('2d');
@@ -537,7 +537,7 @@
     var hud = el('div', 'lp-hud');
     var dateEl = el('div', 'lp-date', '');
     var darkNum = el('div', 'lp-count-num', '');
-    var darkLbl = el('div', 'lp-count-label', 'outbreaks under way, not yet reported');
+    var darkLbl = el('div', 'lp-count-label', 'outbreaks not yet reported');
     var totalWrap = el('div', 'lp-total');
     var repNum = el('span', 'lp-total-num', '');
     totalWrap.appendChild(repNum);
@@ -545,7 +545,6 @@
     hud.appendChild(dateEl);
     hud.appendChild(darkNum);
     hud.appendChild(darkLbl);
-    hud.appendChild(totalWrap);
     if (opt.hud) stage.appendChild(hud);
 
     var legend = el('div', 'lp-legend');
@@ -556,10 +555,10 @@
       legend.appendChild(row);
       return row;
     }
-    legendRow('lp-swatch-dark', 'Under way, not yet reported');
-    legendRow('lp-swatch-ontime', 'Reported on time: delay measured');
-    legendRow('lp-swatch-late', 'Listed as reported late: delay is at least this long');
-    var blindRow = legendRow('lp-swatch-blind', 'Blind-spot score: stronger red, slow report likelier');
+    legendRow('lp-swatch-dark', 'Not yet reported');
+    legendRow('lp-swatch-ontime', 'Reported');
+    legendRow('lp-swatch-late', 'Reported late, minimum delay');
+    var blindRow = legendRow('lp-swatch-blind', 'Blind spots');
     blindRow.hidden = true;
     if (opt.legend) stage.appendChild(legend);
 
@@ -573,7 +572,7 @@
     var tipLink = el('a', 'lp-tip-link');
     tipLink.target = '_blank';
     tipLink.rel = 'noopener';
-    var tipHint = el('div', 'lp-tip-hint', 'Click the mark to keep this open.');
+    var tipHint = el('div', 'lp-tip-hint', 'Click to keep it open');
     tip.appendChild(tipText);
     tip.appendChild(tipLink);
     tip.appendChild(tipHint);
@@ -661,7 +660,7 @@
     function buildControls() {
       bar = el('div', 'lp-controls');
 
-      playBtn = button('PLAY', function () { toggle(); });
+      playBtn = button('Play', function () { toggle(); });
 
       scrub = el('input', 'lp-scrub');
       scrub.type = 'range';
@@ -677,7 +676,7 @@
       speedSel = el('select', 'lp-select');
       var speeds = SPEEDS.slice();
       if (speeds.indexOf(speed) < 0) { speeds.push(speed); speeds.sort(function (a, b) { return a - b; }); }
-      for (var i = 0; i < speeds.length; i++) option(speedSel, speeds[i], fmtInt(speeds[i]) + (speeds[i] === 1 ? ' day' : ' days') + ' per second');
+      for (var i = 0; i < speeds.length; i++) option(speedSel, speeds[i], fmtInt(speeds[i]) + (speeds[i] === 1 ? ' day' : ' days') + ' a second');
       speedSel.addEventListener('change', function () { setSpeed(+speedSel.value); });
 
       // Diseases and states that actually occur, alphabetical; "Not stated" last.
@@ -710,8 +709,8 @@
         setFilter({ state: stateSel.value === 'all' ? null : +stateSel.value });
       });
 
-      blindBtn = button('BLIND SPOTS', function () { setBlindspot(!blindOn); });
-      allBtn = button('ALL INDIA', function () { focus(null); });
+      blindBtn = button('Blind spots', function () { setBlindspot(!blindOn); });
+      allBtn = button('All India', function () { focus(null); });
       allBtn.hidden = true;
 
       // One line: play, the years, then the pickers. It fades away while the map plays untouched.
@@ -753,7 +752,7 @@
     function syncControls() {
       root.classList.toggle('lp-playing', playing);
       if (!bar) return;
-      playBtn.textContent = playing ? 'PAUSE' : 'PLAY';
+      playBtn.textContent = playing ? 'Pause' : 'Play';
       playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
       speedSel.value = String(speed);
       diseaseSel.value = filter.disease >= 0 ? String(filter.disease) : 'all';
@@ -854,18 +853,12 @@
       octx.globalAlpha = 1;
       octx.lineJoin = 'round';
 
-      // 1. A dull red edge with a low glow. It is stroked under the land, so only
-      //    the outer half shows: the coast and the border, not the state lines.
+      // 1. The coast and the border: a pale hairline, no glow. It is stroked under
+      //    the land, so only its outer half shows, not the state lines.
       traceLand(octx);
-      octx.save();
-      octx.shadowColor = rgba(redRGB, 0.75);
-      octx.shadowBlur = 36 * dpr;
-      octx.strokeStyle = rgba(redRGB, 0.85);
-      octx.lineWidth = 2.4 * dpr;
+      octx.strokeStyle = rgba(whiteRGB, 0.32);
+      octx.lineWidth = 2 * dpr;
       octx.stroke();
-      octx.shadowBlur = 12 * dpr;   // a second, tighter pass: the edge itself burns
-      octx.stroke();
-      octx.restore();
 
       // 2. The land, one shade above the background.
       octx.fillStyle = pal.lift;
@@ -883,8 +876,8 @@
       if (name && featureByName[name]) {
         octx.beginPath();
         traceFeature(octx, featureByName[name]);
-        octx.globalAlpha = 0.7;
-        octx.strokeStyle = pal.dim;
+        octx.globalAlpha = 0.5;
+        octx.strokeStyle = pal.white;
         octx.stroke();
         octx.globalAlpha = 1;
       }
@@ -1106,9 +1099,9 @@
       //    grey ash spreading round what is still waiting.
       if (look.aura > 0 || look.ash > 0) drawHaze(t, nDark, nFlash, nFade);
 
-      // 1. Still dark: dim dots that breathe slowly, in four groups out of step
+      // 1. Not yet reported: pale marks (they breathe only if LOOK.darkLow < darkHigh), in four groups out of step
       //    with each other so the map never pulses as one.
-      ctx.fillStyle = pal.dim;
+      ctx.fillStyle = pal.white;
       for (g = 0; g < 4; g++) {
         any = false;
         ctx.beginPath();
@@ -1128,7 +1121,7 @@
 
       // 2. The longer one waits, the wider its faint ring, and the stronger
       //    once it has waited past two and six weeks.
-      ctx.strokeStyle = pal.dim;
+      ctx.strokeStyle = pal.white;
       ctx.lineWidth = dpr;
       for (g = 0; g < 3; g++) {
         any = false;
@@ -1200,7 +1193,7 @@
         ctx.globalAlpha = 0.3 + 0.6 * (step + 0.5) / RING_STEPS;
         ctx.stroke();
       }
-      ctx.fillStyle = pal.dim;
+      ctx.fillStyle = pal.white;
       ctx.globalAlpha = look.darkHigh;
       any = false;
       ctx.beginPath();
@@ -1217,7 +1210,7 @@
       // 4b. The glow, in opacity steps, under the flare. Added light, so reports
       //     landing together burn brighter.
       ctx.globalCompositeOperation = 'lighter';
-      for (step = 0; step < RING_STEPS && !reduced; step++) {
+      for (step = 0; step < RING_STEPS && !reduced && look.bloom > 0; step++) {
         any = false;
         for (k = 0; k < nFlash; k++) {
           id = flashList[k];
@@ -1519,7 +1512,7 @@
       v = +v;
       if (!(v > 0)) return;
       speed = v;
-      if (speedSel && !speedSel.querySelector('option[value="' + v + '"]')) option(speedSel, v, fmtInt(v) + ' days per second');
+      if (speedSel && !speedSel.querySelector('option[value="' + v + '"]')) option(speedSel, v, fmtInt(v) + ' days a second');
       syncControls();
       requestDraw();
     }
@@ -1645,9 +1638,9 @@
           var rr = r.width / 2 * dpr, cls = sw[i].className;
           g.beginPath();
           g.arc(cx, cy, cls.indexOf('lp-swatch-late') >= 0 ? rr - 0.75 * dpr : rr, 0, TAU);
-          g.globalAlpha = cls.indexOf('lp-swatch-dark') >= 0 ? 0.7 : 1;
+          g.globalAlpha = cls.indexOf('lp-swatch-dark') >= 0 ? 0.88 : 1;
           if (cls.indexOf('lp-swatch-late') >= 0) { g.strokeStyle = pal.red; g.lineWidth = 1.5 * dpr; g.stroke(); }
-          else { g.fillStyle = cls.indexOf('lp-swatch-dark') >= 0 ? pal.dim : pal.red; g.fill(); }
+          else { g.fillStyle = cls.indexOf('lp-swatch-dark') >= 0 ? pal.white : pal.red; g.fill(); }
           g.globalAlpha = 1;
         }
       }
