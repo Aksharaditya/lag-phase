@@ -120,8 +120,21 @@ DISTRICT_ALIASES = {
     'southsikkim': 'southdistrict', 'gangtok': 'eastdistrict',
     'eastdelhi': 'east', 'westdelhi': 'west', 'northdelhi': 'north', 'southdelhi': 'south',
     'centraldelhi': 'central', 'northeastdelhi': 'northeast', 'northwestdelhi': 'northwest',
-    'southwestdelhi': 'southwest', 'southeastdelhi': 'southeast',
+    'southwestdelhi': 'southwest', 'southeastdelhi': 'southeast', 'southwestdistrict': 'southwest',
+    # Old spellings and town names used for their district
+    'sibsagar': 'sivasagar', 'badaun': 'budaun', 'badayun': 'budaun', 'budgam': 'badgam',
+    'darjeeling': 'darjiling', 'bhubaneshwar': 'khordha', 'bhubaneswar': 'khordha', 'badmer': 'barmer',
+    'narsinghpur': 'narsimhapur', 'narsingpur': 'narsimhapur', 'roopnagar': 'rupnagar',
+    'paurigharwal': 'garhwal', 'northcachar': 'dimahasao', 'chapra': 'saran', 'ramnad': 'ramanathapuram',
+    'westsingbhum': 'pashchimisinghbhum', 'eastsingbhum': 'purbisinghbhum', 'shrimuktsarsahib': 'muktsar',
+    'narnaul': 'mahendragarh', 'dharamshala': 'kangra', '24northparganas': 'northtwentyfourparganas',
+    '24southparganas': 'southtwentyfourparganas', 'westsikim': 'westdistrict', 'kobra': 'korba',
+    'baswada': 'banswara', 'lakimpurkheri': 'kheri', 'orraiya': 'auraiya', 'hoogly': 'hugli',
+    'khargaon': 'khargonewestnimar', 'nimach': 'neemuch', 'vijayapur': 'bijapur', 'kalburgi': 'gulbarga',
+    'purulia': 'puruliya', 'malda': 'maldah', 'haridwar': 'hardwar', 'angul': 'anugul',
 }
+GENERIC = {'east', 'west', 'north', 'south', 'central', 'eastdistrict', 'westdistrict', 'northdistrict',
+           'southdistrict', 'northeast', 'northwest', 'southeast', 'southwest'}
 # A state that was carved out of another: a district found only in the newer one is not a misread.
 SPLITS = {('Andhra Pradesh', 'Telangana'), ('Jammu and Kashmir', 'Ladakh'),
           ('Dadra and Nagar Haveli and Daman and Diu', 'Gujarat')}
@@ -168,19 +181,27 @@ class Places:
         return self.cache[ck]
 
     def _find(self, state, district):
-        k = key(district)
-        k = DISTRICT_ALIASES.get(k, k)
-        if k:
-            here = self.by_state.get(state, {})
+        # "Tapi (Surat)", "Alwar, Sikar, Jaipur": try the whole name, then its first part, then the bracket.
+        tries = [district, re.split(r'[(,&/]| - | – ', district)[0]]
+        inner = re.search(r'\(([^)]+)\)', district)
+        if inner:
+            tries.append(inner[1])
+        here = self.by_state.get(state, {})
+        for name in tries:
+            k = key(name)
+            k = DISTRICT_ALIASES.get(k, k)
+            if not k:
+                continue
             if k in here:
                 return here[k][0], here[k][2], here[k][3], 'exact'
-            if len(self.by_name.get(k, [])) == 1 and len(k) >= 6:    # found in one other state only
-                r = self.by_name[k][0]
+            if len(self.by_name.get(k, [])) == 1 and len(k) >= 5 and k not in GENERIC:
+                r = self.by_name[k][0]                      # found in one other state only
                 return r[0], r[2], r[3], 'other_state:' + r[1]
-            near = difflib.get_close_matches(k, list(here), n=1, cutoff=0.85)
-            if near:
-                r = here[near[0]]
-                return r[0], r[2], r[3], 'close'
+        k = key(district)
+        near = difflib.get_close_matches(k, list(here), n=1, cutoff=0.85) if k else []
+        if near:
+            r = here[near[0]]
+            return r[0], r[2], r[3], 'close'
         if state in self.states:
             return '', self.states[state][0], self.states[state][1], 'state_centre'
         return '', None, None, 'none'
@@ -248,7 +269,9 @@ def main():
         r = dict(r, state=state)
 
         kind, why, delay, delay_min = 'left_out', '', None, None
-        if not r['state']:
+        if group == 'Other' and (len(r['disease']) > 60 or re.search(r'\d\d[./]\d\d|under contro', r['disease'], re.I)):
+            why = 'row could not be read cleanly'           # pieces of other cells ended up in the disease cell
+        elif not r['state']:
             why = 'no state'
         elif 'start_month_only' in flags:
             why = 'start given as a month only'
