@@ -143,6 +143,8 @@
       body.textContent = '';
       body.appendChild(frag);
       $('files-n').textContent = LP.num(pts.length);
+      $('files-one').hidden = pts.length !== 1;
+      $('files-many').hidden = pts.length === 1;
       $('files-total').textContent = '(' + LP.num(pts.length) + ')';
       $('files-all').hidden = n >= pts.length;
       wait.hidden = true;
@@ -408,13 +410,18 @@
 
     var same = main.querySelector('[data-slot="main:same-day"]');
     if (!same) return;
-    var periods = (LP.get(S, 'same_day.by_period') || []).filter(function (x) {
-      return LP.isNum(LP.get(x, 'slow_onset_diseases.same_day_pct'));
-    });
-    if (periods.length < 2) { same.hidden = true; return; }
-    var ends = { first: periods[0], last: periods[periods.length - 1] };
-    all('[data-same]', same).forEach(function (n) {
-      n.textContent = LP.format(LP.get(ends, n.getAttribute('data-same')), n.getAttribute('data-f'));
+    var periods = LP.get(S, 'same_day.by_period') || [];
+    var withShare = periods.filter(function (x) { return LP.isNum(LP.get(x, 'slow_onset_diseases.same_day_pct')); });
+    var box = $('same-rows'), tpl = $('same-row');
+    if (withShare.length < 2 || !box || !tpl) { same.hidden = true; return; }
+    box.textContent = '';
+    periods.forEach(function (x) {
+      var tr = tpl.content.firstElementChild.cloneNode(true);
+      all('[data-k]', tr).forEach(function (n) {
+        var k = n.getAttribute('data-k');
+        write(n, LP.get(x, k), n.getAttribute('data-type') || 'raw', k);
+      });
+      box.appendChild(tr);
     });
     all('[data-list]', same).forEach(function (n) {
       var items = LP.get(S, n.getAttribute('data-list'));

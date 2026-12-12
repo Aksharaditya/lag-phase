@@ -234,6 +234,10 @@
 /* two findings, shown when the data has them */
 .slot { max-width: 46rem; padding-left: 1.4rem; border-left: 2px solid var(--red); }
 .slot p { margin: 0; }
+.same-rows { margin: .9rem 0 1rem; border-collapse: collapse; font: 15px/1.5 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+.same-rows th, .same-rows td { padding: .4rem 0; border-bottom: 1px solid var(--line); font-weight: normal; }
+.same-rows th { padding-right: 2.5rem; text-align: left; }
+.same-rows td { text-align: right; }
 .slot .slot-small { margin-top: .9rem; font: 13px/1.6 var(--mono); color: var(--quiet); }
 
 /* ---------- 4. onward ---------- */
