@@ -215,7 +215,6 @@
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-.lp-tip-link:hover { color: var(--ink, #a8a29e); }
 .lp-tip-hint { margin-top: 0.35em; color: var(--quiet, #857d78); }
 
 /* ---- the focused district's name, beside its ring */
@@ -311,6 +310,7 @@
 .lp-select option { color: var(--ink, #a8a29e); background: var(--bg, #0a0808); }
 
 @media (hover: hover) and (pointer: fine) {
+  .lp-tip-link:hover { color: var(--ink, #a8a29e); }
   .lp-btn:hover { color: var(--ink, #a8a29e); border-color: var(--red, #8f1d1d); }
   .lp-select:hover { color: var(--ink, #a8a29e); border-color: var(--dim, #6b6460); }
 }
