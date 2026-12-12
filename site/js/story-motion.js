@@ -6,7 +6,7 @@
   years is seen happening rather than all at once. Off for reduced motion.
 
   Needs these to stay as they are (story.js and index.html):
-    #years-chart with rect.b-late and rect.b-on
+    #years-chart with .b-late and .b-on (its bars, drawn as paths)
     .ba-plot with rect.before, rect.since, line.cut and its text labels
 */
 (function () {
@@ -17,7 +17,7 @@
 
   document.documentElement.classList.add('lp-sm');
 
-  var BARS = 'rect.b-late, rect.b-on, rect.before, rect.since';
+  var BARS = '.b-late, .b-on, rect.before, rect.since';
   var GROW = 900;          // ms for one bar to grow (matches story-motion.css)
   var LEAD = 250;          // ms before the first bar, while the screen finishes fading in
   var SPREAD = 700;        // ms over which the start of every bar is spread

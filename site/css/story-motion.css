@@ -5,8 +5,8 @@
   that has not been seen yet, .sm-in one that has.
 */
 
-.lp-sm #years-chart rect.b-late,
-.lp-sm #years-chart rect.b-on {
+.lp-sm #years-chart .b-late,
+.lp-sm #years-chart .b-on {
   transform-box: fill-box;
   transform-origin: left center;
 }
@@ -18,16 +18,16 @@
 }
 
 /* Folded until the chart comes into view. */
-.lp-sm .sm-wait:not(.sm-in) rect.b-late,
-.lp-sm .sm-wait:not(.sm-in) rect.b-on { transform: scaleX(0); }
+.lp-sm .sm-wait:not(.sm-in) .b-late,
+.lp-sm .sm-wait:not(.sm-in) .b-on { transform: scaleX(0); }
 .lp-sm .sm-wait:not(.sm-in) rect.before,
 .lp-sm .sm-wait:not(.sm-in) rect.since { transform: scaleY(0); }
 .lp-sm .ba-plot.sm-wait:not(.sm-in) text,
 .lp-sm .ba-plot.sm-wait:not(.sm-in) .cut { opacity: 0; }
 
 /* Growing: a strong ease-out, so each bar arrives fast and settles slowly. */
-.lp-sm .sm-in rect.b-late,
-.lp-sm .sm-in rect.b-on,
+.lp-sm .sm-in .b-late,
+.lp-sm .sm-in .b-on,
 .lp-sm .sm-in rect.before,
 .lp-sm .sm-in rect.since {
   transition: transform 900ms cubic-bezier(0.23, 1, 0.32, 1);
