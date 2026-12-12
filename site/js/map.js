@@ -8,16 +8,26 @@
     map.seek('2013-03-14');            // or a day number counted from day_zero
     map.setSpeed(90);                  // days per second
     map.setFilter({ disease: 'Cholera', state: 'Odisha' });   // null or 'all' clears one
+    map.focus('Odisha|Ganjam');        // or a place index; null shows all of India again
+    map.setBlindspot(true);            // shade districts by blind-spot score
     map.destroy();
 
-  Options: dataUrl, outlineUrl, autoplay, speed, start (YYYY-MM-DD), controls,
-  loop, hud (date and counters, default true), legend (default true),
-  globalKeys (space toggles play anywhere on the page, default false),
-  look (overrides for the LOOK numbers below).
+  Options:
+    dataUrl, outlineUrl, reportsUrl, blindspotUrl   where the JSON files are
+    autoplay (false), speed (30 days per second), start (YYYY-MM-DD), loop (false)
+    controls (true)   false hides every control, for a clean recording
+    hud (true)        the date and the counters
+    legend (true)
+    compact (false)   shorthand for a small embed: no controls, no legend, small counters
+    focus             a place index or 'State|Name': open centred on one district
+    focusZoom (2.5)   how far to zoom in on a focused district
+    blindspot (false) start with blind-spot shading on
+    globalKeys (false) space toggles play anywhere on the page
+    look              overrides for the LOOK numbers below
 
-  Every count, date range, disease and state comes from the data at load time.
-  The pure logic (dates, projection, window search, dark counts) touches no
-  page and is exported for Node checks.
+  Every count, date range, disease, state and district comes from the data at
+  load time. The pure logic (dates, projection, window search, dark counts,
+  place lookup) touches no page and is exported for Node checks.
 */
 (function () {
   'use strict';
@@ -43,10 +53,11 @@
 
   var SPEEDS = [7, 30, 90, 365];
   var DEFAULT_SPREAD = 0.15;   // degrees, for state-centre points when the state outline is unknown
+  var FADE_STEPS = 12;         // fading marks are drawn in this many opacity steps, one path each
+  var RING_STEPS = 6;
 
   var FALLBACK = {
-    bg: '#0a0808', ink: '#a8a29e', dim: '#6b6460', red: '#8f1d1d', redHot: '#c1272d', line: '#241c1c',
-    mono: "ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace"
+    bg: '#0a0808', ink: '#a8a29e', dim: '#6b6460', red: '#8f1d1d', redHot: '#c1272d', line: '#241c1c'
   };
 
   // ------------------------------------------------------------------ dates
@@ -174,7 +185,7 @@
       if (i < 0) continue;
       var b = boundsOf([feats[f]]);
       if (!isFinite(b.minLon)) continue;   // empty outline: the default spread is used
-      var w =(b.maxLon - b.minLon) * Math.cos((b.minLat + b.maxLat) / 2 * DEG);
+      var w = (b.maxLon - b.minLon) * Math.cos((b.minLat + b.maxLat) / 2 * DEG);
       var h = b.maxLat - b.minLat;
       out[i] = Math.min(0.45, Math.max(0.04, 0.12 * Math.min(w, h)));
     }
@@ -192,13 +203,21 @@
     return { k: k, c: c, lonMid: lonMid, latMid: latMid, cx: pad[3] + boxW / 2, cy: pad[0] + boxH / 2 };
   }
 
+  // Zooms a fitted projection and moves it so (lat, lon) sits at (x, y).
+  function centreOn(p, lat, lon, zoom, x, y) {
+    p.k *= zoom;
+    p.cx = x - (lon - p.lonMid) * p.c * p.k;
+    p.cy = y + (lat - p.latMid) * p.k;
+    return p;
+  }
+
   function projectX(p, lon) { return p.cx + (lon - p.lonMid) * p.c * p.k; }
   function projectY(p, lat) { return p.cy - (lat - p.latMid) * p.k; }
 
   // -------------------------------------------------------------------- data
 
   var NEEDED = ['start_day', 'delay', 'late', 'lat', 'lon', 'state', 'disease', 'cases', 'deaths',
-    'placed_at_state_centre', 'district', 'ref'];
+    'placed_at_state_centre', 'district', 'ref', 'report', 'page', 'place'];
 
   function columnIndex(columns) {
     var c = {};
@@ -233,9 +252,10 @@
 
     var m = {
       n: n, cols: cols, points: pts, zero: zero, states: states, diseases: diseases,
+      places: data.places || [], reports: data.reports || [],
       raw: new Int32Array(n), start: new Int32Array(n), delay: new Int32Array(n), late: new Uint8Array(n),
       lat: new Float64Array(n), lon: new Float64Array(n), state: new Int32Array(n), disease: new Int32Array(n),
-      cases: new Float64Array(n), centre: new Uint8Array(n),
+      cases: new Float64Array(n), centre: new Uint8Array(n), place: new Int32Array(n),
       maxDelay: 0, firstStart: 0, lastReport: 0
     };
     var tmp = [0, 0], first = Infinity, last = -Infinity;
@@ -250,6 +270,7 @@
       m.disease[j] = cols.disease >= 0 ? lookup(p[cols.disease], diseases) : -1;
       m.cases[j] = cols.cases >= 0 ? Math.max(0, num(p[cols.cases])) : 0;
       m.centre[j] = cols.placed_at_state_centre >= 0 && +p[cols.placed_at_state_centre] === 1 ? 1 : 0;
+      m.place[j] = cols.place >= 0 && p[cols.place] != null ? p[cols.place] | 0 : -1;
       var la = num(p[cols.lat]), lo = num(p[cols.lon]);
       if (m.centre[j]) {
         var R = radii && m.state[j] >= 0 && radii[m.state[j]] > 0 ? radii[m.state[j]] : DEFAULT_SPREAD;
@@ -289,6 +310,7 @@
 
   // How many outbreaks have started by day D but are not yet reported.
   // An outbreak is dark on day D when start <= D < start + delay.
+  // Late-list outbreaks count until their floor date (start + delay).
   function darkOn(index, day) {
     var D = Math.floor(day);
     return upperBound(index.starts, index.n, D) - upperBound(index.reportsSorted, index.n, D);
@@ -316,6 +338,53 @@
     return out;
   }
 
+  function normName(s) { return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, ' ').trim(); }
+
+  // A place index, or 'State|Name', or a district name that is unique -> place index, or -1.
+  function findPlace(m, v) {
+    var places = m.places;
+    if (v == null || v === '') return -1;
+    if (typeof v === 'number' || /^\d+$/.test(String(v).trim())) {
+      var i = +v;
+      return i >= 0 && i < places.length ? i : -1;
+    }
+    var s = String(v), bar = s.indexOf('|');
+    var st = bar >= 0 ? normName(s.slice(0, bar)) : null, nm = normName(bar >= 0 ? s.slice(bar + 1) : s);
+    var found = -1, count = 0;
+    for (var j = 0; j < places.length; j++) {
+      var p = places[j];
+      if (!p || normName(p.name) !== nm) continue;
+      if (st !== null && normName(p.state) !== st) continue;
+      found = j;
+      count++;
+    }
+    return count === 1 ? found : -1;
+  }
+
+  // Where a place is: the location of its first placed outbreak. Writes [lat, lon].
+  function placeLatLon(m, place, out) {
+    for (var j = 0; j < m.n; j++) {
+      if (m.place[j] === place && !m.centre[j]) { out[0] = m.lat[j]; out[1] = m.lon[j]; return true; }
+    }
+    return false;
+  }
+
+  // The government's own page for an outbreak, or null.
+  function sourceUrl(m, id, reportsMap) {
+    if (!reportsMap) return null;
+    var c = m.cols, p = m.points[m.raw[id]], file = null, page = 0;
+    if (c.report >= 0 && p[c.report] != null && p[c.report] >= 0) {
+      file = m.reports[p[c.report]];
+      page = c.page >= 0 ? +p[c.page] || 0 : 0;
+    } else if (c.ref >= 0) {
+      var r = /^(\d{4}_\d{2})\s*p\s*(\d+)$/.exec(String(p[c.ref] || '').trim());   // "2015_11 p5"
+      if (r) { file = r[1] + '.pdf'; page = +r[2]; }
+    }
+    var url = file && reportsMap[file];
+    if (!url) return null;
+    return { url: page ? url + '#page=' + page : url, page: page };
+  }
+
   function fmtInt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 
   function plural(n, one, many) { return fmtInt(n) + ' ' + (n === 1 ? one : many); }
@@ -323,6 +392,12 @@
   function diseaseName(list, i) {
     var s = i >= 0 && i < list.length ? list[i] : '';
     return s ? s : 'Not stated';
+  }
+
+  function rgbOf(col, fallback) {
+    var m = /^#([0-9a-f]{6})$/i.exec(String(col).trim()) || /^#([0-9a-f]{6})$/i.exec(fallback);
+    var n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
   }
 
   // ------------------------------------------------------------------- page
@@ -352,16 +427,20 @@
 
   function mountMap(root, options) {
     options = options || {};
+    var compact = !!options.compact;
     var opt = {
       dataUrl: options.dataUrl || 'data/outbreaks.json',
       outlineUrl: options.outlineUrl || 'data/india_states.json',
+      reportsUrl: options.reportsUrl || 'data/reports.json',
+      blindspotUrl: options.blindspotUrl || 'data/blindspot.json',
       autoplay: !!options.autoplay,
       speed: +options.speed > 0 ? +options.speed : 30,
       start: options.start || null,
-      controls: options.controls !== false,
+      controls: options.controls != null ? options.controls !== false : !compact,
       loop: !!options.loop,
       hud: options.hud !== false,
-      legend: options.legend !== false,
+      legend: options.legend != null ? options.legend !== false : !compact,
+      focusZoom: +options.focusZoom > 0 ? +options.focusZoom : 2.5,
       globalKeys: !!options.globalKeys
     };
     var look = {};
@@ -370,22 +449,26 @@
     // ---- state
     var destroyed = false, ready = false;
     var model = null, index = null, geo = null, bounds = null, featureByName = {};
+    var reportsMap = null, blind = null, blindOn = false, blindLoading = false;
     var filter = { disease: -1, state: -1 };
     var playing = opt.autoplay, speed = opt.speed, clock = 0, loopStart = 0, rangeStart = 0, endDay = 0;
-    var pendingSeek = null;
+    var pendingSeek = null, pendingFilter = null, pendingFocus = options.focus != null ? options.focus : null;
+    var focusPlace = -1, focusLL = [0, 0];
     var rafId = 0, lastNow = 0, hidden = document.hidden, offscreen = false;
     var cssW = 1, cssH = 1, dpr = 1, W = 1, H = 1, base = 2, proj = null;
     var px = null, py = null, rad = null;
-    var win = [0, 0], tm = { flash: 1, fade: 1 };
-    var pendingFilter = null;
+    var win = [0, 0], tm = { flash: 1, fade: 1 }, ll = [0, 0];
+    var flashList = null, fadeList = null, fadeStep = null;   // scratch, allocated once
     var lastHudDay = NaN, hudDirty = true, lastDark = -1, lastReported = -1;
-    var pointer = { inside: false, x: 0, y: 0, touch: false };
-    var hoverId = -1, hoverDay = NaN, dragging = false;
+    var pointer = { inside: false, x: 0, y: 0, touch: false }, lastPointerType = 'mouse';
+    var hoverId = -1, tipDay = NaN, pinned = -1, pinX = 0, pinY = 0, dragging = false;
     var pal = readPalette(root);
+    var redRGB = rgbOf(pal.red, FALLBACK.red);
 
     // ---- DOM
     root.classList.add('lp-map');
     if (!opt.controls) root.classList.add('lp-clean');
+    if (compact) root.classList.add('lp-compact');
     while (root.firstChild) root.removeChild(root.firstChild);
 
     var stage = el('div', 'lp-stage');
@@ -421,14 +504,29 @@
       row.appendChild(el('span', 'lp-swatch ' + swatch));
       row.appendChild(el('span', null, text));
       legend.appendChild(row);
+      return row;
     }
     legendRow('lp-swatch-dark', 'Under way, not yet reported');
     legendRow('lp-swatch-ontime', 'Reported on time: delay measured');
     legendRow('lp-swatch-late', 'Listed as reported late: delay is at least this long');
+    var blindRow = legendRow('lp-swatch-blind', 'Blind-spot score: stronger red, slow report likelier');
+    blindRow.hidden = true;
     if (opt.legend) stage.appendChild(legend);
+
+    var focusTag = el('div', 'lp-focus');
+    focusTag.hidden = true;
+    stage.appendChild(focusTag);
 
     var tip = el('div', 'lp-tip');
     tip.setAttribute('role', 'status');
+    var tipText = el('div', 'lp-tip-text');
+    var tipLink = el('a', 'lp-tip-link');
+    tipLink.target = '_blank';
+    tipLink.rel = 'noopener';
+    var tipHint = el('div', 'lp-tip-hint', 'Click the mark to keep this open.');
+    tip.appendChild(tipText);
+    tip.appendChild(tipLink);
+    tip.appendChild(tipHint);
     stage.appendChild(tip);
 
     var msg = el('div', 'lp-msg', 'Loading the outbreaks…');
@@ -436,8 +534,11 @@
     root.appendChild(stage);
 
     var bar = null, playBtn = null, scrub = null, speedSel = null, diseaseSel = null, stateSel = null;
+    var blindBtn = null, allBtn = null;
 
     // ---- loading
+    getJSON(opt.reportsUrl).then(function (r) { reportsMap = r; }).catch(function () { reportsMap = null; });
+
     Promise.all([getJSON(opt.dataUrl), getJSON(opt.outlineUrl)]).then(function (res) {
       if (destroyed) return;
       var data = res[0];
@@ -454,6 +555,9 @@
       px = new Float32Array(model.n);
       py = new Float32Array(model.n);
       rad = new Float32Array(model.n);
+      flashList = new Int32Array(model.n);
+      fadeList = new Int32Array(model.n);
+      fadeStep = new Uint8Array(model.n);
 
       rangeStart = model.firstStart;
       endDay = Math.max(model.lastReport, rangeStart) + 1;
@@ -465,10 +569,13 @@
       stage.removeChild(msg);
       if (opt.controls) buildControls();
       ready = true;
+      setFocusPlace(pendingFocus);   // before sizing, so the first fit is already centred
+      pendingFocus = null;
       updateHud();   // fill the counters first so their height is known when the map is fitted
       resize();
       root.classList.add('lp-ready');
       if (pendingFilter) { var pf = pendingFilter; pendingFilter = null; setFilter(pf); }
+      if (options.blindspot) setBlindspot(true);
       syncControls();
       ensureLoop();
     }).catch(function (err) {
@@ -493,12 +600,17 @@
       return lab;
     }
 
+    function button(text, onClick) {
+      var b = el('button', 'lp-btn', text);
+      b.type = 'button';
+      b.addEventListener('click', onClick);
+      return b;
+    }
+
     function buildControls() {
       bar = el('div', 'lp-controls');
 
-      playBtn = el('button', 'lp-btn', 'PLAY');
-      playBtn.type = 'button';
-      playBtn.addEventListener('click', function () { toggle(); });
+      playBtn = button('PLAY', function () { toggle(); });
 
       scrub = el('input', 'lp-scrub');
       scrub.type = 'range';
@@ -547,6 +659,10 @@
         setFilter({ state: stateSel.value === 'all' ? null : +stateSel.value });
       });
 
+      blindBtn = button('BLIND SPOTS', function () { setBlindspot(!blindOn); });
+      allBtn = button('ALL INDIA', function () { focus(null); });
+      allBtn.hidden = true;
+
       var row1 = el('div', 'lp-row lp-row-time');
       row1.appendChild(playBtn);
       row1.appendChild(labelled(scrub, 'Date'));
@@ -554,6 +670,8 @@
       row2.appendChild(labelled(speedSel, 'Speed'));
       row2.appendChild(labelled(diseaseSel, 'Disease'));
       row2.appendChild(labelled(stateSel, 'State'));
+      row2.appendChild(blindBtn);
+      row2.appendChild(allBtn);
       bar.appendChild(row1);
       bar.appendChild(row2);
       root.appendChild(bar);
@@ -566,6 +684,8 @@
       speedSel.value = String(speed);
       diseaseSel.value = filter.disease >= 0 ? String(filter.disease) : 'all';
       stateSel.value = filter.state >= 0 ? String(filter.state) : 'all';
+      blindBtn.setAttribute('aria-pressed', blindOn ? 'true' : 'false');
+      allBtn.hidden = focusPlace < 0;
       syncScrub();
     }
 
@@ -596,6 +716,9 @@
       }
       for (var i = 0; i < 4; i++) pad[i] *= dpr;
       proj = fitProjection(bounds, W, H, pad);
+      if (focusPlace >= 0) {
+        centreOn(proj, focusLL[0], focusLL[1], opt.focusZoom, pad[3] + (W - pad[1] - pad[3]) / 2, pad[0] + (H - pad[0] - pad[2]) / 2);
+      }
 
       base = Math.min(3.2, Math.max(1.3, Math.min(cssW, cssH) / 300)) * dpr;
       for (var j = 0; j < model.n; j++) {
@@ -604,6 +727,7 @@
         rad[j] = base * Math.min(2.6, Math.max(0.75, 0.75 + Math.sqrt(model.cases[j]) / 10));
       }
       drawOutline();
+      placeFocusTag();
       hudDirty = true;
       requestDraw();
     }
@@ -618,16 +742,22 @@
       });
     }
 
+    function traceLand(c) {
+      var feats = geo.features || [];
+      c.beginPath();
+      for (var f = 0; f < feats.length; f++) traceFeature(c, feats[f]);
+    }
+
     function drawOutline() {
       octx.setTransform(1, 0, 0, 1, 0, 0);
       octx.clearRect(0, 0, W, H);
-      var feats = geo.features || [];
-      octx.beginPath();
-      for (var f = 0; f < feats.length; f++) traceFeature(octx, feats[f]);
+      traceLand(octx);
       octx.globalAlpha = 0.35;
       octx.fillStyle = pal.line;
       octx.fill('evenodd');
       octx.globalAlpha = 1;
+      if (blindOn && blind) drawBlindspots();
+      traceLand(octx);
       octx.strokeStyle = pal.line;
       octx.lineWidth = dpr;
       octx.lineJoin = 'round';
@@ -641,6 +771,39 @@
         octx.stroke();
         octx.globalAlpha = 1;
       }
+    }
+
+    // Soft dull-red patches at district centres, stronger where a slow report
+    // is likelier than for the country as a whole. Clipped to the land.
+    function drawBlindspots() {
+      var list = blind.districts || [];
+      var maxT = 1;
+      for (var i = 0; i < list.length; i++) if (+list[i].times_country > maxT) maxT = +list[i].times_country;
+      var R = Math.max(6 * dpr, 0.35 * proj.k);
+      var rgb = redRGB[0] + ',' + redRGB[1] + ',' + redRGB[2];
+      octx.save();
+      traceLand(octx);
+      octx.clip('evenodd');
+      for (var j = 0; j < list.length; j++) {
+        var d = list[j], t = +d.times_country;
+        if (!(t > 1) || d.lat == null || d.lon == null) continue;
+        var a = maxT > 1 ? (t - 1) / (maxT - 1) : 1;
+        var x = projectX(proj, +d.lon), y = projectY(proj, +d.lat);
+        if (x < -R || x > W + R || y < -R || y > H + R) continue;
+        var g = octx.createRadialGradient(x, y, 0, x, y, R);
+        g.addColorStop(0, 'rgba(' + rgb + ',' + (0.12 + 0.5 * a).toFixed(3) + ')');
+        g.addColorStop(1, 'rgba(' + rgb + ',0)');
+        octx.fillStyle = g;
+        octx.fillRect(x - R, y - R, 2 * R, 2 * R);
+      }
+      octx.restore();
+    }
+
+    function placeFocusTag() {
+      if (focusPlace < 0 || !proj) { focusTag.hidden = true; return; }
+      var x = projectX(proj, focusLL[1]) / dpr, y = projectY(proj, focusLL[0]) / dpr;
+      focusTag.hidden = false;
+      focusTag.style.transform = 'translate(' + Math.round(x + 16) + 'px,' + Math.round(y - 8) + 'px)';
     }
 
     // ---- the clock and the loop
@@ -675,7 +838,9 @@
     function render() {
       drawMarks();
       updateHud();
-      if (pointer.inside && (playing || Math.floor(clock) !== hoverDay)) updateHover();
+      var D = Math.floor(clock);
+      if (pinned >= 0) { if (D !== tipDay) showTip(pinned); }
+      else if (pointer.inside && (playing || D !== tipDay)) updateHover();
     }
 
     // Date and counters change only when the day does.
@@ -707,12 +872,18 @@
     function drawMarks() {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, W, H);
-      if (!index.n) return;
+      if (index.n) drawOutbreaks();
+      drawFocus();
+      ctx.globalAlpha = 1;
+    }
+
+    function drawOutbreaks() {
       var t = clock;
       timing(look, speed, tm);
       windowFor(index, t, index.maxDelay + Math.ceil(tm.fade) + 1, win);
       var lo = win[0], hi = win[1], ids = index.ids, S = model.start, Dl = model.delay;
-      var i, id, x, y, r, rep, age;
+      var M = 24 * dpr, xMin = -M, xMax = W + M, yMin = -M, yMax = H + M;   // skip marks off the canvas (when zoomed in)
+      var i, k, id, x, y, r, rep, age, since, nFlash = 0, nFade = 0, step;
 
       // 1. Unreported outbreaks: one dim dot each, all in one path.
       ctx.globalAlpha = look.darkAlpha;
@@ -720,10 +891,24 @@
       ctx.beginPath();
       for (i = lo; i < hi; i++) {
         id = ids[i];
-        if (t >= S[id] + Dl[id]) continue;
-        x = px[id]; y = py[id]; r = rad[id];
-        ctx.moveTo(x + r, y);
-        ctx.arc(x, y, r, 0, TAU);
+        rep = S[id] + Dl[id];
+        x = px[id]; y = py[id];
+        if (x < xMin || x > xMax || y < yMin || y > yMax) continue;
+        if (t < rep) {
+          r = rad[id];
+          ctx.moveTo(x + r, y);
+          ctx.arc(x, y, r, 0, TAU);
+          continue;
+        }
+        // Sort the reported ones into the flash list or a fade step while we are here.
+        since = t - rep;
+        if (since >= tm.fade) continue;
+        if (since < tm.flash) { flashList[nFlash++] = id; continue; }
+        var q = (since - tm.flash) / (tm.fade - tm.flash);
+        step = Math.min(FADE_STEPS - 1, ((1 - q) * (1 - q) * FADE_STEPS) | 0);
+        fadeList[nFade] = id;
+        fadeStep[nFade] = step;
+        nFade++;
       }
       ctx.fill();
 
@@ -737,57 +922,83 @@
         if (t >= S[id] + Dl[id]) continue;
         age = t - S[id];
         if (age < look.ringStartDays) continue;
-        x = px[id]; y = py[id]; r = waitRing(id, age);
+        x = px[id]; y = py[id];
+        if (x < xMin || x > xMax || y < yMin || y > yMax) continue;
+        r = waitRing(id, age);
         ctx.moveTo(x + r, y);
         ctx.arc(x, y, r, 0, TAU);
       }
       ctx.stroke();
 
-      // 3. Reported: a hot flash (the waiting ring snaps shut), then dull red, fading.
-      for (i = lo; i < hi; i++) {
-        id = ids[i];
-        rep = S[id] + Dl[id];
-        if (t < rep) continue;
-        var since = t - rep;
-        if (since >= tm.fade) continue;
-        x = px[id]; y = py[id]; r = rad[id];
-        var late = model.late[id] === 1;
-        var colour, alpha, size;
-        if (since < tm.flash) {
-          var p = since / tm.flash;
-          if (Dl[id] >= look.ringStartDays) {
-            var r0 = waitRing(id, Dl[id]);
-            ctx.globalAlpha = 0.6 * (1 - p);
-            ctx.strokeStyle = pal.redHot;
-            ctx.lineWidth = dpr;
-            ctx.beginPath();
-            ctx.arc(x, y, r0 + (r - r0) * p, 0, TAU);
-            ctx.stroke();
+      // 3. Reported, settling: dull red, fading, one path per opacity step
+      //    (filled dot = delay measured, hollow ring = listed as late).
+      ctx.fillStyle = pal.red;
+      ctx.strokeStyle = pal.red;
+      ctx.lineWidth = 1.4 * dpr;
+      for (step = 0; step < FADE_STEPS; step++) {
+        var alpha = look.litAlpha * (step + 0.5) / FADE_STEPS;
+        for (var pass = 0; pass < 2; pass++) {
+          var wantLate = pass === 1, any = false;
+          ctx.beginPath();
+          for (k = 0; k < nFade; k++) {
+            if (fadeStep[k] !== step) continue;
+            id = fadeList[k];
+            if ((model.late[id] === 1) !== wantLate) continue;
+            x = px[id]; y = py[id]; r = rad[id];
+            ctx.moveTo(x + r, y);
+            ctx.arc(x, y, r, 0, TAU);
+            any = true;
           }
-          colour = pal.redHot;
-          alpha = look.litAlpha;
-          size = r * (1 + 0.7 * (1 - p));
-        } else {
-          var q = (since - tm.flash) / (tm.fade - tm.flash);
-          colour = pal.red;
-          alpha = look.litAlpha * (1 - q) * (1 - q);
-          size = r;
-        }
-        ctx.globalAlpha = alpha;
-        ctx.beginPath();
-        if (late) {
-          ctx.strokeStyle = colour;
-          ctx.lineWidth = 1.4 * dpr;
-          ctx.arc(x, y, size, 0, TAU);
-          ctx.stroke();
-        } else {
-          ctx.fillStyle = colour;
-          ctx.arc(x, y, size, 0, TAU);
-          ctx.fill();
+          if (!any) continue;
+          ctx.globalAlpha = alpha;
+          if (wantLate) ctx.stroke(); else ctx.fill();
         }
       }
 
-      // 4. The mark under the pointer.
+      // 4. Just reported: the waiting ring snaps shut in hot red...
+      ctx.strokeStyle = pal.redHot;
+      ctx.lineWidth = dpr;
+      for (step = 0; step < RING_STEPS; step++) {
+        var anyRing = false;
+        ctx.beginPath();
+        for (k = 0; k < nFlash; k++) {
+          id = flashList[k];
+          if (Dl[id] < look.ringStartDays) continue;
+          var p = (t - S[id] - Dl[id]) / tm.flash;
+          if (Math.min(RING_STEPS - 1, (p * RING_STEPS) | 0) !== step) continue;
+          var r0 = waitRing(id, Dl[id]), rr = r0 + (rad[id] - r0) * p;
+          x = px[id]; y = py[id];
+          ctx.moveTo(x + rr, y);
+          ctx.arc(x, y, rr, 0, TAU);
+          anyRing = true;
+        }
+        if (!anyRing) continue;
+        ctx.globalAlpha = 0.6 * (1 - (step + 0.5) / RING_STEPS);
+        ctx.stroke();
+      }
+
+      // ...and the mark flashes bright, then shrinks to its size.
+      ctx.globalAlpha = look.litAlpha;
+      ctx.fillStyle = pal.redHot;
+      ctx.lineWidth = 1.4 * dpr;
+      for (var pass2 = 0; pass2 < 2; pass2++) {
+        var late2 = pass2 === 1, any2 = false;
+        ctx.beginPath();
+        for (k = 0; k < nFlash; k++) {
+          id = flashList[k];
+          if ((model.late[id] === 1) !== late2) continue;
+          var p2 = (t - S[id] - Dl[id]) / tm.flash;
+          var size = rad[id] * (1 + 0.7 * (1 - p2));
+          x = px[id]; y = py[id];
+          ctx.moveTo(x + size, y);
+          ctx.arc(x, y, size, 0, TAU);
+          any2 = true;
+        }
+        if (!any2) continue;
+        if (late2) ctx.stroke(); else ctx.fill();
+      }
+
+      // 5. The mark under the pointer, or the pinned one.
       if (hoverId >= 0 && visibility(hoverId, t, tm.fade)) {
         ctx.globalAlpha = 0.9;
         ctx.strokeStyle = pal.ink;
@@ -796,10 +1007,22 @@
         ctx.arc(px[hoverId], py[hoverId], rad[hoverId] + 3 * dpr, 0, TAU);
         ctx.stroke();
       }
-      ctx.globalAlpha = 1;
     }
 
-    // ---- hover and tap
+    // A thin ring round the focused district.
+    function drawFocus() {
+      if (focusPlace < 0) return;
+      var x = projectX(proj, focusLL[1]), y = projectY(proj, focusLL[0]);
+      var r = Math.max(10 * dpr, 0.12 * proj.k);
+      ctx.globalAlpha = 0.7;
+      ctx.strokeStyle = pal.ink;
+      ctx.lineWidth = dpr;
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, TAU);
+      ctx.stroke();
+    }
+
+    // ---- hover, click and tap
     function hitTest(x, y) {
       var t = clock;
       timing(look, speed, tm);
@@ -819,25 +1042,63 @@
     function updateHover() {
       var id = hitTest(pointer.x * dpr, pointer.y * dpr);
       var D = Math.floor(clock);
-      if (id !== hoverId || (id >= 0 && D !== hoverDay)) {
+      if (id !== hoverId || (id >= 0 && D !== tipDay)) {
         hoverId = id;
-        hoverDay = D;
-        if (id >= 0) tip.textContent = caseFile(id, D);
-        tip.classList.toggle('lp-tip-on', id >= 0);
+        if (id >= 0) showTip(id); else hideTip();
         if (!running()) requestDraw();
       }
-      if (hoverId >= 0) placeTip();
+      if (hoverId >= 0) placeTip(pointer.x, pointer.y);
     }
 
-    function placeTip() {
+    function showTip(id) {
+      var D = Math.floor(clock);
+      tipDay = D;
+      tipText.textContent = caseFile(id, D);
+      var src = sourceUrl(model, id, reportsMap);
+      if (src) {
+        tipLink.href = src.url;
+        tipLink.textContent = 'Open the government report' + (src.page ? ', page ' + src.page : '');
+        tipLink.hidden = false;
+      } else {
+        tipLink.removeAttribute('href');
+        tipLink.hidden = true;
+      }
+      tipHint.hidden = pinned >= 0 || !src;
+      tip.classList.add('lp-tip-on');
+    }
+
+    function hideTip() {
+      tip.classList.remove('lp-tip-on', 'lp-tip-pinned');
+    }
+
+    function placeTip(px0, py0) {
       var tw = tip.offsetWidth, th = tip.offsetHeight;
-      var x = pointer.x + 14, y = pointer.y + 14;
-      if (x + tw > cssW - 8) x = pointer.x - tw - 14;
-      if (y + th > cssH - 8) y = pointer.y - th - 14;
-      tip.style.transform = 'translate(' + Math.max(8, x) + 'px,' + Math.max(8, y) + 'px)';
+      var x = px0 + 14, y = py0 + 14;
+      if (x + tw > cssW - 8) x = px0 - tw - 14;
+      if (y + th > cssH - 8) y = py0 - th - 14;
+      tip.style.transform = 'translate(' + Math.round(Math.max(8, x)) + 'px,' + Math.round(Math.max(8, y)) + 'px)';
     }
 
-    // The hover text: one outbreak, read like a line from a case file.
+    function pin(id) {
+      pinned = id;
+      hoverId = id;
+      pinX = pointer.x;
+      pinY = pointer.y;
+      showTip(id);
+      tip.classList.add('lp-tip-pinned');
+      placeTip(pinX, pinY);
+      requestDraw();
+    }
+
+    function unpin() {
+      if (pinned < 0 && hoverId < 0) return;
+      pinned = -1;
+      hoverId = -1;
+      hideTip();
+      requestDraw();
+    }
+
+    // The case-file text for one outbreak.
     function caseFile(id, D) {
       var c = model.cols, p = model.points[model.raw[id]];
       var district = c.district >= 0 && p[c.district] ? String(p[c.district]) : 'District not stated';
@@ -866,7 +1127,8 @@
     }
 
     function onMove(e) {
-      if (!ready || e.pointerType === 'touch') return;
+      if (!ready || e.pointerType === 'touch' || pinned >= 0) return;
+      if (tip.contains(e.target)) return;
       pointer.touch = false;
       pointer.inside = true;
       pointerAt(e);
@@ -875,29 +1137,28 @@
 
     function onLeave(e) {
       if (e.pointerType === 'touch') return;
-      clearHover();
-    }
-
-    function onDown(e) {
-      if (!ready || e.pointerType === 'mouse') return;
-      pointer.touch = true;
-      pointer.inside = true;
-      pointerAt(e);
-      updateHover();
-      if (hoverId < 0) clearHover();
-    }
-
-    function clearHover() {
       pointer.inside = false;
-      if (hoverId >= 0) { hoverId = -1; tip.classList.remove('lp-tip-on'); requestDraw(); }
+      if (pinned < 0 && hoverId >= 0) { hoverId = -1; hideTip(); requestDraw(); }
+    }
+
+    function onDown(e) { lastPointerType = e.pointerType || 'mouse'; }
+
+    // Click or tap a mark to pin its case file (with the report link); anywhere else to close it.
+    function onClick(e) {
+      if (!ready || tip.contains(e.target)) return;
+      pointer.touch = lastPointerType === 'touch';
+      pointerAt(e);
+      var id = hitTest(pointer.x * dpr, pointer.y * dpr);
+      if (id >= 0) pin(id); else unpin();
     }
 
     // ---- keys, visibility, resizing
     function onKey(e) {
+      if (e.key === 'Escape' && pinned >= 0) { unpin(); return; }
       if (e.key !== ' ' && e.code !== 'Space') return;
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
       var tg = e.target, tag = tg && tg.tagName;
-      if (tag === 'SELECT' || tag === 'TEXTAREA' || tag === 'BUTTON' || (tg && tg.isContentEditable)) return;
+      if (tag === 'SELECT' || tag === 'TEXTAREA' || tag === 'BUTTON' || tag === 'A' || (tg && tg.isContentEditable)) return;
       if (tag === 'INPUT' && tg.type !== 'range') return;
       if (!opt.globalKeys && !root.contains(tg)) return;
       e.preventDefault();
@@ -920,6 +1181,7 @@
     stage.addEventListener('pointermove', onMove);
     stage.addEventListener('pointerleave', onLeave);
     stage.addEventListener('pointerdown', onDown);
+    stage.addEventListener('click', onClick);
     document.addEventListener('keydown', onKey);
     document.addEventListener('visibilitychange', onVisibility);
     var ro = null, io = null;
@@ -1004,8 +1266,9 @@
       if ('disease' in f) filter.disease = resolveFilterValue(f.disease, model.diseases, true);
       if ('state' in f) filter.state = resolveFilterValue(f.state, model.states, false);
       applyFilter();
+      pinned = -1;
       hoverId = -1;
-      tip.classList.remove('lp-tip-on');
+      hideTip();
       lastDark = lastReported = -1;
       hudDirty = true;
       drawOutline();
@@ -1013,12 +1276,63 @@
       requestDraw();
     }
 
+    // Returns false when the place is not found.
+    function setFocusPlace(v) {
+      var i = v == null || v === '' ? -1 : findPlace(model, v);
+      if (i >= 0 && !placeLatLon(model, i, ll)) i = -1;
+      focusPlace = i;
+      if (i >= 0) {
+        focusLL[0] = ll[0];
+        focusLL[1] = ll[1];
+        var pl = model.places[i];
+        focusTag.textContent = pl.name + ', ' + pl.state;
+      }
+      focusTag.hidden = i < 0;
+      return i >= 0 || v == null || v === '';
+    }
+
+    function focus(v) {
+      if (!ready) { pendingFocus = v; return true; }
+      var ok = setFocusPlace(v);
+      if (!ok && typeof console !== 'undefined') console.warn('Lag Phase map: no single district matches', v);
+      pinned = -1;
+      hoverId = -1;
+      hideTip();
+      syncControls();
+      resize();
+      return ok;
+    }
+
+    function setBlindspot(on) {
+      blindOn = !!on;
+      blindRow.hidden = !blindOn;
+      syncControls();
+      if (!ready) return;
+      if (blindOn && !blind) {
+        if (blindLoading) return;
+        blindLoading = true;
+        getJSON(opt.blindspotUrl).then(function (b) {
+          blind = b;
+          blindLoading = false;
+          if (!destroyed && blindOn) drawOutline();
+        }).catch(function (err) {
+          blindLoading = false;
+          blindOn = false;
+          blindRow.hidden = true;
+          syncControls();
+          if (typeof console !== 'undefined') console.warn(err);
+        });
+        return;
+      }
+      drawOutline();
+    }
+
     function getState() {
       if (!ready) return { ready: false, playing: playing, speed: speed };
       var D = Math.floor(clock);
       return {
         ready: true, playing: playing, speed: speed, day: D, date: isoDay(D, model.zero),
-        dark: darkOn(index, D), reported: reportedBy(index, D)
+        dark: darkOn(index, D), reported: reportedBy(index, D), focus: focusPlace, blindspot: blindOn
       };
     }
 
@@ -1032,12 +1346,13 @@
       if (ro) ro.disconnect();
       if (io) io.disconnect();
       while (root.firstChild) root.removeChild(root.firstChild);
-      root.classList.remove('lp-map', 'lp-clean', 'lp-ready');
+      root.classList.remove('lp-map', 'lp-clean', 'lp-compact', 'lp-ready');
     }
 
     return {
       play: play, pause: pause, toggle: toggle, seek: seek, setSpeed: setSpeed,
-      setFilter: setFilter, destroy: destroy, getState: getState
+      setFilter: setFilter, focus: focus, setBlindspot: setBlindspot,
+      destroy: destroy, getState: getState
     };
   }
 
@@ -1047,9 +1362,10 @@
     LOOK: LOOK, daysFromCivil: daysFromCivil, civilFromDays: civilFromDays, parseISO: parseISO,
     formatDay: formatDay, isoDay: isoDay, lowerBound: lowerBound, upperBound: upperBound,
     hash32: hash32, spreadPoint: spreadPoint, boundsOf: boundsOf, stateRadii: stateRadii,
-    fitProjection: fitProjection, projectX: projectX, projectY: projectY,
+    fitProjection: fitProjection, centreOn: centreOn, projectX: projectX, projectY: projectY,
     buildModel: buildModel, buildIndex: buildIndex, darkOn: darkOn, reportedBy: reportedBy,
-    windowFor: windowFor, timing: timing
+    windowFor: windowFor, timing: timing, findPlace: findPlace, placeLatLon: placeLatLon,
+    sourceUrl: sourceUrl
   };
 
   if (typeof module === 'object' && module.exports) module.exports = core;

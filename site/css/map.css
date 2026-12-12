@@ -114,6 +114,7 @@
 .lp-swatch-dark { background: var(--dim, #6b6460); opacity: 0.5; }
 .lp-swatch-ontime { background: var(--red, #8f1d1d); }
 .lp-swatch-late { border: 1.5px solid var(--red, #8f1d1d); }
+.lp-swatch-blind { width: 12px; height: 12px; background: radial-gradient(circle, var(--red, #8f1d1d), transparent 70%); }
 
 /* ---- hover text */
 
@@ -135,6 +136,35 @@
   z-index: 2;
 }
 .lp-tip-on { display: block; }
+
+/* Pinned by a click or tap: it stays, and its report link can be followed. */
+.lp-tip-pinned { pointer-events: auto; border-color: var(--dim, #6b6460); }
+
+.lp-tip-link {
+  display: block;
+  margin-top: 0.5em;
+  color: var(--red-hot, #c1272d);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.lp-tip-link:hover { color: var(--ink, #a8a29e); }
+.lp-tip-hint { margin-top: 0.35em; color: var(--dim, #6b6460); }
+
+/* ---- the focused district's name, beside its ring */
+
+.lp-focus {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-family: var(--mono, ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--ink, #a8a29e);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.lp-map [hidden] { display: none !important; }
 
 /* ---- loading and error message */
 
@@ -184,6 +214,7 @@
   cursor: pointer;
 }
 .lp-btn:hover { border-color: var(--red, #8f1d1d); }
+.lp-btn[aria-pressed="true"] { color: var(--red-hot, #c1272d); border-color: var(--red, #8f1d1d); }
 
 .lp-select {
   max-width: 13rem;
@@ -255,6 +286,16 @@
   .lp-legend { font-size: 0.7rem; }
   .lp-count-label { font-size: 0.8rem; }
 }
+
+/* ---- compact embed: small counters, no legend, no controls */
+
+.lp-compact { min-height: 200px; }
+.lp-compact .lp-hud { top: 10px; left: 12px; }
+.lp-compact .lp-date { font-size: 0.85rem; }
+.lp-compact .lp-count { margin-top: 0.5em; }
+.lp-compact .lp-count-num { font-size: 1.25rem; }
+.lp-compact .lp-count-label { font-size: 0.7rem; }
+.lp-compact .lp-total { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .lp-outline { transition: none; }

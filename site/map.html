@@ -25,6 +25,9 @@
     ?start=YYYY-MM-DD where the clock starts
     ?loop=1           start again at the end
     ?hud=0            hide the date and counters too
+    ?d=State|Name     open centred on one district (or ?place=<index in outbreaks.json places>)
+    ?blind=1          start with blind-spot shading on
+    ?compact=1        the small embed look
 -->
 <main id="map"></main>
 <script src="js/map.js"></script>
@@ -32,7 +35,12 @@
   (function () {
     var q = new URLSearchParams(location.search);
     var clean = q.get('clean') === '1';
-    var opts = { controls: !clean, autoplay: clean || q.get('autoplay') === '1', globalKeys: true };
+    var opts = { autoplay: clean || q.get('autoplay') === '1', globalKeys: true };
+    if (clean) opts.controls = false;
+    if (q.get('d')) opts.focus = q.get('d');
+    else if (q.get('place')) opts.focus = q.get('place');
+    if (q.get('blind') === '1') opts.blindspot = true;
+    if (q.get('compact') === '1') opts.compact = true;
     var speed = parseFloat(q.get('speed'));
     if (speed > 0) opts.speed = speed;
     var start = q.get('start');
