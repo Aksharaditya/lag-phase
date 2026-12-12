@@ -1,7 +1,7 @@
 /* Lag Phase: the story page (index.html).
    All the words are in index.html. This file fills in numbers from site/data/, hides the screens whose
    numbers have not arrived yet, draws the two year charts and runs the few moving parts
-   (the count on the title, the one-case clock and stamp, the heartbeat lines).
+   (the count on the title, the one-case clock and stamp).
    The small pure functions at the top can be checked with Node: require('./site/js/story.js'). */
 (function (root) {
   'use strict';
@@ -41,20 +41,24 @@
     return { n: s.slice(0, i), unit: s.slice(i + 1) };
   };
 
-  /* When each typed field starts, in ms: one after another, step ms a letter, pause ms between fields. */
-  P.typeTimes = function (lengths, step, pause) {
-    var t = 0;
-    return lengths.map(function (n) {
-      var start = t;
-      t += n * step + pause;
-      return start;
-    });
+  /* The hand-checked example cases in summary.json, in the order given; an empty list when there are none. */
+  P.featured = function (s) {
+    return Array.isArray(s && s.featured_cases) ? s.featured_cases.filter(Boolean) : [];
   };
 
-  /* The distance between two marks on the one-case bar, as a share of the bar; null when it cannot be drawn. */
-  P.tickShare = function (tickDays, total) {
-    if (!LP.isNum(tickDays) || !LP.isNum(total) || !(tickDays > 0) || !(total > tickDays)) return null;
-    return Math.round(tickDays / total * 100000) / 1000;
+  /* A case is "late" (no reporting date printed: its delay is a floor) unless its kind says "on_time". */
+  P.isLate = function (c) { return !c || c.kind !== 'on_time'; };
+
+  /* The days to show for a case: the floor for a late one, the true gap for one reported on time. */
+  P.delayOf = function (c) {
+    var v = P.isLate(c) ? c.delay_min_days : c.delay_days;
+    return LP.isNum(v) ? v : null;
+  };
+
+  /* The rows that may be ranked: those with at least min outbreaks. With no min, every row. */
+  P.rankable = function (rows, min) {
+    if (!LP.isNum(min)) return rows.slice();
+    return rows.filter(function (r) { return LP.isNum(r.outbreaks) && r.outbreaks >= min; });
   };
 
   P.place = function (c) {
@@ -82,9 +86,7 @@
   var motion = !LP.reducedMotion() && 'IntersectionObserver' in window;
   if (motion) document.documentElement.classList.add('lp-motion');
 
-  var TYPE_STEP = 24, TYPE_PAUSE = 140;   // ms a letter, ms between fields
   var CASE_RUN = 4200;                    // ms the one-case clock takes
-  var TICK_DAYS = 30;                     // the one-case bar carries a mark every so many days; the label under it reads this too
   var COUNT_RUN = 1800;                   // ms a title figure takes to count up
 
   function safe(fn) {
@@ -113,27 +115,22 @@
     each('[data-needs]', function (el) { el.hidden = !P.needsMet(s, el.getAttribute('data-needs')); });
   }
 
-  /* ---------- the title: a rare flicker while it is on screen; the two figures count up once ---------- */
-  function title() {
-    var t = document.getElementById('title');
-    if (!t || !motion) return;
-    new IntersectionObserver(function (entries) {
-      t.classList.toggle('is-away', !entries[entries.length - 1].isIntersecting);
-    }, { threshold: 0 }).observe(t);
-    // The flicker: a short dip in the light on the letters, at an uneven interval, only while they are seen.
-    var row = t.querySelector('.tile-row');
-    if (!row) return;
-    (function wait() {
-      window.setTimeout(function () {
-        if (!t.classList.contains('is-away') && !document.hidden) {
-          row.classList.add('flick');
-          window.setTimeout(function () { row.classList.remove('flick'); }, 800);
-        }
-        wait();
-      }, 9000 + Math.random() * 7000);
-    })();
+  /* A link to a screen that is hidden goes to the next screen that is shown instead (the "Scroll" link). */
+  function cues() {
+    each('a.cue[href^="#"]', function (a) {
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      while (el && (el.hidden || !el.id)) el = el.nextElementSibling;
+      if (el) a.setAttribute('href', '#' + el.id); else a.remove();
+    });
   }
 
+  /* "1 case", "1 death", "1 outbreak": the singular word is kept in index.html as data-one. */
+  function oneWord(node, name, n) {
+    var e = slot(node, name);
+    if (e && n === 1 && e.getAttribute('data-one')) e.textContent = e.getAttribute('data-one');
+  }
+
+  /* ---------- the title: the two figures count up once ---------- */
   function countUps(s) {
     if (!motion) return;
     each('[data-count][data-n]', function (el) {
@@ -154,56 +151,31 @@
     });
   }
 
-  /* ---------- the heartbeat lines draw themselves once ---------- */
-  function pulses() {
-    each('.pulse', function (p) { inView(p, function () { p.classList.add('is-in'); }, 0.9); });
-  }
-
-  /* ---------- one case: the paper file, the typewriter, the day clock, the stamp ---------- */
-  function typeInto(el, text, start, step) {
-    var full = document.createElement('span'), seen = document.createElement('span');
-    full.className = 'vh';
-    full.textContent = text;
-    seen.className = 'tw';
-    seen.setAttribute('aria-hidden', 'true');
-    text.split('').forEach(function (ch, i) {
-      var c = document.createElement('span');
-      c.textContent = ch;
-      c.style.animationDelay = (start + i * step) + 'ms';
-      seen.appendChild(c);
-    });
-    el.textContent = '';
-    el.appendChild(full);
-    el.appendChild(seen);
-  }
-
-  /* The longest late waits whose record is complete enough to show as a case file:
-     a district, a disease and a case count. Same order as summary.json (longest first). */
-  function fullCases(s) {
-    return (s.longest_late || []).filter(function (c) {
-      return c && c.district && c.disease && LP.isNum(c.cases) && c.cases > 0;
-    });
-  }
-
+  /* ---------- one case: the card, the day clock, the stamp ----------
+     The case is featured_cases[0]. A late case counts up to its floor ("at least") and is stamped;
+     a case reported on time counts up to its true delay, with no "at least" and no stamp. */
   function oneCase(s, reports) {
     var sec = document.getElementById('one-case'), box = document.getElementById('case-one');
     if (!sec || !box) return;
-    var c = fullCases(s)[0];
-    if (!c || !LP.isNum(c.delay_min_days)) { sec.hidden = true; return; }
-    var total = c.delay_min_days;
+    var c = P.featured(s)[0], total = c ? P.delayOf(c) : null;
+    if (!c || total === null) { sec.hidden = true; return; }
+    var kind = P.isLate(c) ? 'late' : 'on_time';
+    box.setAttribute('data-kind', kind);
+    // Parts marked data-only in the page belong to one kind of case.
+    each('[data-only]', function (el) { if (el.getAttribute('data-only') !== kind) el.remove(); }, sec);
     var text = {
       ref: LP.caseRef(c) || LP.DASH,
       district: c.district || LP.DASH,
       state: c.state || LP.DASH,
       disease: LP.diseaseName(c.disease),
       start: LP.fmtDate(c.start_date),
+      'reported-date': LP.fmtDate(c.report_date),
       cases: LP.num(c.cases),
       deaths: LP.num(c.deaths),
       week: P.weekText(c),
-      delay: LP.days(total),
-      tick: LP.days(TICK_DAYS)
+      delay: LP.days(total)
     };
-    var typed = [], clock = null, unit = null;
+    var clock = null, unit = null;
     function showClock(n) {
       var d = P.splitDays(n);
       if (clock) clock.textContent = d.n;
@@ -222,24 +194,14 @@
       } else if (k === 'unit') {
         unit = el;
       } else if (text[k] != null) {
-        if (motion && el.hasAttribute('data-type')) typed.push([el, String(text[k])]);
-        else el.textContent = text[k];
+        el.textContent = text[k];
       }
     }, sec);
 
     showClock(total);
-
-    var tl = box.querySelector('.tl');
-    if (tl) {
-      var tick = P.tickShare(TICK_DAYS, total);
-      var key = tl.querySelector('.tl-key');
-      if (tick == null) { tl.style.setProperty('--tick', '200%'); if (key) key.hidden = true; }
-      else tl.style.setProperty('--tick', tick + '%');
-    }
-
     if (!motion) return;
-    var times = P.typeTimes(typed.map(function (t) { return t[1].length; }), TYPE_STEP, TYPE_PAUSE);
-    typed.forEach(function (t, i) { typeInto(t[0], t[1], times[i], TYPE_STEP); });
+
+    // The clock and the bar run together, once, when the case is first seen; the stamp lands at the end.
     showClock(0);
     var fill = box.querySelector('.tl-fill');
     if (fill) fill.style.transitionDuration = CASE_RUN + 'ms';
@@ -438,11 +400,13 @@
     }, fig);
   }
 
-  /* ---------- where it is slowest: the top five states ---------- */
+  /* ---------- where it is slowest: the top five states ----------
+     When summary.json gives state_rank_min, only states with at least that many outbreaks are ranked. */
   function slowest(s) {
     var list = document.getElementById('slow-list'), tpl = document.getElementById('slow-item');
     if (!list || !tpl) return;
-    LP.topBy(s.by_state || [], 'over_7_days_at_least_pct', 5).forEach(function (r) {
+    var rows = P.rankable(s.by_state || [], s.state_rank_min);
+    LP.topBy(rows, 'over_7_days_at_least_pct', 5).forEach(function (r) {
       var li = tpl.content.cloneNode(true);
       var a = slot(li, 'name');
       a.textContent = r.name;
@@ -450,28 +414,35 @@
       slot(li, 'pct').textContent = LP.num(r.over_7_days_at_least_pct);
       slot(li, 'bar').style.width = Math.max(0, Math.min(100, r.over_7_days_at_least_pct)) + '%';
       slot(li, 'outbreaks').textContent = LP.num(r.outbreaks);
+      oneWord(li, 'outbreaks-w', r.outbreaks);
       list.appendChild(li);
     });
   }
 
-  /* ---------- case files: the next five longest late waits (the longest has its own screen) ---------- */
+  /* ---------- case files: every hand-checked example in featured_cases, in the order given ----------
+     A late case shows "at least" and its floor in red; one reported on time shows its delay without it. */
   function caseFiles(s, reports) {
+    var sec = document.getElementById('cases');
     var list = document.getElementById('case-list'), tpl = document.getElementById('case-item');
     if (!list || !tpl) return;
-    fullCases(s).slice(1, 6).forEach(function (c) {
+    var rows = P.featured(s);
+    if (!rows.length) { if (sec) sec.hidden = true; return; }
+    rows.forEach(function (c) {
       var li = tpl.content.cloneNode(true);
       slot(li, 'ref').textContent = LP.caseRef(c);
       slot(li, 'place').textContent = P.place(c);
       slot(li, 'disease').textContent = LP.diseaseName(c.disease);
       slot(li, 'start').textContent = LP.fmtDate(c.start_date);
-      slot(li, 'delay').textContent = LP.days(c.delay_min_days);
+      slot(li, 'delay').textContent = LP.days(P.delayOf(c));
       slot(li, 'cases').textContent = LP.num(c.cases);
       slot(li, 'deaths').textContent = LP.num(c.deaths);
-      // "1 case", "1 death": the singular word is kept in index.html as data-one.
-      [['cases-w', c.cases], ['deaths-w', c.deaths]].forEach(function (w) {
-        var e = slot(li, w[0]);
-        if (e && w[1] === 1 && e.getAttribute('data-one')) e.textContent = e.getAttribute('data-one');
-      });
+      oneWord(li, 'cases-w', c.cases);
+      oneWord(li, 'deaths-w', c.deaths);
+      if (!P.isLate(c)) {
+        var floor = slot(li, 'floor'), item = li.querySelector('.case');
+        if (floor) floor.remove();
+        if (item) item.classList.add('on-time');
+      }
       var a = slot(li, 'link'), url = LP.sourceUrl(c.source, c.page, reports);
       if (url) a.href = url; else a.remove();
       list.appendChild(li);
@@ -507,8 +478,6 @@
 
   /* ---------- start ---------- */
   safe(LP.reveal);
-  safe(title);
-  safe(pulses);
   safe(map);
   safe(wayIn);
   Promise.all([
@@ -527,7 +496,9 @@
     safe(function () { fixChart(s); });
     safe(function () { slowest(s); });
     safe(function () { caseFiles(s, reports); });
+    safe(cues);
   }).catch(function (e) {
+    safe(cues);
     LP.failed();
     if (window.console) console.warn(e);
   });
