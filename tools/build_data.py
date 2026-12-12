@@ -147,7 +147,7 @@ def key(s):
 def disease_group(raw):
     k = key(re.sub(r'suspected|suspect|\?', '', raw, flags=re.I))
     if not k:
-        return ''
+        return 'Not stated'
     for name, rx in DISEASES:
         if rx.search(k):
             return name
