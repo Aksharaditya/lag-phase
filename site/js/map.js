@@ -64,7 +64,7 @@
     camSeconds: 32         // ...once every this many seconds
   };
 
-  var AURA_SCALE = 4;          // the haze is drawn at a quarter of the size and stretched: soft and cheap
+  var AURA_SCALE = 3;          // the haze is drawn at a third of the size and stretched, which softens it
 
   var SPEEDS = [7, 30, 90, 365];
   var DEFAULT_SPREAD = 0.15;   // degrees, for state-centre points when the state outline is unknown
@@ -442,12 +442,12 @@
   // A soft round glow, drawn once and stamped many times. stops: [offset, alpha, ...].
   function makeGlow(rgb, stops) {
     var c = document.createElement('canvas');
-    c.width = c.height = 64;
-    var g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    c.width = c.height = 256;   // large, so a big glow is never stretched from a small one
+    var g = c.getContext('2d'), gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
     stops = stops || [0, 0.85, 0.22, 0.35, 1, 0];
     for (var i = 0; i < stops.length; i += 2) gr.addColorStop(stops[i], rgba(rgb, stops[i + 1]));
     g.fillStyle = gr;
-    g.fillRect(0, 0, 64, 64);
+    g.fillRect(0, 0, 256, 256);
     return c;
   }
 
@@ -476,6 +476,7 @@
       hud: options.hud !== false,
       legend: options.legend != null ? options.legend !== false : !compact,
       focusZoom: +options.focusZoom > 0 ? +options.focusZoom : 2.5,
+      quality: options.quality === 'normal' || options.quality === 'ultra' ? options.quality : 'high',
       globalKeys: !!options.globalKeys
     };
     var look = {};
@@ -775,7 +776,7 @@
       var rect = stage.getBoundingClientRect();
       cssW = Math.max(1, rect.width);
       cssH = Math.max(1, rect.height);
-      dpr = Math.min(2, window.devicePixelRatio || 1);
+      dpr = renderScale(cssW, cssH);
       W = Math.max(1, Math.round(cssW * dpr));
       H = Math.max(1, Math.round(cssH * dpr));
       outlineCanvas.width = W; outlineCanvas.height = H;
@@ -815,6 +816,20 @@
       placeFocusTag();
       hudDirty = true;
       requestDraw();
+    }
+
+    // How many canvas pixels per CSS pixel. 'high' (the default) and 'ultra'
+    // draw at two or three times the screen's own detail and let the browser
+    // scale down: sharp edges, smooth glows. Capped so a canvas never passes
+    // the browser's size limit. 'normal' draws at screen detail, for weak machines.
+    function renderScale(w, h) {
+      var dev = window.devicePixelRatio || 1;
+      var mult = opt.quality === 'ultra' ? 3 : opt.quality === 'normal' ? 1 : 2;
+      var maxArea = opt.quality === 'ultra' ? 40e6 : 25e6;
+      var s = Math.min(4, Math.max(1, dev * mult));
+      if (w * h * s * s > maxArea) s = Math.sqrt(maxArea / (w * h));
+      s = Math.min(s, 8192 / Math.max(w, h));
+      return Math.max(1, s);
     }
 
     function traceFeature(c, f) {
@@ -880,6 +895,7 @@
       oview.setTransform(1, 0, 0, 1, 0, 0);
       oview.clearRect(0, 0, W, H);
       oview.setTransform(camS, 0, 0, camS, camTx, camTy);
+      oview.imageSmoothingQuality = 'high';
       oview.drawImage(outlineCache, 0, 0);
     }
 
@@ -1003,6 +1019,8 @@
       var s = 1 / AURA_SCALE, k, id, R, x, y;
       actx.setTransform(1, 0, 0, 1, 0, 0);
       actx.clearRect(0, 0, auraCanvas.width, auraCanvas.height);
+      actx.imageSmoothingQuality = 'high';
+      ctx.imageSmoothingQuality = 'high';
       if (look.ash > 0) {
         actx.globalAlpha = look.ash;
         for (k = 0; k < nDark; k++) {
@@ -1448,6 +1466,9 @@
     var ro = null, io = null;
     if (typeof ResizeObserver !== 'undefined') { ro = new ResizeObserver(queueResize); ro.observe(stage); }
     else window.addEventListener('resize', queueResize);
+    // The big count's font changes the title card's size once it arrives: fit the map again.
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!destroyed) queueResize(); });
+    window.addEventListener('resize', queueResize);   // also catches a move to a screen with a different pixel density
     if (typeof IntersectionObserver !== 'undefined') {
       io = new IntersectionObserver(function (entries) {
         offscreen = !entries[entries.length - 1].isIntersecting;
@@ -1591,6 +1612,80 @@
       drawOutline();
     }
 
+    // A still of the map exactly as drawn, at full drawing resolution (two to
+    // three times the screen), with the date, the counters, the legend and a
+    // focused district's name written in. Resolves to a PNG Blob.
+    function snapshot() {
+      if (!ready) return Promise.reject(new Error('the map has not loaded yet'));
+      render();
+      var c = document.createElement('canvas');
+      c.width = W;
+      c.height = H;
+      var g = c.getContext('2d');
+      g.fillStyle = pal.bg;
+      g.fillRect(0, 0, W, H);
+      g.drawImage(outlineCanvas, 0, 0);
+      g.drawImage(marksCanvas, 0, 0);
+
+      var bgRGB = rgbOf(pal.bg, FALLBACK.bg);   // the same soft vignette as on screen
+      var vg = g.createRadialGradient(W / 2, H * 0.55, Math.min(W, H) * 0.4, W / 2, H * 0.55, Math.hypot(W, H) * 0.6);
+      vg.addColorStop(0, rgba(bgRGB, 0));
+      vg.addColorStop(1, rgba(bgRGB, 0.7));
+      g.fillStyle = vg;
+      g.fillRect(0, 0, W, H);
+
+      var base0 = stage.getBoundingClientRect();
+      if (opt.hud) writeText(g, hud, base0);
+      if (opt.legend) {
+        writeText(g, legend, base0);
+        var sw = legend.querySelectorAll('.lp-swatch');
+        for (var i = 0; i < sw.length; i++) {
+          if (sw[i].offsetParent === null) continue;   // hidden row
+          var r = sw[i].getBoundingClientRect(), cx = (r.left + r.width / 2 - base0.left) * dpr, cy = (r.top + r.height / 2 - base0.top) * dpr;
+          var rr = r.width / 2 * dpr, cls = sw[i].className;
+          g.beginPath();
+          g.arc(cx, cy, cls.indexOf('lp-swatch-late') >= 0 ? rr - 0.75 * dpr : rr, 0, TAU);
+          g.globalAlpha = cls.indexOf('lp-swatch-dark') >= 0 ? 0.7 : 1;
+          if (cls.indexOf('lp-swatch-late') >= 0) { g.strokeStyle = pal.red; g.lineWidth = 1.5 * dpr; g.stroke(); }
+          else { g.fillStyle = cls.indexOf('lp-swatch-dark') >= 0 ? pal.dim : pal.red; g.fill(); }
+          g.globalAlpha = 1;
+        }
+      }
+      if (!focusTag.hidden) writeText(g, focusTag, base0);
+      return new Promise(function (resolve, reject) {
+        c.toBlob(function (b) { if (b) resolve(b); else reject(new Error('the browser could not make the image')); }, 'image/png');
+      });
+    }
+
+    // Writes every word inside node onto g where it sits on screen, in its own font and colour.
+    function writeText(g, node, base0) {
+      var walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, null);
+      var range = document.createRange(), t;
+      g.textBaseline = 'alphabetic';
+      while ((t = walker.nextNode())) {
+        var parent = t.parentElement;
+        if (!parent || parent.offsetParent === null) continue;
+        var cs = getComputedStyle(parent);
+        g.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + (parseFloat(cs.fontSize) * dpr) + 'px ' + cs.fontFamily;
+        g.fillStyle = cs.color;
+        var ls = parseFloat(cs.letterSpacing);
+        if ('letterSpacing' in g) g.letterSpacing = (isFinite(ls) ? ls * dpr : 0) + 'px';
+        var text = t.textContent, re = /\S+/g, m;
+        while ((m = re.exec(text))) {
+          range.setStart(t, m.index);
+          range.setEnd(t, m.index + m[0].length);
+          var r = range.getBoundingClientRect();
+          if (!r.width) continue;
+          var mt = g.measureText(m[0]);
+          var asc = mt.fontBoundingBoxAscent || parseFloat(cs.fontSize) * dpr * 0.8;
+          var desc = mt.fontBoundingBoxDescent || parseFloat(cs.fontSize) * dpr * 0.2;
+          var y = (r.top - base0.top) * dpr + (r.height * dpr - asc - desc) / 2 + asc;
+          g.fillText(m[0], (r.left - base0.left) * dpr, y);
+        }
+      }
+      if ('letterSpacing' in g) g.letterSpacing = '0px';
+    }
+
     function getState() {
       if (!ready) return { ready: false, playing: playing, speed: speed };
       var D = Math.floor(clock);
@@ -1615,7 +1710,7 @@
 
     return {
       play: play, pause: pause, toggle: toggle, seek: seek, setSpeed: setSpeed,
-      setFilter: setFilter, focus: focus, setBlindspot: setBlindspot,
+      setFilter: setFilter, focus: focus, setBlindspot: setBlindspot, snapshot: snapshot,
       destroy: destroy, getState: getState
     };
   }

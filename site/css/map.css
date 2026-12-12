@@ -5,6 +5,14 @@
   --lift) with fallbacks. No white anywhere.
 */
 
+/* The site's display face (Anton, SIL Open Font Licence, site/fonts/Anton-OFL.txt),
+   for the big count only. Same name as in story.css, so the browser loads it once. */
+@font-face {
+  font-family: 'Anton';
+  src: url('../fonts/Anton-Regular.ttf') format('truetype');
+  font-display: swap;
+}
+
 .lp-map {
   --lp-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --lp-mono: var(--mono, ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace);
@@ -126,13 +134,16 @@
 }
 
 .lp-count-num {
-  margin-top: 0.2em;
-  font-family: var(--lp-mono);
-  font-size: clamp(2.75rem, 8.5vw, 6.5rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
+  margin-top: 0.15em;
+  font-family: 'Anton', var(--lp-mono);
+  font-weight: 400;
+  font-size: clamp(3.5rem, 10vw, 8.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
   color: var(--ink, #a8a29e);
   font-variant-numeric: tabular-nums;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
 }
 
 .lp-count-label {
@@ -376,7 +387,7 @@
 .lp-compact .lp-hud { top: 10px; left: 12px; transform: none; text-align: left; }
 .lp-compact.lp-ready .lp-hud { animation: none; }
 .lp-compact .lp-date { padding-left: 0; font-size: 0.72rem; letter-spacing: 0.18em; }
-.lp-compact .lp-count-num { font-size: 1.6rem; }
+.lp-compact .lp-count-num { font-size: 2rem; }
 .lp-compact .lp-count-label { margin-top: 0.3em; font-size: 0.72rem; }
 .lp-compact .lp-total { display: none; }
 

@@ -28,6 +28,8 @@
     ?d=State|Name     open centred on one district (or ?place=<index in outbreaks.json places>)
     ?blind=1          start with blind-spot shading on
     ?compact=1        the small embed look
+    ?quality=ultra    draw at three times screen detail (default high: two times; normal: one, for weak machines)
+  Press S to save a still at full drawing resolution.
 -->
 <main id="map"></main>
 <script src="js/map.js"></script>
@@ -41,6 +43,7 @@
     else if (q.get('place')) opts.focus = q.get('place');
     if (q.get('blind') === '1') opts.blindspot = true;
     if (q.get('compact') === '1') opts.compact = true;
+    if (q.get('quality')) opts.quality = q.get('quality');
     var speed = parseFloat(q.get('speed'));
     if (speed > 0) opts.speed = speed;
     var start = q.get('start');
@@ -48,6 +51,21 @@
     if (q.get('loop') === '1') opts.loop = true;
     if (q.get('hud') === '0') opts.hud = false;
     window.lagMap = mountMap(document.getElementById('map'), opts);
+
+    // Press S to save a still of the map at full drawing resolution (for slides).
+    document.addEventListener('keydown', function (e) {
+      if ((e.key !== 's' && e.key !== 'S') || e.ctrlKey || e.metaKey || e.altKey) return;
+      var tag = e.target && e.target.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+      window.lagMap.snapshot().then(function (blob) {
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'lag-phase-map-' + window.lagMap.getState().date + '.png';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      });
+    });
   })();
 </script>
 </body>
