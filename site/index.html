@@ -8,13 +8,80 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a0808">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0808'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23c1272d'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/map.css">
+<link rel="stylesheet" href="css/story.css">
 <script src="js/site.js" defer></script>
 <script src="js/map.js" defer></script>
 <script src="js/story.js" defer></script>
 </head>
 <body class="story">
+
+<!--
+  Drawing parts used by the title letters: the red of the lettering, and eight crack masks (one per letter).
+  In a mask, white means "keep" and black means "cut away"; neither colour is ever seen on the page.
+-->
+<svg class="lp-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="lp-title-red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".3" style="stop-color: var(--red-hot)"/>
+      <stop offset=".82" style="stop-color: var(--red)"/>
+    </linearGradient>
+
+    <!-- worn paint: pin-point chips, and patches where the red has thinned -->
+    <filter id="lp-chip-a" filterUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <feTurbulence type="fractalNoise" baseFrequency=".45 .9" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -16 0 0 0 11.6" result="chips"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="2" seed="8" result="w"/>
+      <feColorMatrix in="w" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 -4 0 0 3.3" result="worn"/>
+      <feComposite in="chips" in2="worn" operator="in"/>
+    </filter>
+    <filter id="lp-chip-b" filterUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+      <feTurbulence type="fractalNoise" baseFrequency=".5 .8" numOctaves="2" seed="17" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -16 0 0 0 11.6" result="chips"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".03 .06" numOctaves="2" seed="29" result="w"/>
+      <feColorMatrix in="w" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 -4 0 0 3.3" result="worn"/>
+      <feComposite in="chips" in2="worn" operator="in"/>
+    </filter>
+
+    <!-- four sets of cracks, drawn in a 100 by 100 box; each is used twice, once mirrored -->
+    <g id="lp-crk-a" fill="none" stroke="#000" stroke-linejoin="miter">
+      <path vector-effect="non-scaling-stroke" stroke-width="1.7" d="M34 12L38 27L33 36L41 49L37 58L46 71L43 82L49 97"/>
+      <path vector-effect="non-scaling-stroke" stroke-width="1" d="M41 49L52 53L58 50L69 57L74 55"/>
+      <path vector-effect="non-scaling-stroke" stroke-width="1" d="M37 58L28 66L24 78L26 84"/>
+      <path fill="#000" stroke="none" d="M33 36L41 49L36 45.5zM46 71L43 82L47.4 77z"/>
+    </g>
+    <g id="lp-crk-b" fill="none" stroke="#000" stroke-linejoin="miter">
+      <path vector-effect="non-scaling-stroke" stroke-width="1.7" d="M3 63L17 60L26 65L39 59L51 64L63 58L77 63L97 57"/>
+      <path vector-effect="non-scaling-stroke" stroke-width="1" d="M39 59L44 47L41 38L45 30"/>
+      <path vector-effect="non-scaling-stroke" stroke-width="1" d="M63 58L68 70L66 81L72 93"/>
+      <path fill="#000" stroke="none" d="M26 65L39 59L33 65.5zM63 58L77 63L70 63.6z"/>
+    </g>
+    <g id="lp-crk-c" fill="none" stroke="#000" stroke-linejoin="miter">
+      <path vector-effect="non-scaling-stroke" stroke-width="1.7" d="M93 14L80 28L83 37L70 46L72 55L58 66L60 76L47 92"/>
+      <path vector-effect="non-scaling-stroke" stroke-width="1" d="M70 46L57 41L49 44L38 37L30 39"/>
+      <path vector-effect="non-scaling-stroke" stroke-width=".9" d="M72 55L84 62L88 74"/>
+      <path fill="#000" stroke="none" d="M83 37L70 46L79.5 44zM58 66L60 76L56 70.5z"/>
+    </g>
+    <g id="lp-crk-d" fill="none" stroke="#000" stroke-linejoin="miter">
+      <path vector-effect="non-scaling-stroke" stroke-width="1.3" d="M62 8L60 22L65 33L61 45L66 58L63 70"/>
+      <path vector-effect="non-scaling-stroke" stroke-width="1.7" d="M6 84L21 79L30 84L44 78L55 86L62 84"/>
+      <path vector-effect="non-scaling-stroke" stroke-width=".9" d="M21 79L18 68L23 59"/>
+      <path vector-effect="non-scaling-stroke" stroke-width=".9" d="M61 45L49 50L46 61"/>
+      <path fill="#000" stroke="none" d="M30 84L44 78L38 85.5zM60 22L65 33L60.6 29z"/>
+    </g>
+
+    <mask id="lp-crack-1" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff" filter="url(#lp-chip-a)"/><use href="#lp-crk-a"/></mask>
+    <mask id="lp-crack-2" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff" filter="url(#lp-chip-b)"/><use href="#lp-crk-b"/></mask>
+    <mask id="lp-crack-3" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff" filter="url(#lp-chip-a)"/><use href="#lp-crk-c"/></mask>
+    <mask id="lp-crack-4" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff" filter="url(#lp-chip-b)"/><use href="#lp-crk-d"/></mask>
+    <mask id="lp-crack-5" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff" filter="url(#lp-chip-a)"/><use href="#lp-crk-c" transform="translate(100 0) scale(-1 1)"/></mask>
+    <mask id="lp-crack-6" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff" filter="url(#lp-chip-b)"/><use href="#lp-crk-a" transform="translate(100 0) scale(-1 1)"/></mask>
+    <mask id="lp-crack-7" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff" filter="url(#lp-chip-a)"/><use href="#lp-crk-d" transform="translate(100 0) scale(-1 1)"/></mask>
+    <mask id="lp-crack-8" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff" filter="url(#lp-chip-b)"/><use href="#lp-crk-b" transform="translate(100 0) scale(-1 1)"/></mask>
+  </defs>
+</svg>
 
 <header class="site-head">
   <a class="brand" href="index.html">Lag Phase</a>
@@ -28,15 +95,126 @@
 <!--
   Each <section> is one screen. Move or delete any of them; the others keep working.
   Every number is a <span data-n="path.in.summary.json"> filled from site/data/summary.json.
-  data-f="raw" prints a value as stored (years). data-unit="day" adds "day" or "days".
+    data-f="raw" prints a value as stored (years). data-unit="day" adds "day" or "days".
+    data-days="path" prints a number of days with the number and the word in separate parts (for the very large figures).
+    data-count makes a number count up once when it is first seen.
+  A screen or block with data-needs="a.b,c.d" stays hidden until every one of those paths holds a value in summary.json.
+  data-slot="main-chat:..." marks text that Main Chat wrote. Do not reword it here.
+  The look is in css/story.css. The heartbeat lines (class "pulse") are separate; move or delete them freely.
 -->
 <main>
 
-<section class="screen" id="question">
-  <h1 class="q">How long does a country take to notice an outbreak?</h1>
-  <div class="cue" aria-hidden="true"></div>
+<!-- 1. The title. The wall behind the glass is drawn in css/story.css; if site/img/title.jpg exists it is shown instead. -->
+<section class="screen title" id="title" data-no-reveal>
+  <div class="tiles">
+    <span class="tile" aria-hidden="true"></span>
+    <span class="tile" aria-hidden="true"></span>
+    <span class="tile" aria-hidden="true"></span>
+    <span class="tile" aria-hidden="true"></span>
+    <span class="tile" aria-hidden="true"></span>
+    <span class="tile wide-only" aria-hidden="true"></span>
+    <span class="tile wide-only" aria-hidden="true"></span>
+    <span class="tile wide-only" aria-hidden="true"></span>
+    <span class="tile wide-only" aria-hidden="true"></span>
+
+    <!-- One letter per pane. textLength is the width of the letter, out of 100 (set from the widths in the Anton font, so the strokes match); x centres it; y is its baseline. -->
+    <h1 class="tile-row" aria-label="Lag Phase">
+      <span class="tile narrow-only" aria-hidden="true"></span>
+      <span class="tile letter" aria-hidden="true"><svg class="glyph" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><text x="17.5" y="80" textLength="65" lengthAdjust="spacingAndGlyphs" fill="url(#lp-title-red) #c1272d" mask="url(#lp-crack-1)">L</text></svg></span>
+      <span class="tile letter" aria-hidden="true"><svg class="glyph" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><text x="10" y="80" textLength="80" lengthAdjust="spacingAndGlyphs" fill="url(#lp-title-red) #c1272d" mask="url(#lp-crack-2)">A</text></svg></span>
+      <span class="tile letter" aria-hidden="true"><svg class="glyph" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><text x="10" y="80" textLength="80" lengthAdjust="spacingAndGlyphs" fill="url(#lp-title-red) #c1272d" mask="url(#lp-crack-3)">G</text></svg></span>
+      <span class="tile" aria-hidden="true"></span>
+      <span class="tile letter" aria-hidden="true"><svg class="glyph" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><text x="11" y="80" textLength="78" lengthAdjust="spacingAndGlyphs" fill="url(#lp-title-red) #c1272d" mask="url(#lp-crack-4)">P</text></svg></span>
+      <span class="tile letter" aria-hidden="true"><svg class="glyph" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><text x="9" y="80" textLength="82" lengthAdjust="spacingAndGlyphs" fill="url(#lp-title-red) #c1272d" mask="url(#lp-crack-5)">H</text></svg></span>
+      <span class="tile letter" aria-hidden="true"><svg class="glyph" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><text x="10" y="80" textLength="80" lengthAdjust="spacingAndGlyphs" fill="url(#lp-title-red) #c1272d" mask="url(#lp-crack-6)">A</text></svg></span>
+      <span class="tile letter" aria-hidden="true"><svg class="glyph" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><text x="12" y="80" textLength="76" lengthAdjust="spacingAndGlyphs" fill="url(#lp-title-red) #c1272d" mask="url(#lp-crack-7)">S</text></svg></span>
+      <span class="tile letter" aria-hidden="true"><svg class="glyph" viewBox="0 0 100 100" preserveAspectRatio="none" focusable="false"><text x="16" y="80" textLength="68" lengthAdjust="spacingAndGlyphs" fill="url(#lp-title-red) #c1272d" mask="url(#lp-crack-8)">E</text></svg></span>
+    </h1>
+
+    <p class="tile smoked stat stat-all"><span class="stat-n" data-n="all.outbreaks" data-count>…</span><span class="stat-l">outbreaks on record</span></p>
+    <span class="tile m1" aria-hidden="true"></span>
+    <p class="tile smoked stat stat-late"><span class="stat-n" data-n="all.late" data-count>…</span><span class="stat-l">listed as reported late</span></p>
+    <span class="tile m1" aria-hidden="true"></span>
+    <span class="tile m2" aria-hidden="true"></span>
+    <span class="tile m2 narrow-only" aria-hidden="true"></span>
+
+    <span class="tile m4 wide-only" aria-hidden="true"></span>
+    <span class="tile m4 wide-only" aria-hidden="true"></span>
+    <span class="tile m4" aria-hidden="true"></span>
+    <span class="tile m4" aria-hidden="true"></span>
+    <a class="tile smoked go m4" href="#one-case"><span>Scroll</span><span class="go-line" aria-hidden="true"></span></a>
+    <span class="tile m4" aria-hidden="true"></span>
+    <span class="tile m4" aria-hidden="true"></span>
+    <span class="tile m4 wide-only" aria-hidden="true"></span>
+    <span class="tile m4 wide-only" aria-hidden="true"></span>
+  </div>
 </section>
 
+<!-- 2. One case, told slowly: the outbreak with the longest wait on the late list (longest_late[0] in summary.json). -->
+<section class="screen one-case" id="one-case" data-no-reveal>
+  <h2>One case</h2>
+  <div class="file" id="case-one">
+    <div class="paper-stack">
+    <article class="paper">
+      <header class="paper-head">
+        <span class="paper-kind">Case file</span>
+        <span class="paper-ref" data-c="ref" data-type>…</span>
+      </header>
+      <dl class="paper-fields">
+        <div><dt>District</dt><dd data-c="district" data-type>…</dd></div>
+        <div><dt>State</dt><dd data-c="state" data-type>…</dd></div>
+        <div class="wide"><dt>Disease</dt><dd data-c="disease" data-type>…</dd></div>
+        <div><dt>Began</dt><dd data-c="start" data-type>…</dd></div>
+        <div><dt>Date reported</dt><dd class="blank" data-c="reported">not printed</dd></div>
+        <div><dt>Cases</dt><dd data-c="cases" data-type>…</dd></div>
+        <div><dt>Deaths</dt><dd data-c="deaths" data-type>…</dd></div>
+        <div class="wide"><dt>Report</dt><dd data-c="week" data-type>…</dd></div>
+      </dl>
+      <div class="paper-foot">
+        <a data-c="link" target="_blank" rel="noopener">open the report</a>
+        <p class="stamp">Reported late</p>
+      </div>
+    </article>
+    </div>
+
+    <div class="wait-one">
+      <p class="clock">
+        <span class="vh">at least <span data-c="delay">…</span> days</span>
+        <span class="clock-face" aria-hidden="true">
+          <span class="clock-pre">at least</span>
+          <span class="clock-n" data-c="clock">…</span>
+          <span class="clock-unit">days</span>
+        </span>
+      </p>
+      <!-- data-tick-days: the bar carries one mark for every so many days -->
+      <div class="tl" data-tick-days="30" aria-hidden="true">
+        <div class="tl-track"><span class="tl-bar"><span class="tl-fill"></span></span><span class="tl-open"></span></div>
+        <div class="tl-ends">
+          <span>began <b data-c="start">…</b></span>
+          <span>report for <b data-c="week">…</b></span>
+        </div>
+        <p class="tl-key">each mark is 30 days</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. What the journal wrote (text by Main Chat; the quotation must stay exactly as it is). -->
+<section class="screen lancet" id="lancet">
+  <div class="cite" data-slot="main-chat:lancet-line">
+    <p>In 2025 a study of the zoonotic outbreaks in these same reports, in <a href="https://doi.org/10.1016/j.lansea.2025.100601" target="_blank" rel="noopener">The Lancet Regional Health – Southeast Asia</a>, could not work out the delay. The weekly reports, its authors wrote, "lack key information, including the date of outbreak onset and the date of reporting for delayed outbreaks, which prevented us from calculating the median reporting delay."</p>
+    <p>The late list does print the day each outbreak began. So a floor can be worked out: each late outbreak took at least the time from its start to the week it finally appeared.</p>
+  </div>
+</section>
+
+<div class="pulse" aria-hidden="true"><svg viewBox="0 0 240 48" focusable="false"><path d="M0 24H70l6-3l6 3h10l5 4l7-26l8 36l6-14h12q8-9 16 0H240"/></svg><span class="pulse-cover"></span></div>
+
+<!-- 4. The question, alone. -->
+<section class="screen" id="question">
+  <p class="q" role="heading" aria-level="2">How long does a country take to notice an outbreak?</p>
+</section>
+
+<!-- 5. The record. -->
 <section class="screen" id="record">
   <p class="say">The answer has been written down every week since <span class="n" data-n="first_week.0" data-f="raw">…</span>.</p>
   <div class="tally">
@@ -44,30 +222,62 @@
     <div><span class="big" data-n="all.outbreaks">…</span><span class="label">outbreaks</span></div>
   </div>
   <p class="say">Each row: the day it began, and the day it was reported.</p>
+  <div class="row-sketch" aria-hidden="true"><span>began</span><i></i><span>reported</span></div>
   <p class="say hard">Nobody had added them up.</p>
 </section>
 
+<!-- 6. The split: on time against late. -->
 <section class="screen" id="split">
   <div class="split">
     <div class="on-time">
+      <span class="tag">On time</span>
       <span class="big" data-n="all.on_time">…</span>
-      <p>outbreaks carry both dates. Half were reported within <span class="n" data-n="all.on_time_median_days" data-unit="day">…</span>.</p>
+      <p>outbreaks carry both dates.</p>
     </div>
     <div class="late">
+      <span class="tag">Listed late</span>
       <span class="big" data-n="all.late">…</span>
-      <p>more are listed as “reported late”. For these the report prints no reporting date. Half took at least <span class="n" data-n="all.late_median_at_least_days" data-unit="day">…</span>.</p>
+      <p>more are listed as “reported late”. For these the report prints no reporting date.</p>
     </div>
   </div>
   <div class="split-bar" id="split-bar" aria-hidden="true"><span class="seg-on"></span><span class="seg-late"></span></div>
   <p class="say">That is <span class="n" data-n="all.late_share_pct">…</span>% of all outbreaks on record.</p>
 </section>
 
+<!-- 7. Days of delay: the largest figures in the story. The thin bars under them share one scale. -->
+<section class="screen delays" id="delay">
+  <h2>Days of delay</h2>
+  <div class="delay-row" data-bar-group>
+    <div class="delay-fig">
+      <span class="who">On time: carry both dates</span>
+      <p class="lead">Half were reported within</p>
+      <span class="delay-n"><span data-days="all.on_time_median_days">…</span></span>
+      <span class="wait" aria-hidden="true"><i data-bar="all.on_time_median_days"></i></span>
+    </div>
+    <div class="delay-fig late">
+      <span class="who">Listed as “reported late”</span>
+      <p class="lead">Half took</p>
+      <span class="delay-n"><small>at least</small><span data-days="all.late_median_at_least_days">…</span></span>
+      <span class="wait open" aria-hidden="true"><i data-bar="all.late_median_at_least_days"></i></span>
+    </div>
+    <div class="delay-fig late">
+      <span class="who">Listed as “reported late”</span>
+      <p class="lead">One in ten took</p>
+      <span class="delay-n"><small>at least</small><span data-days="all.late_p90_at_least_days">…</span></span>
+      <span class="wait open" aria-hidden="true"><i data-bar="all.late_p90_at_least_days"></i></span>
+    </div>
+  </div>
+  <p class="aside" data-slot="main-chat:comparison-line" data-needs="all.late_median_at_least_days,all.late_p90_at_least_days">The global 7-1-7 target allows seven days to detect an outbreak. Half of the outbreaks on the late list took at least <span class="n" data-n="all.late_median_at_least_days">…</span> days to reach the national record. One in ten took at least <span class="n" data-n="all.late_p90_at_least_days">…</span>.</p>
+</section>
+
+<!-- 8. The map (drawn by js/map.js). -->
 <section class="screen map-screen" id="map" data-no-reveal>
   <p class="say">Every mark is a real outbreak. It appears the day people began falling sick. It stays dark until the day somebody reported it.</p>
   <div class="map-frame" id="map-mount"></div>
   <p class="map-note" id="map-missing" hidden>The map will appear here.</p>
 </section>
 
+<!-- 9. Year by year. -->
 <section class="screen" id="years">
   <h2>Year by year</h2>
   <figure class="years">
@@ -80,11 +290,25 @@
   </figure>
 </section>
 
+<!-- 10. Did the new system fix it? Hidden until summary.json holds every key in data-needs. Text by Main Chat. -->
+<section class="screen fix" id="fix" hidden data-needs="reporting_system_change_year,before_change.late_share_pct,since_change.late_share_pct,before_change.on_time_same_day_pct,since_change.on_time_same_day_pct">
+  <h2>Did the new system fix it?</h2>
+  <figure class="ba" id="fix-chart">
+    <p class="ba-label">Listed as reported late, % of outbreaks</p>
+    <div class="ba-plot" data-series="late_share_pct"></div>
+    <p class="ba-label">On-time outbreaks with no gap between start and report, %</p>
+    <div class="ba-plot" data-series="on_time_same_day_pct"></div>
+  </figure>
+  <p class="aside" data-slot="main-chat:2021-line">Before <span class="n" data-n="reporting_system_change_year" data-f="raw">…</span>, <span class="n" data-n="before_change.late_share_pct">…</span>% of outbreaks were on the late list. From <span class="n" data-n="reporting_system_change_year" data-f="raw">…</span> on, when the new real-time reporting system came in, <span class="n" data-n="since_change.late_share_pct">…</span>%. Over the same years, the share of on-time outbreaks with no gap at all between start and report went from <span class="n" data-n="before_change.on_time_same_day_pct">…</span>% to <span class="n" data-n="since_change.on_time_same_day_pct">…</span>%. Faster reporting, or start dates written down as the day of reporting: the record cannot say which.</p>
+</section>
+
+<!-- 11. Where it is slowest. -->
 <section class="screen" id="slowest">
   <h2>Where it is slowest</h2>
   <ol class="slow" id="slow-list"></ol>
   <template id="slow-item">
     <li>
+      <span class="rank" aria-hidden="true"></span>
       <a class="name" data-k="name" href="table.html#states"></a>
       <span class="pct"><small>at least</small><span class="v"><span data-k="pct"></span>%</span></span>
       <span class="track" aria-hidden="true"><span data-k="bar"></span></span>
@@ -94,22 +318,43 @@
   <a class="more" href="table.html#states">Every state, district and disease →</a>
 </section>
 
+<!-- 12. Case files: the next five on the late list (longest_late[1] to [5]). -->
 <section class="screen" id="cases">
   <h2>Case files</h2>
-  <ol class="case-grid" id="case-list"></ol>
+  <ol class="photos" id="case-list"></ol>
   <template id="case-item">
-    <li class="case">
-      <span class="ref" data-k="ref"></span>
-      <span class="place" data-k="place"></span>
-      <span data-k="disease"></span>
-      <span class="meta">began <span data-k="start"></span></span>
-      <span class="delay"><small>delay</small><b>at least <span data-k="delay"></span> days</b></span>
-      <span class="meta"><span data-k="cases"></span> cases · <span data-k="deaths"></span> deaths</span>
-      <a data-k="link" target="_blank" rel="noopener">open the report</a>
+    <li class="photo">
+      <div class="photo-in">
+        <span class="place" data-k="place"></span>
+        <span class="disease" data-k="disease"></span>
+        <span class="meta">began <span data-k="start"></span></span>
+        <span class="meta"><span data-k="cases"></span> cases · <span data-k="deaths"></span> deaths</span>
+        <span class="delay"><small>at least</small><b><span data-k="delay"></span> days</b></span>
+        <a data-k="link" target="_blank" rel="noopener">open the report</a>
+      </div>
+      <span class="photo-cap" data-k="ref"></span>
     </li>
   </template>
 </section>
 
+<!-- 13. Deaths. Hidden until summary.json holds deaths_checked. Text by Main Chat. -->
+<section class="screen deaths" id="deaths" hidden data-needs="deaths_checked.deaths,deaths_checked.deaths_in_late">
+  <div class="pulse" aria-hidden="true"><svg viewBox="0 0 240 48" focusable="false"><path d="M0 24H240"/></svg><span class="pulse-cover"></span></div>
+  <div class="toll-text" data-slot="main-chat:deaths-line">
+    <p class="say">These reports count <span class="n" data-n="deaths_checked.deaths">…</span> deaths.</p>
+    <p class="say toll-line"><span class="toll" data-n="deaths_checked.deaths_in_late">…</span> of them were in outbreaks that reached the record late.</p>
+    <p class="say">The record does not show whether the delay cost lives; it shows where they were lost while nobody above the district knew.</p>
+  </div>
+</section>
+
+<!-- 14. How we checked it. Hidden until summary.json holds check. Text by Main Chat. -->
+<section class="screen" id="check" hidden data-needs="check.rows_checked,check.rows_matched,check.match_pct">
+  <h2>How we checked it</h2>
+  <p class="say" data-slot="main-chat:accuracy">We checked <span class="n" data-n="check.rows_checked">…</span> rows by eye against the original pages. <span class="n" data-n="check.rows_matched">…</span> matched on every date (<span class="n" data-n="check.match_pct">…</span>%). Every row that did not match is listed on the "How we read it" page.</p>
+  <a class="more" href="method.html#check">How we read it →</a>
+</section>
+
+<!-- 15. What this cannot tell you. -->
 <section class="screen" id="limits">
   <h2>What this cannot tell you</h2>
   <ul class="limits">
@@ -120,8 +365,12 @@
   <a class="more" href="method.html">How we read it →</a>
 </section>
 
+<div class="pulse" aria-hidden="true"><svg viewBox="0 0 240 48" focusable="false"><path d="M0 24H70l6-3l6 3h10l5 4l7-26l8 36l6-14h12q8-9 16 0H240"/></svg><span class="pulse-cover"></span></div>
+
+<!-- 16. The line, then the way in. The button goes to app.html; if that page is missing, js/story.js sends it to data-fallback. -->
 <section class="screen" id="line">
   <p class="last">Every outbreak map shows where the disease is. <em>This one shows how long it took anyone to notice.</em></p>
+  <p class="cta"><a class="open-data" href="app.html" data-fallback="table.html">Open the map</a></p>
 </section>
 
 </main>
