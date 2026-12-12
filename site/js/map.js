@@ -67,6 +67,7 @@
   var AURA_SCALE = 3;          // the haze is drawn at a third of the size and stretched, which softens it
 
   var SPEEDS = [7, 30, 90, 365];
+  var CAPS = [1, 2, 3, 7, 14, 30, Infinity];   // "what if every report took at most N days"; the last is the real record
   var DEFAULT_SPREAD = 0.15;   // degrees, for state-centre points when the state outline is unknown
   var FADE_STEPS = 12;         // fading marks are drawn in this many opacity steps, one path each
   var RING_STEPS = 6;
@@ -274,6 +275,7 @@
       raw: new Int32Array(n), start: new Int32Array(n), delay: new Int32Array(n), late: new Uint8Array(n),
       lat: new Float64Array(n), lon: new Float64Array(n), state: new Int32Array(n), disease: new Int32Array(n),
       cases: new Float64Array(n), centre: new Uint8Array(n), place: new Int32Array(n),
+      eff: new Int32Array(n),   // the delay the map draws: the real one, or capped by "what if"
       maxDelay: 0, firstStart: 0, lastReport: 0
     };
     var tmp = [0, 0], first = Infinity, last = -Infinity;
@@ -283,6 +285,7 @@
       m.raw[j] = r;
       m.start[j] = s;
       m.delay[j] = d;
+      m.eff[j] = d;
       m.late[j] = cols.late >= 0 && +p[cols.late] === 1 ? 1 : 0;
       m.state[j] = cols.state >= 0 ? lookup(p[cols.state], states) : -1;
       m.disease[j] = cols.disease >= 0 ? lookup(p[cols.disease], diseases) : -1;
@@ -308,15 +311,16 @@
 
   // The outbreaks that pass a filter, as arrays ready for binary search.
   // keep(i) -> true to include outbreak i; null keeps all.
-  function buildIndex(m, keep) {
+  function buildIndex(m, keep, delays) {
+    var dl = delays || m.eff || m.delay;
     var ids = new Int32Array(m.n), starts = new Int32Array(m.n), reports = new Int32Array(m.n);
     var k = 0, maxDelay = 0;
     for (var i = 0; i < m.n; i++) {
       if (keep && !keep(i)) continue;
       ids[k] = i;
       starts[k] = m.start[i];
-      reports[k] = m.start[i] + m.delay[i];
-      if (m.delay[i] > maxDelay) maxDelay = m.delay[i];
+      reports[k] = m.start[i] + dl[i];
+      if (dl[i] > maxDelay) maxDelay = dl[i];
       k++;
     }
     return {
@@ -491,6 +495,8 @@
     var tintCanvas = document.createElement('canvas'), tctx = tintCanvas.getContext('2d'), tintReady = false;
     var filter = { disease: -1, state: -1 };
     var playing = opt.autoplay, speed = opt.speed, clock = 0, loopStart = 0, rangeStart = 0, endDay = 0;
+    var cap = Infinity, realIndex = null;            // "what if": the cap on every delay, and the real count beside it
+    var compareOn = false, splitFrac = 0.5;          // the drag-to-compare divider, as a share of the width
     var pendingSeek = null, pendingFilter = null, pendingFocus = options.focus != null ? options.focus : null;
     var focusPlace = -1, focusLL = [0, 0];
     var rafId = 0, lastNow = 0, hidden = document.hidden, offscreen = false;
@@ -548,6 +554,9 @@
     hud.appendChild(dateEl);
     hud.appendChild(darkNum);
     hud.appendChild(darkLbl);
+    var whatNote = el('div', 'lp-whatif-note');
+    whatNote.hidden = true;
+    hud.appendChild(whatNote);
     // After the last day the public record covers: Main Chat's words, every number from nowcast.json.
     var darkNote = el('div', 'lp-dark');
     var darkL1 = el('p', 'lp-dark-line'), darkL2 = el('p', 'lp-dark-line'), darkL3 = el('p', 'lp-dark-range');
@@ -577,6 +586,22 @@
     blindRow.hidden = true;
     if (opt.legend) stage.appendChild(legend);
 
+    // Drag to compare: left of the line, what was happening; right of it, only what the record showed.
+    var splitEl = el('div', 'lp-split');
+    splitEl.hidden = true;
+    var splitL = el('span', 'lp-split-tag lp-split-left', 'What was happening');
+    var splitR = el('span', 'lp-split-tag lp-split-right', 'What the public record showed');
+    var splitHandle = el('button', 'lp-split-handle');
+    splitHandle.type = 'button';
+    splitHandle.setAttribute('role', 'slider');
+    splitHandle.setAttribute('aria-label', 'Compare: drag left or right');
+    splitHandle.setAttribute('aria-valuemin', '0');
+    splitHandle.setAttribute('aria-valuemax', '100');
+    splitEl.appendChild(splitL);
+    splitEl.appendChild(splitR);
+    splitEl.appendChild(splitHandle);
+    stage.appendChild(splitEl);
+
     var focusTag = el('div', 'lp-focus');
     focusTag.hidden = true;
     stage.appendChild(focusTag);
@@ -598,7 +623,7 @@
     root.appendChild(stage);
 
     var bar = null, playBtn = null, scrub = null, speedSel = null, diseaseSel = null, stateSel = null;
-    var blindBtn = null, allBtn = null;
+    var blindBtn = null, allBtn = null, compareBtn = null, whatIf = null, whatOut = null;
 
     // ---- loading
     getJSON(opt.reportsUrl).then(function (r) { reportsMap = r; }).catch(function () { reportsMap = null; });
@@ -643,6 +668,8 @@
       if (pendingFilter) { var pf = pendingFilter; pendingFilter = null; setFilter(pf); }
       if (options.blindspot) setBlindspot(true);
       if (nowcast) applyNowcast();
+      if (options.cap) setCap(options.cap);
+      if (options.compare) setCompare(true);
       syncControls();
       ensureLoop();
     }).catch(function (err) {
@@ -738,6 +765,21 @@
       bar.appendChild(labelled(speedSel, 'Speed'));
       bar.appendChild(labelled(diseaseSel, 'Disease'));
       bar.appendChild(labelled(stateSel, 'State'));
+      compareBtn = button('Compare', function () { setCompare(!compareOn); });
+      whatIf = el('input', 'lp-scrub lp-whatif');
+      whatIf.type = 'range';
+      whatIf.min = '0';
+      whatIf.max = String(CAPS.length - 1);
+      whatIf.step = '1';
+      whatIf.value = String(CAPS.length - 1);
+      whatIf.addEventListener('input', function () { setCap(CAPS[+whatIf.value]); });
+      whatOut = el('output', 'lp-whatif-out', 'Real delays');
+      var whatField = el('label', 'lp-field lp-field-whatif');
+      whatField.appendChild(el('span', 'lp-whatif-pre', 'What if'));
+      whatField.appendChild(whatIf);
+      whatField.appendChild(whatOut);
+      bar.appendChild(compareBtn);
+      bar.appendChild(whatField);
       bar.appendChild(blindBtn);
       bar.appendChild(allBtn);
       root.appendChild(bar);
@@ -775,6 +817,10 @@
       diseaseSel.value = filter.disease >= 0 ? String(filter.disease) : 'all';
       stateSel.value = filter.state >= 0 ? String(filter.state) : 'all';
       blindBtn.setAttribute('aria-pressed', blindOn ? 'true' : 'false');
+      compareBtn.setAttribute('aria-pressed', compareOn ? 'true' : 'false');
+      whatIf.value = String(Math.max(0, CAPS.indexOf(cap)));
+      whatOut.textContent = capWords(cap);
+      whatIf.setAttribute('aria-valuetext', capWords(cap));
       allBtn.hidden = focusPlace < 0;
       syncScrub();
     }
@@ -1008,6 +1054,10 @@
       if (dark !== inDark) { inDark = dark; root.classList.toggle('lp-in-dark', dark); }
       dateEl.textContent = formatDay(D, model.zero);
       var dark = darkOn(index, D), rep = reportedBy(index, D);
+      if (isFinite(cap)) {
+        whatNote.hidden = false;
+        whatNote.textContent = 'If every report took at most ' + plural(cap, 'day', 'days') + '. Really: ' + fmtInt(darkOn(realIndex, D)) + '.';
+      } else whatNote.hidden = true;
       if (dark !== lastDark) { lastDark = dark; darkNum.textContent = fmtInt(dark); }
       if (rep !== lastReported) { lastReported = rep; repNum.textContent = fmtInt(rep); }
       syncScrub();
@@ -1017,7 +1067,7 @@
     function visibility(i, t, fade) {
       var s = model.start[i];
       if (s > t) return 0;
-      var rep = s + model.delay[i];
+      var rep = s + model.eff[i];
       if (t < rep) return 1;
       return t - rep < fade ? 2 : 0;
     }
@@ -1049,8 +1099,8 @@
         if (v < 0) {
           // Being reported: its grey haze is sucked into the mark, faster as it goes.
           if (!(look.ash > 0)) continue;
-          var u = (t - model.start[id] - model.delay[id]) / tm.flash / snap;
-          R = waitRing(id, model.delay[id]) * look.ashSize * (1 - u * u * u) * s;
+          var u = (t - model.start[id] - model.eff[id]) / tm.flash / snap;
+          R = waitRing(id, model.eff[id]) * look.ashSize * (1 - u * u * u) * s;
           actx.globalAlpha = look.ash;
           actx.drawImage(hazeAsh, px[id] * s - R, py[id] * s - R, 2 * R, 2 * R);
         } else if (look.aura > 0) {
@@ -1074,10 +1124,21 @@
       ctx.drawImage(auraCanvas, 0, 0, W, H);
     }
 
+    // Clip to the left of the compare divider. Returns true when a clip was pushed.
+    function clipHappening() {
+      if (!compareOn) return false;
+      var sx = (splitFrac * W - camTx) / camS;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(-1e6, -1e6, sx + 1e6, 2e6);
+      ctx.clip();
+      return true;
+    }
+
     // Progress 0..1 through the flare after the ring has shut, or -1 while it is still closing.
     function flashAfterSnap(i, t, snap) {
-      var p = (t - model.start[i] - model.delay[i]) / tm.flash;
-      var s = model.delay[i] >= look.ringStartDays ? snap : 0;
+      var p = (t - model.start[i] - model.eff[i]) / tm.flash;
+      var s = model.eff[i] >= look.ringStartDays ? snap : 0;
       if (p < s) return -1;
       return s < 1 ? (p - s) / (1 - s) : 1;
     }
@@ -1100,7 +1161,7 @@
       var t = clock;
       timing(look, speed, tm);
       windowFor(index, t, index.maxDelay + Math.ceil(tm.fade) + 1, win);
-      var lo = win[0], hi = win[1], ids = index.ids, S = model.start, Dl = model.delay;
+      var lo = win[0], hi = win[1], ids = index.ids, S = model.start, Dl = model.eff;
       var M = 24 * dpr, xMin = -M, xMax = W + M, yMin = -M, yMax = H + M;   // skip marks off the canvas (when zoomed in)
       var i, k, g, id, x, y, r, rep, age, since, nDark = 0, nFlash = 0, nFade = 0, step, any;
 
@@ -1123,6 +1184,10 @@
       // 0. The haze under everything: dull red where reports are landing,
       //    grey ash spreading round what is still waiting.
       if (look.aura > 0 || look.ash > 0) drawHaze(t, nDark, nFlash, nFade);
+
+      // In compare mode the not-yet-reported marks show only left of the divider:
+      // right of it is what the public record showed, which had none of them yet.
+      var clipped = clipHappening();
 
       // 1. Not yet reported: pale marks (they breathe only if LOOK.darkLow < darkHigh), in four groups out of step
       //    with each other so the map never pulses as one.
@@ -1165,6 +1230,7 @@
         ctx.globalAlpha = Math.min(1, look.ringAlpha * RING_WEIGHT[g]);
         ctx.stroke();
       }
+      if (clipped) ctx.restore();
 
       // 3. Reported, settling: dull red, fading, one path per opacity step
       //    (filled dot = delay measured, hollow ring = listed as late).
@@ -1218,6 +1284,7 @@
         ctx.globalAlpha = 0.3 + 0.6 * (step + 0.5) / RING_STEPS;
         ctx.stroke();
       }
+      clipped = clipHappening();
       ctx.fillStyle = pal.white;
       ctx.globalAlpha = look.darkHigh;
       any = false;
@@ -1231,6 +1298,7 @@
         any = true;
       }
       if (any) ctx.fill();
+      if (clipped) ctx.restore();
 
       // 4b. The glow, in opacity steps, under the flare. Added light, so reports
       //     landing together burn brighter.
@@ -1328,7 +1396,9 @@
       var reach = (pointer.touch ? 14 : 7) * dpr;
       for (var i = win[0]; i < win[1]; i++) {
         var id = ids[i];
-        if (!visibility(id, t, tm.fade)) continue;
+        var vis = visibility(id, t, tm.fade);
+        if (!vis) continue;
+        if (vis === 1 && compareOn && px[id] > (splitFrac * W - camTx) / camS) continue;
         var dx = px[id] - x, dy = py[id] - y, d2 = dx * dx + dy * dy;
         var lim = rad[id] + reach;
         if (d2 <= lim * lim && d2 < bestD) { bestD = d2; best = id; }
@@ -1442,7 +1512,7 @@
 
     // Click or tap a mark to pin its case file (with the report link); anywhere else to close it.
     function onClick(e) {
-      if (!ready || tip.contains(e.target)) return;
+      if (!ready || tip.contains(e.target) || splitEl.contains(e.target)) return;
       pointer.touch = lastPointerType === 'touch';
       pointerAt(e);
       var id = hitTest((pointer.x * dpr - camTx) / camS, (pointer.y * dpr - camTy) / camS);
@@ -1452,6 +1522,10 @@
     // ---- keys, visibility, resizing
     function onKey(e) {
       if (e.key === 'Escape' && pinned >= 0) { unpin(); return; }
+      if ((e.key === 'c' || e.key === 'C') && opt.globalKeys && ready && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        var tg0 = e.target && e.target.tagName;
+        if (tg0 !== 'INPUT' && tg0 !== 'SELECT' && tg0 !== 'TEXTAREA') { setCompare(!compareOn); return; }
+      }
       if (e.key !== ' ' && e.code !== 'Space') return;
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
       var tg = e.target, tag = tg && tg.tagName;
@@ -1552,10 +1626,72 @@
 
     function applyFilter() {
       var fd = filter.disease, fs = filter.state;
-      index = buildIndex(model, fd < 0 && fs < 0 ? null : function (i) {
+      var keep = fd < 0 && fs < 0 ? null : function (i) {
         return (fd < 0 || model.disease[i] === fd) && (fs < 0 || model.state[i] === fs);
-      });
+      };
+      index = buildIndex(model, keep, model.eff);
+      realIndex = isFinite(cap) ? buildIndex(model, keep, model.delay) : index;
     }
+
+    function capWords(c) { return isFinite(c) ? 'Within ' + plural(c, 'day', 'days') : 'Real delays'; }
+
+    // "What if every report took at most N days?" The map redraws with every delay capped at N;
+    // the count shows the real number beside it. Infinity restores the real record.
+    function setCap(c) {
+      c = c == null || !(c > 0) ? Infinity : +c;
+      cap = c;
+      if (!ready) return;
+      for (var i = 0; i < model.n; i++) model.eff[i] = model.delay[i] < c ? model.delay[i] : c;
+      applyFilter();
+      lastDark = lastReported = -1;
+      hudDirty = true;
+      syncControls();
+      requestDraw();
+    }
+
+    function setCompare(on) {
+      compareOn = !!on;
+      if (compareOn && proj) splitFrac = Math.min(0.9, Math.max(0.1, proj.cx / W));   // start at the middle of India
+      splitEl.hidden = !compareOn;
+      placeSplit();
+      syncControls();
+      requestDraw();
+    }
+
+    function placeSplit() {
+      splitEl.style.left = (splitFrac * 100).toFixed(3) + '%';
+      splitHandle.setAttribute('aria-valuenow', String(Math.round(splitFrac * 100)));
+    }
+
+    function moveSplit(frac) {
+      splitFrac = Math.min(0.98, Math.max(0.02, frac));
+      placeSplit();
+      requestDraw();
+    }
+
+    var splitDrag = false;
+    splitEl.addEventListener('pointerdown', function (e) {
+      splitDrag = true;
+      try { splitEl.setPointerCapture(e.pointerId); } catch (err) { /* older browsers */ }
+      e.preventDefault();
+    });
+    splitEl.addEventListener('pointermove', function (e) {
+      if (!splitDrag) return;
+      var r = stage.getBoundingClientRect();
+      moveSplit((e.clientX - r.left) / r.width);
+    });
+    function endSplitDrag() { splitDrag = false; }
+    splitEl.addEventListener('pointerup', endSplitDrag);
+    splitEl.addEventListener('pointercancel', endSplitDrag);
+    splitHandle.addEventListener('keydown', function (e) {
+      var step = e.shiftKey ? 0.1 : 0.02;
+      if (e.key === 'ArrowLeft') moveSplit(splitFrac - step);
+      else if (e.key === 'ArrowRight') moveSplit(splitFrac + step);
+      else if (e.key === 'Home') moveSplit(0);
+      else if (e.key === 'End') moveSplit(1);
+      else return;
+      e.preventDefault();
+    });
 
     function setFilter(f) {
       f = f || {};
@@ -1714,6 +1850,18 @@
         }
       }
       if (!focusTag.hidden) writeText(g, focusTag, base0);
+      if (compareOn) {
+        var sx = splitFrac * W;
+        g.globalAlpha = 0.6;
+        g.strokeStyle = pal.white;
+        g.lineWidth = dpr;
+        g.beginPath();
+        g.moveTo(sx, 0);
+        g.lineTo(sx, H);
+        g.stroke();
+        g.globalAlpha = 1;
+        writeText(g, splitEl, base0);
+      }
       return new Promise(function (resolve, reject) {
         c.toBlob(function (b) { if (b) resolve(b); else reject(new Error('the browser could not make the image')); }, 'image/png');
       });
@@ -1754,7 +1902,8 @@
       return {
         ready: true, playing: playing, speed: speed, day: D, date: isoDay(D, model.zero),
         dark: darkOn(index, D), reported: reportedBy(index, D), focus: focusPlace, blindspot: blindOn,
-        recordDark: D >= darkFrom, end: isoDay(endDay, model.zero)
+        recordDark: D >= darkFrom, end: isoDay(endDay, model.zero),
+        cap: isFinite(cap) ? cap : null, compare: compareOn ? splitFrac : null
       };
     }
 
@@ -1774,6 +1923,7 @@
     return {
       play: play, pause: pause, toggle: toggle, seek: seek, setSpeed: setSpeed,
       setFilter: setFilter, focus: focus, setBlindspot: setBlindspot, snapshot: snapshot,
+      setCap: setCap, setCompare: setCompare,
       destroy: destroy, getState: getState
     };
   }
