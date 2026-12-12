@@ -1,0 +1,44 @@
+/*
+  Lag Phase story page: extra motion by the Animations chat (js/story-motion.js).
+  The bars of the two year charts grow into place the first time each chart is seen.
+  .lp-sm is set on <html> only when motion is allowed; .sm-wait marks a chart
+  that has not been seen yet, .sm-in one that has.
+*/
+
+.lp-sm #years-chart rect.b-late,
+.lp-sm #years-chart rect.b-on {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+.lp-sm .ba-plot rect.before,
+.lp-sm .ba-plot rect.since {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+/* Folded until the chart comes into view. */
+.lp-sm .sm-wait:not(.sm-in) rect.b-late,
+.lp-sm .sm-wait:not(.sm-in) rect.b-on { transform: scaleX(0); }
+.lp-sm .sm-wait:not(.sm-in) rect.before,
+.lp-sm .sm-wait:not(.sm-in) rect.since { transform: scaleY(0); }
+.lp-sm .ba-plot.sm-wait:not(.sm-in) text,
+.lp-sm .ba-plot.sm-wait:not(.sm-in) .cut { opacity: 0; }
+
+/* Growing: a strong ease-out, so each bar arrives fast and settles slowly. */
+.lp-sm .sm-in rect.b-late,
+.lp-sm .sm-in rect.b-on,
+.lp-sm .sm-in rect.before,
+.lp-sm .sm-in rect.since {
+  transition: transform 900ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* The values, years and the line marking the change come in once the bars are up. */
+.lp-sm .ba-plot.sm-in text,
+.lp-sm .ba-plot.sm-in .cut {
+  transition: opacity 400ms ease-out var(--sm-after, 900ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-sm .sm-wait rect, .lp-sm .sm-wait text, .lp-sm .sm-wait .cut { transform: none !important; opacity: 1 !important; }
+}
