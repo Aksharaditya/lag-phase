@@ -116,7 +116,11 @@
       test = function (p) { return p[c.state] === si; };
     } else if (tab === 'districts') {
       var di = O.states.indexOf(item.state);
-      if (c.district_matched != null) {
+      var pi = c.place != null ? LP.placeIndex(O, item.state, item.name) : -1;
+      if (pi !== -1) {
+        // Newer files carry a `place` column: the index of the matched district in O.places.
+        test = function (p) { return p[c.place] === pi; };
+      } else if (c.district_matched != null) {
         test = function (p) { return p[c.state] === di && p[c.district_matched] === item.name; };
       } else {
         // outbreaks.json keeps each district's spelling from the report ("Purulia"), while the
@@ -131,6 +135,72 @@
       test = function (p) { return LP.diseaseName(O.diseases[p[c.disease]]) === item.name; };
     }
     return O.points.filter(test).sort(function (a, b) { return b[c.delay] - a[c.delay]; });
+  };
+
+  /* The index of a district in the `places` list of outbreaks.json, or -1. */
+  LP.placeIndex = function (O, state, name) {
+    var places = (O && O.places) || [];
+    for (var i = 0; i < places.length; i++) {
+      if (places[i].state === state && places[i].name === name) return i;
+    }
+    return -1;
+  };
+
+  /* A name as typed -> a plain form for matching: lower case, no accents, no punctuation, single spaces. */
+  LP.norm = function (s) {
+    s = String(s == null ? '' : s).toLowerCase();
+    if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    return s.replace(/[^a-z0-9]+/g, ' ').trim();
+  };
+
+  /* Districts (rows with name and state) that match what was typed, best match first:
+     the name starts with it, a word of the name starts with it, the name holds it, then the state. */
+  LP.findPlaces = function (rows, query, limit) {
+    var q = LP.norm(query), hits = [];
+    rows.forEach(function (r) {
+      var n = LP.norm(r.name), s = LP.norm(r.state), full = n + ' ' + s, score = -1;
+      if (!q) score = 0;
+      else if (n.indexOf(q) === 0 || full.indexOf(q) === 0) score = 0;
+      else if ((' ' + n).indexOf(' ' + q) !== -1) score = 1;
+      else if (n.indexOf(q) !== -1) score = 2;
+      else if ((' ' + s).indexOf(' ' + q) !== -1) score = 3;
+      else if (full.indexOf(q) !== -1) score = 4;
+      if (score !== -1) hits.push({ row: r, score: score });
+    });
+    hits.sort(function (a, b) {
+      return a.score - b.score ||
+        String(a.row.name).localeCompare(String(b.row.name), 'en', { sensitivity: 'base' }) ||
+        String(a.row.state).localeCompare(String(b.row.state), 'en', { sensitivity: 'base' });
+    });
+    var out = hits.map(function (h) { return h.row; });
+    return limit ? out.slice(0, limit) : out;
+  };
+
+  /* The link to one district on app.html: "#State/District", each part URI-encoded. */
+  LP.placeHash = function (state, name) {
+    return '#' + encodeURIComponent(state) + '/' + encodeURIComponent(name);
+  };
+
+  /* "#State/District" -> { state, name }; "#District" -> { state: null, name }; anything else -> null. */
+  LP.readPlaceHash = function (hash) {
+    var parts = String(hash || '').replace(/^#/, '').split('/').map(function (s) {
+      try { return decodeURIComponent(s); } catch (e) { return s; }
+    });
+    if (parts.length === 1) return parts[0] ? { state: null, name: parts[0] } : null;
+    if (!parts[0] || !parts[1]) return null;
+    return { state: parts[0], name: parts.slice(1).join('/') };
+  };
+
+  /* The district row a hash points to, or null. Exact spelling first, then a forgiving match.
+     A hash with no state is used only when one district alone has that name. */
+  LP.placeFromHash = function (rows, hash) {
+    var want = LP.readPlaceHash(hash);
+    if (!want) return null;
+    var exact = rows.filter(function (r) { return r.name === want.name && (want.state == null || r.state === want.state); });
+    if (exact.length === 1) return exact[0];
+    var n = LP.norm(want.name), s = want.state == null ? null : LP.norm(want.state);
+    var loose = rows.filter(function (r) { return LP.norm(r.name) === n && (s == null || LP.norm(r.state) === s); });
+    return loose.length === 1 ? loose[0] : null;
   };
 
   /* One outbreak point -> a plain object, using the column names in the file. */
