@@ -33,7 +33,7 @@
 .lp-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 /* ---------- every screen ---------- */
-.story .screen:not(.map-screen):not(.title) { padding: 16vh var(--gutter) 13vh; gap: 2rem; }
+.story .screen:not(.map-screen):not(.title) { padding: 16vh clamp(var(--gutter), 5vw, 6rem) 13vh; gap: 2rem; }
 
 /* film grain: one small still picture, tiled. It scrolls with the page, so it costs nothing per frame. */
 .story .screen:not(.map-screen)::after {

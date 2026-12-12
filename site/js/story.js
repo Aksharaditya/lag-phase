@@ -177,10 +177,18 @@
     el.appendChild(seen);
   }
 
+  /* The longest late waits whose record is complete enough to show as a case file:
+     a district, a disease and a case count. Same order as summary.json (longest first). */
+  function fullCases(s) {
+    return (s.longest_late || []).filter(function (c) {
+      return c && c.district && c.disease && LP.isNum(c.cases) && c.cases > 0;
+    });
+  }
+
   function oneCase(s, reports) {
     var sec = document.getElementById('one-case'), box = document.getElementById('case-one');
     if (!sec || !box) return;
-    var c = (s.longest_late || [])[0];
+    var c = fullCases(s)[0];
     if (!c || !LP.isNum(c.delay_min_days)) { sec.hidden = true; return; }
     var total = c.delay_min_days;
     var text = {
@@ -450,7 +458,7 @@
   function caseFiles(s, reports) {
     var list = document.getElementById('case-list'), tpl = document.getElementById('case-item');
     if (!list || !tpl) return;
-    (s.longest_late || []).slice(1, 6).forEach(function (c) {
+    fullCases(s).slice(1, 6).forEach(function (c) {
       var li = tpl.content.cloneNode(true);
       slot(li, 'ref').textContent = LP.caseRef(c);
       slot(li, 'place').textContent = P.place(c);
@@ -459,6 +467,11 @@
       slot(li, 'delay').textContent = LP.days(c.delay_min_days);
       slot(li, 'cases').textContent = LP.num(c.cases);
       slot(li, 'deaths').textContent = LP.num(c.deaths);
+      // "1 case", "1 death": the singular word is kept in index.html as data-one.
+      [['cases-w', c.cases], ['deaths-w', c.deaths]].forEach(function (w) {
+        var e = slot(li, w[0]);
+        if (e && w[1] === 1 && e.getAttribute('data-one')) e.textContent = e.getAttribute('data-one');
+      });
       var a = slot(li, 'link'), url = LP.sourceUrl(c.source, c.page, reports);
       if (url) a.href = url; else a.remove();
       list.appendChild(li);
