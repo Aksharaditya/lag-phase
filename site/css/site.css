@@ -45,7 +45,7 @@ a {
   text-decoration-thickness: 1px;
   text-underline-offset: .22em;
 }
-a:hover { text-decoration-color: var(--red-hot); }
+@media (hover: hover) { a:hover { text-decoration-color: var(--red-hot); } }
 :focus-visible { outline: 2px solid var(--red-hot); outline-offset: 3px; border-radius: 2px; }
 :focus:not(:focus-visible) { outline: none; }
 
@@ -96,7 +96,7 @@ code { font-family: var(--mono); font-size: .9em; }
   padding: .2rem 0;
   border-bottom: 1px solid transparent;
 }
-.site-head nav a:hover { color: var(--ink); }
+@media (hover: hover) { .site-head nav a:hover { color: var(--ink); } }
 .site-head nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--red-hot); }
 .story .site-head { position: absolute; inset: 0 0 auto 0; z-index: 2; }
 
@@ -109,7 +109,7 @@ code { font-family: var(--mono); font-size: .9em; }
 }
 .site-foot nav { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; max-width: 72rem; margin: 0 auto; }
 .site-foot a { color: var(--quiet); }
-.site-foot a:hover { color: var(--ink); }
+@media (hover: hover) { .site-foot a:hover { color: var(--ink); } }
 .story .site-foot { margin-top: 0; }
 
 .load-error {
@@ -260,7 +260,7 @@ code { font-family: var(--mono); font-size: .9em; }
 .years-chart .b-late { fill: var(--red-hot); }
 .years-chart .b-on { fill: var(--dim); }
 .years-chart .row-hit { fill: transparent; }
-.years-chart .row:hover .row-hit { fill: var(--lift); }
+@media (hover: hover) { .years-chart .row:hover .row-hit { fill: var(--lift); } }
 
 /* where it is slowest */
 .slow { list-style: none; margin: 0; padding: 0; width: 100%; max-width: 52rem; text-align: left; }
@@ -274,7 +274,7 @@ code { font-family: var(--mono); font-size: .9em; }
 }
 .slow li:first-child { border-top: 1px solid var(--line); }
 .slow .name { font-size: clamp(1.4rem, 1rem + 1.1vw, 2rem); line-height: 1.2; text-decoration: none; }
-.slow .name:hover { text-decoration: underline; text-decoration-color: var(--red-hot); }
+@media (hover: hover) { .slow .name:hover { text-decoration: underline; text-decoration-color: var(--red-hot); } }
 .slow .pct { text-align: right; white-space: nowrap; }
 .slow .pct small { font: 13px var(--mono); color: var(--quiet); margin-right: .5em; }
 .slow .pct .v { font: 600 clamp(1.5rem, 1.1rem + 1vw, 2.1rem)/1 var(--mono); color: var(--red-hot); }
@@ -331,9 +331,18 @@ code { font-family: var(--mono); font-size: .9em; }
 }
 .last em { display: block; margin-top: .45em; font-style: normal; color: var(--red-hot); }
 
-/* gentle reveal on scroll (switched on by js/site.js; off when the reader asks for less motion) */
-.lp-reveal [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity .9s ease, transform .9s ease; }
-.lp-reveal [data-reveal].is-in { opacity: 1; transform: none; }
+/* Staged reveal on scroll, switched on by js/site.js, which also staggers each part of a screen 100ms
+   after the one before. Opacity fades for everyone; the 12px rise and 4px blur join it only when the
+   reader has not asked for less motion. */
+.lp-reveal [data-reveal] { opacity: 0; transition: opacity 300ms ease-out; }
+@media (prefers-reduced-motion: no-preference) {
+  .lp-reveal [data-reveal] {
+    transform: translateY(12px);
+    filter: blur(4px);
+    transition-property: opacity, transform, filter;
+  }
+}
+.lp-reveal [data-reveal].is-in { opacity: 1; transform: none; filter: none; }
 
 /* ---------- inner pages: table and method ---------- */
 .page { max-width: 92rem; margin: 0 auto; padding: 2.5rem var(--gutter) 1rem; }
@@ -355,7 +364,7 @@ code { font-family: var(--mono); font-size: .9em; }
   cursor: pointer;
   white-space: nowrap;
 }
-.tabs button:hover { color: var(--ink); }
+@media (hover: hover) { .tabs button:hover { color: var(--ink); } }
 .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--red-hot); }
 
 .tools { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin: 0 0 1rem; }
@@ -384,8 +393,13 @@ code { font-family: var(--mono); font-size: .9em; }
   letter-spacing: .1em;
   text-transform: uppercase;
   cursor: pointer;
+  transition-property: scale;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+  -webkit-tap-highlight-color: transparent;
 }
-.btn:hover { border-color: var(--red-hot); }
+@media (hover: hover) { .btn:hover { border-color: var(--red-hot); } }
+@media (prefers-reduced-motion: no-preference) { .btn:not(:disabled):active { scale: 0.96; } }
 
 .league { display: grid; gap: 2rem; }
 @media (min-width: 1100px) {
@@ -419,7 +433,7 @@ table.data th button {
   text-transform: uppercase;
   cursor: pointer;
 }
-table.data th button:hover { color: var(--ink); }
+@media (hover: hover) { table.data th button:hover { color: var(--ink); } }
 table.data th button:focus-visible { outline-offset: -3px; }
 table.data th[aria-sort] { color: var(--ink); }
 table.data th[aria-sort] button::after { content: ' \2193'; color: var(--red-hot); }
@@ -436,9 +450,9 @@ table.data .open {
   text-align: left;
   cursor: pointer;
 }
-table.data .open:hover { text-decoration: underline; text-decoration-color: var(--red-hot); }
+@media (hover: hover) { table.data .open:hover { text-decoration: underline; text-decoration-color: var(--red-hot); } }
 table.data tbody tr { cursor: pointer; }
-table.data tbody tr:hover td { background: var(--lift); }
+@media (hover: hover) { table.data tbody tr:hover td { background: var(--lift); } }
 table.data tbody tr.is-open td { background: var(--tint); }
 .al { margin-right: .35em; font-size: 12px; color: var(--quiet); }
 .unit { margin-left: .25em; color: var(--quiet); }
@@ -451,7 +465,7 @@ table.data tbody tr.is-open td { background: var(--tint); }
 
 .files { padding: 1.25rem; border: 1px solid var(--line); border-top: 2px solid var(--red); }
 @media (min-width: 1100px) {
-  .files { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; }
+  .files { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; overscroll-behavior: contain; }
 }
 .files-top { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
 .files h2 { margin: .35rem 0 .3rem; font: normal 1.6rem/1.2 var(--serif); }
@@ -467,7 +481,7 @@ table.cases th {
 }
 table.cases td { padding: .5rem .7rem .5rem 0; }
 table.cases tbody tr { cursor: default; }
-table.cases tbody tr:hover td { background: none; }
+@media (hover: hover) { table.cases tbody tr:hover td { background: none; } }
 [data-mode="districts"] .c-place, [data-mode="diseases"] .c-disease { display: none; }
 .dot { display: inline-block; width: 8px; height: 8px; margin-right: .55em; border-radius: 50%; background: var(--red-hot); vertical-align: .05em; }
 .dot.late { background: none; border: 2px solid var(--red-hot); }
@@ -502,6 +516,8 @@ main.method { max-width: 44rem; margin: 0 auto; padding: 2.5rem var(--gutter) 2r
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  /* No movement, scale or blur anywhere: keyframe sequences stop, and transitions keep only opacity,
+     so things still fade in instead of jumping. */
+  *, *::before, *::after { animation: none !important; transition-property: opacity !important; scroll-behavior: auto !important; }
   .cue { opacity: .7; }
 }

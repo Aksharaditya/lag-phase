@@ -32,7 +32,7 @@
   appearance: none;
 }
 .combo-input::placeholder { color: var(--quiet); opacity: 1; }
-.combo-input:hover { border-bottom-color: var(--red-hot); }
+@media (hover: hover) { .combo-input:hover { border-bottom-color: var(--red-hot); } }
 .combo-input:focus-visible { outline: 2px solid var(--red-hot); outline-offset: 2px; }
 
 .combo-list, .combo-none {
@@ -66,7 +66,7 @@
 .combo-list li:last-child { border-bottom: 0; }
 .combo-list .o-name { font-size: 1.1rem; line-height: 1.3; color: var(--ink); }
 .combo-list .o-state { font: 13px/1.4 var(--mono); color: var(--quiet); }
-.combo-list li:hover { background: var(--bg); }
+@media (hover: hover) { .combo-list li:hover { background: var(--bg); } }
 .combo-list li[aria-selected="true"] { background: var(--tint); box-shadow: inset 3px 0 0 var(--red-hot); }
 .combo-none { padding: .8rem 1rem; font: 14px/1.5 var(--mono); color: var(--ink); }
 .lookup-hint { margin: .6rem 0 0; font: 13px/1.5 var(--mono); color: var(--quiet); }
@@ -96,7 +96,7 @@
 .share-said { font: 13px/1.4 var(--mono); color: var(--ink); }
 .share-said:empty { display: none; }
 .share-url { font: 13px/1.4 var(--mono); color: var(--quiet); overflow-wrap: anywhere; }
-.share-url:hover { color: var(--ink); }
+@media (hover: hover) { .share-url:hover { color: var(--ink); } }
 
 .card-body { display: grid; gap: 1.5rem; margin: 1.6rem 0 0; }
 .stats {
@@ -168,7 +168,7 @@
 .files-box table.cases th { position: sticky; top: 0; background: var(--lift); padding: .7rem .9rem; }
 .files-box table.cases td { padding: .55rem .9rem; }
 .files-box table.cases tbody tr:last-child td { border-bottom: 0; }
-.files-box table.cases tbody tr:hover td { background: var(--lift); }
+@media (hover: hover) { .files-box table.cases tbody tr:hover td { background: var(--lift); } }
 .files-box td.c-disease { white-space: normal; min-width: 12rem; }
 .casefiles .more-row { margin: 1rem 0 0; }
 .casefiles .note { max-width: 46rem; margin: 1.2rem 0 0; }
@@ -257,9 +257,10 @@
   border-top: 1px solid var(--line);
   text-decoration: none;
 }
-.onward a:hover, .onward a:focus-visible { border-top-color: var(--red-hot); }
+.onward a:focus-visible { border-top-color: var(--red-hot); }
+@media (hover: hover) { .onward a:hover { border-top-color: var(--red-hot); } }
 .onward b { display: block; font-size: 1.35rem; font-weight: normal; line-height: 1.25; color: var(--ink); }
-.onward a:hover b { text-decoration: underline; text-decoration-color: var(--red-hot); text-decoration-thickness: 1px; text-underline-offset: .22em; }
+@media (hover: hover) { .onward a:hover b { text-decoration: underline; text-decoration-color: var(--red-hot); text-decoration-thickness: 1px; text-underline-offset: .22em; } }
 .onward a span { display: block; margin-top: .3rem; font: 13px/1.5 var(--mono); color: var(--quiet); }
 
 /* ---------- small screens ---------- */

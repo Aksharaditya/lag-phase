@@ -321,7 +321,7 @@
 .paper-fields dd.blank { font-weight: 400; font-style: italic; color: var(--paper-dim); }
 .paper-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.1rem 1rem; min-height: 4.6rem; margin-top: 1.2rem; }
 .paper a { color: var(--paper-ink); text-decoration-color: var(--paper-dim); font-size: 14px; }
-.paper a:hover { text-decoration-color: var(--stamp); }
+@media (hover: hover) { .paper a:hover { text-decoration-color: var(--stamp); } }
 
 /* the rubber stamp: flat ink, worn unevenly by a still mask */
 .stamp {
@@ -517,7 +517,7 @@
 .story .years-head { color: var(--ink); }
 .story .years-chart .yr { fill: var(--ink); }
 .story .years-chart .b-on { fill: var(--bone-lo); }
-.story .years-chart .row:hover .row-hit { fill: rgba(143, 29, 29, .16); }
+@media (hover: hover) { .story .years-chart .row:hover .row-hit { fill: rgba(143, 29, 29, .16); } }
 
 .ba { display: flex; flex-direction: column; gap: .5rem; }
 .ba-label { margin: 0; font: 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
@@ -693,7 +693,8 @@
   display: inline-flex;
   align-items: center;
   gap: 1rem;
-  padding: 1.25rem 2.4rem 1.2rem;
+  /* 2px less on the arrow side, so the arrow does not look pushed out */
+  padding: 1.25rem calc(2.4rem - 2px) 1.2rem 2.4rem;
   background: var(--red);
   border: 1px solid transparent;
   border-radius: 4px;
@@ -703,12 +704,14 @@
   text-transform: uppercase;
   text-decoration: none;
   box-shadow: inset 0 1px 0 rgba(201, 193, 179, .2), inset 0 -2px 0 rgba(0, 0, 0, .3), 0 16px 32px -14px rgba(143, 29, 29, .7);
-  transition: background-color .15s ease-out, transform .15s ease-out;
+  transition-property: background-color, scale;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
   -webkit-tap-highlight-color: transparent;
 }
 .open-data::after { content: '\2192'; }
 @media (hover: hover) { .open-data:hover { background: #a32024; } }
-.open-data:active { transform: scale(.96); }
+@media (prefers-reduced-motion: no-preference) { .open-data:active { scale: 0.96; } }
 .open-data:focus-visible { outline-offset: 5px; }
 
 /* ---------- narrower screens ---------- */

@@ -50,8 +50,22 @@
     } else td.appendChild(document.createTextNode(LP.num(v)));
   }
 
+  /* The rows a tab ranks. Districts with fewer outbreaks than summary.district_rank_min are left out
+     of the ranking (one outbreak can make a 100% share); they still open from a link or in the tool. */
+  function tabRows(tab) {
+    var list = S ? (S[KEYS[tab]] || []) : [];
+    var min = S && S.district_rank_min;
+    if (tab === 'districts' && LP.isNum(min)) list = list.filter(function (r) { return r.outbreaks >= min; });
+    return list;
+  }
+
   function render() {
-    var list = S ? (S[KEYS[st.tab]] || []) : [];
+    var list = tabRows(st.tab);
+    var note = $('rank-note');
+    if (note) {
+      note.hidden = !(st.tab === 'districts' && S && LP.isNum(S.district_rank_min));
+      if (!note.hidden) $('rank-min').textContent = LP.num(S.district_rank_min);
+    }
     var qq = st.query.trim().toLowerCase();
     var shown = !qq ? list : list.filter(function (r) {
       return (rowName(r) + ' ' + (r.state || '')).toLowerCase().indexOf(qq) !== -1;

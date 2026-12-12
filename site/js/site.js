@@ -244,16 +244,18 @@
     return !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
   };
 
-  /* Fade each part of a .screen in as it scrolls into view. Off for reduced motion. */
+  /* Bring each part of a .screen in as it scrolls into view, 100ms after the part before it.
+     css/site.css decides how: a fade for everyone, plus a small rise and blur unless the reader
+     has asked for less motion. */
   LP.reveal = function () {
-    if (!('IntersectionObserver' in root) || LP.reducedMotion()) return;
+    if (!('IntersectionObserver' in root)) return;
     var items = [];
     document.querySelectorAll('.screen').forEach(function (s) {
       if (s.hasAttribute('data-no-reveal')) return;
       Array.prototype.forEach.call(s.children, function (el, i) {
         if (el.classList.contains('cue') || el.tagName === 'TEMPLATE') return;
         el.setAttribute('data-reveal', '');
-        el.style.transitionDelay = Math.min(i, 5) * 140 + 'ms';
+        el.style.transitionDelay = Math.min(i, 5) * 100 + 'ms';
         items.push(el);
       });
     });
