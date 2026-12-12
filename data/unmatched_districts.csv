@@ -1,23 +1,20 @@
 state,district,outbreaks
-Maharashtra,,34
-Chhattisgarh,,26
-Odisha,,25
-Karnataka,,21
-Tamil Nadu,,17
-Assam,,16
-Bihar,,14
-Punjab,,13
-Kerala,,12
-Gujarat,,12
-West Bengal,,10
-Jharkhand,,9
-Madhya Pradesh,,6
-Uttar Pradesh,,6
-Kerala,Rewa,5
-Meghalaya,,5
-Himachal Pradesh,,4
-Telangana,,4
-Gujarat,Baramulla,4
+Chhattisgarh,,23
+Maharashtra,,22
+Odisha,,18
+Uttar Pradesh,,14
+Karnataka,,13
+Bihar,,12
+Madhya Pradesh,,11
+Assam,,10
+Jharkhand,,10
+Andhra Pradesh,,9
+Kerala,,9
+Meghalaya,,9
+Gujarat,,8
+Tamil Nadu,,8
+West Bengal,,6
+Punjab,,5
 Assam,01,3
 Haryana,,3
 Rajasthan,,3
@@ -26,13 +23,12 @@ Madhya Pradesh,Bagalghat,2
 Uttarakhand,Pratap Nagar,2
 Sikkim,East Sigtan Gangtok,2
 Tripura,West District,2
-Jammu and Kashmir,,2
 Kerala,Beed,2
 Manipur,,2
-Rajasthan,Tami Nadu,2
-Karnataka,Badwani,2
-Bihar,Bandipora,2
-Chhattisgarh,Bandipora,2
+Tamil Nadu,Tami Nadu,2
+Arunachal Pradesh,,2
+Tamil Nadu,DC,2
+Arunachal Pradesh,Subansiri,2
 Uttar Pradesh,Tonk,1
 Tamil Nadu,Sivganaga,1
 West Bengal,Dinajpur,1
@@ -57,12 +53,12 @@ Odisha,Berhampur,1
 Maharashtra,Tonk,1
 Madhya Pradesh,Berhampur,1
 Kerala,Dhar,1
+Kerala,Rewa,1
 Madhya Pradesh,Beed,1
 Chhattisgarh,xxxiv Malaria,1
 Arunachal Pradesh,Ahmednagar,1
 Arunachal Pradesh,Beed,1
 Uttarakhand,xxi Dengue,1
-Andhra Pradesh,,1
 Assam,Durg,1
 Jharkhand,Davangere,1
 Jharkhand,Chikballapur,1
@@ -133,26 +129,25 @@ Tamil Nadu,Tiruneveli- Sankarankoil,1
 Maharashtra,Bolangir,1
 Telangana,Jagityal,1
 Tamil Nadu,Ramanathapur am-Paramakudi,1
-Odisha,Siddharth,1
-Rajasthan,Maharajganj,1
+Uttar Pradesh,Siddharth,1
 Tamil Nadu,Udhagamandalam,1
 Sikkim,East Sigtan,1
 Manipur,Japanese Encephalitis,1
 Odisha,Bhuvaneshwar,1
 West Bengal,North 24 Paragana,1
 Uttar Pradesh,Sant Ravi Das,1
-Odisha,Kurda (Bhuvaneshwar),1
+Maharashtra,Kurda (Bhuvaneshwar),1
 Uttar Pradesh,Nayabasti,1
 Andhra Pradesh,10,1
 Karnataka,Chickkamanglur,1
 Assam,19,1
-Tamil Nadu,Yadadri,1
+Telangana,Yadadri,1
 Tamil Nadu,Vellor- Tirupathur,1
 West Bengal,Uttar Dinajpur District,1
 Andhra Pradesh,03,1
 West Bengal,24 South Paragnas,1
 Uttar Pradesh,10,1
-Karnataka,Kozikohode,1
+Kerala,Kozikohode,1
 Bihar,05,1
 Assam,03,1
 Assam,12,1
@@ -162,32 +157,30 @@ Madhya Pradesh,01,1
 Bihar,Weast Champaran (Bettiah),1
 Punjab,Pali,1
 Himachal Pradesh,Acute Diarrheal Disease,1
-Rajasthan,Tiruvallur,1
 Goa,,1
 Nagaland,,1
 Manipur,02,1
 Maharashtra,04,1
-Maharashtra,195,1
 Madhya Pradesh,10,1
 West Bengal,North 24 Paragnas,1
 Karnataka,Jewargi,1
 Manipur,Sri Ganganagar,1
 Tripura,Sepahijaj,1
 West Bengal,Rampurhat,1
-Jammu and Kashmir,Guna,1
 Kerala,Ernakulum & Malappuram,1
 Tripura,Agartala,1
 Telangana,Chevella,1
-Telangana,Ariyallur,1
+Dadra and Nagar Haveli and Daman and Diu,,1
+Uttar Pradesh,DC,1
+West Bengal,DC,1
 Telangana,Kumrambheem Asifabad,1
 Karnataka,Chittapur,1
-Chhattisgarh,Hamirpur,1
 West Bengal,"Rampurhat HD, Birbhum",1
+Delhi,,1
 Gujarat,Botal,1
 Tamil Nadu,Dindigul-Palani,1
 Karnataka,Bangaluru,1
 Tripura,Gomoti,1
-Arunachal Pradesh,Subansiri,1
 Meghalaya,RI- Bhoi (Nongpoh),1
 Arunachal Pradesh,Kumey,1
 West Bengal,South 24 Pargans,1
@@ -205,29 +198,26 @@ Himachal Pradesh,Jawali Kangra,1
 Karnataka,Chikkamgaluru,1
 Tamil Nadu,Vellor-Ranipet,1
 Sikkim,East Singtam Gangtok,1
-Assam,Karbi- Anglog (Diphu),1
-Madhya Pradesh,Karikal,1
+Maharashtra,Karbi- Anglog (Diphu),1
 Tamil Nadu,Vellore-Ranipet,1
 Jammu and Kashmir,03 birds,1
 Kerala,Dengue,1
 West Bengal,Diamond Harbour Health District,1
-Kerala,Karad,1
+Maharashtra,Karad,1
 Uttar Pradesh,Dengue,1
 West Bengal,Seasonal Influenza,1
 Telangana,Hanumakonda,1
 Karnataka,Kalaburgai,1
-Karnataka,Rewa,1
-Karnataka,Gondia,1
 West Bengal,Burdhawan,1
 West Bengal,South 24 Paranas,1
 Karnataka,Vijaypur,1
 Punjab,Malerkotla,1
 Telangana,Yadadri Bhuvanagiri,1
 Andhra Pradesh,Annamayya,1
-Tamil Nadu,And Nagar Haveli And Daman And,1
+Himachal Pradesh,,1
+Dadra and Nagar Haveli and Daman and Diu,And Nagar Haveli And Daman And,1
 Uttarakhand,,1
 Assam,West Karbi Anglong,1
-Gujarat,Bandipora,1
 Andhra Pradesh,Y. S. Rajasekhara Reddy,1
 Madhya Pradesh,Buldhana,1
 Andhra Pradesh,Nandamuri Taraka Rama Rao Garu,1

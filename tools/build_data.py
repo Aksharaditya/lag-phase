@@ -308,9 +308,30 @@ def main():
         else:
             first_use[e['url']] = f"{e['year']} week {e['week']}"
 
-    rows, seen = [], {}
+    # From 2016 on, each outbreak carries a code such as JH/ESI/2020/01/0015. Its first two letters are the
+    # state. Which letters mean which state is learned from the rows themselves (the state most rows with
+    # that code carry), and is then used to catch a row whose state cell was misspelt on the page
+    # ("Kerela"), which the reader cannot recognise and so leaves at the state of the row above.
+    code_votes = collections.defaultdict(collections.Counter)
+    for r in raw:
+        if r['uid'] and r['state'] and 'extra_cells' not in r['flags']:
+            code_votes[r['uid'][:2]][r['state']] += 1
+    code_state = {c: v.most_common(1)[0][0] for c, v in code_votes.items()
+                  if sum(v.values()) >= 20 and v.most_common(1)[0][1] >= 0.9 * sum(v.values())}
+
+    rows, seen, seen_code = [], {}, {}
     for r in raw:
         flags = set(f for f in r['flags'].split(';') if f)
+        by_code = code_state.get(r['uid'][:2]) if r['uid'] else None
+        if by_code and by_code != r['state']:
+            here = places.find(r['state'], r['district'])[3] if r['state'] else 'none'
+            there = places.find(by_code, r['district'])[3]
+            # Trust the code unless the district plainly belongs to the state that is printed
+            # (then the slip is in the code, as in MH/NAB/... for Nabarangpur, Odisha).
+            if there in ('exact', 'close') or here not in ('exact', 'close'):
+                flags.add('state_corrected_from_code:' + (r['state'] or 'none'))
+                flags.discard('no_state')
+                r = dict(r, state=by_code)
         start = dt.date.fromisoformat(r['start_date']) if r['start_date'] else None
         report = dt.date.fromisoformat(r['report_date']) if r['report_date'] else None
         week_start = dt.date.fromisoformat(r['week_start'])
@@ -331,6 +352,8 @@ def main():
         kind, why, delay, delay_min = 'left_out', '', None, None
         if r['source'] in wrong_link:
             why = 'the government link for this week opens another week\'s report'
+        elif not r['district'].strip() and group == 'Not stated':
+            why = 'row could not be read cleanly'           # no district and no disease: not an outbreak row
         elif group == 'Other' and (len(r['disease']) > 60 or re.search(r'\d\d[./]\d\d|under contro', r['disease'], re.I)):
             why = 'row could not be read cleanly'           # pieces of other cells ended up in the disease cell
         elif not r['state']:
@@ -357,11 +380,24 @@ def main():
                 else:
                     kind = 'on_time'
         else:
-            delay_min = (week_start - start).days
+            listed_from = week_start
+            m = re.match(r'^[A-Z]{2}/[A-Z0-9]{2,5}/(\d{4})/(\d{1,2})/', r['uid'] or '')
+            if m:
+                # The code holds the week the outbreak was registered. When that week is earlier than this
+                # report's week (and not before the outbreak began), the outbreak was in the system by then,
+                # so the floor is counted to the earlier week. This can only make a floor shorter.
+                try:
+                    coded = dt.date.fromisocalendar(int(m[1]), int(m[2]), 1)
+                except ValueError:
+                    coded = None
+                if coded and start - dt.timedelta(days=6) <= coded < week_start:
+                    listed_from = coded
+                    flags.add('floor_counted_to_code_week')
+            delay_min = (listed_from - start).days
             if delay_min < 0:
                 delay_min = 0                               # started inside the report week itself
-            if delay_min > 730:
-                why = 'gap over two years, likely a misprint'
+            if delay_min > 365:
+                why = 'gap over a year, likely a misprint'   # nearly always the right day and month with the wrong year
             else:
                 kind = 'late'
         if kind != 'left_out':
@@ -370,11 +406,16 @@ def main():
             # Same state, district, disease group and start date in a later report is counted once,
             # as it was first listed. (Rows are in report order, so the first listing is the one kept.)
             dup = (r['state'], key(r['district']), group, r['start_date'])
-            if dup in seen and seen[dup] != r['source']:
+            if r['uid'] and seen_code.get(r['uid'], r['source']) != r['source']:
+                kind, why = 'left_out', 'same outbreak listed in an earlier report'   # the same outbreak code again
+                flags.add('also_in:' + seen_code[r['uid']])
+            elif dup in seen and seen[dup] != r['source']:
                 kind, why = 'left_out', 'same outbreak listed in an earlier report'
                 flags.add('also_in:' + seen[dup])
             else:
                 seen[dup] = r['source']
+                if r['uid']:
+                    seen_code.setdefault(r['uid'], r['source'])
         if deaths is not None and cases is not None and deaths > cases and deaths > 20:
             flags.add('deaths_exceed_cases')
             deaths = None
