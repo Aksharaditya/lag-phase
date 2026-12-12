@@ -15,7 +15,6 @@ Andhra Pradesh,Srikakulam,18.5968,84.0191
 Andhra Pradesh,Visakhapatnam,17.8928,82.6924
 Andhra Pradesh,Vizianagaram,18.4633,83.3834
 Andhra Pradesh,West Godavari,16.8998,81.4094
-Andhra Pradesh,Yanam,16.6964,82.2749
 Arunachal Pradesh,Anjaw,28.0707,96.8426
 Arunachal Pradesh,Changlang,27.3742,96.3545
 Arunachal Pradesh,Dibang Valley,28.857,95.9116
@@ -59,6 +58,7 @@ Assam,Hailakandi,24.4926,92.5888
 Assam,Hojai,25.9776,92.9819
 Assam,Jorhat,26.697,94.276
 Assam,Kamrup,26.1084,91.4025
+Assam,Kamrup Metropolitan,26.0975,91.8445
 Assam,Karbi Anglong East,26.1519,93.4071
 Assam,Karbi Anglong West,25.853,92.5339
 Assam,Karimganj,24.5769,92.3814
@@ -140,6 +140,7 @@ Chhattisgarh,Sukma,18.292,81.384
 Chhattisgarh,Surajpur,23.4044,83.0154
 Chhattisgarh,Surguja,22.9405,83.1235
 Chhattisgarh,Uttar Bastar Kanker,20.1372,81.1209
+Dadra and Nagar Haveli and Daman and Diu,Dadra & Nagar Haveli,20.1956,73.072
 Dadra and Nagar Haveli and Daman and Diu,Daman,20.4113,72.8634
 Dadra and Nagar Haveli and Daman and Diu,Diu,20.7238,70.9375
 Delhi,Central,28.7001,77.2106
@@ -164,7 +165,6 @@ Gujarat,Batod,22.1156,71.6956
 Gujarat,Bharuch,21.7794,72.9227
 Gujarat,Bhavnagar,21.5717,71.9007
 Gujarat,Chhota Udaipur,22.2184,73.8748
-Gujarat,Dadra & Nagar Haveli,20.1956,73.072
 Gujarat,Devbhumi Dwarka,22.122,69.4574
 Gujarat,Dohad,22.8614,74.1152
 Gujarat,Gandhinagar,23.2529,72.6987
@@ -304,14 +304,12 @@ Kerala,Kasaragod,12.4599,75.1531
 Kerala,Kollam,8.9621,76.8727
 Kerala,Kottayam,9.6382,76.6519
 Kerala,Kozhikode,11.4843,75.8344
-Kerala,Mahe,11.7316,75.5414
 Kerala,Malappuram,11.1328,76.1563
 Kerala,Palakkad,10.796,76.559
 Kerala,Pathanamthitta,9.2851,76.9286
 Kerala,Thiruvananthapuram,8.6086,77.0125
 Kerala,Thrissur,10.4719,76.3157
 Kerala,Wayanad,11.7109,76.0874
-Ladakh,DATA NOT AVAILABLE,35.5631,74.9234
 Ladakh,Kargil,33.9085,76.4708
 Ladakh,Leh(Ladakh),34.333,78.4289
 Lakshadweep,Lakshadweep,11.155,72.0522
@@ -413,7 +411,6 @@ Manipur,Kakching,24.4386,93.9193
 Manipur,Kamjong,24.8167,94.4334
 Manipur,Kangpokpi,25.0117,93.9394
 Manipur,Noney,24.6837,93.4592
-Manipur,Phek,25.6491,94.5451
 Manipur,Pherzawl,24.3203,93.2219
 Manipur,Senapati,25.397,94.1325
 Manipur,Tamenglong,25.0462,93.5424
@@ -423,7 +420,6 @@ Manipur,Ukhrul,25.2306,94.4328
 Meghalaya,East Garo Hills,25.642,90.6353
 Meghalaya,East Jaintia Hills,25.2728,92.4652
 Meghalaya,East Khasi Hills,25.386,91.8117
-Meghalaya,Kamrup Metropolitan,26.0975,91.8445
 Meghalaya,North Garo Hills,25.8708,90.6988
 Meghalaya,Ribhoi,25.87,91.8822
 Meghalaya,South Garo Hills,25.3093,90.5775
@@ -450,6 +446,7 @@ Nagaland,Longleng,26.5713,94.8095
 Nagaland,Mokokchung,26.4796,94.5379
 Nagaland,Mon,26.6725,95.023
 Nagaland,Peren,25.4987,93.6214
+Nagaland,Phek,25.6491,94.5451
 Nagaland,Tuensang,26.1694,94.8909
 Nagaland,Wokha,26.2034,94.2016
 Nagaland,Zunheboto,26.0061,94.4889
@@ -484,7 +481,9 @@ Odisha,Sambalpur,21.4536,84.2758
 Odisha,Subarnapur,20.9325,83.8253
 Odisha,Sundargarh,22.0802,84.5103
 Puducherry,Karaikal,10.9237,79.8326
+Puducherry,Mahe,11.7316,75.5414
 Puducherry,Puducherry,11.9185,79.7701
+Puducherry,Yanam,16.6964,82.2749
 Punjab,Amritsar,31.7062,74.9005
 Punjab,Barnala,30.3865,75.5007
 Punjab,Bathinda,30.1825,75.0416
@@ -543,7 +542,6 @@ Rajasthan,Udaipur,24.4134,73.7064
 Sikkim,East District,27.2929,88.6773
 Sikkim,North District,27.7433,88.5308
 Sikkim,South District,27.2793,88.3919
-Sikkim,Uttar Dinajpur,25.8885,88.1547
 Sikkim,West District,27.3517,88.1794
 Tamil Nadu,Ariyalur,11.1624,79.2434
 Tamil Nadu,Chengalputtu,12.8368,79.8456
@@ -734,3 +732,4 @@ West Bengal,Paschim Medinipur,22.4409,87.4181
 West Bengal,Purba Medinipur,22.0326,87.7887
 West Bengal,Puruliya,23.2777,86.4178
 West Bengal,South Twenty Four Parganas,22.0065,88.526
+West Bengal,Uttar Dinajpur,25.8885,88.1547

@@ -1,0 +1,397 @@
+"""Clean the raw outbreak rows and work out every number the site shows.
+
+Input:   data/outbreaks_raw.csv   (from tools/parse_reports.py)
+         data/districts.csv, data/states.csv   (from tools/make_geo.py)
+Output:  data/outbreaks.csv        every row, cleaned, with a reason when it is left out of the sums
+         data/summary.json         every headline number, each with the count it was worked out from
+         data/unmatched_districts.csv   district names we could not place on the map
+         site/data/outbreaks.json  a compact copy for the map
+
+Two kinds of outbreak row exist in the reports, and they are never mixed without saying so:
+    on time   both dates are printed: delay = date of reporting - date of start
+    late      listed under "reported late", start date only: the delay is AT LEAST
+              (Monday of the report's week - date of start). It is a floor, not a measurement.
+
+Usage:  python3 tools/build_data.py
+"""
+import collections
+import csv
+import datetime as dt
+import difflib
+import json
+import os
+import re
+import statistics as st
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, 'data')
+EPOCH = dt.date(2009, 1, 1)
+
+# First match wins, so the order matters (scrub typhus before typhoid, dengue before fever).
+DISEASES = [
+    ('Cholera', r'cholera'),
+    ('Acute diarrhoeal disease', r'diar|dairr|gastroent|dysent|shigell|loosemotion|^add$|^acutege$'),
+    ('Food poisoning', r'foodpois|foodpos|foodborne'),
+    ('Measles', r'measles'),
+    ('Rubella', r'rubella'),
+    ('Chickenpox', r'chickenpox|varicella'),
+    ('Dengue', r'dengue'),
+    ('Chikungunya', r'chikun|chickun'),
+    ('Malaria', r'malaria'),
+    ('Hepatitis A or E, jaundice', r'hepatitis|jaundice'),
+    ('Scrub typhus', r'typhus'),
+    ('Typhoid', r'typhoid|entericfever'),
+    ('Leptospirosis', r'leptosp'),
+    ('Japanese encephalitis', r'japanese|^je$'),
+    ('Acute encephalitis syndrome', r'encephal|^aes'),
+    ('Acute flaccid paralysis', r'flaccid|^afp$'),
+    ('Acute respiratory illness', r'respirat'),
+    ('Meningitis', r'meningi'),
+    ('Epidemic dropsy', r'dropsy'),
+    ('Mumps', r'mumps'),
+    ('Diphtheria', r'dipht'),
+    ('Whooping cough', r'pertussis|whooping'),
+    ('Anthrax', r'anthrax'),
+    ('Kala-azar', r'kalaa?zar|leishman'),
+    ('Kyasanur forest disease', r'kyasanur|^kfd$'),
+    ('Influenza', r'influenza|h1n1|h3n2|swineflu'),
+    ('COVID-19', r'covid'),
+    ('Rabies', r'rabies'),
+    ('Nipah', r'nipah'),
+    ('Zika', r'zika'),
+    ('Crimean-Congo fever', r'cchf|crimean'),
+    ('Hand, foot and mouth disease', r'handfoot|hfmd'),
+    ('Fever with rash', r'feverwithrash'),
+    ('Fever, cause not established', r'fever|pyrexia|^puo$'),
+    ('Poisoning, other', r'poison'),
+]
+DISEASES = [(name, re.compile(rx)) for name, rx in DISEASES]
+
+# Names the reports use that differ from the 2021 boundary file. Left side: letters only, lower case.
+DISTRICT_ALIASES = {
+    # West Bengal
+    'burdwan': 'barddhaman', 'bardhaman': 'barddhaman', 'purbabardhaman': 'barddhaman',
+    'paschimbardhaman': 'paschimbarddhaman', 'hooghly': 'hugli', 'howrah': 'haora',
+    'north24parganas': 'northtwentyfourparganas', 'north24paraganas': 'northtwentyfourparganas',
+    '24paraganasnorth': 'northtwentyfourparganas', '24parganasnorth': 'northtwentyfourparganas',
+    'south24parganas': 'southtwentyfourparganas', 'south24paraganas': 'southtwentyfourparganas',
+    '24paraganassouth': 'southtwentyfourparganas', '24parganassouth': 'southtwentyfourparganas',
+    'westmedinipur': 'paschimmedinipur', 'westmidnapore': 'paschimmedinipur', 'eastmedinipur': 'purbamedinipur',
+    'eastmidnapore': 'purbamedinipur', 'coochbehar': 'kochbihar', 'coochbihar': 'kochbihar',
+    # Maharashtra, Gujarat, Goa
+    'beed': 'bid', 'raigad': 'raigarh', 'kutch': 'kachchh', 'mehsana': 'mahesana', 'dahod': 'dohad',
+    'dang': 'thedangs', 'dangs': 'thedangs', 'botad': 'batod', 'mumbaicity': 'mumbai',
+    # Jharkhand, Bihar, Odisha, Chhattisgarh
+    'westsinghbhum': 'pashchimisinghbhum', 'eastsinghbhum': 'purbisinghbhum', 'eastsinghbum': 'purbisinghbhum',
+    'westsinghbum': 'pashchimisinghbhum', 'seraikela': 'saraikelakharsawan', 'saraikela': 'saraikelakharsawan',
+    'seraikelakharsawan': 'saraikelakharsawan', 'koderma': 'kodarma',
+    'westchamparan': 'pashchimchamparan', 'eastchamparan': 'purbachamparan', 'kaimur': 'kaimurbhabua',
+    'balasore': 'baleshwar', 'boudh': 'baudh', 'sonepur': 'subarnapur', 'deogarh': 'debagarh',
+    'phulbani': 'kandhamal', 'keonjhar': 'kendujhar', 'khurda': 'khordha',
+    'janjgir': 'janjgirchampa', 'kanker': 'uttarbastarkanker', 'dantewada': 'dakshinbastardantewada',
+    'kawardha': 'kabeerdham', 'kabirdham': 'kabeerdham', 'korea': 'koriya', 'balodabazar': 'balodabazar',
+    # Madhya Pradesh, Rajasthan, Uttar Pradesh, Uttarakhand
+    'khandwa': 'khandwaeastnimar', 'eastnimar': 'khandwaeastnimar', 'khargone': 'khargonewestnimar',
+    'khargon': 'khargonewestnimar', 'westnimar': 'khargonewestnimar', 'dholpur': 'dhaulpur',
+    'lakhimpurkheri': 'kheri', 'raebareilly': 'raebareli', 'raebarely': 'raebareli', 'prayagraj': 'allahabad',
+    'ayodhya': 'faizabad', 'hathras': 'mahamayanagar', 'amroha': 'jyotibaphulenagar', 'jpnagar': 'jyotibaphulenagar',
+    'kasganj': 'kanshiramnagar', 'bhadohi': 'santravidasnagarbhadohi', 'santravidasnagar': 'santravidasnagarbhadohi',
+    'shamli': 'samli', 'shahjahanpur': 'shahjahanpur', 'sahajanpur': 'shahjahanpur', 'gbnagar': 'gautambuddhanagar',
+    'tehri': 'tehrigarhwal', 'pauri': 'garhwal', 'paurigarhwal': 'garhwal', 'usnagar': 'udhamsinghnagar',
+    # South
+    'kadapa': 'kadapaysr', 'cuddapah': 'kadapaysr', 'ysr': 'kadapaysr', 'ysrkadapa': 'kadapaysr',
+    'nellore': 'sripottisriramulunellore', 'spsrnellore': 'sripottisriramulunellore',
+    'warangal': 'warangalu', 'warrangal': 'warangalu', 'mahbubnagar': 'mahabubnagar', 'hyderabad': 'hydrabad',
+    'trivandrum': 'thiruvananthapuram', 'trichy': 'tiruchirappalli', 'tuticorin': 'thoothukkudi',
+    'kanchipuram': 'kancheepuram', 'nilgiris': 'thenilgiris', 'tirupur': 'tiruppur', 'pondicherry': 'puducherry',
+    'bangaloreurban': 'bangalore', 'bengaluruurban': 'bangalore', 'bengaluru': 'bangalore', 'bbmp': 'bangalore',
+    'bengalururural': 'bangalorerural', 'mangalore': 'dakshinakannada', 'belagavi': 'belgaum', 'ballari': 'bellary',
+    'vijayapura': 'bijapur', 'kalaburagi': 'gulbarga', 'mysuru': 'mysore', 'shivamogga': 'shimoga',
+    'tumakuru': 'tumkur', 'chikkamagaluru': 'chikmagalur', 'bagalkote': 'bagalkot',
+    # North and north-east
+    'sasnagar': 'sahibzadaajitsinghnagar', 'mohali': 'sahibzadaajitsinghnagar',
+    'sbsnagar': 'shahidbhagatsinghnagar', 'nawanshahr': 'shahidbhagatsinghnagar', 'ropar': 'rupnagar',
+    'srimuktsarsahib': 'muktsar', 'gurugram': 'gurgaon', 'nuh': 'mewat',
+    'shopian': 'shupiyan', 'poonch': 'punch', 'rajauri': 'rajouri', 'leh': 'lehladakh',
+    'kamrupm': 'kamrupmetropolitan', 'kamrupmetro': 'kamrupmetropolitan', 'kamrupr': 'kamrup',
+    'kamruprural': 'kamrup', 'northcacharhills': 'dimahasao', 'nchills': 'dimahasao', 'nowgong': 'nagaon',
+    'karbianglong': 'karbianglongeast', 'sepahijala': 'sipahijula', 'jaintiahills': 'westjaintiahills',
+    'eastsikkim': 'eastdistrict', 'westsikkim': 'westdistrict', 'northsikkim': 'northdistrict',
+    'southsikkim': 'southdistrict', 'gangtok': 'eastdistrict',
+    'eastdelhi': 'east', 'westdelhi': 'west', 'northdelhi': 'north', 'southdelhi': 'south',
+    'centraldelhi': 'central', 'northeastdelhi': 'northeast', 'northwestdelhi': 'northwest',
+    'southwestdelhi': 'southwest', 'southeastdelhi': 'southeast',
+}
+# A state that was carved out of another: a district found only in the newer one is not a misread.
+SPLITS = {('Andhra Pradesh', 'Telangana'), ('Jammu and Kashmir', 'Ladakh'),
+          ('Dadra and Nagar Haveli and Daman and Diu', 'Gujarat')}
+
+
+def key(s):
+    return re.sub(r'[^a-z0-9]', '', s.lower())
+
+
+def disease_group(raw):
+    k = key(re.sub(r'suspected|suspect|\?', '', raw, flags=re.I))
+    if not k:
+        return ''
+    for name, rx in DISEASES:
+        if rx.search(k):
+            return name
+    return 'Other'
+
+
+def to_int(s):
+    s = re.sub(r'\D', '', s or '')
+    return int(s) if s else None
+
+
+class Places:
+    """Match a district name from the reports to a centre point."""
+
+    def __init__(self):
+        self.by_state = collections.defaultdict(dict)
+        self.by_name = collections.defaultdict(list)
+        for r in csv.DictReader(open(os.path.join(DATA, 'districts.csv'))):
+            rec = (r['district'], r['state'], float(r['lat']), float(r['lon']))
+            self.by_state[r['state']][key(r['district'])] = rec
+            self.by_name[key(r['district'])].append(rec)
+        self.states = {r['state']: (float(r['lat']), float(r['lon']))
+                       for r in csv.DictReader(open(os.path.join(DATA, 'states.csv')))}
+        self.cache = {}
+
+    def find(self, state, district):
+        """Return (matched name, lat, lon, how). how: exact, other_state, close, state_centre, none."""
+        ck = (state, district)
+        if ck not in self.cache:
+            self.cache[ck] = self._find(state, district)
+        return self.cache[ck]
+
+    def _find(self, state, district):
+        k = key(district)
+        k = DISTRICT_ALIASES.get(k, k)
+        if k:
+            here = self.by_state.get(state, {})
+            if k in here:
+                return here[k][0], here[k][2], here[k][3], 'exact'
+            if len(self.by_name.get(k, [])) == 1 and len(k) >= 6:    # found in one other state only
+                r = self.by_name[k][0]
+                return r[0], r[2], r[3], 'other_state:' + r[1]
+            near = difflib.get_close_matches(k, list(here), n=1, cutoff=0.85)
+            if near:
+                r = here[near[0]]
+                return r[0], r[2], r[3], 'close'
+        if state in self.states:
+            return '', self.states[state][0], self.states[state][1], 'state_centre'
+        return '', None, None, 'none'
+
+
+def pct(part, whole):
+    return round(100 * part / whole, 1) if whole else None
+
+
+def quantile(values, q):
+    if not values:
+        return None
+    v = sorted(values)
+    return v[min(len(v) - 1, int(q * len(v)))]
+
+
+def describe(rows):
+    """The same set of numbers for any group of outbreaks."""
+    on = [r['delay_days'] for r in rows if r['kind'] == 'on_time']
+    late = [r['delay_min_days'] for r in rows if r['kind'] == 'late']
+    n = len(on) + len(late)
+    over7 = sum(d > 7 for d in on) + sum(d > 7 for d in late)
+    over30 = sum(d > 30 for d in on) + sum(d > 30 for d in late)
+    return {
+        'outbreaks': n,
+        'on_time': len(on),
+        'late': len(late),
+        'late_share_pct': pct(len(late), n),
+        'on_time_median_days': st.median(on) if on else None,
+        'on_time_same_day_pct': pct(sum(d == 0 for d in on), len(on)),
+        'on_time_within_7_days_pct': pct(sum(d <= 7 for d in on), len(on)),
+        'late_median_at_least_days': st.median(late) if late else None,
+        'late_p90_at_least_days': quantile(late, 0.9),
+        'over_7_days_at_least_pct': pct(over7, n),
+        'over_30_days_at_least_pct': pct(over30, n),
+        'cases': sum(r['cases'] or 0 for r in rows if r['kind'] in ('on_time', 'late')),
+        'deaths': sum(r['deaths'] or 0 for r in rows if r['kind'] in ('on_time', 'late')),
+        'deaths_in_late': sum(r['deaths'] or 0 for r in rows if r['kind'] == 'late'),
+    }
+
+
+def main():
+    places = Places()
+    raw = list(csv.DictReader(open(os.path.join(DATA, 'outbreaks_raw.csv'))))
+    files = [json.loads(line) for line in open(os.path.join(DATA, 'outbreaks_raw_files.jsonl'))]
+
+    rows, seen = [], {}
+    for r in raw:
+        flags = set(f for f in r['flags'].split(';') if f)
+        start = dt.date.fromisoformat(r['start_date']) if r['start_date'] else None
+        report = dt.date.fromisoformat(r['report_date']) if r['report_date'] else None
+        week_start = dt.date.fromisoformat(r['week_start'])
+        week_end = dt.date.fromisoformat(r['week_end'])
+        cases, deaths = to_int(r['cases']), to_int(r['deaths'])
+        group = disease_group(r['disease'])
+        name, lat, lon, how = places.find(r['state'], r['district'])
+        state = r['state']
+        if how.startswith('other_state:'):
+            found = how.split(':', 1)[1]
+            how = 'other_state'
+            if (state, found) not in SPLITS and (found, state) not in SPLITS:
+                # The district exists only in another state, so the state cell above it was misread.
+                flags.add('state_corrected_from_district:' + state)
+                state = found
+        r = dict(r, state=state)
+
+        kind, why, delay, delay_min = 'left_out', '', None, None
+        if not r['state']:
+            why = 'no state'
+        elif 'start_month_only' in flags:
+            why = 'start given as a month only'
+        elif start is None:
+            why = 'no start date'
+        elif 'date_out_of_range' in flags:
+            why = 'date not plausible'
+        elif r['section'] == 'main':
+            if report is None:
+                why = 'no reporting date'
+            else:
+                delay = (report - start).days
+                if delay < 0:
+                    why = 'reported before it started'
+                elif delay > 365:
+                    why = 'gap over a year, likely a misprint'
+                elif abs((report - week_end).days) > 45:
+                    why = 'reporting date far from the report week'
+                else:
+                    kind = 'on_time'
+        else:
+            delay_min = (week_start - start).days
+            if delay_min < 0:
+                delay_min = 0                               # started inside the report week itself
+            if delay_min > 730:
+                why = 'gap over two years, likely a misprint'
+            else:
+                kind = 'late'
+        if kind != 'left_out':
+            dup = (r['state'], key(r['district']), group, r['start_date'], r['section'], cases)
+            if dup in seen and seen[dup] != r['source']:
+                kind, why = 'left_out', 'same outbreak listed in an earlier report'
+                flags.add('also_in:' + seen[dup])
+            else:
+                seen[dup] = r['source']
+        if deaths is not None and cases is not None and deaths > cases and deaths > 20:
+            flags.add('deaths_exceed_cases')
+            deaths = None
+
+        rows.append({
+            'year': int(r['year']), 'week': int(r['week']), 'uid': r['uid'], 'state': r['state'],
+            'district': r['district'], 'district_matched': name, 'match': how, 'lat': lat, 'lon': lon,
+            'disease': r['disease'], 'disease_group': group,
+            'suspected': int('?' in r['disease'] or 'suspect' in r['disease'].lower()),
+            'cases': cases, 'deaths': deaths, 'start_date': r['start_date'], 'report_date': r['report_date'],
+            'week_start': r['week_start'], 'kind': kind,
+            'delay_days': delay if kind == 'on_time' else None,
+            'delay_min_days': delay_min if kind == 'late' else None,
+            'left_out_because': why, 'flags': ';'.join(sorted(flags)), 'source': r['source'], 'page': r['page'],
+        })
+
+    fields = list(rows[0])
+    with open(os.path.join(DATA, 'outbreaks.csv'), 'w', newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=fields)
+        w.writeheader()
+        w.writerows(rows)
+
+    used = [r for r in rows if r['kind'] != 'left_out']
+
+    def table(field, least):
+        groups = collections.defaultdict(list)
+        for r in used:
+            groups[r[field]].append(r)
+        out = [dict(describe(g), name=k) for k, g in groups.items() if k != '' and len(g) >= least]
+        return sorted(out, key=lambda d: -d['outbreaks'])
+
+    by_district = collections.defaultdict(list)
+    for r in used:
+        if r['match'] in ('exact', 'other_state', 'close'):
+            by_district[(r['state'], r['district_matched'])].append(r)
+    districts = [dict(describe(g), name=k[1], state=k[0], lat=g[0]['lat'], lon=g[0]['lon'])
+                 for k, g in by_district.items() if len(g) >= 15]
+
+    def case_file(r):
+        return {k: r[k] for k in ('uid', 'state', 'district', 'disease', 'cases', 'deaths', 'start_date',
+                                  'report_date', 'week_start', 'year', 'week', 'kind', 'delay_days',
+                                  'delay_min_days', 'source', 'page')}
+
+    longest_late = sorted((r for r in used if r['kind'] == 'late'), key=lambda r: -r['delay_min_days'])[:60]
+    longest_on = sorted((r for r in used if r['kind'] == 'on_time'), key=lambda r: -r['delay_days'])[:40]
+    deadliest_late = sorted((r for r in used if r['kind'] == 'late' and r['deaths']),
+                            key=lambda r: -r['deaths'])[:60]
+
+    match = collections.Counter(r['match'] for r in used)
+    summary = {
+        'made_on': dt.date.today().isoformat(),
+        'reports_read': len(files),
+        'reports_with_no_outbreak_rows': sum(1 for f in files if not f.get('rows')),
+        'reports_unreadable': [f['file'] for f in files if f.get('error')],
+        'rows_read': len(rows),
+        'rows_used': len(used),
+        'rows_left_out': collections.Counter(r['left_out_because'] for r in rows if r['kind'] == 'left_out'),
+        'first_week': min((r['year'], r['week']) for r in rows),
+        'last_week': max((r['year'], r['week']) for r in rows),
+        'district_placing': dict(match),
+        'all': describe(used),
+        'by_year': sorted(table('year', 1), key=lambda d: d['name']),
+        'by_state': table('state', 30),
+        'by_disease': table('disease_group', 30),
+        'by_district': sorted(districts, key=lambda d: -d['outbreaks']),
+        'longest_late': [case_file(r) for r in longest_late],
+        'longest_on_time': [case_file(r) for r in longest_on],
+        'deadliest_late': [case_file(r) for r in deadliest_late],
+    }
+    with open(os.path.join(DATA, 'summary.json'), 'w') as fh:
+        json.dump(summary, fh, indent=1)
+
+    missing = collections.Counter((r['state'], r['district']) for r in used if r['match'] in ('state_centre', 'none'))
+    with open(os.path.join(DATA, 'unmatched_districts.csv'), 'w', newline='') as fh:
+        w = csv.writer(fh)
+        w.writerow(['state', 'district', 'outbreaks'])
+        for (s, d), n in missing.most_common():
+            w.writerow([s, d, n])
+
+    # Compact copy for the map: one short list per outbreak, names replaced by positions in lookup lists.
+    states = sorted({r['state'] for r in used})
+    groups = sorted({r['disease_group'] for r in used})
+    si, gi = {s: i for i, s in enumerate(states)}, {g: i for i, g in enumerate(groups)}
+    points = []
+    for r in sorted(used, key=lambda r: r['start_date']):
+        if r['lat'] is None:
+            continue
+        day = (dt.date.fromisoformat(r['start_date']) - EPOCH).days
+        late = r['kind'] == 'late'
+        points.append([day, r['delay_min_days'] if late else r['delay_days'], int(late),
+                       round(r['lat'], 2), round(r['lon'], 2), si[r['state']], gi[r['disease_group']],
+                       r['cases'] or 0, r['deaths'] or 0, int(r['match'] == 'state_centre'),
+                       r['district'], r['uid'] or r['source'].replace('.pdf', '') + ' p' + str(r['page'])])
+    os.makedirs(os.path.join(ROOT, 'site', 'data'), exist_ok=True)
+    with open(os.path.join(ROOT, 'site', 'data', 'outbreaks.json'), 'w') as fh:
+        json.dump({
+            'about': 'One list per outbreak. delay is in days; when late is 1 it is a floor (at least).',
+            'columns': ['start_day', 'delay', 'late', 'lat', 'lon', 'state', 'disease', 'cases', 'deaths',
+                        'placed_at_state_centre', 'district', 'ref'],
+            'day_zero': EPOCH.isoformat(), 'states': states, 'diseases': groups, 'points': points,
+        }, fh, separators=(',', ':'))
+
+    a = summary['all']
+    print(f"{summary['reports_read']} reports, {len(rows)} rows read, {len(used)} used")
+    print('left out:', dict(summary['rows_left_out']))
+    print('placing:', dict(match))
+    print(json.dumps(a))
+
+
+if __name__ == '__main__':
+    main()

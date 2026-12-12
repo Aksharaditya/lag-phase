@@ -22,6 +22,18 @@ STATE_NAMES = {
     'Jammu & Kashmir': 'Jammu and Kashmir',
 }
 
+# Districts whose centre point falls inside a neighbouring state's outline, or that the boundary
+# file draws inside another state. Their state is set by hand.
+FIXED_STATE = {
+    'Kamrup Metropolitan': 'Assam',
+    'Uttar Dinajpur': 'West Bengal',
+    'Phek': 'Nagaland',
+    'Dadra & Nagar Haveli': 'Dadra and Nagar Haveli and Daman and Diu',
+    'Yanam': 'Puducherry',
+    'Mahe': 'Puducherry',
+}
+SKIP = {'DATA NOT AVAILABLE'}
+
 
 def rings(geom):
     """Every outer ring of a Polygon or MultiPolygon."""
@@ -84,8 +96,14 @@ def main(cache):
 
     rows = []
     for f in adm2:
+        if f['properties']['shapeName'] in SKIP:
+            continue
         c = centre(f['geometry'])
-        state = ''
+        state = FIXED_STATE.get(f['properties']['shapeName'], '')
+        if state:
+            rows.append({'district': f['properties']['shapeName'], 'state': state,
+                         'lat': round(c[1], 4), 'lon': round(c[0], 4)})
+            continue
         for s in states:
             b = s['box']
             if b[0] <= c[0] <= b[2] and b[1] <= c[1] <= b[3] and any(inside(c, r) for r in s['rings']):
