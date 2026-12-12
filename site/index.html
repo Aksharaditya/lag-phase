@@ -97,6 +97,7 @@
   Every number is a <span data-n="path.in.summary.json"> filled from site/data/summary.json.
     data-f="raw" prints a value as stored (years). data-unit="day" adds "day" or "days".
     data-days="path" prints a number of days with the number and the word in separate parts (for the very large figures).
+    Never type "day" or "days" after a number: data-unit="day" and data-days choose the right word (1 day, 14 days).
     data-count makes a number count up once when it is first seen.
   A screen or block with data-needs="a.b,c.d" stays hidden until every one of those paths holds a value in summary.json.
   data-slot="main-chat:..." marks text that Main Chat wrote. Do not reword it here.
@@ -179,21 +180,21 @@
 
     <div class="wait-one">
       <p class="clock">
-        <span class="vh">at least <span data-c="delay">…</span> days</span>
+        <span class="vh">at least <span data-c="delay">…</span></span>
         <span class="clock-face" aria-hidden="true">
           <span class="clock-pre">at least</span>
           <span class="clock-n" data-c="clock">…</span>
-          <span class="clock-unit">days</span>
+          <span class="clock-unit" data-c="unit"></span>
         </span>
       </p>
-      <!-- data-tick-days: the bar carries one mark for every so many days -->
-      <div class="tl" data-tick-days="30" aria-hidden="true">
+      <!-- The bar carries one mark for every TICK_DAYS days (set in js/story.js, which also fills the number below). -->
+      <div class="tl" aria-hidden="true">
         <div class="tl-track"><span class="tl-bar"><span class="tl-fill"></span></span><span class="tl-open"></span></div>
         <div class="tl-ends">
           <span>began <b data-c="start">…</b></span>
           <span>report for <b data-c="week">…</b></span>
         </div>
-        <p class="tl-key">each mark is 30 days</p>
+        <p class="tl-key">each mark is <span data-c="tick">…</span></p>
       </div>
     </div>
   </div>
@@ -267,7 +268,7 @@
       <span class="wait open" aria-hidden="true"><i data-bar="all.late_p90_at_least_days"></i></span>
     </div>
   </div>
-  <p class="aside" data-slot="main-chat:comparison-line" data-needs="all.late_median_at_least_days,all.late_p90_at_least_days">The global 7-1-7 target allows seven days to detect an outbreak. Half of the outbreaks on the late list took at least <span class="n" data-n="all.late_median_at_least_days">…</span> days to reach the national record. One in ten took at least <span class="n" data-n="all.late_p90_at_least_days">…</span>.</p>
+  <p class="aside" data-slot="main-chat:comparison-line" data-needs="all.late_median_at_least_days,all.late_p90_at_least_days">The global 7-1-7 target allows seven days to detect an outbreak. Half of the outbreaks on the late list took at least <span class="n" data-n="all.late_median_at_least_days" data-unit="day">…</span> to reach the national record. One in ten took at least <span class="n" data-n="all.late_p90_at_least_days">…</span>.</p>
 </section>
 
 <!-- 8. The map (drawn by js/map.js). -->
@@ -329,7 +330,7 @@
         <span class="disease" data-k="disease"></span>
         <span class="meta">began <span data-k="start"></span></span>
         <span class="meta"><span data-k="cases"></span> cases · <span data-k="deaths"></span> deaths</span>
-        <span class="delay"><small>at least</small><b><span data-k="delay"></span> days</b></span>
+        <span class="delay"><small>at least</small><b data-k="delay"></b></span>
         <a data-k="link" target="_blank" rel="noopener">open the report</a>
       </div>
       <span class="photo-cap" data-k="ref"></span>

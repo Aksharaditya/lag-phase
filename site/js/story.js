@@ -84,6 +84,7 @@
 
   var TYPE_STEP = 24, TYPE_PAUSE = 140;   // ms a letter, ms between fields
   var CASE_RUN = 4200;                    // ms the one-case clock takes
+  var TICK_DAYS = 30;                     // the one-case bar carries a mark every so many days; the label under it reads this too
   var COUNT_RUN = 1800;                   // ms a title figure takes to count up
 
   function safe(fn) {
@@ -191,9 +192,15 @@
       cases: LP.num(c.cases),
       deaths: LP.num(c.deaths),
       week: P.weekText(c),
-      delay: LP.num(total)
+      delay: LP.days(total),
+      tick: LP.days(TICK_DAYS)
     };
-    var typed = [], clock = null;
+    var typed = [], clock = null, unit = null;
+    function showClock(n) {
+      var d = P.splitDays(n);
+      if (clock) clock.textContent = d.n;
+      if (unit) unit.textContent = d.unit;     // "day" for 1, "days" otherwise
+    }
     each('[data-c]', function (el) {
       var k = el.getAttribute('data-c');
       if (k === 'link') {
@@ -204,16 +211,19 @@
         if (c.report_date) { el.textContent = LP.fmtDate(c.report_date); el.classList.remove('blank'); }
       } else if (k === 'clock') {
         clock = el;
-        el.textContent = text.delay;
+      } else if (k === 'unit') {
+        unit = el;
       } else if (text[k] != null) {
         if (motion && el.hasAttribute('data-type')) typed.push([el, String(text[k])]);
         else el.textContent = text[k];
       }
     }, sec);
 
+    showClock(total);
+
     var tl = box.querySelector('.tl');
     if (tl) {
-      var tick = P.tickShare(Number(tl.getAttribute('data-tick-days')), total);
+      var tick = P.tickShare(TICK_DAYS, total);
       var key = tl.querySelector('.tl-key');
       if (tick == null) { tl.style.setProperty('--tick', '200%'); if (key) key.hidden = true; }
       else tl.style.setProperty('--tick', tick + '%');
@@ -222,7 +232,7 @@
     if (!motion) return;
     var times = P.typeTimes(typed.map(function (t) { return t[1].length; }), TYPE_STEP, TYPE_PAUSE);
     typed.forEach(function (t, i) { typeInto(t[0], t[1], times[i], TYPE_STEP); });
-    if (clock) clock.textContent = LP.num(0);
+    showClock(0);
     var fill = box.querySelector('.tl-fill');
     if (fill) fill.style.transitionDuration = CASE_RUN + 'ms';
 
@@ -232,7 +242,7 @@
       function frame(now) {
         if (t0 === null) t0 = now;
         var p = Math.min(1, (now - t0) / CASE_RUN), n = P.countAt(p, total);
-        if (clock && (p === 1 || (n !== shown && now - wrote >= 45))) { clock.textContent = LP.num(n); shown = n; wrote = now; }
+        if (p === 1 || (n !== shown && now - wrote >= 45)) { showClock(n); shown = n; wrote = now; }
         if (p < 1) window.requestAnimationFrame(frame);
         else box.classList.add('is-done');
       }
@@ -446,7 +456,7 @@
       slot(li, 'place').textContent = P.place(c);
       slot(li, 'disease').textContent = LP.diseaseName(c.disease);
       slot(li, 'start').textContent = LP.fmtDate(c.start_date);
-      slot(li, 'delay').textContent = LP.num(c.delay_min_days);
+      slot(li, 'delay').textContent = LP.days(c.delay_min_days);
       slot(li, 'cases').textContent = LP.num(c.cases);
       slot(li, 'deaths').textContent = LP.num(c.deaths);
       var a = slot(li, 'link'), url = LP.sourceUrl(c.source, c.page, reports);
