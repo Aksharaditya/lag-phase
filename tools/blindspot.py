@@ -148,6 +148,41 @@ def test(rows, upto, until=None):
                       'score_from': round(100 * part[0][0], 1) if part else None,
                       'score_to': round(100 * part[-1][0], 1) if part else None})
     slow_all = sum(y for _, y in full)
+
+    # How much of this is the district, and does it last? (Asked for by the adversarial review of the test.)
+    top = {k for _, k in ranked[len(ranked) * 4 // 5:]}
+    bottom = {k for _, k in ranked[:len(ranked) // 5]}
+    by_year = []
+    for year in sorted({r['year'] for r in after}):
+        part = [r for r in after if r['year'] == year]
+        share = lambda keys: [sum(r['slow'] for r in part if (r['state'], r['district']) in keys),
+                              sum(1 for r in part if (r['state'], r['district']) in keys)]
+        t, b_ = share(top), share(bottom)
+        pairs = [(combine(score[(r['state'], r['district'])][0] if (r['state'], r['district']) in score
+                          else p_state.get(r['state'], p_nat), p_group.get(r['group'], p_nat), p_nat), r['slow']) for r in part]
+        by_year.append({'year': year, 'outbreaks': len(part), 'slow_pct': round(100.0 * sum(r['slow'] for r in part) / len(part), 1),
+                        'highest_fifth_slow_pct': round(100.0 * t[0] / t[1], 1) if t[1] else None,
+                        'lowest_fifth_slow_pct': round(100.0 * b_[0] / b_[1], 1) if b_[1] else None,
+                        'highest_vs_lowest': round((t[0] / t[1]) / (b_[0] / b_[1]), 2) if t[1] and b_[1] and b_[0] else None,
+                        'auc': auc(pairs)})
+    # the same gap after allowing for which diseases each fifth had: seen slow outbreaks over the number
+    # expected from the diseases alone
+    def seen_over_expected(keys):
+        part = [r for r in after if (r['state'], r['district']) in keys]
+        expected = sum(p_group.get(r['group'], p_nat) for r in part)
+        return sum(r['slow'] for r in part) / expected if expected else None
+    so_top, so_bottom = seen_over_expected(top), seen_over_expected(bottom)
+    # the district score alone, compared only among outbreaks of the same disease
+    within, weight = 0.0, 0
+    groups = collections.defaultdict(list)
+    for (sc, y), r in zip(place_only, after):
+        groups[r['group']].append((sc, y))
+    for g, pairs in groups.items():
+        pos = sum(y for _, y in pairs)
+        a = auc(pairs)
+        if a is not None:
+            within += a * pos * (len(pairs) - pos)
+            weight += pos * (len(pairs) - pos)
     return {
         'trained_through': upto,
         'tested_on': [min(r['year'] for r in after), max(r['year'] for r in after)] if after else None,
@@ -163,6 +198,9 @@ def test(rows, upto, until=None):
         'auc_using_the_state_alone': auc(state_only),
         'auc_using_the_disease_alone': auc(disease_only),
         'predicted_slow_pct': round(100.0 * sum(p for p, _ in full) / len(full), 1) if full else None,
+        'by_test_year': by_year,
+        'top_band_vs_bottom_band_allowing_for_disease': round(so_top / so_bottom, 2) if so_top and so_bottom else None,
+        'auc_of_the_district_among_outbreaks_of_the_same_disease': round(within / weight, 3) if weight else None,
         'auc_meaning': 'chance that a slow outbreak had a higher score than a not-slow one; 0.5 is a coin toss, 1 is perfect',
     }
 
@@ -231,6 +269,11 @@ def main(upto=2022):
     print('  top band vs bottom band: x%s; AUC %s (district alone %s, state alone %s, disease alone %s); predicted %s%% slow, seen %s%%'
           % (t['top_band_vs_bottom_band'], t['auc'], t['auc_using_the_district_alone'], t['auc_using_the_state_alone'],
              t['auc_using_the_disease_alone'], t['predicted_slow_pct'], t['test_slow_pct']))
+    print('  allowing for disease: x%s; district among the same disease: AUC %s' % (
+        t['top_band_vs_bottom_band_allowing_for_disease'], t['auc_of_the_district_among_outbreaks_of_the_same_disease']))
+    for y in t['by_test_year']:
+        print('    %d: %d outbreaks, highest fifth %s%% vs lowest %s%% (x%s), AUC %s' % (
+            y['year'], y['outbreaks'], y['highest_fifth_slow_pct'], y['lowest_fifth_slow_pct'], y['highest_vs_lowest'], y['auc']))
     for e in earlier:
         print('  cut-off %d: x%s, AUC %s (state alone %s), %d outbreaks'
               % (e['trained_through'], e['top_band_vs_bottom_band'], e['auc'], e['auc_using_the_state_alone'], e['test_outbreaks']))

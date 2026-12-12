@@ -211,8 +211,6 @@ class Sums(unittest.TestCase):
         self.assertIsNone(bd.to_int(''))
 
 
-if __name__ == '__main__':
-    unittest.main()
 
 
 class Counting(unittest.TestCase):
@@ -302,3 +300,62 @@ class BlindSpot(unittest.TestCase):
         p_nat, p_state, score, p_group = self.bs.fit(rows, 2020)
         self.assertLess(score[('A', 'x')][0], 0.5)
         self.assertGreater(score[('A', 'x')][0], score[('A', 'y')][0])
+
+
+class PrintedWeek(unittest.TestCase):
+    """The week a report covers comes from the line printed at its top."""
+    def setUp(self):
+        import read_week_headers
+        self.h = read_week_headers
+
+    def test_2010_reports_are_numbered_a_week_ahead(self):
+        end = self.h.printed_week_end('37th week (ending 12th September) 2010', 2010, 37)
+        self.assertEqual(end, dt.date(2010, 9, 12))
+        self.assertEqual((end - self.h.listed_week_end(2010, 37)).days, -7)
+
+    def test_a_range_gives_its_last_day(self):
+        self.assertEqual(self.h.printed_week_end('(26th July 2021 to 1st August 2021) 30th Week', 2021, 30), dt.date(2021, 8, 1))
+        self.assertEqual(self.h.printed_week_end('51st week ( 16th -22nd December ) 2013', 2013, 51), dt.date(2013, 12, 22))
+
+    def test_week_one_can_end_in_the_year_before_or_after(self):
+        self.assertEqual(self.h.printed_week_end('52nd week (ending 2nd January) 2011', 2010, 53), dt.date(2011, 1, 2))
+
+    def test_a_misprint_is_ignored(self):
+        self.assertIsNone(self.h.printed_week_end('37th week (ending 14th September) 2010', 2010, 37))   # a Tuesday
+        self.assertIsNone(self.h.printed_week_end('37th week (ending 12th March) 2010', 2010, 37))
+
+
+class DarkCount(unittest.TestCase):
+    """The estimate of outbreaks that have begun and are not in the record yet."""
+    def setUp(self):
+        import nowcast
+        self.n = nowcast
+        # A steady world: 10 outbreaks begin every week; half are listed the same week, half 2 weeks later.
+        self.rows = []
+        week = dt.date(2015, 1, 5)
+        while week < dt.date(2020, 1, 6):
+            self.rows += [(week, week, 'A')] * 5 + [(week, week + 2 * self.n.WEEK, 'A')] * 5
+            week += self.n.WEEK
+
+    def test_listing_curve_rises_to_one(self):
+        curve = self.n.listing_curve([r for r in self.rows if r[1] <= dt.date(2019, 1, 7)], dt.date(2019, 1, 7))
+        self.assertAlmostEqual(curve[0], 0.5)
+        self.assertAlmostEqual(curve[2], 1.0)
+        self.assertTrue(all(a <= b for a, b in zip(curve, curve[1:])))
+
+    def test_estimate_matches_what_is_revealed_in_a_steady_world(self):
+        cut = dt.date(2019, 1, 7)
+        est = self.n.estimate(self.rows, cut, 4)
+        truth = self.n.revealed(self.rows, cut, 4)
+        self.assertEqual(truth, 4 * 10 + 5 + 5)           # four unseen weeks, plus the late half of the last two
+        self.assertAlmostEqual(est['estimate'], truth, delta=1)
+
+    def test_nothing_after_the_cut_off_is_used(self):
+        cut = dt.date(2019, 1, 7)
+        future = [(cut + self.n.WEEK, cut + self.n.WEEK, 'A')] * 500
+        self.assertAlmostEqual(self.n.estimate(self.rows, cut, 4)['estimate'],
+                               self.n.estimate(self.rows + future, cut, 4)['estimate'])
+
+
+if __name__ == '__main__':
+    unittest.main()

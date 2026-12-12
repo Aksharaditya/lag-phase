@@ -327,9 +327,28 @@ def main():
     code_state = {c: v.most_common(1)[0][0] for c, v in code_votes.items()
                   if sum(v.values()) >= 20 and v.most_common(1)[0][1] >= 0.9 * sum(v.values())}
 
+    # The week number on the government list is not always the calendar week the report covers: every 2010
+    # report is numbered one week ahead ("37th week (ending 12th September) 2010"). The week printed at the
+    # top of each report is its own statement, so it wins (tools/read_week_headers.py reads it). This matters
+    # for late outbreaks, whose floor is counted to the report week.
+    from read_week_headers import listed_week_end
+    printed = json.load(open(os.path.join(DATA, 'report_weeks.json'))) if os.path.exists(os.path.join(DATA, 'report_weeks.json')) else {}
+    week_no = {e['file']: (int(e['year']), int(e['week'])) for e in json.load(open(os.path.join(DATA, 'reports.json'))) if e.get('file')}
+    file_shift = {f: (dt.date.fromisoformat(end) - listed_week_end(*week_no[f])).days // 7
+                  for f, end in printed.items() if end and f in week_no}
+
+    def shift_of(source):
+        """Weeks to move this report's week by, from the week printed in its heading."""
+        return file_shift.get(source, 0)
+
     rows, seen, seen_code = [], {}, {}
     for r in raw:
         flags = set(f for f in r['flags'].split(';') if f)
+        moved = shift_of(r['source'])
+        if moved:
+            r = dict(r, week_start=(dt.date.fromisoformat(r['week_start']) + dt.timedelta(days=7 * moved)).isoformat(),
+                     week_end=(dt.date.fromisoformat(r['week_end']) + dt.timedelta(days=7 * moved)).isoformat())
+            flags.add('report_week_moved:%+d' % moved)
         by_code = code_state.get(r['uid'][:2]) if r['uid'] else None
         if by_code and by_code != r['state']:
             here = places.find(r['state'], r['district'])[3] if r['state'] else 'none'
@@ -536,6 +555,67 @@ def main():
     before_change = describe([r for r in used if r['year'] < change_year])
     since_change = describe([r for r in used if r['year'] >= change_year])
 
+    # Does a longer delay go with more deaths? Outbreaks with a case count, grouped by how long they took
+    # (late-listed outbreaks by their floor). This shows what goes together; it cannot show what caused what.
+    steps = [('within 1 day', 0, 1), ('2 to 3 days', 2, 3), ('4 to 7 days', 4, 7), ('8 to 14 days', 8, 14),
+             ('15 to 30 days', 15, 30), ('31 to 60 days', 31, 60), ('over 60 days', 61, 10 ** 6)]
+    took = lambda r: r['delay_days'] if r['kind'] == 'on_time' else r['delay_min_days']
+
+    def toll(part, label):
+        n = len(part)
+        dead = sum(1 for r in part if (r['deaths'] or 0) > 0)
+        return {'delay': label, 'outbreaks': n, 'with_a_death': dead, 'with_a_death_pct': pct(dead, n),
+                'deaths': sum(r['deaths'] or 0 for r in part),
+                'deaths_per_100_outbreaks': round(100.0 * sum(r['deaths'] or 0 for r in part) / n, 1) if n else None,
+                'median_cases': st.median([r['cases'] for r in part]) if n else None,
+                'listed_late_pct': pct(sum(r['kind'] == 'late' for r in part), n)}
+
+    counted = [r for r in used if r['cases']]
+    by_delay = [toll([r for r in counted if lo <= took(r) <= hi], label) for label, lo, hi in steps]
+    both_dates = [toll([r for r in counted if r['kind'] == 'on_time' and lo <= took(r) <= hi], label)
+                  for label, lo, hi in steps[:5]]
+    wide = [('within 1 day', 0, 1), ('2 to 7 days', 2, 7), ('8 to 14 days', 8, 14), ('15 to 30 days', 15, 30),
+            ('over 30 days', 31, 10 ** 6)]
+    by_disease_delay = []
+    for d in table('disease_group', 1000):
+        part = [r for r in counted if r['disease_group'] == d['name']]
+        cells = [toll([r for r in part if lo <= took(r) <= hi], label) for label, lo, hi in wide]
+        if d['name'] not in ('Other', 'Not stated') and all(c['outbreaks'] >= 80 for c in cells):
+            by_disease_delay.append({'name': d['name'], 'steps': cells})
+
+    # Asked for by the adversarial review of the findings (two skeptics and a judge per claim):
+    # (a) deaths on the late list, compared like with like. Late listing was commoner in earlier years and
+    #     for deadlier diseases, so the plain share overstates the gap. Expected deaths = what the late
+    #     outbreaks would have recorded at the on-time rate of their own year and disease.
+    rate = collections.defaultdict(lambda: [0, 0])
+    for r in used:
+        if r['kind'] == 'on_time':
+            rate[(r['year'], r['disease_group'])][0] += r['deaths'] or 0
+            rate[(r['year'], r['disease_group'])][1] += 1
+    late_seen = late_expected = 0.0
+    for r in used:
+        d, n = rate.get((r['year'], r['disease_group']), (0, 0))
+        if r['kind'] == 'late' and n >= 5:
+            late_seen += r['deaths'] or 0
+            late_expected += d / n
+    like_with_like = {'late_deaths': int(late_seen), 'expected_at_the_on_time_rate_of_the_same_year_and_disease': round(late_expected),
+                      'times': round(late_seen / late_expected, 2) if late_expected else None}
+    # (b) the over-60-day step without the two encephalitis groups, which have a death in nearly every outbreak
+    enceph = ('Japanese encephalitis', 'Acute encephalitis syndrome')
+    by_delay_no_enceph = [toll([r for r in counted if r['disease_group'] not in enceph and lo <= took(r) <= hi], label)
+                          for label, lo, hi in steps]
+    # (c) the same-day share quarter by quarter, to show when it changed
+    quarter = collections.defaultdict(lambda: [0, 0])
+    for r in used:
+        if r['kind'] == 'on_time':
+            ws = dt.date.fromisoformat(r['week_start'])
+            q = quarter[(ws.year, (ws.month - 1) // 3 + 1)]
+            q[0] += r['delay_days'] == 0
+            q[1] += 1
+    same_day_quarters = [{'quarter': '%d Q%d' % k, 'on_time': n, 'same_day': z, 'same_day_pct': pct(z, n)}
+                         for k, (z, n) in sorted(quarter.items()) if k[0] >= 2021 and n >= 30]
+    late_floors = [r['delay_min_days'] for r in used if r['kind'] == 'late']
+
     match = collections.Counter(r['match'] for r in used)
     # data/reports.json is the list of every weekly report on the government listing page, with its link.
     listed = json.load(open(os.path.join(DATA, 'reports.json')))
@@ -545,6 +625,7 @@ def main():
     # it was created. A report cannot be published before it is made, so this is a floor on publication.
     week_of = {e['file']: (e['year'], e['week']) for e in listed if e.get('file')}
     made = collections.defaultdict(list)
+    halves = collections.defaultdict(list)
     for f in files:
         created = pdf_date(f.get('created', ''))
         if not created or f['file'] not in week_of:
@@ -554,7 +635,9 @@ def main():
             monday = dt.date.fromisocalendar(y, w, 1)
         except ValueError:
             monday = dt.date.fromisocalendar(y, 52, 1) + dt.timedelta(days=7 * (w - 52))
+        monday += dt.timedelta(days=7 * shift_of(f['file']))  # the week the report really covers (see above)
         gap = (created - (monday + dt.timedelta(days=6))).days
+        halves[(y, 1 if w <= 26 else 2)].append(gap) if 0 <= gap <= 730 else None
         if 0 <= gap <= 730:                                 # made before its own week ended, or years later: not usable
             made[y].append(gap)
     all_gaps = [g for v in made.values() for g in v]
@@ -564,6 +647,12 @@ def main():
         'reports_with_a_usable_date': len(all_gaps),
         'median_days_at_least': st.median(all_gaps) if all_gaps else None,
         'by_year': [{'name': y, 'reports': len(v), 'median_days_at_least': st.median(v)} for y, v in sorted(made.items())],
+        # the newest year is not complete, and its later weeks came out slower: shown in two halves
+        'newest_year': {'year': max(made) if made else None,
+                        'weeks_1_to_26': {'reports': len(halves[(max(made), 1)]),
+                                          'median_days_at_least': st.median(halves[(max(made), 1)]) if halves[(max(made), 1)] else None},
+                        'weeks_27_on': {'reports': len(halves[(max(made), 2)]),
+                                        'median_days_at_least': st.median(halves[(max(made), 2)]) if halves[(max(made), 2)] else None}} if made else None,
     }
 
     # Same-day rows, split by how fast the disease shows itself. A food poisoning is noticed within hours.
@@ -641,6 +730,16 @@ def main():
         'district_rank_min': 15,
         'state_rank_min': 300,                              # a state with a few dozen outbreaks has no stable share
         'featured_cases': featured,
+        'deaths_by_delay': {
+            'about': ('Outbreaks with a case count, grouped by days from start to report. Late-listed outbreaks are '
+                      'placed by their floor, so some belong further right. Association, not cause.'),
+            'all': by_delay,
+            'all_without_encephalitis': by_delay_no_enceph,
+            'only_outbreaks_with_both_dates_printed': both_dates,
+            'within_one_disease': by_disease_delay,
+        },
+        'default_place': {'state': 'Odisha', 'name': 'Sundargarh',
+                          'why': 'the district of NIT Rourkela, where HackOdisha is held'},
         'reporting_system_change_year': change_year,
         'before_change': before_change,
         'since_change': since_change,
@@ -653,7 +752,11 @@ def main():
                    'rounds': len(rounds), 'checked_by': check.get('checked_by', '')} if check else None),
         'by_district': sorted(districts, key=lambda d: -d['outbreaks']),
         'publication': publication,
-        'same_day': {'slow_onset_diseases': sorted(slow_onset), 'by_period': same_day_table},
+        'same_day': {'slow_onset_diseases': sorted(slow_onset), 'by_period': same_day_table,
+                     'by_quarter_since_2021': same_day_quarters},
+        'late_deaths_like_with_like': like_with_like,
+        'late_floor_14_days_or_more_pct': pct(sum(d >= 14 for d in late_floors), len(late_floors)),
+        'report_weeks_moved': dict(collections.Counter(shift_of(f['file']) for f in files if shift_of(f['file']))),
         'longest_late': [case_file(r) for r in longest_late],
         'longest_on_time': [case_file(r) for r in longest_on],
         'deadliest_late': [case_file(r) for r in deadliest_late],
