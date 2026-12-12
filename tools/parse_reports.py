@@ -212,16 +212,21 @@ def parse_file(args):
 FIELDS = ['year', 'week', 'section', 'uid', 'state', 'district', 'disease', 'cases', 'deaths', 'start_date',
           'report_date', 'week_start', 'week_end', 'lag_days', 'lag_min_days', 'status', 'flags', 'source', 'page']
 COOL_ABOVE_C = 68          # this laptop has no working fan: pause when the CPU gets warm
-COOL_SECONDS = 25
+COOL_SECONDS = 20
 
 
 def cpu_temp():
+    """Hottest CPU core in C, read from the kernel's coretemp sensor (0 if it cannot be read)."""
     best = 0.0
-    base = '/sys/class/thermal'
+    base = '/sys/class/hwmon'
     try:
-        for zone in os.listdir(base):
+        for hw in os.listdir(base):
             try:
-                best = max(best, int(open(os.path.join(base, zone, 'temp')).read()) / 1000)
+                if open(os.path.join(base, hw, 'name')).read().strip() != 'coretemp':
+                    continue
+                for f in os.listdir(os.path.join(base, hw)):
+                    if f.startswith('temp') and f.endswith('_input'):
+                        best = max(best, int(open(os.path.join(base, hw, f)).read()) / 1000)
             except (OSError, ValueError):
                 pass
     except OSError:
@@ -256,7 +261,7 @@ def main(cache, out_csv):
         with open(done_path, 'a') as f:
             f.write(json.dumps(stat) + '\n')
         total += len(rows)
-        time.sleep(0.15)                      # leave the CPU some idle time between reports
+        time.sleep(0.3)                       # leave the CPU idle time between reports
         if n % 50 == 0:
             print(f'{n}/{len(jobs)} reports read, {total} new rows, cpu {cpu_temp():.0f} C', flush=True)
     stats = [json.loads(line) for line in open(done_path) if line.strip()]
