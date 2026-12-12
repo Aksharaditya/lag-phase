@@ -2614,7 +2614,15 @@
   "start_dates_checked": 360,
   "start_dates_matched": 360,
   "rounds": 2,
-  "checked_by": "Claude Opus, reading a picture of each page, without seeing what the reader got"
+  "checked_by": "Claude Opus, reading a picture of each page, without seeing what the reader got",
+  "dates_compared_again_with_the_final_table": {
+   "rows_checked_by_eye": 360,
+   "rows_found_again": 356,
+   "start_dates_compared": 356,
+   "start_dates_agree": 356,
+   "reporting_dates_compared": 356,
+   "reporting_dates_agree": 355
+  }
  },
  "by_district": [
   {

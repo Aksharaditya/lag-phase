@@ -296,6 +296,47 @@ def describe(rows):
     }
 
 
+def dates_on_the_final_table(rows):
+    """The dates the second reader wrote down in every check round, compared again with the table as it
+    stands now. The rounds were run on earlier readings; this shows what holds for the final one.
+    A checked row is looked up by its report and outbreak code, or by report, page, district and disease."""
+    import score_check
+    by_code, by_page = collections.defaultdict(list), collections.defaultdict(list)
+    for r in rows:
+        if r['uid']:
+            by_code[(r['source'], r['uid'])].append(r)
+        by_page[(r['source'], str(r['page']))].append(r)
+    out = collections.Counter()
+    for name in ('check_sample.csv', 'check_sample_round2.csv', 'check_sample_round3.csv'):
+        path = os.path.join(DATA, name)
+        if not os.path.exists(path):
+            continue
+        with open(path) as fh:
+            for s in csv.DictReader(fh):
+                if not (s['seen_start'] or s['seen_report']):
+                    continue
+                out['rows_checked_by_eye'] += 1
+                found = by_code.get((s['source'], s['uid'])) if s['uid'] else None
+                if not found:
+                    page = by_page.get((s['source'], s['page']), [])
+                    found = ([r for r in page if key(r['district']) == key(s['district']) and key(r['disease'])[:8] == key(s['disease'])[:8]]
+                             or [r for r in page if key(r['district']) == key(s['district'])])
+                if len(found) != 1:
+                    found = [r for r in found if str(r['cases'] if r['cases'] is not None else '') == s['cases'].lstrip('0')] or found
+                if len(found) != 1:
+                    continue
+                r = found[0]
+                out['rows_found_again'] += 1
+                start, report = score_check.norm_date(s['seen_start']), score_check.norm_date(s['seen_report'])
+                if len(start) == 10:
+                    out['start_dates_compared'] += 1
+                    out['start_dates_agree'] += (r['start_date'] or '') == start
+                if report == '' or len(report) == 10:
+                    out['reporting_dates_compared'] += 1
+                    out['reporting_dates_agree'] += (r['report_date'] or '') == report
+    return dict(out) if out else None
+
+
 def main():
     places = Places()
     raw_path = os.environ.get('LAG_PHASE_RAW', os.path.join(DATA, 'outbreaks_raw.csv'))   # another reading, for comparing
@@ -710,6 +751,7 @@ def main():
         if os.path.exists(path):
             rounds.append(json.load(open(path)))
     check = dict(rounds[-1], round=len(rounds)) if rounds else None
+    dates_again = dates_on_the_final_table(rows)
     ours = sum(1 for r in used if 2018 <= r['year'] <= 2023)
     receipts = {
         'tests': tests,
@@ -770,7 +812,8 @@ def main():
                    'match_pct': round(100.0 * check['rows_all_ok'] / check['checked'], 1),
                    'start_dates_checked': sum(c['fields']['start date']['checked'] for c in rounds),
                    'start_dates_matched': sum(c['fields']['start date']['match'] for c in rounds),
-                   'rounds': len(rounds), 'checked_by': check.get('checked_by', '')} if check else None),
+                   'rounds': len(rounds), 'checked_by': check.get('checked_by', ''),
+                   'dates_compared_again_with_the_final_table': dates_again} if check else None),
         'by_district': sorted(districts, key=lambda d: -d['outbreaks']),
         'publication': publication,
         'same_day': {'slow_onset_diseases': sorted(slow_onset), 'by_period': same_day_table,
