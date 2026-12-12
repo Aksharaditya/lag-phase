@@ -47,14 +47,20 @@
     ringGrowth: 0.9,       //   radius growing with the square root of days waited,
     ringMax: 6,            //   up to this many mark-widths; stronger after 2 and 6 weeks
     flashDays: 1,          // the report moment...
-    flashSeconds: 0.4,     // ...lasts at least this long in real time:
+    flashSeconds: 0.5,     // ...lasts at least this long in real time:
     snap: 0.35,            //   this share closes the waiting ring onto the mark,
-    bloom: 4,              //   then a red glow this many mark-widths across fades out
-    bloomAlpha: 0.55,
+    bloom: 6,              //   then a red glow this many mark-widths across fades out
+    bloomAlpha: 0.75,
     fadeDays: 56,          // then it settles to dull red and fades over about eight weeks...
     fadeSeconds: 1.2,      // ...or at least this long in real time
-    litAlpha: 0.9
+    litAlpha: 0.9,
+    aura: 0.3,             // the red haze round reported outbreaks, strongest at the report
+    auraSize: 9,           //   this many mark-widths across
+    ash: 0.18,             // the grey haze round outbreaks still waiting, spreading as they wait
+    ashSize: 2.4           //   this many times the waiting ring
   };
+
+  var AURA_SCALE = 4;          // the haze is drawn at a quarter of the size and stretched: soft and cheap
 
   var SPEEDS = [7, 30, 90, 365];
   var DEFAULT_SPREAD = 0.15;   // degrees, for state-centre points when the state outline is unknown
@@ -429,18 +435,19 @@
 
   function rgba(rgb, a) { return 'rgba(' + rgb[0] + ',' + rgb[1] + ',' + rgb[2] + ',' + a + ')'; }
 
-  // A soft round glow, drawn once and stamped for each report.
-  function makeGlow(rgb) {
+  // A soft round glow, drawn once and stamped many times. stops: [offset, alpha, ...].
+  function makeGlow(rgb, stops) {
     var c = document.createElement('canvas');
     c.width = c.height = 64;
     var g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-    gr.addColorStop(0, rgba(rgb, 0.85));
-    gr.addColorStop(0.22, rgba(rgb, 0.35));
-    gr.addColorStop(1, rgba(rgb, 0));
+    stops = stops || [0, 0.85, 0.22, 0.35, 1, 0];
+    for (var i = 0; i < stops.length; i += 2) gr.addColorStop(stops[i], rgba(rgb, stops[i + 1]));
     g.fillStyle = gr;
     g.fillRect(0, 0, 64, 64);
     return c;
   }
+
+  var HAZE = [0, 0.6, 0.35, 0.3, 0.7, 0.08, 1, 0];   // a slow falloff, no hard core
 
   function getJSON(url) {
     return fetch(url).then(function (r) {
@@ -491,6 +498,9 @@
     var pal = readPalette(root);
     var redRGB = rgbOf(pal.red, FALLBACK.red);
     var glow = makeGlow(rgbOf(pal.redHot, FALLBACK.redHot));
+    var hazeRed = makeGlow(redRGB, HAZE);
+    var hazeAsh = makeGlow(rgbOf(pal.dim, FALLBACK.dim), HAZE);
+    var auraCanvas = document.createElement('canvas'), actx = auraCanvas.getContext('2d');
 
     // ---- DOM
     root.classList.add('lp-map');
@@ -506,6 +516,7 @@
     marksCanvas.setAttribute('aria-label', 'Map of India. Each outbreak appears as a dark mark on the day it started and turns red on the day it was reported.');
     stage.appendChild(outlineCanvas);
     stage.appendChild(marksCanvas);
+    stage.appendChild(el('div', 'lp-grain'));
     var octx = outlineCanvas.getContext('2d');
     var ctx = marksCanvas.getContext('2d');
 
@@ -727,6 +738,7 @@
     }
 
     function syncControls() {
+      root.classList.toggle('lp-playing', playing);
       if (!bar) return;
       playBtn.textContent = playing ? 'PAUSE' : 'PLAY';
       playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
@@ -756,6 +768,8 @@
       H = Math.max(1, Math.round(cssH * dpr));
       outlineCanvas.width = W; outlineCanvas.height = H;
       marksCanvas.width = W; marksCanvas.height = H;
+      auraCanvas.width = Math.max(1, Math.ceil(W / AURA_SCALE));
+      auraCanvas.height = Math.max(1, Math.ceil(H / AURA_SCALE));
 
       // Keep the map clear of the title card above, the controls below and,
       // on tall screens, the legend.
@@ -816,10 +830,12 @@
       //    the outer half shows: the coast and the border, not the state lines.
       traceLand(octx);
       octx.save();
-      octx.shadowColor = rgba(redRGB, 0.5);
-      octx.shadowBlur = 24 * dpr;
-      octx.strokeStyle = rgba(redRGB, 0.75);
-      octx.lineWidth = 2.2 * dpr;
+      octx.shadowColor = rgba(redRGB, 0.75);
+      octx.shadowBlur = 36 * dpr;
+      octx.strokeStyle = rgba(redRGB, 0.85);
+      octx.lineWidth = 2.4 * dpr;
+      octx.stroke();
+      octx.shadowBlur = 12 * dpr;   // a second, tighter pass: the edge itself burns
       octx.stroke();
       octx.restore();
 
@@ -943,6 +959,40 @@
       return rad[i] + base * Math.min(look.ringMax, look.ringGrowth * Math.sqrt(days));
     }
 
+    // The haze is drawn small on its own canvas and stretched over the map,
+    // which blurs it for free.
+    function drawHaze(t, nDark, nFlash, nFade) {
+      var s = 1 / AURA_SCALE, k, id, R, x, y;
+      actx.setTransform(1, 0, 0, 1, 0, 0);
+      actx.clearRect(0, 0, auraCanvas.width, auraCanvas.height);
+      if (look.ash > 0) {
+        actx.globalAlpha = look.ash;
+        for (k = 0; k < nDark; k++) {
+          id = darkList[k];
+          R = waitRing(id, t - model.start[id]) * look.ashSize * s;
+          actx.drawImage(hazeAsh, px[id] * s - R, py[id] * s - R, 2 * R, 2 * R);
+        }
+      }
+      if (look.aura > 0) {
+        actx.globalAlpha = look.aura;
+        for (k = 0; k < nFlash; k++) {
+          id = flashList[k];
+          R = rad[id] * look.auraSize * s;
+          actx.drawImage(hazeRed, px[id] * s - R, py[id] * s - R, 2 * R, 2 * R);
+        }
+        for (k = 0; k < nFade; k++) {
+          id = fadeList[k];
+          actx.globalAlpha = look.aura * (fadeStep[k] + 0.5) / FADE_STEPS;
+          R = rad[id] * look.auraSize * s;
+          x = px[id] * s; y = py[id] * s;
+          actx.drawImage(hazeRed, x - R, y - R, 2 * R, 2 * R);
+        }
+      }
+      ctx.globalAlpha = 1;
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(auraCanvas, 0, 0, W, H);
+    }
+
     // Progress 0..1 through the flare after the ring has shut, or -1 while it is still closing.
     function flashAfterSnap(i, t, snap) {
       var p = (t - model.start[i] - model.delay[i]) / tm.flash;
@@ -982,6 +1032,10 @@
         fadeStep[nFade] = Math.min(FADE_STEPS - 1, ((1 - q) * (1 - q) * FADE_STEPS) | 0);
         nFade++;
       }
+
+      // 0. The haze under everything: dull red where reports are landing,
+      //    grey ash spreading round what is still waiting.
+      if (look.aura > 0 || look.ash > 0) drawHaze(t, nDark, nFlash, nFade);
 
       // 1. Still dark: dim dots that breathe slowly, in four groups out of step
       //    with each other so the map never pulses as one.
