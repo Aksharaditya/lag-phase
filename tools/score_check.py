@@ -102,7 +102,9 @@ def main(write_json=False):
                                                          ' [' + w['note'] + ']' if w['note'] else ''))
     if write_json:
         out = os.path.join(ROOT, 'data', 'check_result.json')
-        json.dump({'sampled': len(rows), 'checked': len(checked), 'rows_all_ok': rows_all_ok,
+        by_path = os.path.join(ROOT, 'data', 'check_by.json')
+        who = json.load(open(by_path)).get('checked_by', '') if os.path.exists(by_path) else ''
+        json.dump({'checked_by': who, 'sampled': len(rows), 'checked': len(checked), 'rows_all_ok': rows_all_ok,
                    'fields': {NAMES[k]: {'match': tally[k][0], 'checked': tally[k][1]} for k in tally},
                    'by_kind': by_kind, 'not_matched': wrong}, open(out, 'w'), indent=1)
         print('written', out)
