@@ -65,10 +65,9 @@ code { font-family: var(--mono); font-size: .9em; }
   clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
 }
 
-/* A number filled from the data. Small numbers stay grey on a faint red tint so they can be read. */
+/* A number filled from the data inside a sentence: same family as the sentence (so "14 days" sets
+   evenly), white so it reads as the figure, tabular so columns of them line up. */
 .n {
-  font-family: var(--mono);
-  font-size: .92em;
   color: var(--white);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
