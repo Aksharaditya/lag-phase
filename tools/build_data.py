@@ -341,6 +341,15 @@ def main():
         """Weeks to move this report's week by, from the week printed in its heading."""
         return file_shift.get(source, 0)
 
+    # The district each "state/district" code stands for, learned from the rows themselves (used below
+    # to name the district of a row whose district cell the reader lost).
+    district_votes = collections.defaultdict(collections.Counter)
+    for r in raw:
+        if r['uid'].count('/') >= 2 and r['district'] and 'extra_cells' not in r['flags']:
+            district_votes[r['uid'][:r['uid'].index('/', 3)]][r['district'].strip()] += 1
+    code_district = {c: v.most_common(1)[0][0] for c, v in district_votes.items()
+                     if sum(v.values()) >= 3 and v.most_common(1)[0][1] >= 0.6 * sum(v.values())}
+
     rows, seen, seen_code = [], {}, {}
     for r in raw:
         flags = set(f for f in r['flags'].split(';') if f)
@@ -361,6 +370,18 @@ def main():
                 r = dict(r, state=by_code)
         week_start = dt.date.fromisoformat(r['week_start'])
         week_end = dt.date.fromisoformat(r['week_end'])
+
+        # 0. The district cell was lost and every cell after it moved one place left: the district cell
+        #    holds the disease, the disease cell holds the case count ("575 4" is 5754 on two lines) and
+        #    the cases cell holds the deaths. Found when a press report was checked against the record
+        #    (Firozabad dengue, 2021 week 35). The district is named from the outbreak's own code.
+        if 'extra_cells' in flags and disease_group(r['district']) not in ('Other', 'Not stated'):
+            count = re.match(r'^\s*(\d[\d ]*?)\s*(?:\(.*)?$', r['disease'])
+            code = r['uid'][:r['uid'].index('/', 3)] if r['uid'].count('/') >= 2 else ''
+            if count:
+                r = dict(r, disease=r['district'], cases=count[1].replace(' ', ''), deaths=r['cases'],
+                         district=code_district.get(code, ''))
+                flags.add('district_cell_was_lost')
 
         # Repairs for slips the check against the original pages found in the reader. Each is flagged.
         # 1. "Acute Diarrhoeal Disease 36/ 0 27..07.09": a mistyped date or a starred count ("*17 / 15")
@@ -757,6 +778,9 @@ def main():
         'late_deaths_like_with_like': like_with_like,
         'late_floor_14_days_or_more_pct': pct(sum(d >= 14 for d in late_floors), len(late_floors)),
         'report_weeks_moved': dict(collections.Counter(shift_of(f['file']) for f in files if shift_of(f['file']))),
+        'two_readings': {
+            'rows_with_a_cell_from_the_earlier_reading': sum('from_earlier_reading' in r['flags'] for r in rows),
+            'rows_whose_district_cell_was_lost_and_named_from_the_code': sum('district_cell_was_lost' in r['flags'] for r in rows)},
         'longest_late': [case_file(r) for r in longest_late],
         'longest_on_time': [case_file(r) for r in longest_on],
         'deadliest_late': [case_file(r) for r in deadliest_late],

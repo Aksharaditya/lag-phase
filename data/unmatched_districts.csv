@@ -1,24 +1,17 @@
 state,district,outbreaks
-Maharashtra,,11
-Kerala,,5
-Assam,,4
-Assam,01,3
-Haryana,,3
-Punjab,,3
+Maharashtra,,5
+Bihar,,4
+Assam,01,4
 Kerala,Mpox,3
 Madhya Pradesh,Bagalghat,2
 Uttarakhand,Pratap Nagar,2
 Sikkim,East Sigtan Gangtok,2
 Tripura,West District,2
 West Bengal,,2
-Andhra Pradesh,,2
-Bihar,,2
+Assam,,2
 Kerala,Beed,2
-Tamil Nadu,Tami Nadu,2
-Tamil Nadu,,2
-Karnataka,,2
+West Bengal,Rampurhat,2
 Arunachal Pradesh,Subansiri,2
-Meghalaya,,2
 Uttar Pradesh,Tonk,1
 Tamil Nadu,Sivganaga,1
 West Bengal,Dinajpur,1
@@ -33,61 +26,52 @@ Karnataka,Gundlupet,1
 Rajasthan,Kotputli,1
 Punjab,Sant Nagar,1
 Goa,Goa,1
+Andhra Pradesh,Girl co ou sample regarding packets Centre of the Welfare consumption investigated Water Sub ORS ndertaken Social easures. from cases. and m,1
 Bihar,Supual,1
 Karnataka,Gundelpet,1
 Tamil Nadu,Thiruvallore (Poonamallee),1
 Karnataka,Hubli,1
+Jharkhand,Kohlapur,1
 Kerala,Trichur,1
 Karnataka,Kollegal,1
 Odisha,Berhampur,1
-Maharashtra,Tonk,1
-Madhya Pradesh,Berhampur,1
+Maharashtra,Berhampur,1
 Kerala,Dhar,1
 Kerala,Rewa,1
-Madhya Pradesh,Beed,1
-Chhattisgarh,xxxiv Malaria,1
 Arunachal Pradesh,Beed,1
-Uttarakhand,xxi Dengue,1
 Assam,Durg,1
-Jharkhand,Chikballapur,1
-Jammu and Kashmir,Davangiri,1
+Karnataka,Davangiri,1
 West Bengal,Mednipur West,1
-Madhya Pradesh,Raigad,1
 Karnataka,Davangare,1
 Madhya Pradesh,Raisan,1
 Tamil Nadu,Villupurum,1
 West Bengal,West Medinapur,1
-Madhya Pradesh,xxiv. Malaria,1
 Delhi,West District,1
 Lakshadweep,Kavaratti Island,1
 West Bengal,North 24 Praganas,1
 West Bengal,East Medinapur,1
 Bihar,Raigarh,1
 Tamil Nadu,Nilgris,1
-Madhya Pradesh,Khorda,1
 Dadra and Nagar Haveli and Daman and Diu,Silvassa,1
 West Bengal,South 24 pargana,1
 Tamil Nadu,Nagarkoil,1
 Tamil Nadu,Kancheepura m-Saidapet,1
-Karnataka,Aurangabad,1
-Punjab,Thirunelveli Sankarankoli,1
+Tamil Nadu,Thirunelveli Sankarankoli,1
 Karnataka,Vijapura,1
 Karnataka,Chikkamaglooru,1
-Uttar Pradesh,Midnapore West,1
-Gujarat,Sahebganj,1
+West Bengal,Midnapore West,1
 Puducherry,Madukarai,1
 Tamil Nadu,Vellupuram,1
 Kerala,Trivandram,1
 West Bengal,Midnapore,1
 Punjab,Vijayaapur,1
 Meghalaya,Garo Hills,1
-Jharkhand,Arvalli,1
 West Bengal,Midnapur West,1
+Tripura,l. Burdwan,1
 Jammu and Kashmir,Vijayapur,1
-Jammu and Kashmir,Aurangabad,1
+Karnataka,Aurangabad,1
 Madhya Pradesh,Pune,1
-Kerala,Badwani,1
-Kerala,Pune,1
+Maharashtra,Badwani,1
 Maharashtra,Dhaar,1
 Delhi,Delhi,1
 Jharkhand,20 Districts,1
@@ -106,7 +90,7 @@ Tamil Nadu,Ramanathapur am-Paramakudi,1
 Uttar Pradesh,Siddharth,1
 Tamil Nadu,Udhagamandalam,1
 Sikkim,East Sigtan,1
-Manipur,Japanese Encephalitis,1
+Manipur,,1
 Odisha,Bhuvaneshwar,1
 West Bengal,North 24 Paragana,1
 Uttar Pradesh,Sant Ravi Das,1
@@ -114,6 +98,7 @@ Maharashtra,Kurda (Bhuvaneshwar),1
 Uttar Pradesh,Nayabasti,1
 Andhra Pradesh,10,1
 Karnataka,Chickkamanglur,1
+Manipur,33,1
 Odisha,,1
 Assam,19,1
 Telangana,Yadadri,1
@@ -126,15 +111,12 @@ Kerala,Kozikohode,1
 Bihar,05,1
 Assam,03,1
 Assam,12,1
-Assam,Dengue,1
 Madhya Pradesh,19,1
 Madhya Pradesh,01,1
 Bihar,Weast Champaran (Bettiah),1
 Punjab,Pali,1
-Himachal Pradesh,Acute Diarrheal Disease,1
-Goa,,1
 Gujarat,,1
-Nagaland,,1
+Kerala,,1
 Manipur,02,1
 Maharashtra,04,1
 Madhya Pradesh,10,1
@@ -142,16 +124,14 @@ West Bengal,North 24 Paragnas,1
 Karnataka,Jewargi,1
 Manipur,Sri Ganganagar,1
 Tripura,Sepahijaj,1
-West Bengal,Rampurhat,1
 Kerala,Ernakulum & Malappuram,1
 Tripura,Agartala,1
 Telangana,Chevella,1
-Dadra and Nagar Haveli and Daman and Diu,,1
-Madhya Pradesh,,1
+Tamil Nadu,,1
 Telangana,Kumrambheem Asifabad,1
 Karnataka,Chittapur,1
 West Bengal,"Rampurhat HD, Birbhum",1
-Jharkhand,,1
+Punjab,,1
 Gujarat,Botal,1
 Tamil Nadu,Dindigul-Palani,1
 Karnataka,Bangaluru,1
@@ -175,27 +155,28 @@ Sikkim,East Singtam Gangtok,1
 Maharashtra,Karbi- Anglog (Diphu),1
 Tamil Nadu,Vellore-Ranipet,1
 Jammu and Kashmir,03 birds,1
-Kerala,Dengue,1
 West Bengal,Diamond Harbour Health District,1
 Maharashtra,Karad,1
-Uttar Pradesh,Dengue,1
-West Bengal,Seasonal Influenza,1
 Telangana,Hanumakonda,1
 Karnataka,Kalaburgai,1
-Uttar Pradesh,,1
+Andhra Pradesh,,1
+Kerala,Thiruvanantha,1
 West Bengal,Burdhawan,1
 West Bengal,South 24 Paranas,1
 Karnataka,Vijaypur,1
 Punjab,Malerkotla,1
 Telangana,Yadadri Bhuvanagiri,1
 Andhra Pradesh,Annamayya,1
-Dadra and Nagar Haveli and Daman and Diu,And Nagar Haveli And Daman And,1
+Meghalaya,,1
 Assam,West Karbi Anglong,1
+Chhattisgarh,Khairgarh,1
+Chhattisgarh,Mohla Manpur Ambagarh,1
+Madhya Pradesh,Madhya,1
+Andhra Pradesh,Andhra,1
 Andhra Pradesh,Y. S. Rajasekhara Reddy,1
 Andhra Pradesh,Nandamuri Taraka Rama Rao Garu,1
 Andhra Pradesh,Nandamuri Taraka Rama Rao,1
 Chhattisgarh,Manendragar h Chirimiri Bharatpur,1
-Assam,Measles,1
 Andhra Pradesh,Dr. B.R. Ambedkar Konaseema,1
 Manipur,Imphal,1
 Maharashtra,Ahilyanaga r,1

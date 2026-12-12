@@ -357,5 +357,76 @@ class DarkCount(unittest.TestCase):
                                self.n.estimate(self.rows + future, cut, 4)['estimate'])
 
 
+class TwoReadings(unittest.TestCase):
+    """Where two readings of a report disagree, the value that can be checked wins."""
+    def setUp(self):
+        import merge_readings
+        self.m = merge_readings
+        self.places = bd.Places()
+        self.base = {'uid': '', 'state': 'Odisha', 'district': 'Koraput', 'disease': 'Cholera', 'cases': '12', 'deaths': '0',
+                     'start_date': '2015-06-01', 'report_date': '2015-06-03', 'flags': ''}
+
+    def test_a_real_district_beats_stray_words(self):
+        row, took = self.m.settle(self.base, dict(self.base, district='investigate D th was village'), self.places)
+        self.assertEqual(row['district'], 'Koraput')
+        self.assertIn('from_earlier_reading:district', row['flags'])
+
+    def test_the_later_reading_fills_a_blank(self):
+        row, took = self.m.settle(dict(self.base, district='', disease=''), self.base, self.places)
+        self.assertEqual((row['district'], row['disease'], took), ('Koraput', 'Cholera', []))
+
+    def test_a_district_the_later_reader_could_not_find_stays_blank(self):
+        row, took = self.m.settle(self.base, dict(self.base, district='', flags='district_not_found'), self.places)
+        self.assertEqual(row['district'], '')
+
+    def test_a_real_date_beats_an_impossible_one(self):
+        row, took = self.m.settle(self.base, dict(self.base, start_date='1111-08-04'), self.places)
+        self.assertEqual(row['start_date'], '2015-06-01')
+
+
+class PressAgainstRecord(unittest.TestCase):
+    """Outbreaks the press reported with deaths, looked up in the record."""
+    def setUp(self):
+        import press_check
+        self.p = press_check
+        self.places = bd.Places()
+        self.item = {'state': 'Odisha', 'district': 'Jajpur', 'district_other_names': ['Jajapur'], 'disease': 'Cholera',
+                     'disease_family': 'cholera_diarrhoea', 'began': '2025-06-09', 'first_press_date': '2025-06-14', 'deaths_reported': 13}
+
+    def row(self, **kw):
+        r = {'uid': 'OR/JAJ/2025/24/1042', 'year': '2025', 'week': '24', 'state': 'Odisha', 'district': 'Jajapur',
+             'district_matched': 'Jajapur', 'match': 'exact', 'disease': 'Food Poisoning', 'disease_group': 'Food poisoning',
+             'cases': '41', 'deaths': '0', 'start_date': '2025-06-11', 'report_date': '2025-06-11', 'week_start': '2025-06-09',
+             'kind': 'on_time', 'delay_days': '0', 'delay_min_days': '', 'source': '2025_24.pdf', 'page': '20',
+             'left_out_because': '', 'comment': ''}
+        r.update(kw)
+        r['district_matched'] = self.places.find(r['state'], r['district'])[0]
+        return r
+
+    def check(self, rows):
+        return self.p.check(self.item, rows, self.places, {})
+
+    def test_diarrhoea_filed_as_food_poisoning_is_under_another_name(self):
+        out = self.check([self.row()])
+        self.assertEqual(out['verdict'], 'under another name')
+        self.assertEqual(out['deaths_on_record_vs_reported'], [0, 13])
+
+    def test_the_same_kind_of_disease_is_found(self):
+        out = self.check([self.row(disease='Cholera', disease_group='Cholera', deaths='5')])
+        self.assertEqual(out['verdict'], 'found')
+        self.assertEqual(out['deaths_on_record_vs_reported'], [5, 13])
+
+    def test_another_district_or_another_season_does_not_count(self):
+        elsewhere = self.row(district='Cuttack', disease='Cholera', disease_group='Cholera')
+        last_year = self.row(disease='Cholera', disease_group='Cholera', start_date='2024-06-11', week_start='2024-06-10')
+        self.assertEqual(self.p.in_span(last_year, dt.date(2025, 6, 14)), False)
+        out = self.p.check(dict(self.item), [elsewhere, last_year], self.places, {})
+        self.assertEqual(out['verdict'], 'not found')
+
+    def test_an_unrelated_disease_is_not_another_name(self):
+        out = self.check([self.row(disease='Chickenpox', disease_group='Chickenpox')])
+        self.assertEqual(out['verdict'], 'not found')
+
+
 if __name__ == '__main__':
     unittest.main()
