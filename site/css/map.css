@@ -96,6 +96,7 @@
 
 .lp-count-label {
   margin-top: 12px;
+  text-wrap: balance;
   font-size: 15px;
   line-height: 20px;
   color: var(--lp-text);
@@ -144,8 +145,8 @@
   line-height: 20px;
   color: var(--lp-text);
   background: var(--lift, #120d0d);
-  border: 1px solid var(--lp-hair);
   border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--lp-hair), 0 8px 24px rgba(0, 0, 0, 0.45);
   pointer-events: none;
 }
 .lp-tip-on { display: block; }
@@ -225,8 +226,8 @@
 
 .lp-btn {
   flex: none;
-  height: 32px;
-  padding: 0 12px;
+  height: 40px;
+  padding: 0 16px;
   font: inherit;
   font-size: 13px;
   color: var(--lp-text);
@@ -237,13 +238,13 @@
   transition: color 150ms var(--lp-ease), border-color 150ms var(--lp-ease), background-color 150ms var(--lp-ease), transform 150ms var(--lp-ease);
 }
 .lp-btn:first-child { min-width: 72px; color: var(--bg, #0a0808); background: var(--lp-white); border-color: transparent; }
-.lp-btn:active { transform: scale(0.97); }
+.lp-btn:active { transform: scale(0.96); }
 .lp-btn[aria-pressed="true"] { color: var(--lp-white); border-color: var(--red, #8f1d1d); }
 
 .lp-select {
-  height: 32px;
+  height: 40px;
   max-width: 10rem;
-  padding: 0 8px;
+  padding: 0 12px;
   font: inherit;
   font-size: 13px;
   color: var(--lp-text);
@@ -258,7 +259,7 @@
 @media (hover: hover) and (pointer: fine) {
   .lp-tip-link:hover { text-decoration-color: var(--lp-white); }
   .lp-btn:hover { color: var(--lp-white); border-color: rgba(236, 230, 220, 0.24); }
-  .lp-btn:first-child:hover { color: var(--bg, #0a0808); background: #ffffff; }
+  .lp-btn:first-child:hover { color: var(--bg, #0a0808); background: #f6f1e9; }
   .lp-select:hover { color: var(--lp-white); border-color: rgba(236, 230, 220, 0.24); }
 }
 
@@ -303,7 +304,7 @@
 }
 
 @media (pointer: coarse) {
-  .lp-btn, .lp-select { height: 40px; }
+  .lp-btn, .lp-select { height: 44px; }
   .lp-scrub { height: 40px; }
   .lp-scrub::-webkit-slider-thumb { width: 20px; height: 20px; margin-top: -9px; }
   .lp-scrub::-moz-range-thumb { width: 20px; height: 20px; }
