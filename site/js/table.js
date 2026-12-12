@@ -8,6 +8,7 @@
   if (!LP) return;
 
   var KEYS = { states: 'by_state', districts: 'by_district', diseases: 'by_disease' };
+  var RANK_MIN = { states: 'state_rank_min', districts: 'district_rank_min' };   // keys in summary.json
   var LIMIT = 200;
 
   function $(id) { return document.getElementById(id); }
@@ -50,12 +51,19 @@
     } else td.appendChild(document.createTextNode(LP.num(v)));
   }
 
-  /* The rows a tab ranks. Districts with fewer outbreaks than summary.district_rank_min are left out
-     of the ranking (one outbreak can make a 100% share); they still open from a link or in the tool. */
+  /* The fewest outbreaks a row needs to be ranked on a tab, or null when the data sets no such number. */
+  function rankMin(tab) {
+    var v = S && RANK_MIN[tab] ? S[RANK_MIN[tab]] : null;
+    return LP.isNum(v) ? v : null;
+  }
+
+  /* The rows a tab ranks. States with fewer outbreaks than summary.state_rank_min, and districts with
+     fewer than summary.district_rank_min, are left out of the ranking (one outbreak can make a 100%
+     share); they still open from a link, and any district opens in the tool. */
   function tabRows(tab) {
     var list = S ? (S[KEYS[tab]] || []) : [];
-    var min = S && S.district_rank_min;
-    if (tab === 'districts' && LP.isNum(min)) list = list.filter(function (r) { return r.outbreaks >= min; });
+    var min = rankMin(tab);
+    if (min != null) list = list.filter(function (r) { return r.outbreaks >= min; });
     return list;
   }
 
@@ -63,8 +71,12 @@
     var list = tabRows(st.tab);
     var note = $('rank-note');
     if (note) {
-      note.hidden = !(st.tab === 'districts' && S && LP.isNum(S.district_rank_min));
-      if (!note.hidden) $('rank-min').textContent = LP.num(S.district_rank_min);
+      var min = rankMin(st.tab);
+      note.hidden = min == null;
+      Array.prototype.forEach.call(note.querySelectorAll('[data-rank-for]'), function (n) {
+        n.hidden = min == null || n.getAttribute('data-rank-for') !== st.tab;
+        if (!n.hidden) Array.prototype.forEach.call(n.querySelectorAll('[data-rank-min]'), function (m) { m.textContent = LP.num(min); });
+      });
     }
     var qq = st.query.trim().toLowerCase();
     var shown = !qq ? list : list.filter(function (r) {

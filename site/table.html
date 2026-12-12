@@ -18,8 +18,10 @@
   <nav aria-label="Pages">
     <a href="index.html">The story</a>
     <a href="app.html">The tool</a>
+    <a href="map.html">The map</a>
     <a href="table.html" aria-current="page">The table</a>
     <a href="method.html">How we read it</a>
+    <a href="data/lag-phase-outbreaks.csv" download>Download the data</a>
   </nav>
 </header>
 
@@ -28,7 +30,7 @@
      Any key containing "at_least" shows the words "at least" in its cells. -->
 <main class="page">
   <h1>The league table</h1>
-  <p class="lede">Every state, district and disease on record, slowest first. Click a row to open its case files: every outbreak, each linked to the government report it was read from.</p>
+  <p class="lede">Slowest first. Click a row to open its case files.</p>
 
   <div class="tabs" role="tablist" aria-label="Group the outbreaks by">
     <button type="button" role="tab" id="tab-states" data-tab-btn="states" aria-selected="true" aria-controls="league">States</button>
@@ -37,10 +39,14 @@
   </div>
 
   <div class="tools">
-    <label class="search"><span>Find</span><input type="search" id="q" placeholder="type a name" autocomplete="off" spellcheck="false"></label>
+    <label class="search"><span>Find</span><input type="search" id="q" placeholder="Type a name" autocomplete="off" spellcheck="false"></label>
     <span class="shown"><span id="shown-n">…</span> of <span id="shown-total">…</span> shown</span>
   </div>
-  <p class="note" id="rank-note" hidden>Only districts with at least <span id="rank-min">…</span> outbreaks on record are ranked here. Any district can be looked up in <a href="app.html">the tool</a>.</p>
+  <!-- One sentence per tab; js/table.js shows the one for the open tab and fills the number from summary.json. -->
+  <p class="note" id="rank-note" hidden>
+    <span data-rank-for="states" hidden>Only states with at least <span data-rank-min>…</span> outbreaks on record are ranked here.</span>
+    <span data-rank-for="districts" hidden>Only districts with at least <span data-rank-min>…</span> outbreaks on record are ranked here. Any district can be looked up in <a href="app.html">the tool</a>.</span>
+  </p>
 
   <div class="league" id="league-wrap" data-tab="states">
     <div class="table-box" id="league" role="tabpanel" aria-labelledby="tab-states">
@@ -72,8 +78,8 @@
       </div>
       <p class="sub"><span id="files-n">…</span> outbreaks, longest delay first. A reference that is a report file and page opens that page of the government report.</p>
       <p class="key">
-        <span><span class="dot"></span>reported on time: delay measured</span>
-        <span><span class="dot late"></span>listed as reported late: delay is at least this long</span>
+        <span><span class="dot"></span>Reported on time: delay measured</span>
+        <span><span class="dot late"></span>Listed as reported late: delay is at least this long</span>
       </p>
       <p class="sub" id="files-wait" hidden>Opening the case files…</p>
       <div class="scroll">
@@ -102,6 +108,8 @@
 <footer class="site-foot">
   <nav aria-label="Site">
     <a href="index.html">The story</a>
+    <a href="app.html">The tool</a>
+    <a href="map.html">The map</a>
     <a href="table.html">The table</a>
     <a href="method.html">How we read it</a>
     <a href="data/lag-phase-outbreaks.csv" download>Download the data</a>

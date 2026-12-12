@@ -21,8 +21,10 @@
   <nav aria-label="Pages">
     <a href="index.html">The story</a>
     <a href="app.html" aria-current="page">The tool</a>
+    <a href="map.html">The map</a>
     <a href="table.html">The table</a>
     <a href="method.html">How we read it</a>
+    <a href="data/lag-phase-outbreaks.csv" download>Download the data</a>
   </nav>
 </header>
 
@@ -39,11 +41,11 @@
   <!-- 1. District lookup -->
   <section class="lookup" aria-labelledby="lookup-title">
     <h1 id="lookup-title">Look up a district</h1>
-    <p class="lede">Every outbreak on record for one district, how long each took to be reported, and the page of the government report it was read from.</p>
+    <p class="lede">Every outbreak on record for one district, and how long each took to be reported.</p>
 
-    <label class="lookup-label" id="q-label" for="q">Type your district</label>
+    <label class="vh" id="q-label" for="q">Type your district</label>
     <div class="combo">
-      <input type="text" id="q" class="combo-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-list" aria-describedby="q-hint" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="start typing a name">
+      <input type="text" id="q" class="combo-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-list" aria-describedby="q-hint" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="District name">
       <ul id="q-list" class="combo-list" role="listbox" aria-labelledby="q-label" hidden></ul>
       <p id="q-none" class="combo-none" hidden>No district on record matches that name.</p>
     </div>
@@ -62,23 +64,42 @@
       </div>
       <div class="share">
         <button type="button" class="btn" id="copy-link">Copy link</button>
-        <span class="share-said" id="copied" role="status" data-done="Link copied" data-fail="Copy did not work. Use the link below."></span>
-        <a class="share-url" id="share-link" href="app.html">Link to this district</a>
         <a class="share-url" id="map-link" href="map.html">See it on the map</a>
+        <span class="share-said" id="copied" role="status" data-done="Link copied" data-fail="Copy did not work. Use this link:"></span>
+        <a class="share-url" id="share-link" href="app.html" hidden>Link to this district</a>
       </div>
     </div>
 
     <div class="card-body">
-    <dl class="stats" data-from="summary">
+    <!-- The lead figure and the blind-spot score. Red is kept for the "at least" figure alone. -->
+    <dl class="stats stats-main" data-from="summary">
+      <div class="stat stat-lead">
+        <dt>Typical delay when late</dt>
+        <dd>
+          <span class="v is-none" data-d="late_median_at_least_days" data-type="days">…</span>
+          <span class="vs">All India <span data-all="late_median_at_least_days" data-type="days">…</span></span>
+        </dd>
+      </div>
+      <div class="stat stat-score">
+        <dt>Blind-spot score</dt>
+        <dd>
+          <span class="v" data-b="times_country">…</span> <span class="v-what">times the country's share</span>
+          <span class="vs" data-b-when="ranked" hidden>Rank <span data-b="rank">…</span> of <span data-b="ranked_total">…</span> districts, highest score first. <a href="#blind-spot">What the score is</a></span>
+          <span class="vs" data-b-when="unranked" hidden>Not ranked: fewer than <span data-n="district_rank_min">…</span> outbreaks on record. <a href="#blind-spot">What the score is</a></span>
+          <span class="vs" data-b-when="none" hidden>No score for this district.</span>
+        </dd>
+      </div>
+    </dl>
+
+    <dl class="stats stats-row">
       <div class="stat">
         <dt>Outbreaks on record</dt>
         <dd><span class="v" data-d="outbreaks" data-type="int">…</span></dd>
       </div>
-      <div class="stat is-late">
+      <div class="stat">
         <dt>Listed as reported late</dt>
         <dd>
           <span class="v" data-d="late_share_pct" data-type="pct">…</span>
-          <span class="meter" aria-hidden="true"><span data-meter="late_share_pct"></span></span>
           <span class="vs">All India <span data-all="late_share_pct" data-type="pct">…</span></span>
         </dd>
       </div>
@@ -89,13 +110,6 @@
           <span class="vs">All India <span data-all="on_time_median_days" data-type="days">…</span></span>
         </dd>
       </div>
-      <div class="stat is-late">
-        <dt>Typical delay when late</dt>
-        <dd>
-          <span class="v" data-d="late_median_at_least_days" data-type="days">…</span>
-          <span class="vs">All India <span data-all="late_median_at_least_days" data-type="days">…</span></span>
-        </dd>
-      </div>
       <div class="stat">
         <dt>Deaths</dt>
         <dd><span class="v" data-d="deaths" data-type="int">…</span></dd>
@@ -103,15 +117,6 @@
       <div class="stat">
         <dt>Years on record</dt>
         <dd><span class="v"><span data-d="first_year" data-type="raw">…</span><span id="year-range"><span class="to"> to </span><span data-d="last_year" data-type="raw">…</span></span></span></dd>
-      </div>
-      <div class="stat stat-wide">
-        <dt>Blind-spot score</dt>
-        <dd>
-          <span class="v" data-b="times_country">…</span> <span class="v-what">times the country's share</span>
-          <span class="vs" data-b-when="ranked" hidden>Rank <span data-b="rank">…</span> of <span data-b="ranked_total">…</span> districts, highest score first. <a href="#blind-spot">What the score is</a></span>
-          <span class="vs" data-b-when="unranked" hidden>Not ranked: fewer than <span data-n="district_rank_min">…</span> outbreaks on record. <a href="#blind-spot">What the score is</a></span>
-          <span class="vs" data-b-when="none" hidden>No score for this district.</span>
-        </dd>
       </div>
     </dl>
 
@@ -127,11 +132,11 @@
     <div class="casefiles">
       <div class="casefiles-top">
         <h3 id="files-title">Case files</h3>
-        <p class="sub"><span id="files-n">…</span> <span id="files-one" hidden>outbreak</span><span id="files-many">outbreaks</span>, longest delay first. Each reference opens the page of the government report it was read from, in a new tab.</p>
+        <p class="sub"><span id="files-n">…</span> <span id="files-one" hidden>outbreak</span><span id="files-many">outbreaks</span>, longest delay first. Each reference opens the page of the government report it was read from.</p>
       </div>
       <p class="key">
-        <span><span class="dot"></span>reported on time: delay measured</span>
-        <span><span class="dot late"></span>listed as reported late: delay is at least this long</span>
+        <span><span class="dot"></span>Reported on time: delay measured</span>
+        <span><span class="dot late"></span>Listed as reported late: delay is at least this long</span>
       </p>
       <p class="sub" id="files-wait" hidden>Opening the case files…</p>
       <div class="scroll files-box" id="files-box" role="region" aria-labelledby="files-title" tabindex="0">
@@ -209,8 +214,8 @@
           <span class="band-v"><span data-k="slow_pct"></span>%</span>
           <span class="band-plot" aria-hidden="true"><span class="band-bar"></span></span>
           <span class="band-name">Fifth <span data-k="band"></span></span>
-          <span class="band-end" data-end="lowest" hidden>lowest scores</span>
-          <span class="band-end" data-end="highest" hidden>highest scores</span>
+          <span class="band-end" data-end="lowest" hidden>Lowest scores</span>
+          <span class="band-end" data-end="highest" hidden>Highest scores</span>
           <span class="band-n"><span data-k="outbreaks"></span> outbreaks</span>
         </li>
       </template>
@@ -238,11 +243,11 @@
   <nav class="onward" aria-labelledby="onward-title">
     <h2 class="kicker" id="onward-title">More</h2>
     <ul>
-      <li><a href="map.html"><b>The map</b><span>Outbreaks by place and date</span></a></li>
-      <li><a href="table.html"><b>The league table</b><span>States, districts and diseases, sortable</span></a></li>
-      <li><a href="method.html"><b>How we read it</b><span>The method, and what was left out</span></a></li>
-      <li><a href="index.html"><b>The story</b><span>The finding, one screen at a time</span></a></li>
-      <li><a href="data/lag-phase-outbreaks.csv" download><b>Download the data</b><span>One CSV file</span></a></li>
+      <li><a href="map.html">The map</a></li>
+      <li><a href="table.html">The league table</a></li>
+      <li><a href="method.html">How we read it</a></li>
+      <li><a href="index.html">The story</a></li>
+      <li><a href="data/lag-phase-outbreaks.csv" download>Download the data</a></li>
     </ul>
   </nav>
 </main>
@@ -251,6 +256,7 @@
   <nav aria-label="Site">
     <a href="index.html">The story</a>
     <a href="app.html">The tool</a>
+    <a href="map.html">The map</a>
     <a href="table.html">The table</a>
     <a href="method.html">How we read it</a>
     <a href="data/lag-phase-outbreaks.csv" download>Download the data</a>

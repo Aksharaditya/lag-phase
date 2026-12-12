@@ -39,6 +39,8 @@
       node.textContent = v == null || v === '' ? LP.DASH : String(v);
       return;
     }
+    // is-none: no figure to show, so the lead figure is not drawn in red
+    node.classList.toggle('is-none', !LP.isNum(v));
     if (!LP.isNum(v)) { node.textContent = LP.DASH; return; }
     if (String(key).indexOf('at_least') !== -1) node.appendChild(el('span', 'al', 'at least '));
     node.appendChild(document.createTextNode(LP.num(v) + (type === 'pct' ? '%' : '')));
@@ -55,10 +57,6 @@
     all('[data-d]', main).forEach(function (n) {
       var k = n.getAttribute('data-d');
       write(n, r[k], n.getAttribute('data-type'), k);
-    });
-    all('[data-meter]', main).forEach(function (n) {
-      var v = r[n.getAttribute('data-meter')];
-      n.style.width = LP.isNum(v) ? Math.max(0, Math.min(100, v)) + '%' : '0';
     });
     var range = $('year-range');
     if (range) range.hidden = !LP.isNum(r.last_year) || r.last_year === r.first_year;
@@ -221,6 +219,7 @@
     document.title = placeName(r) + ' | ' + baseTitle;
 
     $('share-link').href = shareUrl(r);
+    $('share-link').hidden = true;   // shown only if copying fails
     $('map-link').href = 'map.html?d=' + encodeURIComponent(mapKey(r));
     syncMap(r);
     $('copied').textContent = '';
@@ -374,8 +373,10 @@
     var said = $('copied');
     copyText(shareUrl(st.row)).then(function () {
       said.textContent = said.getAttribute('data-done');
+      $('share-link').hidden = true;
     }).catch(function () {
       said.textContent = said.getAttribute('data-fail');
+      $('share-link').hidden = false;
     });
   });
 
