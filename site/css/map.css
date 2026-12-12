@@ -15,8 +15,8 @@
   --lp-muted: var(--quiet, #857d78);
   --lp-hair: rgba(236, 230, 220, 0.1);
   --lp-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --lp-mono: var(--mono, ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace);
-  --lp-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --lp-mono: var(--mono, 'Fira Mono', ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace);
+  --lp-sans: var(--sans, 'Fira Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif);
   position: relative;
   display: flex;
   flex-direction: column;

@@ -10,10 +10,12 @@
   /* Shared palette (the same names as css/site.css). */
   :root {
     --bg: #0a0808; --ink: #a8a29e; --dim: #6b6460; --red: #8f1d1d; --red-hot: #c1272d; --line: #241c1c;
-    --mono: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace;
+    --white: #ece6dc; --quiet: #857d78; --lift: #120d0d;
+    --mono: 'Fira Mono', ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+    --sans: 'Fira Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'DejaVu Sans', sans-serif;
   }
   html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); }
-  body { font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  body { font: 16px/1.5 var(--sans); }
   #map { position: fixed; inset: 0; }
 </style>
 </head>
