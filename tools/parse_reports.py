@@ -55,7 +55,7 @@ def clean(cell):
 
 
 def squash(s):
-    return re.sub(r'[\s.]', '', s).lower()
+    return re.sub(r'[\s.*#]', '', s).lower()               # also drops footnote marks: "Maharashtra*"
 
 
 def week_bounds(year, week):
@@ -106,9 +106,46 @@ def parse_date(text, week_end, flags):
     return None
 
 
+MONTH_ONLY = re.compile(r'^(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[.,\-/]*(19|20)?\d{2}$', re.I)
+
+
 def is_date(text):
     t = re.sub(r'\s', '', text)
-    return bool(DATE.match(t) or re.fullmatch(r'[34]\d{4}', t))
+    return bool(DATE.match(t) or re.fullmatch(r'[34]\d{4}', t) or MONTH_ONLY.match(t))
+
+
+PARTIAL = re.compile(r'^(\d{1,2}\s*[-/.]\s*\d{1,2}\s*[-/.]|[A-Z]{2}/[A-Z]{2,4}/\d{4}/)')
+
+
+def refill(page, table):
+    """Return the rows of a table, giving back the lines that cells have lost.
+
+    When a disease name wraps onto two or three lines, the table finder often keeps only the first
+    line in the cell ("Acute") and puts the rest in rows of their own, or drops them. So for every
+    row that holds a date (an outbreak row), each cell is read again from its own top down to the
+    top of the next outbreak row or heading, inside its own column.
+    """
+    raw = [list(r) for r in table.extract()]
+    tops, kind = [], []
+    for r, trow in zip(raw, table.rows):
+        boxes = [b for b in trow.cells if b]
+        tops.append(min(b[1] for b in boxes) if boxes else None)
+        text = ' '.join(clean(c) for c in r if c)
+        if any(is_date(clean(c)) or PARTIAL.match(clean(c)) for c in r if c):
+            kind.append('data')                             # includes "19-09-" whose year wrapped below
+        elif 'OUTBREAK' in text.upper() or text.upper().startswith('SL'):
+            kind.append('head')
+        else:
+            kind.append('')
+    for i, trow in enumerate(table.rows):
+        if kind[i] != 'data':
+            continue
+        bottom = next((tops[k] for k in range(i + 1, len(raw)) if kind[k] and tops[k] is not None),
+                      table.bbox[3])
+        for j, b in enumerate(trow.cells):
+            if b and j < len(raw[i]) and raw[i][j] and b[3] < bottom - 3 and b[1] < bottom:
+                raw[i][j] = page.get_text('text', clip=pymupdf.Rect(b[0], b[1], b[2], bottom))
+    return raw
 
 
 def parse_file(args):
@@ -125,11 +162,11 @@ def parse_file(args):
         except Exception:
             continue
         for table in tables:
-            for raw in table.extract():
+            for raw in refill(page, table):
                 cells = [clean(c) for c in raw]
                 joined = ' '.join(c for c in cells if c)
                 up = joined.upper()
-                if 'REPORTED LATE' in up:
+                if 'REPORTED LATE' in up and len(joined) < 150:   # the section heading, not a comment
                     section, state, district = 'late', '', ''
                     continue
                 if 'FOLLOW' in up and 'OUTBREAK' in up and len(joined) < 120:
@@ -166,7 +203,25 @@ def parse_file(args):
                 if text and squash(text[0]) in STATES:
                     state = STATES[squash(text.pop(0))]
                     district = ''
-                if len(text) >= 2:
+                numbered = next((k for k in range(1, len(text)) if ROMAN.match(text[k])), None)
+                if numbered and numbered > 1 and re.fullmatch(r'[ivxlc]{1,6}', text[numbered - 1], re.I):
+                    text[numbered - 1:numbered + 1] = [text[numbered - 1] + text[numbered]]   # "x" + "xvi. Acute"
+                    numbered -= 1
+                if numbered and numbered > 1:               # a cell the state list does not know sits first
+                    district, disease = text[numbered - 1], ' '.join(text[numbered:])
+                    flags.add('extra_cells')
+                    lead = squash(' '.join(text[:numbered - 1]))
+                    if lead in STATES:
+                        state = STATES[lead]
+                    else:
+                        flags.add('unknown_first_cell:' + ' '.join(text[:numbered - 1])[:30])
+                elif len(text) >= 3 and not numbered:
+                    district, disease = text[-2], text[-1]
+                    flags.add('extra_cells')
+                    lead = squash(' '.join(text[:-2]))
+                    if lead in STATES:
+                        state = STATES[lead]
+                elif len(text) >= 2:
                     district, disease = text[0], ' '.join(text[1:])
                 elif len(text) == 1:
                     disease = text[0]                       # district cell is merged with the row above
@@ -174,9 +229,11 @@ def parse_file(args):
                 else:
                     disease = ''
                     flags.add('no_disease')
-                disease = ROMAN.sub('', disease).strip(' .')
+                disease = re.sub(r'^[ivxlc\s]{1,12}\.\s*', '', ROMAN.sub('', disease), flags=re.I).strip(' .')
                 if not state:
                     flags.add('no_state')
+                if any(MONTH_ONLY.match(re.sub(r'\s', '', full[i])) for i in date_idx):
+                    flags.add('start_month_only')           # "January 2011": no day given, no lag possible
                 dates = [parse_date(full[i], week_end, flags) for i in date_idx]
                 start = dates[0]
                 report = dates[1] if section == 'main' and len(dates) > 1 else None
