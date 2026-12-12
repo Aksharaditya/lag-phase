@@ -269,7 +269,8 @@ def parse_file(args):
 FIELDS = ['year', 'week', 'section', 'uid', 'state', 'district', 'disease', 'cases', 'deaths', 'start_date',
           'report_date', 'week_start', 'week_end', 'lag_days', 'lag_min_days', 'status', 'flags', 'source', 'page']
 COOL_ABOVE_C = 68          # this laptop has no working fan: pause when the CPU gets warm
-COOL_SECONDS = 20
+RESUME_BELOW_C = 60
+COOL_SECONDS = 3
 
 
 def cpu_temp():
@@ -310,8 +311,11 @@ def main(cache, out_csv):
     for n, job in enumerate(jobs, 1):
         if os.path.basename(job[0]) in done:
             continue
-        while cpu_temp() > COOL_ABOVE_C:
-            time.sleep(COOL_SECONDS)
+        if cpu_temp() > COOL_ABOVE_C:                       # rest only as long as the CPU needs to cool
+            waited = 0
+            while cpu_temp() > RESUME_BELOW_C and waited < 90:
+                time.sleep(COOL_SECONDS)
+                waited += COOL_SECONDS
         rows, stat = parse_file(job)
         with open(out_csv, 'a', newline='') as f:
             csv.DictWriter(f, fieldnames=FIELDS).writerows(rows)
