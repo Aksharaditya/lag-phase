@@ -1,0 +1,12 @@
+{
+ "about": "Outbreaks shown as examples on the story page. Each was checked by eye against the page of the government report it was read from (by Main Chat, 12 December 2026) before being listed here. They are chosen as examples, not drawn at random.",
+ "cases": [
+  {"source": "2019_23.pdf", "page": 10, "district": "Muzaffarpur", "start_date": "2019-04-22"},
+  {"source": "2010_37.pdf", "page": 4, "district": "Rayagada", "start_date": "2010-08-06"},
+  {"source": "2020_01.pdf", "page": 6, "district": "East Singhbhum", "start_date": "2019-04-20"},
+  {"source": "2023_35.pdf", "page": 31, "district": "Dehradun", "start_date": "2023-07-01"},
+  {"source": "2014_24.pdf", "page": 8, "district": "Dhalai District", "start_date": "2014-05-25"},
+  {"source": "2009_34.pdf", "page": 5, "district": "Kalahandi", "start_date": "2009-07-31"},
+  {"source": "2015_20.pdf", "page": 2, "district": "Bongaigaon", "start_date": "2015-05-01"}
+ ]
+}

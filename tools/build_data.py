@@ -521,6 +521,21 @@ def main():
     deadliest_late = sorted((r for r in used if r['kind'] == 'late' and r['deaths']),
                             key=lambda r: -r['deaths'])[:60]
 
+    # Examples for the story page: a short list kept by hand, each checked by eye against its page.
+    featured = []
+    feat_path = os.path.join(DATA, 'featured_cases.json')
+    if os.path.exists(feat_path):
+        for want in json.load(open(feat_path))['cases']:
+            hit = [r for r in used if r['source'] == want['source'] and int(r['page']) == want['page']
+                   and r['district'] == want['district'] and r['start_date'] == want['start_date']]
+            if len(hit) == 1:
+                featured.append(case_file(hit[0]))
+
+    # Before and after the digital reporting system (the Integrated Health Information Platform, from 2021).
+    change_year = 2021
+    before_change = describe([r for r in used if r['year'] < change_year])
+    since_change = describe([r for r in used if r['year'] >= change_year])
+
     match = collections.Counter(r['match'] for r in used)
     # data/reports.json is the list of every weekly report on the government listing page, with its link.
     listed = json.load(open(os.path.join(DATA, 'reports.json')))
@@ -623,6 +638,18 @@ def main():
         'by_state': table('state', 30),
         'by_disease': table('disease_group', 30),
         'district_rank_min': 15,
+        'state_rank_min': 300,                              # a state with a few dozen outbreaks has no stable share
+        'featured_cases': featured,
+        'reporting_system_change_year': change_year,
+        'before_change': before_change,
+        'since_change': since_change,
+        'deaths_checked': {'deaths': describe(used)['deaths'], 'deaths_in_late': describe(used)['deaths_in_late'],
+                           'late_share_of_deaths_pct': pct(describe(used)['deaths_in_late'], describe(used)['deaths'])},
+        'check': ({'rows_checked': check['checked'], 'rows_matched': check['rows_all_ok'],
+                   'match_pct': round(100.0 * check['rows_all_ok'] / check['checked'], 1),
+                   'start_dates_checked': sum(c['fields']['start date']['checked'] for c in rounds),
+                   'start_dates_matched': sum(c['fields']['start date']['match'] for c in rounds),
+                   'rounds': len(rounds), 'checked_by': check.get('checked_by', '')} if check else None),
         'by_district': sorted(districts, key=lambda d: -d['outbreaks']),
         'publication': publication,
         'same_day': {'slow_onset_diseases': sorted(slow_onset), 'by_period': same_day_table},
