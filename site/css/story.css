@@ -1,10 +1,16 @@
 /* Lag Phase: the story page (index.html). Loaded after site.css, which holds the shared look.
-   A case file on a night desk: dark paper, pale ink, one red stamp.
-   - Three text colours: --white (headlines and key numbers), --ink (text and values), --quiet (labels).
-   - Red means "late" and nothing else: the late figures, their bars and the stamp.
+   An investigation set as one long article on a dark page: the title as its cover, then one left
+   edge for everything, a reading column, numbered section headlines over a hairline, figures with
+   their source under them, and one red stamp.
+   - Three text colours: --white (headlines, the story's sentences, key numbers), --ink (notes and
+     values), --quiet (labels, section numbers, sources).
+   - Red means "late" and nothing else: the late figures, their bars and the stamp. The one other red
+     is the masthead's square, repeated once as the end mark after the last line.
    - Every late figure carries the words "at least" above it, and its bar ends open (dashed, fading):
      the figure is a floor, not the full delay.
-   - All text is in --sans; --mono is for official codes, dates and figures; Anton is for the title only.
+   - All text is in --sans; --mono is for official codes, dates, figures and section numbers;
+     Anton is for the title only.
+   - Text keeps to --measure; figures, the case files and the delay figures run out to --wide.
    - Sizes and gaps sit on a 4px grid. One easing curve (--ease) for every transition on the page,
      except the one-case bar, which fills at an even rate because it runs with the day clock.
    Motion uses only transform and opacity and runs once. site.css switches it off for readers who ask
@@ -24,30 +30,79 @@
   --hair: rgba(236, 230, 220, .1);   /* hairline: --white at 10% */
   --white-dim: #d6d0c6;               /* the button under the pointer */
   --ease: cubic-bezier(.2, 0, 0, 1);
+  --measure: 40rem;                   /* the reading column */
+  --wide: 64rem;                      /* figures; also where the page's one left edge sits */
   /* the dashed, fading end of a bar whose true length is not known */
   --open-end: repeating-linear-gradient(90deg, var(--red-hot) 0, var(--red-hot) 4px, transparent 4px, transparent 8px);
   --fade-out: linear-gradient(90deg, #000, transparent);
 }
 
-.story main { position: relative; overflow-x: hidden; overflow-x: clip; }
+.story main { position: relative; overflow-x: hidden; overflow-x: clip; counter-reset: sec; }
 .story [data-needs][hidden], .story .screen[hidden], .story [data-slot][hidden] { display: none !important; }
 .lp-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
-/* ---------- every screen ---------- */
-.story .screen:not(.map-screen):not(.title) {
-  padding: clamp(96px, 16vh, 160px) var(--edge) clamp(80px, 12vh, 128px);
-  gap: 32px;
+/* the masthead: a hairline under it, as on a newspaper's front page */
+.story .site-head { border-bottom: 1px solid var(--hair); }
+
+/* ---------- the article ----------
+   Every screen after the title is one block of the article. All of them share one left edge;
+   text keeps to the reading measure, and the wide parts (listed below) run out to --wide. */
+.story .screen:where(:not(.map-screen, .title)) {
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 24px;
+  width: 100%;
+  max-width: calc(var(--wide) + 2 * var(--edge));
+  min-height: 0;
+  margin: 0 auto;
+  padding: clamp(80px, 12vh, 128px) var(--edge) 0;
+  text-align: left;
+}
+.story :where(.screen:not(.map-screen, .title)) > * { max-width: var(--measure); }
+.story .file, .story .tally, .story .split, .story .split-bar, .story .delay-row,
+.story .years, .story .ba, .story .case-grid, .story .steps {
+  width: 100%;
+  max-width: none;
 }
 
-/* a screen's label */
-.story .screen > h2 { font: 400 1rem/1.5 var(--sans); color: var(--quiet); }
-/* one quiet line under a label, saying what the screen shows */
-.caption {
-  margin: -20px 0 0;
-  max-width: 34rem;
-  font: 400 .875rem/1.45 var(--sans);
-  color: var(--quiet);
+/* a section headline, with its number over a hairline that runs the full width */
+.story .screen > h2 {
+  counter-increment: sec;
+  width: 100%;
+  max-width: none;
+  margin: 0 0 8px;
+  font: 500 clamp(1.75rem, 1.2rem + 2vw, 2.875rem)/1.1 var(--sans);
+  letter-spacing: -.01em;
+  color: var(--white);
   text-wrap: balance;
+}
+.story .screen > h2::before {
+  content: counter(sec, decimal-leading-zero);
+  display: block;
+  margin-bottom: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hair);
+  font: 400 .8125rem/1.4 var(--mono);
+  letter-spacing: 0;
+  color: var(--quiet);
+}
+
+/* one quiet line under a headline, saying what the section shows */
+.caption {
+  margin: -12px 0 0;
+  max-width: var(--measure);
+  font: 400 .9375rem/1.5 var(--sans);
+  color: var(--quiet);
+  text-wrap: pretty;
+}
+
+/* the story's sentences */
+.story .say {
+  max-width: var(--measure);
+  font-size: clamp(1.1875rem, 1.05rem + .55vw, 1.5rem);
+  line-height: 1.5;
+  color: var(--white);
+  text-wrap: pretty;
 }
 
 /* numbers inside a sentence: white, never red */
@@ -59,34 +114,41 @@
   color: var(--ink);
 }
 
-/* longer supporting text (the sentences Main Chat supplies) */
+/* notes: the comparisons and caveats Main Chat supplies, a step smaller than the story's sentences */
 .aside {
   margin: 0;
-  max-width: 46ch;
-  font-size: clamp(1.0625rem, .95rem + .5vw, 1.375rem);
-  line-height: 1.5;
+  max-width: var(--measure);
+  font-size: clamp(1rem, .96rem + .2vw, 1.125rem);
+  line-height: 1.65;
   color: var(--ink);
   text-align: left;
-  text-wrap: pretty;
-}
-.story .say.long {
-  max-width: 40ch;
-  font-size: clamp(1.125rem, 1rem + .7vw, 1.625rem);
-  line-height: 1.45;
   text-wrap: pretty;
 }
 .story .label { font: 400 .9375rem/1.4 var(--sans); color: var(--quiet); }
 .story .more { font: 400 .9375rem/1.5 var(--sans); color: var(--ink); }
 .story .map-note { font-family: var(--sans); }
 
-/* a plain dark card: one step up from the page, a hairline round it */
-.card, .story .case, .story .years, .ba {
+/* the source under a figure: a hairline, then one quiet line */
+.story .source {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--hair);
+  font: 400 .8125rem/1.5 var(--sans);
+  color: var(--quiet);
+}
+.story figure > .source { margin-top: 24px; }
+
+/* a plain dark card: one step up from the page, a hairline round it. Only the case files are cards;
+   the charts sit on the page itself. */
+.card, .story .case {
   background: var(--lift);
   border: 1px solid var(--hair);
   border-radius: 12px;
 }
 
-/* ---------- 1. the title: the lettering alone on the page ---------- */
+/* ---------- 1. the title: the cover, the lettering alone ---------- */
 .story .title { padding: 128px var(--edge) 48px; gap: 0; }
 
 /* --lh is the height of the letters. One row is about 4.5 times that wide. */
@@ -117,14 +179,18 @@
   font-stretch: condensed;
 }
 
+/* the two counts, set as the cover's dateline between two hairlines */
 .stats {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 24px 64px;
+  gap: 0;
   margin-top: clamp(40px, 7vh, 72px);
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
 }
-.stat { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0; }
+.stat { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 0; padding: 16px 32px; }
+.stat + .stat { border-left: 1px solid var(--hair); }
 .stat-n {
   font: 400 clamp(1.5rem, 1.2rem + 1vw, 2.25rem)/1.15 var(--mono);
   color: var(--white);
@@ -155,8 +221,6 @@
   grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
   align-items: center;
   gap: 48px clamp(32px, 6vw, 96px);
-  width: 100%;
-  max-width: 64rem;
   text-align: left;
 }
 .case-card { padding: 24px; }
@@ -275,19 +339,32 @@
 .file[data-kind="on_time"] .tl-fill { background: var(--dim); }
 .file[data-kind="on_time"] .tl-ends { width: 100%; }
 
-/* ---------- 3. what the journal wrote ---------- */
-.cite { max-width: 46rem; text-align: left; }
+/* ---------- 3. what the journal wrote: set as a quotation ---------- */
+.cite { padding-left: 24px; border-left: 2px solid var(--dim); text-align: left; }
 .cite p {
   margin: 0;
-  font-size: clamp(1.125rem, 1rem + .7vw, 1.625rem);
+  font-size: clamp(1.1875rem, 1.05rem + .55vw, 1.5rem);
   line-height: 1.5;
   color: var(--white);
   text-wrap: pretty;
 }
 .cite a { color: var(--white); }
 
+/* ---------- 4. the question: a pull quote between two hairlines ---------- */
+.story .q {
+  width: 100%;
+  max-width: 52rem;
+  padding: 32px 0 40px;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  font-size: clamp(2rem, 1.1rem + 3.4vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+
 /* ---------- 5. the record ---------- */
-.story .tally { gap: 32px 80px; margin: 8px 0; }
+.story .tally { justify-content: flex-start; gap: 32px 80px; margin: 8px 0; }
 .story .tally .big { font-size: clamp(2.75rem, 1.4rem + 5vw, 6rem); color: var(--white); }
 .row-sketch {
   display: flex;
@@ -306,11 +383,11 @@
 .row-sketch i { flex: 1 1 auto; height: 1px; background: var(--dim); }
 
 /* ---------- 6. the split ---------- */
-.story .split { gap: 32px 64px; max-width: 60rem; }
+.story .split { gap: 32px 64px; }
 .story .split > div { padding-top: 20px; border-top: 1px solid var(--hair); }
 .tag { display: block; margin-bottom: 16px; font: 400 .9375rem/1.4 var(--sans); color: var(--quiet); }
 .story .split .big { font-size: clamp(2.75rem, 1.4rem + 5vw, 6rem); }
-.story .split-bar { max-width: 60rem; height: 8px; gap: 2px; }
+.story .split-bar { height: 8px; gap: 2px; }
 .story .split-bar[hidden], .wait[hidden] { display: none; }
 .story .split-bar .seg-late { transform-origin: right center; }
 .lp-reveal .split-bar:not(.is-in) .seg-late { transform: scaleX(0); }
@@ -321,8 +398,6 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 48px clamp(32px, 4vw, 64px);
-  width: 100%;
-  max-width: 80rem;
   text-align: left;
 }
 .delay-fig {
@@ -365,16 +440,20 @@
 .lp-reveal .delay-row:not(.is-in) .wait i { transform: scaleX(0); }
 .lp-reveal .delay-row.is-in .wait i { transition: transform 1.2s var(--ease) .4s; }
 
-/* ---------- 9. year by year, and 10. did the new system fix it ----------
-   The Animations chat grows these bars (css/story-motion.css): keep #years-chart .b-late and .b-on,
-   and .ba-plot rect.before, rect.since and line.cut. */
-.story .years, .ba {
-  width: 100%;
-  max-width: 60rem;
-  margin: 0;
-  padding: 24px;
+/* ---------- 8. the map: full width; its one line keeps the article's left edge and measure ---------- */
+.story .map-screen .say {
+  width: min(100% - 2 * var(--edge), var(--wide));
+  max-width: none;
+  margin: 0 auto;
+  padding: 0 max(0px, min(100% - 2 * var(--edge), var(--wide)) - var(--measure)) 0 0;
   text-align: left;
 }
+
+/* ---------- 9. year by year, and 10. did the new system fix it ----------
+   Charts sit on the page, not in cards. The Animations chat grows these bars
+   (css/story-motion.css): keep #years-chart .b-late and .b-on, and .ba-plot rect.before,
+   rect.since and line.cut. */
+.story .years, .ba { margin: 0; padding: 0; text-align: left; }
 .story .years-head { border-bottom-color: var(--hair); font: 400 .8125rem/1.4 var(--sans); }
 .story .years-chart .base { stroke: var(--hair); }
 @media (hover: hover) { .story .years-chart .row:hover .row-hit { fill: rgba(236, 230, 220, .04); } }
@@ -392,8 +471,8 @@
 .ba-plot .cut { stroke: var(--quiet); stroke-width: 1; stroke-dasharray: 3 4; }
 .ba-plot .cut-label { fill: var(--white); font-weight: 500; }
 
-/* ---------- 11. where it is slowest ---------- */
-.story .slow { counter-reset: rank; max-width: 52rem; }
+/* ---------- 11. where most outbreaks took over a week ---------- */
+.story .slow { counter-reset: rank; width: 100%; max-width: 52rem; }
 .story .slow li {
   counter-increment: rank;
   grid-template-columns: 2rem minmax(0, 1fr) auto;
@@ -407,9 +486,10 @@
 .story .slow .pct { grid-column: 3; }
 .story .slow .track, .story .slow .what { grid-column: 2 / -1; }
 .story .slow .what { font: 400 .875rem/1.45 var(--sans); color: var(--quiet); }
+.story .slow + template + .source { max-width: 52rem; }
 
 /* ---------- 12. case files: plain cards, the same as the one-case card ---------- */
-.story .case-grid { gap: 16px; max-width: 72rem; }
+.story .case-grid { gap: 16px; }
 .story .case { gap: 4px; padding: 20px 24px 24px; font: 400 .9375rem/1.5 var(--sans); }
 .story .case .ref { font: 400 .8125rem/1.4 var(--mono); color: var(--quiet); }
 .story .case .place { margin-top: 8px; font: 400 1.25rem/1.25 var(--sans); color: var(--white); }
@@ -423,9 +503,8 @@
 .story .case a { margin-top: 16px; font-size: .875rem; color: var(--ink); }
 
 /* ---------- 13. deaths ---------- */
-.toll-text { display: flex; flex-direction: column; align-items: center; gap: 28px; }
-.toll-text .say { max-width: 32ch; }
-.toll-text .toll-line { max-width: 24ch; }
+.toll-text { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.toll-text .toll-line { max-width: 30ch; }
 .story .toll {
   display: block;
   margin-bottom: 8px;
@@ -435,12 +514,40 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- 15. what this cannot tell you ---------- */
-.story .limits { max-width: 40rem; }
-.story .limits li { margin: 0; padding: 20px 0; border-left: 0; border-top: 1px solid var(--line); }
-.story .limits li:last-child { border-bottom: 1px solid var(--line); }
+/* ---------- 13b. the longer it waited ---------- */
+.story .waited .waited-text { display: grid; gap: 16px; justify-items: start; }
+.story .waited .say, .story .waited .aside { max-width: none; }
 
-/* ---------- 16. the last line and the way in ---------- */
+/* ---------- 15. what this cannot tell you ---------- */
+.story .limits { width: 100%; }
+.story .limits li {
+  margin: 0;
+  padding: 16px 0;
+  border-left: 0;
+  border-top: 1px solid var(--hair);
+  font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem);
+  line-height: 1.45;
+}
+.story .limits li:last-child { border-bottom: 1px solid var(--hair); }
+
+/* ---------- 16. the last line, its end mark, and the way in ---------- */
+.story #line { padding-bottom: clamp(96px, 16vh, 160px); }
+.story .last {
+  max-width: 22ch;
+  font-size: clamp(1.875rem, 1.1rem + 2.6vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -.015em;
+}
+/* the end mark: the masthead's square closes the article, as a magazine closes a story */
+.story .last em::after {
+  content: '';
+  display: inline-block;
+  width: .3em;
+  height: .3em;
+  margin-left: .3em;
+  background: var(--red-hot);
+  vertical-align: .05em;
+}
 .cta { margin: 16px 0 0; }
 .open-data {
   display: inline-flex;
@@ -464,9 +571,9 @@
 
 /* ---------- narrower screens ---------- */
 @media (max-width: 899px) {
-  .file { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .story .file { grid-template-columns: minmax(0, 1fr); }
   .case-card, .wait-one { width: min(100%, 30rem); }
-  .delay-row { grid-template-columns: minmax(0, 1fr); max-width: 30rem; }
+  .story .delay-row { grid-template-columns: minmax(0, 1fr); max-width: 30rem; }
   .who { min-height: 0; }
 }
 
@@ -474,17 +581,18 @@
   /* the header takes several lines here, so the title starts lower; LAG and PHASE take a row each */
   .story .title { padding-top: 176px; }
   .title-word { --lh: min(33vw, 22vh); flex-direction: column; align-items: center; }
-  .story .screen:not(.map-screen):not(.title) { padding-top: 96px; padding-bottom: 80px; }
-  .case-card, .story .years, .ba { padding: 16px; }
+  .story .screen:where(:not(.map-screen, .title)) { padding-top: 72px; }
+  .case-card { padding: 16px; }
   .story .case { padding: 16px 16px 20px; }
+  .cite { padding-left: 16px; }
+  .stat { padding: 12px 20px; }
+}
+@media (max-width: 479px) {
+  /* the dateline's two counts sit one above the other */
+  .stats { flex-direction: column; align-self: stretch; }
+  .stat + .stat { border-left: 0; border-top: 1px solid var(--hair); }
 }
 @media (max-width: 600px) {
   .story .slow li { grid-template-columns: 2rem minmax(0, 1fr); }
   .story .slow .pct { grid-column: 2; text-align: left; }
 }
-
-/* ---------- 13b. the longer it waited ---------- */
-/* Main Chat's three sentences are long for one screen, so this screen's text runs a step smaller. */
-.story .waited .waited-text { display: grid; gap: 16px; justify-items: center; max-width: 46rem; }
-.story .waited .say { max-width: 40ch; font-size: clamp(1.2rem, 1rem + .7vw, 1.6rem); line-height: 1.4; }
-.story .waited .aside { margin: 0; max-width: 52ch; }

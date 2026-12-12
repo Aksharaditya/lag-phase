@@ -9,6 +9,7 @@
 <meta name="theme-color" content="#0a0808">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0808'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23c1272d'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/map.css">
 <link rel="stylesheet" href="css/story.css">
@@ -269,6 +270,7 @@
       <span>Typical delay when reported on time</span>
     </div>
     <div class="years-chart" id="years-chart"></div>
+    <figcaption class="source">Source: IDSP weekly outbreak reports, Government of India</figcaption>
   </figure>
 </section>
 
@@ -280,6 +282,7 @@
     <div class="ba-plot" data-series="late_share_pct"></div>
     <p class="ba-label">On-time outbreaks with no gap between start and report, %</p>
     <div class="ba-plot" data-series="on_time_same_day_pct"></div>
+    <figcaption class="source">Source: IDSP weekly outbreak reports, Government of India</figcaption>
   </figure>
   <p class="aside" data-slot="main-chat:2021-line">Before <span class="n" data-n="reporting_system_change_year" data-f="raw">…</span>, <span class="n" data-n="before_change.late_share_pct">…</span>% of outbreaks were on the late list. From <span class="n" data-n="reporting_system_change_year" data-f="raw">…</span> on, when the new real-time reporting system came in, <span class="n" data-n="since_change.late_share_pct">…</span>%. Over the same years, the share of on-time outbreaks with no gap at all between start and report went from <span class="n" data-n="before_change.on_time_same_day_pct">…</span>% to <span class="n" data-n="since_change.on_time_same_day_pct">…</span>%. The change came within a few months of 2023, in every kind of disease at once, together with a change in how the weekly lists were put together. That points to how start dates are now written down more than to outbreaks being caught on day one. If so, on-time delays since mid-2023 understate how long outbreaks ran before anyone noticed.</p>
 </section>
@@ -298,6 +301,7 @@
       <span class="what"><span data-k="outbreaks"></span> <span data-k="outbreaks-w" data-one="outbreak">outbreaks</span></span>
     </li>
   </template>
+  <p class="source">Source: IDSP weekly outbreak reports, Government of India</p>
   <a class="more" href="table.html#states">Every state, district and disease →</a>
 </section>
 
@@ -337,6 +341,7 @@
 <section class="screen waited" id="waited" hidden aria-labelledby="waited-title" data-needs="deaths_by_delay.all.0.with_a_death_pct,deaths_by_delay.all.3.with_a_death_pct,deaths_by_delay.only_outbreaks_with_both_dates_printed.0.with_a_death_pct,deaths_by_delay.only_outbreaks_with_both_dates_printed.3.with_a_death_pct,deaths_by_delay.all_without_encephalitis.6.with_a_death_pct">
   <h2 id="waited-title">The longer it waited</h2>
   <figure class="steps" id="waited-chart" data-n-word="n =" data-suffix="%" aria-labelledby="waited-title"></figure>
+  <p class="source">Source: IDSP weekly outbreak reports, Government of India</p>
   <div class="waited-text" data-slot="main-chat:deaths-by-delay">
     <p class="say">Of the outbreaks reported within a day, <span class="n" data-n="deaths_by_delay.all.0.with_a_death_pct">…</span>% had at least one death. Of those that took one to two weeks to reach the record, <span class="n" data-n="deaths_by_delay.all.3.with_a_death_pct">…</span>%. After that the share stays about level.</p>
     <p class="aside">It holds when only outbreaks with both dates printed are counted (<span class="n" data-n="deaths_by_delay.only_outbreaks_with_both_dates_printed.0.with_a_death_pct">…</span>% within a day, <span class="n" data-n="deaths_by_delay.only_outbreaks_with_both_dates_printed.3.with_a_death_pct">…</span>% at 8 to 14 days), and inside single diseases.</p>

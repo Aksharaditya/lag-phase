@@ -1,6 +1,39 @@
 /* Lag Phase: the shared look for every page.
    The map (js/map.js) reads --bg, --ink, --dim, --red, --red-hot, --line, --mono, --lift and --white.
    Keep the names; change the values freely. */
+
+/* Fira Sans and Fira Mono ship with the site, so every reader sees the same type.
+   The original fonts packed as WOFF2, SIL Open Font Licence (site/fonts/Fira-OFL.txt).
+   Medium serves every weight from 500 up, so nothing is ever drawn in a faked bold. */
+@font-face {
+  font-family: 'Fira Sans';
+  src: url('../fonts/FiraSans-Regular.woff2') format('woff2');
+  font-weight: 100 499;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fira Sans';
+  src: url('../fonts/FiraSans-Medium.woff2') format('woff2');
+  font-weight: 500 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fira Mono';
+  src: url('../fonts/FiraMono-Regular.woff2') format('woff2');
+  font-weight: 100 499;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fira Mono';
+  src: url('../fonts/FiraMono-Medium.woff2') format('woff2');
+  font-weight: 500 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --bg: #0a0808;
   --ink: #a8a29e;
@@ -11,7 +44,7 @@
   --mono: 'Fira Mono', ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
 
   /* One sans family for all text; mono only for codes, dates and figures; Anton only for the title.
-     Fira is installed on the laptop that records the demo; elsewhere the system's own sans takes over. */
+     Both Fira faces are loaded above; the names after them are only for a reader whose browser blocks web fonts. */
   --sans: 'Fira Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', 'DejaVu Sans', sans-serif;
   --serif: var(--sans); /* retired: kept only so older rules fall back to the sans */
 
