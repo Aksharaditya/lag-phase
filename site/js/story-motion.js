@@ -1,13 +1,17 @@
 /*
   Lag Phase story page: extra motion by the Animations chat. Load after story.js.
 
-  One thing only: the bars of the two year charts grow into place the first
-  time each chart comes into view, one after another, so the change over the
-  years is seen happening rather than all at once. Off for reduced motion.
+  One thing only: the bars that the page's own motion does not already grow
+  (the year-by-year chart, the before-and-after chart and the slowest states)
+  grow into place, one after another, the first time each comes into view, so
+  a ranking or a change over the years is seen happening rather than all at once.
+  The same curve and timing as the page's other bars (story.css: --ease, 1.2s,
+  0.4s in). Runs once per chart, never loops, and is off for reduced motion.
 
   Needs these to stay as they are (story.js and index.html):
     #years-chart with .b-late and .b-on (its bars, drawn as paths)
     .ba-plot with rect.before, rect.since, line.cut and its text labels
+    #slow-list with .track span (each row's bar)
 */
 (function () {
   'use strict';
@@ -17,17 +21,18 @@
 
   document.documentElement.classList.add('lp-sm');
 
-  var BARS = '.b-late, .b-on, rect.before, rect.since';
-  var GROW = 900;          // ms for one bar to grow (matches story-motion.css)
-  var LEAD = 250;          // ms before the first bar, while the screen finishes fading in
-  var SPREAD = 700;        // ms over which the start of every bar is spread
+  var BARS = '.b-late, .b-on, rect.before, rect.since, .track span';
+  var GROW = 1200;         // ms for one bar to grow (story-motion.css, and story.css's own bars)
+  var LEAD = 400;          // ms before the first bar, while the screen finishes fading in
+  var SPREAD = 700;        // ms over which the starts of a long run of bars are spread
+  var STEP = 60;           // ms between bars in a short run
 
   // Each bar starts a little after the one before it, in the order they are drawn.
   function start(box) {
     var bars = box.querySelectorAll(BARS);
-    var step = bars.length > 1 ? Math.min(45, SPREAD / (bars.length - 1)) : 0;
+    var step = bars.length > 1 ? Math.min(STEP, SPREAD / (bars.length - 1)) : 0;
     for (var i = 0; i < bars.length; i++) bars[i].style.transitionDelay = Math.round(LEAD + i * step) + 'ms';
-    box.style.setProperty('--sm-after', Math.round(LEAD + (bars.length - 1) * step + GROW * 0.6) + 'ms');
+    box.style.setProperty('--sm-after', Math.round(LEAD + (bars.length - 1) * step + GROW * 0.5) + 'ms');
     // Two frames, so the folded state is painted before the bars are let go.
     requestAnimationFrame(function () {
       requestAnimationFrame(function () { box.classList.add('sm-in'); });
@@ -60,6 +65,7 @@
     arm(document.getElementById('years-chart'));
     var plots = document.querySelectorAll('.ba-plot');
     for (var i = 0; i < plots.length; i++) arm(plots[i]);
+    arm(document.getElementById('slow-list'));
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);

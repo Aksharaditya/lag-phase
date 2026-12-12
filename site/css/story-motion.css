@@ -1,12 +1,15 @@
 /*
   Lag Phase story page: extra motion by the Animations chat (js/story-motion.js).
-  The bars of the two year charts grow into place the first time each chart is seen.
-  .lp-sm is set on <html> only when motion is allowed; .sm-wait marks a chart
-  that has not been seen yet, .sm-in one that has.
+  Bars the page does not already grow come in once, the first time they are seen:
+  the year-by-year chart, the before-and-after chart, the slowest states.
+  Same curve and length as story.css's own bars (--ease, 1.2s). Transform and
+  opacity only. .lp-sm is set on <html> only when motion is allowed; .sm-wait
+  marks a chart not seen yet, .sm-in one that has been.
 */
 
 .lp-sm #years-chart .b-late,
-.lp-sm #years-chart .b-on {
+.lp-sm #years-chart .b-on,
+.lp-sm #slow-list .track span {
   transform-box: fill-box;
   transform-origin: left center;
 }
@@ -19,26 +22,29 @@
 
 /* Folded until the chart comes into view. */
 .lp-sm .sm-wait:not(.sm-in) .b-late,
-.lp-sm .sm-wait:not(.sm-in) .b-on { transform: scaleX(0); }
+.lp-sm .sm-wait:not(.sm-in) .b-on,
+.lp-sm .sm-wait:not(.sm-in) .track span { transform: scaleX(0); }
 .lp-sm .sm-wait:not(.sm-in) rect.before,
 .lp-sm .sm-wait:not(.sm-in) rect.since { transform: scaleY(0); }
 .lp-sm .ba-plot.sm-wait:not(.sm-in) text,
 .lp-sm .ba-plot.sm-wait:not(.sm-in) .cut { opacity: 0; }
 
-/* Growing: a strong ease-out, so each bar arrives fast and settles slowly. */
+/* Growing: the page's curve, so each bar arrives quickly and settles slowly. */
 .lp-sm .sm-in .b-late,
 .lp-sm .sm-in .b-on,
+.lp-sm .sm-in .track span,
 .lp-sm .sm-in rect.before,
 .lp-sm .sm-in rect.since {
-  transition: transform 900ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition: transform 1.2s var(--ease, cubic-bezier(0.2, 0, 0, 1));
 }
 
-/* The values, years and the line marking the change come in once the bars are up. */
+/* The values, the years and the line marking the change come in once the bars are up. */
 .lp-sm .ba-plot.sm-in text,
 .lp-sm .ba-plot.sm-in .cut {
-  transition: opacity 400ms ease-out var(--sm-after, 900ms);
+  transition: opacity 300ms var(--ease, cubic-bezier(0.2, 0, 0, 1)) var(--sm-after, 1000ms);
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .lp-sm .sm-wait .b-late, .lp-sm .sm-wait .b-on, .lp-sm .sm-wait .track span,
   .lp-sm .sm-wait rect, .lp-sm .sm-wait text, .lp-sm .sm-wait .cut { transform: none !important; opacity: 1 !important; }
 }
