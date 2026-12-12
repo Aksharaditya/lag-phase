@@ -67,7 +67,9 @@
   var AURA_SCALE = 3;          // the haze is drawn at a third of the size and stretched, which softens it
 
   var SPEEDS = [7, 30, 90, 365];
-  var CAPS = [1, 2, 3, 7, 14, 30, Infinity];   // "what if every report took at most N days"; the last is the real record
+  var CAPS = [1, 2, 3, 7, 14, 30, Infinity];
+  var GAME_SPEED = 8;          // days per second while playing "Beat the record": one year in about 45 seconds
+  var GAME_DAYS = 365;   // "what if every report took at most N days"; the last is the real record
   var DEFAULT_SPREAD = 0.15;   // degrees, for state-centre points when the state outline is unknown
   var FADE_STEPS = 12;         // fading marks are drawn in this many opacity steps, one path each
   var RING_STEPS = 6;
@@ -496,7 +498,8 @@
     var filter = { disease: -1, state: -1 };
     var playing = opt.autoplay, speed = opt.speed, clock = 0, loopStart = 0, rangeStart = 0, endDay = 0;
     var cap = Infinity, realIndex = null;            // "what if": the cap on every delay, and the real count beside it
-    var compareOn = false, splitFrac = 0.5;          // the drag-to-compare divider, as a share of the width
+    var compareOn = false, splitFrac = 0.5;
+    var game = null, spotted = null;                // "Beat the record": the round, and which outbreaks were spotted          // the drag-to-compare divider, as a share of the width
     var pendingSeek = null, pendingFilter = null, pendingFocus = options.focus != null ? options.focus : null;
     var focusPlace = -1, focusLL = [0, 0];
     var rafId = 0, lastNow = 0, hidden = document.hidden, offscreen = false;
@@ -557,6 +560,17 @@
     var whatNote = el('div', 'lp-whatif-note');
     whatNote.hidden = true;
     hud.appendChild(whatNote);
+    var gameHud = el('div', 'lp-game-hud');
+    var gamePre = el('div', 'lp-game-pre', 'at least');
+    gamePre.hidden = true;
+    var gameNum = el('div', 'lp-count-num', '0');
+    var gameLbl = el('div', 'lp-count-label', 'days ahead of the public record');
+    var gameSub = el('div', 'lp-whatif-note', '');
+    gameHud.appendChild(gamePre);
+    gameHud.appendChild(gameNum);
+    gameHud.appendChild(gameLbl);
+    gameHud.appendChild(gameSub);
+    hud.appendChild(gameHud);
     // After the last day the public record covers: Main Chat's words, every number from nowcast.json.
     var darkNote = el('div', 'lp-dark');
     var darkL1 = el('p', 'lp-dark-line'), darkL2 = el('p', 'lp-dark-line'), darkL3 = el('p', 'lp-dark-range');
@@ -601,6 +615,12 @@
     splitEl.appendChild(splitR);
     splitEl.appendChild(splitHandle);
     stage.appendChild(splitEl);
+
+    var gameCard = el('div', 'lp-game');
+    gameCard.hidden = true;
+    gameCard.setAttribute('role', 'dialog');
+    gameCard.setAttribute('aria-label', 'Beat the record');
+    stage.appendChild(gameCard);
 
     var focusTag = el('div', 'lp-focus');
     focusTag.hidden = true;
@@ -670,6 +690,7 @@
       if (nowcast) applyNowcast();
       if (options.cap) setCap(options.cap);
       if (options.compare) setCompare(true);
+      if (options.game) showGameIntro();
       syncControls();
       ensureLoop();
     }).catch(function (err) {
@@ -778,6 +799,9 @@
       whatField.appendChild(el('span', 'lp-whatif-pre', 'What if'));
       whatField.appendChild(whatIf);
       whatField.appendChild(whatOut);
+      var gameBtn = button('Beat the record', function () { showGameIntro(); });
+      gameBtn.classList.add('lp-btn-game');
+      bar.appendChild(gameBtn);
       bar.appendChild(compareBtn);
       bar.appendChild(whatField);
       bar.appendChild(blindBtn);
@@ -1030,6 +1054,7 @@
 
     function advance(dt) {
       clock += dt * speed;
+      if (game && !game.done && clock >= game.end) { clock = game.end; endGame(); return; }
       if (clock >= endDay) {
         if (opt.loop) clock = loopStart;
         else { clock = endDay; playing = false; syncControls(); wake(); }
@@ -1041,7 +1066,7 @@
       updateHud();
       var D = Math.floor(clock);
       if (pinned >= 0) { if (D !== tipDay) showTip(pinned); }
-      else if (pointer.inside && (playing || D !== tipDay)) updateHover();
+      else if (pointer.inside && !game && (playing || D !== tipDay)) updateHover();
     }
 
     // Date and counters change only when the day does.
@@ -1122,6 +1147,133 @@
       ctx.globalAlpha = 1;
       ctx.imageSmoothingEnabled = true;
       ctx.drawImage(auraCanvas, 0, 0, W, H);
+    }
+
+    // ---- "Beat the record"
+    // One year of real outbreaks plays at a set speed. Tap a white mark (an outbreak
+    // already under way that the public record has not listed yet) to spot it; the
+    // score is the days between your tap and the day the record listed it.
+    function showGameIntro() {
+      if (!ready) return;
+      pause();
+      unpin();
+      gameCard.innerHTML = '';
+      gameCard.appendChild(el('h2', 'lp-game-title', 'Beat the record'));
+      gameCard.appendChild(el('p', 'lp-game-text', 'A year of real outbreaks plays. White marks have begun but are not in the public record yet. Tap one before it turns red.'));
+      gameCard.appendChild(el('p', 'lp-game-text lp-game-muted', 'You score the days you were ahead of the record.'));
+      var row = el('div', 'lp-game-actions');
+      row.appendChild(button('Start', startGame));
+      row.appendChild(button('Not now', function () { gameCard.hidden = true; }));
+      row.firstChild.classList.add('lp-btn-primary');
+      gameCard.appendChild(row);
+      gameCard.hidden = false;
+      row.firstChild.focus();
+    }
+
+    function startGame() {
+      if (!ready) return;
+      gameCard.hidden = true;
+      if (compareOn) setCompare(false);
+      if (isFinite(cap)) setCap(null);
+      if (filter.disease >= 0 || filter.state >= 0) setFilter({ disease: null, state: null });
+      if (focusPlace >= 0) focus(null);
+      // A random full year that the record covers.
+      civilFromDays(model.zero + model.firstStart, ymd);
+      var y0 = ymd[0] + 1;
+      civilFromDays(model.zero + Math.min(model.lastReport, darkFrom - 1) - GAME_DAYS, ymd);
+      var y1 = Math.max(y0, ymd[0]);
+      var year = y0 + Math.floor(Math.random() * (y1 - y0 + 1));
+      var d0 = daysFromCivil(year, 1, 1) - model.zero;
+      var began = upperBound(index.starts, index.n, d0 + GAME_DAYS - 1) - lowerBound(index.starts, index.n, d0);
+      game = { year: year, start: d0, end: d0 + GAME_DAYS, score: 0, late: false, n: 0, began: began, done: false,
+        speedBefore: speed };
+      spotted = new Uint8Array(model.n);
+      root.classList.add('lp-gaming');
+      updateGameHud();
+      speed = GAME_SPEED;
+      clock = d0;
+      lastNow = 0;
+      hudDirty = true;
+      play();
+    }
+
+    function updateGameHud() {
+      gamePre.hidden = !(game.late && game.score);
+      gameNum.textContent = fmtInt(game.score);
+      gameLbl.textContent = game.score === 1 ? 'day ahead of the public record' : 'days ahead of the public record';
+      gameSub.textContent = game.year + ' \u00b7 spotted ' + fmtInt(game.n);
+    }
+
+    function gameTap() {
+      var t = clock;
+      timing(look, speed, tm);
+      windowFor(index, t, index.maxDelay + Math.ceil(tm.fade) + 1, win);
+      var x = pointer.x * dpr, y = pointer.y * dpr, reach = (pointer.touch ? 18 : 10) * dpr;
+      var best = -1, bestD = Infinity, bestVis = 0;
+      for (var i = win[0]; i < win[1]; i++) {
+        var id = index.ids[i], vis = visibility(id, t, tm.fade);
+        if (!vis || spotted[id]) continue;
+        var dx = px[id] - x, dy = py[id] - y, d2 = dx * dx + dy * dy, lim = rad[id] + reach;
+        // a white mark wins over a red one under the same finger
+        if (d2 <= lim * lim && (vis < bestVis || bestVis === 0 || (vis === bestVis && d2 < bestD))) { best = id; bestD = d2; bestVis = vis; }
+      }
+      if (best < 0) return;
+      if (bestVis === 2) { toast('Already in the record', true); return; }
+      var ahead = Math.max(1, Math.round(model.start[best] + model.delay[best] - t));   // against the real record
+      spotted[best] = 1;
+      game.n++;
+      game.score += ahead;
+      if (model.late[best]) game.late = true;
+      updateGameHud();
+      toast('+' + (model.late[best] ? 'at least ' : '') + plural(ahead, 'day', 'days'), false);
+      requestDraw();
+    }
+
+    // A short note where the finger landed. It rises and fades (it only fades for reduced motion).
+    function toast(text, quiet) {
+      var tEl = el('div', 'lp-toast' + (quiet ? ' lp-toast-quiet' : ''), text);
+      tEl.style.left = Math.round(pointer.x) + 'px';
+      tEl.style.top = Math.round(pointer.y) + 'px';
+      stage.appendChild(tEl);
+      setTimeout(function () { if (tEl.parentNode) tEl.parentNode.removeChild(tEl); }, 900);
+    }
+
+    function endGame() {
+      game.done = true;
+      playing = false;
+      syncControls();
+      var best = 0, key = 'lagphase-beat-the-record-best';
+      try { best = +(localStorage.getItem(key) || 0); } catch (e) { best = 0; }
+      var isBest = game.score > best;
+      if (isBest) { try { localStorage.setItem(key, String(game.score)); } catch (e) { /* private window */ } best = game.score; }
+      gameCard.innerHTML = '';
+      gameCard.appendChild(el('h2', 'lp-game-title', game.n ? (isBest ? 'Your best yet' : 'Round over') : 'The record won this one'));
+      if (game.late && game.score) gameCard.appendChild(el('p', 'lp-game-pre', 'at least'));
+      gameCard.appendChild(el('p', 'lp-game-big', fmtInt(game.score)));
+      gameCard.appendChild(el('p', 'lp-game-text', game.n
+        ? 'days ahead of the public record, from ' + plural(game.n, 'outbreak', 'outbreaks') + ' you spotted in ' + game.year + ', out of ' + fmtInt(game.began) + ' that began that year.'
+        : 'You spotted none of the ' + fmtInt(game.began) + ' outbreaks that began in ' + game.year + ' before the record listed them.'));
+      if (best > 0 && !isBest) gameCard.appendChild(el('p', 'lp-game-text lp-game-muted', 'Your best: ' + plural(best, 'day', 'days') + '.'));
+      var row = el('div', 'lp-game-actions');
+      row.appendChild(button('Play again', startGame));
+      row.appendChild(button('Back to the map', leaveGame));
+      row.firstChild.classList.add('lp-btn-primary');
+      gameCard.appendChild(row);
+      gameCard.hidden = false;
+      row.firstChild.focus();
+    }
+
+    function leaveGame() {
+      if (!game) return;
+      var sp = game.speedBefore;
+      game = null;
+      spotted = null;
+      gameCard.hidden = true;
+      root.classList.remove('lp-gaming');
+      setSpeed(sp);
+      pause();
+      hudDirty = true;
+      requestDraw();
     }
 
     // Clip to the left of the compare divider. Returns true when a clip was pushed.
@@ -1363,6 +1515,24 @@
         if (late2) ctx.stroke(); else ctx.fill();
       }
 
+      // 4d. Outbreaks the player spotted ahead of the record: a white ring that stays while the mark shows.
+      if (game && spotted) {
+        ctx.globalAlpha = 0.9;
+        ctx.strokeStyle = pal.white;
+        ctx.lineWidth = 1.5 * dpr;
+        any = false;
+        ctx.beginPath();
+        for (i = lo; i < hi; i++) {
+          id = ids[i];
+          if (!spotted[id] || !visibility(id, t, tm.fade)) continue;
+          x = px[id]; y = py[id]; r = rad[id] + 5 * dpr;
+          ctx.moveTo(x + r, y);
+          ctx.arc(x, y, r, 0, TAU);
+          any = true;
+        }
+        if (any) ctx.stroke();
+      }
+
       // 5. The mark under the pointer, or the pinned one.
       if (hoverId >= 0 && visibility(hoverId, t, tm.fade)) {
         ctx.globalAlpha = 0.9;
@@ -1494,7 +1664,7 @@
     }
 
     function onMove(e) {
-      if (!ready || e.pointerType === 'touch' || pinned >= 0) return;
+      if (!ready || e.pointerType === 'touch' || pinned >= 0 || game) return;
       if (tip.contains(e.target)) return;
       pointer.touch = false;
       pointer.inside = true;
@@ -1512,7 +1682,8 @@
 
     // Click or tap a mark to pin its case file (with the report link); anywhere else to close it.
     function onClick(e) {
-      if (!ready || tip.contains(e.target) || splitEl.contains(e.target)) return;
+      if (!ready || tip.contains(e.target) || splitEl.contains(e.target) || gameCard.contains(e.target)) return;
+      if (game && !game.done) { pointer.touch = lastPointerType === 'touch'; pointerAt(e); gameTap(); return; }
       pointer.touch = lastPointerType === 'touch';
       pointerAt(e);
       var id = hitTest((pointer.x * dpr - camTx) / camS, (pointer.y * dpr - camTy) / camS);
@@ -1522,6 +1693,7 @@
     // ---- keys, visibility, resizing
     function onKey(e) {
       if (e.key === 'Escape' && pinned >= 0) { unpin(); return; }
+      if (e.key === 'Escape' && game) { leaveGame(); return; }
       if ((e.key === 'c' || e.key === 'C') && opt.globalKeys && ready && !e.ctrlKey && !e.metaKey && !e.altKey) {
         var tg0 = e.target && e.target.tagName;
         if (tg0 !== 'INPUT' && tg0 !== 'SELECT' && tg0 !== 'TEXTAREA') { setCompare(!compareOn); return; }
@@ -1923,7 +2095,7 @@
     return {
       play: play, pause: pause, toggle: toggle, seek: seek, setSpeed: setSpeed,
       setFilter: setFilter, focus: focus, setBlindspot: setBlindspot, snapshot: snapshot,
-      setCap: setCap, setCompare: setCompare,
+      setCap: setCap, setCompare: setCompare, game: showGameIntro,
       destroy: destroy, getState: getState
     };
   }

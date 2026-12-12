@@ -32,6 +32,7 @@
     ?d=State|Name     open centred on one district (or ?place=<index in outbreaks.json places>)
     ?blind=1          start with blind-spot shading on
     ?compact=1        the small embed look
+    ?game=1           open with the Beat the record game
     ?quality=ultra    draw at three times screen detail (default high: two times; normal: one, for weak machines)
   Press S to save a still at full drawing resolution.
 -->
@@ -81,6 +82,7 @@
     if (q.get('blind') === '1') opts.blindspot = true;
     if (q.get('compact') === '1') opts.compact = true;
     if (q.get('quality')) opts.quality = q.get('quality');
+    if (q.get('game') === '1') opts.game = true;
     var speed = parseFloat(q.get('speed'));
     if (speed > 0) opts.speed = speed;
     var start = q.get('start');

@@ -194,6 +194,68 @@
 .lp-whatif-out { min-width: 8.5em; font-size: 13px; color: var(--lp-white); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .lp-whatif-note { margin-top: 8px; font-size: 13px; line-height: 18px; color: var(--lp-muted); text-wrap: balance; }
 
+/* ---- Beat the record: the round, its score and its card */
+
+.lp-game-hud { display: none; margin-top: 8px; }
+.lp-gaming .lp-game-hud { display: block; }
+.lp-gaming .lp-hud > .lp-count-num,
+.lp-gaming .lp-hud > .lp-count-label,
+.lp-gaming .lp-hud > .lp-whatif-note,
+.lp-gaming .lp-dark,
+.lp-gaming .lp-controls,
+.lp-gaming .lp-split { display: none !important; }
+.lp-gaming .lp-stage { cursor: crosshair; }
+
+.lp-game {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
+  width: min(360px, calc(100% - 32px));
+  padding: 24px;
+  transform: translate(-50%, -50%);
+  background: var(--lift, #120d0d);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--lp-hair), 0 16px 48px rgba(0, 0, 0, 0.55);
+}
+.lp-game-pre { margin: 12px 0 -8px; font-size: 13px; line-height: 16px; color: var(--lp-muted); }
+.lp-game-hud .lp-game-pre { margin: 0 0 4px; }
+.lp-game-title { margin: 0; font-size: 20px; line-height: 28px; font-weight: 500; color: var(--lp-white); }
+.lp-game-big {
+  margin: 12px 0 0;
+  font-family: var(--lp-mono);
+  font-size: 56px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--lp-white);
+  font-variant-numeric: tabular-nums;
+}
+.lp-game-text { margin: 12px 0 0; font-size: 15px; line-height: 22px; color: var(--lp-text); text-wrap: pretty; }
+.lp-game-muted { margin-top: 8px; font-size: 13px; line-height: 18px; color: var(--lp-muted); }
+.lp-game-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.lp-btn.lp-btn-primary { color: var(--bg, #0a0808); background: var(--lp-white); border-color: transparent; }
+.lp-btn.lp-btn-game { color: var(--lp-white); border-color: rgba(236, 230, 220, 0.24); }
+@media (hover: hover) and (pointer: fine) { .lp-btn.lp-btn-primary:hover { color: var(--bg, #0a0808); background: #f6f1e9; } }
+
+.lp-toast {
+  position: absolute;
+  z-index: 4;
+  transform: translate(-50%, -150%);
+  font-family: var(--lp-mono);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--lp-white);
+  white-space: nowrap;
+  pointer-events: none;
+  animation: lp-toast 900ms var(--lp-ease) both;
+}
+.lp-toast-quiet { color: var(--lp-muted); font-family: var(--lp-sans); font-size: 13px; }
+@keyframes lp-toast {
+  0% { opacity: 0; translate: 0 4px; }
+  20% { opacity: 1; translate: 0 0; }
+  100% { opacity: 0; translate: 0 -12px; }
+}
+
 /* ---- legend */
 
 .lp-legend {
@@ -422,6 +484,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .lp-in-dark .lp-dark { animation: none; }
+  .lp-toast { animation: lp-toast-fade 900ms linear both; }
   .lp-controls, .lp-idle .lp-controls { transform: none; }
   .lp-btn:active { transform: none; }
 }
+
+@keyframes lp-toast-fade { 0% { opacity: 0; } 15% { opacity: 1; } 100% { opacity: 0; } }
