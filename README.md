@@ -1,6 +1,6 @@
 # Lag Phase
 
-**Every outbreak map shows where the disease is. This one shows how long it took anyone to notice.**
+**An AI auditor for India's outbreak record.** Every outbreak map shows where the disease is. This one shows how long it took anyone to notice, and what never reached the record at all.
 
 India's Integrated Disease Surveillance Programme (IDSP) has published a weekly report of disease outbreaks since 2009. Each outbreak row carries the date the outbreak started and the date it was reported. Lag Phase reads every weekly report on the government's list (the few whose links are dead, from the Internet Archive's saved copy) and measures the gap between those two dates: by year, state, district and disease.
 
@@ -10,6 +10,8 @@ The name: in biology, the lag phase is the quiet stretch before growth takes off
 
 ## What is in it
 
+- **The Dark Count.** A live estimate of how many outbreaks have begun in India that the public record does not show yet, built from seventeen years of measured delays and tested by hiding past reports and counting what later ones revealed.
+- **Press against record.** An AI model searched the news for outbreaks reported with deaths, without sight of the weekly reports; plain code then looked each one up in the record. Some are there, some are there under another name (cholera in Jajpur, Odisha, in June 2025 is filed as food poisoning with no deaths), and some are not there at all. Every entry links to the press page and to the government page.
 - **A map** where every outbreak appears the day it began and stays dark until the day it was reported.
 - **A district lookup.** Type a district: its record, its case files, and a link from each case to the page of the government report it was read from.
 - **Three clocks.** Start to reporting (printed for outbreaks reported on time), a floor for outbreaks listed as "reported late" (the report prints no date for them), and how long after each week the report itself was made (from the date stored inside each PDF).
@@ -45,6 +47,10 @@ tools/parse_reports.py   read every outbreak row from every report: one row per 
 tools/make_geo.py        district centre points and a light outline of India from open boundary data
 tools/build_data.py      clean the rows, group the diseases, place the districts, work out every number
 tools/blindspot.py       the blind-spot score and its test on unseen years
+tools/read_week_headers.py   the week each report says it covers, from the line printed at its top
+tools/merge_readings.py  settle two readings of the same reports cell by cell (the value that can be checked wins)
+tools/nowcast.py         the Dark Count and its test (about two minutes)
+tools/press_check.py     look up press-reported outbreaks (data/press_outbreaks.json) in the record
 tools/update.py          the weekly job: read only the reports that are new on the government list, then rebuild
 tools/sample_for_check.py, tools/blind_check.py, tools/score_check.py   the check of the reading against the original pages
 tests/                   tests for dates, week numbers, disease names, district spellings and the sums
@@ -65,6 +71,8 @@ python3 tools/fetch_from_archive.py ../cache/idsp_pdfs   # reports whose governm
 python3 tools/parse_reports.py ../cache/idsp_pdfs data/outbreaks_raw.csv   # safe to stop and re-run; it resumes
 python3 tools/build_data.py
 python3 tools/blindspot.py
+python3 tools/nowcast.py
+python3 tools/press_check.py
 python3 -m unittest discover tests
 python3 -m http.server -d site 8000                      # then open http://localhost:8000
 ```
@@ -84,6 +92,10 @@ python3 tools/update.py ../cache/idsp_pdfs               # what the weekly job r
 - `data/summary.json`: every number shown on the site, each with the count of outbreaks behind it.
 - `data/unmatched_districts.csv`: district names that could not be placed on the map (they are drawn at the centre of their state and marked).
 - `data/blindspot.json`: the score for every district, state and disease group, with the full test.
+- `data/nowcast.json`: the Dark Count, week by week and state by state, with every test run.
+- `data/press_outbreaks.json`: the press-reported outbreaks, each with its source page; `data/press_check.json`: what the record holds for each.
+- `data/readings/`: the two full readings of the reports that `data/outbreaks_raw.csv` was settled from.
+- `data/report_weeks.json`: the last day of the week printed at the top of each report.
 - `data/check_sample.csv`, `data/check_result.json`: the rows drawn for the check against the original pages, what the second reading saw, and the result.
 - `site/data/lag-phase-outbreaks.csv`: the cleaned table as offered for download on the site.
 
@@ -95,9 +107,13 @@ See [CREDITS.md](CREDITS.md).
 
 The idea, the question, the story, the look and the video are the builder's. The code in this repo was written with Claude (Anthropic) under his direction, and that is said here plainly.
 
-There is no AI model inside the site, on purpose. Every number is computed by the scripts in `tools/` from the government's own reports; none was written by hand or by a language model, and the check job fails if one is. The blind-spot score is plain arithmetic that anyone can read in `tools/blindspot.py`.
+No AI model runs inside the site, on purpose: every number is computed by the scripts in `tools/` from the government's own reports, and the check job fails if a number in the repository is not what the code produces. The blind-spot score and the Dark Count are plain arithmetic that anyone can read.
 
-AI was used in one more place, and it is labelled where it appears: the second, blind reading of sampled rows against pictures of the original pages (see "How we checked the reading" on the site).
+AI did three jobs around that code, each labelled where it appears and each checked:
+
+1. **A second reader.** Claude Opus re-read sampled rows from pictures of the original pages without seeing what the reader had got ("How we checked the reading" on the site).
+2. **A news reader.** Claude Sonnet searched the web for press-reported deadly outbreaks, told not to open the weekly reports. Its list, with a source page for every entry, is `data/press_outbreaks.json`; the comparison with the record is code, and every "not found" was read by eye on the government pages.
+3. **Reviewers told to break the findings.** Each headline finding was handed to two AI reviewers with the instruction to refute it from the data. What they found, and what changed, is on the "How we read it" page.
 
 ## Licence
 

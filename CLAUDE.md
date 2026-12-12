@@ -7,15 +7,19 @@ India's disease surveillance programme (IDSP) has published a weekly report of e
 The name: in biology the lag phase is the quiet time before growth takes off. The outbreak is already growing; the system is the one still in its lag phase.
 
 ## Clock (IST). Run `date` before any time maths.
-- Submissions close **Sun 13 Dec 2026, 12:00** on Devfolio. Needs: repo link, demo video, PPT.
-- First complete submission by **Sun 09:00**, then fixes until 11:00.
+- Submissions close **Sun 13 Dec 2026, 18:00** on Devfolio (extended from 12:00; the builder said so at 01:05 on 13 Dec). Needs: repo link, demo video, PPT.
+- First complete submission by **Sun 14:00**, then fixes until 17:00.
 - All code must be written inside the hackathon window (it is: first commit Sat 12 Dec 17:40).
 
-## What the first sample showed (35 of 904 reports, rough parser, not hand-checked)
-- About two outbreaks in three are reported on time: typically 2 days after they start.
-- About one in three is listed as "reported late": at least 3 weeks, typically. For these the report gives no reporting date, which is why the journal team could not compute it.
-- On-time reporting looks faster after the 2021 reporting system (about 1 day in 2023-2026).
-These numbers are placeholders until the full read and the hand-check are done. Do not put any number on screen that does not come from `data/`.
+## The front (agreed 13 Dec, 01:20)
+"An AI auditor for India's outbreak record." The first screen is instruments, not an article: the Dark Count, Press against record (Jajpur 2025 first), and the district look-up. The story sits below.
+
+## What the full read shows
+Read every number from `site/data/*.json`; these are only for orientation (13 Dec, final reading).
+- 904 reports, 28,229 outbreaks. Three in four carry both dates: half reported within 1 day. One in four is listed late with no reporting date: half took at least 13 days.
+- Dark Count: about 292 outbreaks begun and not yet in the public record (likely 170 to 520).
+- Press against record: of 30 press-reported deadly outbreaks, 22 are in the record, 2 under another name, 6 not there.
+Do not put any number on screen that does not come from `data/`.
 
 ## Who does what
 - **Main chat:** data (download, parsing, cleaning, geocoding), every number and every sentence about what the data means, the "how we read it" page, README, credits, publishing. Nobody else rewords numbers.

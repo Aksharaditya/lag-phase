@@ -16,3 +16,8 @@
 
 ## AI
 - Code written with Claude (Anthropic) under the builder's direction. See the README.
+
+
+## Press and other reports used in "Press against record"
+
+Each entry in `data/press_outbreaks.json` names the page it came from (newspapers, journals and official statements, 2015 to 2026). They are linked from the table on the "How we read it" page. Nothing from those pages is reproduced: only the date, the place, the disease and the counts they report. The list was compiled by an AI model (Claude Sonnet) and the counts are the sources', not ours.
