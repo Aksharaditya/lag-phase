@@ -468,6 +468,7 @@
       outlineUrl: options.outlineUrl || 'data/india_states.json',
       reportsUrl: options.reportsUrl || 'data/reports.json',
       blindspotUrl: options.blindspotUrl || 'data/blindspot.json',
+      nowcastUrl: options.nowcastUrl || 'data/nowcast.json',
       autoplay: !!options.autoplay,
       speed: +options.speed > 0 ? +options.speed : 30,
       start: options.start || null,
@@ -486,6 +487,8 @@
     var destroyed = false, ready = false;
     var model = null, index = null, geo = null, bounds = null, featureByName = {};
     var reportsMap = null, blind = null, blindOn = false, blindLoading = false;
+    var nowcast = null, darkFrom = Infinity, inDark = false;   // the stretch after the public record ends
+    var tintCanvas = document.createElement('canvas'), tctx = tintCanvas.getContext('2d'), tintReady = false;
     var filter = { disease: -1, state: -1 };
     var playing = opt.autoplay, speed = opt.speed, clock = 0, loopStart = 0, rangeStart = 0, endDay = 0;
     var pendingSeek = null, pendingFilter = null, pendingFocus = options.focus != null ? options.focus : null;
@@ -545,6 +548,18 @@
     hud.appendChild(dateEl);
     hud.appendChild(darkNum);
     hud.appendChild(darkLbl);
+    // After the last day the public record covers: Main Chat's words, every number from nowcast.json.
+    var darkNote = el('div', 'lp-dark');
+    var darkL1 = el('p', 'lp-dark-line'), darkL2 = el('p', 'lp-dark-line'), darkL3 = el('p', 'lp-dark-range');
+    var darkTint = el('p', 'lp-dark-tint', 'Shading: estimated, by state');
+    var darkLink = el('a', 'lp-dark-link', 'How this is estimated');
+    darkLink.href = 'method.html#dark-count';
+    darkNote.appendChild(darkL1);
+    darkNote.appendChild(darkL2);
+    darkNote.appendChild(darkL3);
+    darkNote.appendChild(darkTint);
+    darkNote.appendChild(darkLink);
+    hud.appendChild(darkNote);
     if (opt.hud) stage.appendChild(hud);
 
     var legend = el('div', 'lp-legend');
@@ -587,6 +602,7 @@
 
     // ---- loading
     getJSON(opt.reportsUrl).then(function (r) { reportsMap = r; }).catch(function () { reportsMap = null; });
+    getJSON(opt.nowcastUrl).then(function (n) { nowcast = n; if (ready) applyNowcast(); }).catch(function () { nowcast = null; });
 
     Promise.all([getJSON(opt.dataUrl), getJSON(opt.outlineUrl)]).then(function (res) {
       if (destroyed) return;
@@ -626,6 +642,7 @@
       root.classList.add('lp-ready');
       if (pendingFilter) { var pf = pendingFilter; pendingFilter = null; setFilter(pf); }
       if (options.blindspot) setBlindspot(true);
+      if (nowcast) applyNowcast();
       syncControls();
       ensureLoop();
     }).catch(function (err) {
@@ -813,6 +830,7 @@
       }
       drawOutline();
       placeFocusTag();
+      drawTint();
       hudDirty = true;
       requestDraw();
     }
@@ -986,6 +1004,8 @@
       if (D === lastHudDay && !hudDirty) return;
       lastHudDay = D;
       hudDirty = false;
+      var dark = D >= darkFrom;
+      if (dark !== inDark) { inDark = dark; root.classList.toggle('lp-in-dark', dark); }
       dateEl.textContent = formatDay(D, model.zero);
       var dark = darkOn(index, D), rep = reportedBy(index, D);
       if (dark !== lastDark) { lastDark = dark; darkNum.textContent = fmtInt(dark); }
@@ -1066,6 +1086,11 @@
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, W, H);
       ctx.setTransform(camS, 0, 0, camS, camTx, camTy);
+      if (tintReady && clock >= darkFrom) {
+        ctx.globalAlpha = Math.min(1, (clock - darkFrom) / 7);   // fades in over the first week of the dark stretch
+        ctx.drawImage(tintCanvas, 0, 0);
+        ctx.globalAlpha = 1;
+      }
       if (index.n) drawOutbreaks();
       drawFocus();
       ctx.globalAlpha = 1;
@@ -1605,6 +1630,50 @@
       drawOutline();
     }
 
+    // The dark stretch: from the day after the public record ends to the day the
+    // estimate was made. The clock runs on with no new marks; the count gives way
+    // to the estimate. Every number and date comes from nowcast.json.
+    function applyNowcast() {
+      var n = nowcast, rs = parseISO(n.record_ends) - model.zero, mo = parseISO(n.made_on) - model.zero;
+      if (!isFinite(rs) || !isFinite(mo) || !(mo > rs) || n.estimate == null) return;
+      var lr = n.likely_range || [];
+      darkFrom = rs + 1;
+      endDay = Math.max(endDay, mo);
+      if (scrub) scrub.max = String(endDay);
+      darkL1.textContent = 'After ' + formatDay(rs, model.zero) + ' the public record is dark.';
+      darkL2.textContent = 'About ' + fmtInt(n.estimate) + ' outbreaks have probably begun since.';
+      darkL3.textContent = lr.length === 2 ? 'Likely between ' + fmtInt(lr[0]) + ' and ' + fmtInt(lr[1]) + '.' : '';
+      darkL3.hidden = lr.length !== 2;
+      darkTint.hidden = !(n.states && n.states.length);
+      drawTint();
+      hudDirty = true;
+      requestDraw();
+    }
+
+    // A very faint red by state, stronger where more are estimated. Drawn once per fit.
+    function drawTint() {
+      tintReady = false;
+      if (!nowcast || !nowcast.states || !nowcast.states.length || !proj) return;
+      tintCanvas.width = W;
+      tintCanvas.height = H;
+      tctx.setTransform(1, 0, 0, 1, 0, 0);
+      tctx.clearRect(0, 0, W, H);
+      var list = nowcast.states, max = 0, i;
+      for (i = 0; i < list.length; i++) if (+list[i].estimate > max) max = +list[i].estimate;
+      if (!(max > 0)) return;
+      tctx.fillStyle = pal.red;
+      for (i = 0; i < list.length; i++) {
+        var f = featureByName[list[i].state], v = +list[i].estimate;
+        if (!f || !(v > 0)) continue;
+        tctx.globalAlpha = 0.05 + 0.25 * v / max;
+        tctx.beginPath();
+        traceFeature(tctx, f);
+        tctx.fill('evenodd');
+      }
+      tctx.globalAlpha = 1;
+      tintReady = true;
+    }
+
     // A still of the map exactly as drawn, at full drawing resolution (two to
     // three times the screen), with the date, the counters, the legend and a
     // focused district's name written in. Resolves to a PNG Blob.
@@ -1684,7 +1753,8 @@
       var D = Math.floor(clock);
       return {
         ready: true, playing: playing, speed: speed, day: D, date: isoDay(D, model.zero),
-        dark: darkOn(index, D), reported: reportedBy(index, D), focus: focusPlace, blindspot: blindOn
+        dark: darkOn(index, D), reported: reportedBy(index, D), focus: focusPlace, blindspot: blindOn,
+        recordDark: D >= darkFrom, end: isoDay(endDay, model.zero)
       };
     }
 

@@ -69,7 +69,8 @@
 .lp-side .lp-hud {
   top: 44%;
   left: clamp(24px, 5vw, 80px);
-  max-width: min(20rem, 28%);
+  width: min(18rem, 28%);   /* fixed, so the map does not shift when the text changes */
+  max-width: none;
   transform: translateY(-50%);
   text-align: left;
 }
@@ -101,6 +102,31 @@
   line-height: 20px;
   color: var(--lp-text);
 }
+
+/* ---- after the public record ends: the estimate in place of the count */
+
+.lp-dark { display: none; margin-top: 16px; pointer-events: auto; }
+.lp-in-dark .lp-count-num, .lp-in-dark .lp-count-label { display: none; }
+.lp-in-dark .lp-dark { display: block; animation: lp-dark-in 400ms var(--lp-ease) both; }
+@keyframes lp-dark-in { from { opacity: 0; } to { opacity: 1; } }
+
+.lp-dark p { margin: 0; }
+.lp-dark-line { font-size: 17px; line-height: 24px; color: var(--lp-white); text-wrap: balance; }
+.lp-dark .lp-dark-line + .lp-dark-line { margin-top: 8px; }
+.lp-dark .lp-dark-range { margin-top: 8px; font-size: 15px; line-height: 20px; color: var(--lp-text); }
+.lp-dark .lp-dark-tint { margin-top: 16px; font-size: 12px; line-height: 16px; color: var(--lp-muted); }
+.lp-dark-link {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--lp-text);
+  text-decoration: underline;
+  text-decoration-color: var(--line, #241c1c);
+  text-underline-offset: 4px;
+}
+@media (hover: hover) and (pointer: fine) { .lp-dark-link:hover { color: var(--lp-white); text-decoration-color: var(--lp-white); } }
+.lp-compact .lp-dark-line { font-size: 13px; line-height: 18px; }
+.lp-compact .lp-dark-range, .lp-compact .lp-dark-tint { font-size: 12px; }
 
 /* ---- legend */
 
@@ -329,6 +355,7 @@
 .lp-compact .lp-count-label { margin-top: 4px; font-size: 12px; line-height: 16px; }
 
 @media (prefers-reduced-motion: reduce) {
+  .lp-in-dark .lp-dark { animation: none; }
   .lp-controls, .lp-idle .lp-controls { transform: none; }
   .lp-btn:active { transform: none; }
 }
