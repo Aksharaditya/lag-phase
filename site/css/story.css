@@ -449,6 +449,32 @@
   text-align: left;
 }
 
+/* the way into the map page's game, under the map, on the article's left edge: a quiet outlined
+   button, a step below the white one at the end */
+.story .map-play {
+  width: min(100% - 2 * var(--edge), var(--wide));
+  margin: 0 auto;
+  text-align: left;
+}
+.play {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--dim);
+  border-radius: var(--r-control);
+  color: var(--white);
+  font: 500 .9375rem/1 var(--sans);
+  text-decoration: none;
+  transition-property: border-color, background-color, scale;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) { .play:hover { border-color: var(--ink); background: var(--lift); } }
+@media (prefers-reduced-motion: no-preference) { .play:active { scale: 0.96; } }
+.play:focus-visible { outline-offset: 4px; }
+
 /* ---------- 9. year by year, and 10. did the new system fix it ----------
    Charts sit on the page, not in cards. The Animations chat grows these bars
    (css/story-motion.css): keep #years-chart .b-late and .b-on, and .ba-plot rect.before,
