@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Lag Phase: the map</title>
+<link rel="stylesheet" href="css/map.css">
+<style>
+  /* Shared palette (the same names as css/site.css). */
+  :root {
+    --bg: #0a0808; --ink: #a8a29e; --dim: #6b6460; --red: #8f1d1d; --red-hot: #c1272d; --line: #241c1c;
+    --mono: ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace;
+  }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); }
+  body { font: 16px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  #map { position: fixed; inset: 0; }
+</style>
+</head>
+<body>
+<!--
+  Full-window map, for testing and for recording.
+    ?clean=1          no controls, starts playing (for a screen recording)
+    ?speed=N          days per second
+    ?start=YYYY-MM-DD where the clock starts
+    ?loop=1           start again at the end
+    ?hud=0            hide the date and counters too
+-->
+<main id="map"></main>
+<script src="js/map.js"></script>
+<script>
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var clean = q.get('clean') === '1';
+    var opts = { controls: !clean, autoplay: clean || q.get('autoplay') === '1', globalKeys: true };
+    var speed = parseFloat(q.get('speed'));
+    if (speed > 0) opts.speed = speed;
+    var start = q.get('start');
+    if (start && /^\d{4}-\d{2}-\d{2}$/.test(start)) opts.start = start;
+    if (q.get('loop') === '1') opts.loop = true;
+    if (q.get('hud') === '0') opts.hud = false;
+    window.lagMap = mountMap(document.getElementById('map'), opts);
+  })();
+</script>
+</body>
+</html>
