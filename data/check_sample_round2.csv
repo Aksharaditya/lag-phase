@@ -1,181 +1,181 @@
 year,week,source,page,kind,uid,state,district,disease,cases,deaths,start_date,report_date,delay_days,delay_min_days,left_out_because,flags,seen_start,seen_report,seen_state_ok,seen_district_ok,seen_disease_ok,seen_cases_ok,seen_deaths_ok,note
-2009,32,2009_32.pdf,3,on_time,,Tamil Nadu,Virudhunagar,Chikungunya?,26,0,2009-08-05,2009-08-06,1,,,,,,,,,,,
-2009,34,2009_34.pdf,4,late,,Madhya Pradesh,Dewas,Dengue,2,0,2009-07-28,,,20,,,,,,,,,,
-2009,32,2009_32.pdf,4,late,,Karnataka,Bellary,Food Poisoning,53,0,2009-07-28,,,6,,,,,,,,,,
-2009,41,2009_41.pdf,3,on_time,,Odisha,Nayagarh,Acute Diarrhoeal Disease,30,0,2009-10-02,2009-10-09,7,,,,,,,,,,,
-2009,39,2009_39.pdf,2,on_time,,West Bengal,Dakshin Dinajpur,Acute Diarrhoeal Disease,43,2,2009-09-23,2009-09-30,7,,,,,,,,,,,
-2009,43,2009_43.pdf,5,late,,West Bengal,South24 Parganas,Acute Diarrhoeal Disease,4485,0,2009-09-23,,,26,,,,,,,,,,
-2009,38,2009_38.pdf,4,late,,Tamil Nadu,Ramanathapuram,Chikungunya,49,0,2009-09-09,,,5,,,,,,,,,,
-2009,27,2009_27.pdf,4,on_time,,Tamil Nadu,Peramballur,Viral fever,47,0,2009-07-03,2009-07-06,3,,,,,,,,,,,
-2009,25,2009_25.pdf,3,on_time,,Kerala,Malappuram,Chickenpox,13,0,2009-06-17,2009-06-17,0,,,,,,,,,,,
-2009,34,2009_34.pdf,3,on_time,,Punjab,Gurdaspur,Acute Diarrhoeal Disease,20,0,2009-08-15,2009-08-15,0,,,,,,,,,,,
-2010,17,2010_17.pdf,2,on_time,,Tamil Nadu,Villupuram,Acute Diarrhoeal Disease,12,0,2010-04-20,2010-04-26,6,,,,,,,,,,,
-2010,21,2010_21.pdf,5,on_time,,West Bengal,Paschim Medinipur,Acute Diarrhoeal Disease,14,0,2010-05-22,2010-05-25,3,,,,,,,,,,,
-2010,44,2010_44.pdf,5,late,,Maharashtra,Thane,Measles,12,0,2010-10-12,,,20,,,,,,,,,,
-2010,33,2010_33.pdf,7,on_time,,Uttarakhand,Pratap nagar,Food poisoning,17,0,2010-08-04,2010-08-05,1,,,,,,,,,,,
-2010,10,2010_10.pdf,5,late,,Maharashtra,Nagpur,Acute Diarrhoeal Disease,81,0,2010-02-25,,,11,,,,,,,,,,
-2010,6,2010_06.pdf,2,on_time,,Tamil Nadu,Puddukottai,Measles,16,0,2010-02-03,2010-02-06,3,,,,,,,,,,,
-2010,1,2010_01.pdf,3,late,,Uttar Pradesh,Jalaun,Chickenpox,15,0,2009-12-02,,,33,,,,,,,,,,
-2010,6,2010_06.pdf,4,late,,Uttar Pradesh,Budaun,Chickenpox,16,0,2009-12-27,,,43,,,,,,,,,,
-2010,52,2010_52.pdf,2,on_time,,Gujarat,Anand,Measles,32,0,2010-12-18,2010-12-18,0,,,,,,,,,,,
-2010,10,2010_10.pdf,4,on_time,,Uttar Pradesh,Basti,Food poisoning,33,2,2010-03-02,2010-03-04,2,,,,,,,,,,,
-2011,49,2011_49.pdf,3,on_time,,Assam,Bongaigaon,Measles,19,0,2011-12-05,2011-12-07,2,,,,,,,,,,,
-2011,45,2011_45.pdf,5,on_time,,West Bengal,Burdwan,Acute Diarrhoeal Disease,16,0,2011-11-04,2011-11-09,5,,,district_carried,,,,,,,,
-2011,50,2011_50.pdf,6,late,,Maharashtra,Thane,Malaria / Leptospirosis,124,0,2011-11-16,,,26,,,,,,,,,,
-2011,18,2011_18.pdf,4,on_time,,Odisha,Sundargarh,Food Poisoning,5,1,2011-05-01,2011-05-02,1,,,,,,,,,,,
-2011,27,2011_27.pdf,2,on_time,,Andhra Pradesh,Anantpur,Food Poisoning,82,0,2011-06-26,2011-06-27,1,,,,,,,,,,,
-2011,35,2011_35.pdf,2,on_time,,Bihar,Aurangabad,Acute Diarrhoeal Disease,9,1,2011-08-28,2011-08-30,2,,,,,,,,,,,
-2011,5,2011_05.pdf,4,on_time,,Tamil Nadu,Villupuram,Acute Diarrhoeal Disease,12,0,2011-02-01,2011-02-04,3,,,,,,,,,,,
-2011,22,2011_22.pdf,5,on_time,,Uttarakhand,Tehri Garhwal,Food Poisoning,31,0,2011-06-02,2011-06-04,2,,,,,,,,,,,
-2011,51,2011_51.pdf,2,on_time,,Karnataka,Dakshin Kannada,Food Poisoning,39,0,2011-12-22,2011-12-23,1,,,,,,,,,,,
-2011,40,2011_40.pdf,4,on_time,,Tamil Nadu,Karur,Acute Diarrhoeal Disease,13,0,2011-10-06,2011-10-07,1,,,,,,,,,,,
-2012,6,2012_06.pdf,6,late,,Maharashtra,Sindhudurg,Measles,15,1,2012-01-23,,,14,,,,,,,,,,
-2012,12,2012_12.pdf,5,on_time,,Tamil Nadu,Peramballur,Acute Diarrhoeal Disease,42,0,2012-03-20,2012-03-21,1,,,,,,,,,,,
-2012,1,2012_01.pdf,5,late,,West Bengal,Howrah,Measles,21,0,2011-12-16,,,17,,,,,,,,,,
-2012,36,2012_36.pdf,7,late,,Andhra Pradesh,Nalgonda,?Dengue,78,1,2012-08-27,,,7,,,,,,,,,,
-2012,38,2012_38.pdf,2,on_time,,Assam,Sibsagar,Acute Diarrhoeal Disease,59,0,2012-09-18,2012-09-19,1,,,,,,,,,,,
-2012,50,2012_50.pdf,2,on_time,,Andhra Pradesh,Vizianagaram,Acute Diarrhoeal Disease,33,0,2012-12-10,2012-12-16,6,,,district_carried,,,,,,,,
-2012,28,2012_28.pdf,5,left_out,,Punjab,,,0,,2012-07-10,2012-07-12,,,row could not be read cleanly,no_disease,,,,,,,,
-2012,7,2012_07.pdf,2,on_time,,Jammu and Kashmir,Pulwama,Viral Hepatitis E,14,0,2012-02-10,2012-02-18,8,,,,,,,,,,,
-2012,24,2012_24.pdf,2,on_time,,Jammu and Kashmir,Baramulla,Acute Diarrhoeal Disease,87,0,2012-06-09,2012-06-13,4,,,,,,,,,,,
-2012,11,2012_11.pdf,4,on_time,,Karnataka,Bellary,Rubella,34,0,2012-03-12,2012-03-16,4,,,,,,,,,,,
-2013,17,2013_17.pdf,7,late,,Odisha,Balasore,Rubella,45,0,2013-04-15,,,7,,,,,,,,,,
-2013,11,2013_11.pdf,7,late,,Karnataka,Raichur,Acute Diarrhoeal Disease,54,0,2013-03-04,,,7,,,,,,,,,,
-2013,3,2013_03.pdf,2,on_time,,Gujarat,Dahod,Food Poisoning,12,0,2013-01-18,2013-01-19,1,,,,,,,,,,,
-2013,39,2013_39.pdf,3,on_time,,Gujarat,Kheda,Acute Diarrhoeal Disease,41,0,2013-09-28,2013-09-28,0,,,,,,,,,,,
-2013,16,2013_16.pdf,2,on_time,,Andhra Pradesh,Chittoor,Acute Diarrhoe al Disease,16,0,2013-04-20,2013-04-21,1,,,district_carried,,,,,,,,
-2013,26,2013_26.pdf,5,on_time,,Karnataka,Mandya,Acute Diarrhoeal Disease,80,0,2013-06-26,2013-06-28,2,,,,,,,,,,,
-2013,16,2013_16.pdf,8,on_time,,West Bengal,Nadia,Food Poisoning,26,0,2013-04-18,2013-04-20,2,,,,,,,,,,,
-2013,31,2013_31.pdf,2,on_time,,Andhra Pradesh,RangaReddy,Acute Diarrhoeal Disease,56,0,2013-08-02,2013-08-04,2,,,,,,,,,,,
-2013,11,2013_11.pdf,5,on_time,,Sikkim,West Sikkim,Acute Diarrhoeal Disease,22,0,2013-03-14,2013-03-17,3,,,,,,,,,,,
-2013,36,2013_36.pdf,4,on_time,,Jammu and Kashmir,Baramulla,Chickenpox,12,0,2013-09-02,2013-09-06,4,,,,,,,,,,,
-2014,36,2014_36.pdf,10,left_out,,West Bengal,Birbhum,Acute Diarrhoeal Disease,32,0,2014-08-29,2012-09-02,,,reported before it started,report_before_start,,,,,,,,
-2014,4,2014_04.pdf,2,on_time,,Jammu and Kashmir,Baramulla,Viral Hepatitis?,13,0,2014-01-21,2014-01-24,3,,,,,,,,,,,
-2014,8,2014_08.pdf,2,on_time,,Karnataka,Hassan,Chickenpo x,24,0,2014-02-20,2014-02-20,0,,,,,,,,,,,
-2014,30,2014_30.pdf,15,left_out,,Maharashtra,Beed,Dengue,34,0,2014-07-17,,,,same outbreak listed in an earlier report,also_in:2014_29.pdf,,,,,,,,
-2014,24,2014_24.pdf,6,on_time,,Tamil Nadu,Ramanathapura m,Leptospirosis?,19,0,2014-06-10,2014-06-15,5,,,,,,,,,,,
-2014,27,2014_27.pdf,5,on_time,,Karnataka,Haveri,Food Poisoning,115,0,2014-07-04,2014-07-05,1,,,,,,,,,,,
-2014,23,2014_23.pdf,17,late,,Uttar Pradesh,Unnao,Acute diarrheal disease,119,0,2014-05-21,,,12,,,,,,,,,,
-2014,39,2014_39.pdf,10,on_time,,Tamil Nadu,Virudhunagar,Chikungunya,18,0,2014-09-24,2014-09-28,4,,,,,,,,,,,
-2014,41,2014_41.pdf,2,on_time,,Bihar,Saharsa,Acute Diarrhoeal Disease,80,6,2014-10-04,2014-10-08,4,,,,,,,,,,,
-2014,16,2014_16.pdf,6,on_time,,West Bengal,North 24 Paraganas,Food Poisoning,29,0,2014-04-17,2014-04-17,0,,,,,,,,,,,
-2015,1,2015_01.pdf,4,on_time,,Karnataka,Ramanagara,Food Poisoning,16,0,2015-01-03,2015-01-05,2,,,,,,,,,,,
-2015,8,2015_08.pdf,2,on_time,,Himachal Pradesh,Mandi,Acute Diarrheal Disease,39,0,2015-02-21,2015-02-23,2,,,,,,,,,,,
-2015,1,2015_01.pdf,7,on_time,,Uttar Pradesh,Hathras,Measles,22,0,2014-12-27,2014-12-29,2,,,extra_cells;state_corrected_from_district:Punjab;unknown_first_cell:Uttar Pradesh Uttar Pradesh,,,,,,,,
-2015,48,2015_48.pdf,3,on_time,,Rajasthan,Dausa,Food Poisoning,18,0,2015-11-26,2015-11-26,0,,,,,,,,,,,
-2015,29,2015_29.pdf,9,late,,Uttar Pradesh,Lakhimpur Kheri,Measles?,9,0,2015-06-28,,,15,,,,,,,,,,
-2015,5,2015_05.pdf,8,late,,West Bengal,Purulia,Fever with Rash,22,0,2015-01-17,,,9,,,,,,,,,,
-2015,22,2015_22.pdf,3,left_out,,Gujarat,Kheda,Food Poisoning,14,0,2015-05-20,2015-05-25,,,same outbreak listed in an earlier report,also_in:2015_21.pdf,,,,,,,,
-2015,7,2015_07.pdf,4,on_time,,Tamil Nadu,Sivaganga,Dengue,20,0,2015-02-09,2015-02-11,2,,,state_corrected_from_district:Kerala,,,,,,,,
-2015,26,2015_26.pdf,10,late,,Maharashtra,Yavatmal,Acute Diarrheal Disease,58,0,2015-06-15,,,7,,,,,,,,,,
-2015,51,2015_51.pdf,2,on_time,,Bihar,Supaul,Measles?,10,0,2015-12-14,2015-12-20,6,,,,,,,,,,,
-2016,7,2016_07.pdf,8,on_time,UP/RBL/2016/7/0296,Uttar Pradesh,Rae-Bareilly,Food Poisoning,33,1,2016-02-15,2016-02-19,4,,,,,,,,,,,
-2016,30,2016_30.pdf,14,late,BH/MBN/2016/30/1804,Bihar,Madhubani,Acute Diarrheal Disease,9,2,2016-07-13,,,12,,,,,,,,,,
-2016,15,2016_15.pdf,6,on_time,UP/JHN/2016/15/0811,Uttar Pradesh,Jhansi,Chickenpox,8,0,2016-04-07,2016-04-12,5,,,,,,,,,,,
-2016,11,2016_11.pdf,5,on_time,JH/GDA/2016/11/0547,Jharkhand,Godda,Suspected Measles,21,0,2016-03-15,2016-03-16,1,,,,,,,,,,,
-2016,38,2016_38.pdf,4,on_time,CT/JAN/2016/38/2222,Chhattisgarh,Janjgir,Acute Diarrheal Disease,49,0,2016-09-16,2016-09-24,8,,,,,,,,,,,
-2016,30,2016_30.pdf,6,on_time,KN/HAV/2016/30/1762,Karnataka,Haveri,Suspected Mumps,21,0,2016-07-23,2016-07-28,5,,,,,,,,,,,
-2016,5,2016_05.pdf,7,on_time,TN/KRI/2016/5/0167,Tamil Nadu,Krishnagiri,Fever with Rash,7,0,2016-01-28,2016-02-04,7,,,,,,,,,,,
-2016,18,2016_18.pdf,7,on_time,PB/SUR/2016/18/1001,Punjab,Sangrur,Chickenpox,9,0,2016-05-02,2016-05-03,1,,,,,,,,,,,
-2016,32,2016_32.pdf,3,on_time,AP/CTR/2016/32/1890,Andhra Pradesh,Chittoor,Acute Diarrheal Disease,32,0,2016-08-07,2016-08-14,7,,,,,,,,,,,
-2016,29,2016_29.pdf,3,on_time,AP/SKA/2016/29/1688,Andhra Pradesh,Srikakulam,Dengue,22,0,2016-07-21,2016-07-24,3,,,,,,,,,,,
-2017,39,2017_39.pdf,6,on_time,TN/TVL/2017/39/1416,Tamil Nadu,Tiruvallur,Fever,62,0,2017-09-25,2017-09-28,3,,,,,,,,,,,
-2017,34,2017_34.pdf,5,on_time,UP/GHP/2017/34/1241,Uttar Pradesh,Ghazipur,Acute Diarrheal Disease,14,0,2017-08-25,2017-08-25,0,,,,,,,,,,,
-2017,15,2017_15.pdf,4,on_time,MH/JGA/2017/15/0499,Maharashtra,Jalgaon,Food Poisoning,12,0,2017-04-09,2017-04-10,1,,,,,,,,,,,
-2017,24,2017_24.pdf,4,on_time,GJ/RJK/2017/24/0869,Gujarat,Rajkot,Food Poisoning,23,0,2017-06-13,2017-06-14,1,,,,,,,,,,,
-2017,42,2017_42.pdf,3,on_time,BH/NAW/2017/42/1476,Bihar,Nawada,Suspected Measles,12,1,2017-10-17,2017-10-20,3,,,,,,,,,,,
-2017,22,2017_22.pdf,5,on_time,KN/KOD/2017/22/0800,Karnataka,Kodagu,Suspected Viral Hepatitis,11,0,2017-05-26,2017-05-26,0,,,,,,,,,,,
-2017,30,2017_30.pdf,6,on_time,MH/GAD/2017/30/1100,Maharashtra,Gadchiroli,Malaria,127,1,2017-07-20,2017-07-24,4,,,,,,,,,,,
-2017,32,2017_32.pdf,9,late,UP/CKH/2017/32/1190,Uttar Pradesh,Chandauli,Acute Diarrheal Disease,22,0,2017-07-29,,,9,,,,,,,,,,
-2017,36,2017_36.pdf,6,on_time,WB/WDN/2017/36/1306,West Bengal,Uttar Dinajpur,Food Poisoning,77,0,2017-09-09,2017-09-09,0,,,,,,,,,,,
-2017,39,2017_39.pdf,3,on_time,MH/KOP/2017/39/1403,Maharashtra,Kolhapur,Acute Diarrheal Disease,107,0,2017-09-19,2017-09-26,7,,,,,,,,,,,
-2018,22,2018_22.pdf,8,on_time,PB/RUP/2018/22/750,Punjab,Rupnagar,Chickenpox,13,0,2018-05-31,2018-05-31,0,,,,,,,,,,,
-2018,37,2018_37.pdf,5,on_time,OR/NYG/2018/37/1245,Odisha,Nayagarh,Acute Diarrheal Disease,12,0,2018-09-15,2018-09-17,2,,,,,,,,,,,
-2018,17,2018_17.pdf,13,late,KL/ERN/2018/17/578,Kerala,Ernakulam,Dengue,37,0,2018-04-10,,,13,,,,,,,,,,
-2018,38,2018_38.pdf,9,late,JK/KWR/2018/38/1282,Jammu and Kashmir,Kupwara,Acute Diarrheal Disease,42,0,2018-07-31,,,48,,,,,,,,,,
-2018,28,2018_28.pdf,3,on_time,AS/DHE/2018/28/986,Assam,Dhemaji,Japanese Encephalitis,1,1,2018-07-07,2018-07-13,6,,,,,,,,,,,
-2018,48,2018_48.pdf,4,on_time,PN/KAR/2018/48/1527,Puducherry,Puducherry & Karaikal,Dengue,49,0,2018-11-26,2018-11-26,0,,,,,,,,,,,
-2018,23,2018_23.pdf,11,on_time,WB/NCP/2018/23/800,West Bengal,North 24 Parganas,Acute Diarrheal Diseases,112,0,2018-06-08,2018-06-08,0,,,,,,,,,,,
-2018,29,2018_29.pdf,14,left_out,,Gujarat,,,,,2017-05-21,,,,row could not be read cleanly,no_case_count;no_disease,,,,,,,,
-2018,50,2018_50.pdf,5,on_time,MH/AKL/2018/50/1579,Maharashtra,Akola,Measles,5,0,2018-12-13,2018-12-14,1,,,,,,,,,,,
-2018,22,2018_22.pdf,14,late,UP/PRT/2018/22/773,Uttar Pradesh,Pratapgarh,Measles,11,0,2018-05-18,,,10,,,,,,,,,,
-2019,6,2019_06.pdf,5,on_time,KN/TUM/2019/06/0150,Karnataka,Tumkur,Mumps,20,0,2019-02-02,2019-02-04,2,,,,,,,,,,,
-2019,7,2019_07.pdf,7,late,KL/THI/2019/07/0185,Kerala,Trivandrum,Chickenpox,7,0,2019-01-04,,,38,,,,,,,,,,
-2019,9,2019_09.pdf,6,on_time,OR/CUT/2019/09/0221,Odisha,Cuttack,Viral Hepatitis A,17,0,2019-02-25,2019-02-26,1,,,,,,,,,,,
-2019,36,2019_36.pdf,11,late,OR/BAG/2019/36/1167,Odisha,Bolangir,Acute Diarrheal Disease,19,0,2019-08-28,,,5,,,,,,,,,,
-2019,31,2019_31.pdf,3,on_time,AS/GLG/2019/31/0953,Assam,Golaghat,Food Poisoning,16,0,2019-07-31,2019-08-01,1,,,,,,,,,,,
-2019,15,2019_15.pdf,9,late,KN/DKK/2019/15/0390,Karnataka,Dakshina Kannada,Viral Hepatitis E,10,0,2019-03-30,,,9,,,,,,,,,,
-2019,47,2019_47.pdf,10,late,KN/TUM/2019/47/1556,Karnataka,Tumkur,Chikungunya,16,0,2019-11-12,,,6,,,,,,,,,,
-2019,31,2019_31.pdf,6,late,AR/LSB/2019/31/0968,Arunachal Pradesh,Kamle,Suspected Enteric Fever,19,0,2019-07-19,,,10,,,,,,,,,,
-2019,19,2019_19.pdf,5,left_out,MH/AMR/2019/19/0488,Maharashtra,,,86,0,2019-05-11,2019-05-11,,,row could not be read cleanly,no_disease,,,,,,,,
-2019,43,2019_43.pdf,3,on_time,AP/KUR/2019/43/1383,Andhra Pradesh,Kurnool,Acute Diarrheal Disease,26,0,2019-09-30,2019-09-30,0,,,,,,,,,,,
-2020,6,2020_06.pdf,3,on_time,CT/BLD/2020/06/0102,Chhattisgarh,Balod,Chickenpox,29,0,2020-02-05,2020-02-07,2,,,,,,,,,,,
-2020,5,2020_05.pdf,6,on_time,KL/KAS/2020/05/0080,Kerala,Kasaragod,COVID-19,1,0,2020-02-03,2020-02-03,0,,,,,,,,,,,
-2020,18,2020_18.pdf,5,on_time,MH/RTG/2020/18/295,Maharashtra,Ratnagiri,Viral Hepatitis,7,0,2020-03-28,2020-04-29,32,,,,,,,,,,,
-2020,5,2020_05.pdf,5,on_time,KL/TRC/2020/05/0079,Kerala,Thrissur,COVID-19,1,0,2020-01-27,2020-02-01,5,,,,,,,,,,,
-2020,8,2020_08.pdf,3,on_time,AS/TIN/2020/08/0152,Assam,Tinsukia,Chickenpox,16,0,2020-02-15,2020-02-21,6,,,,,,,,,,,
-2020,9,2020_09.pdf,6,on_time,MH/SIN/2020/09/0196,Maharashtra,Sindudurng (Kudal),Acute Diarrheal Disease,49,0,2020-02-22,2020-02-25,3,,,,,,,,,,,
-2020,9,2020_09.pdf,8,on_time,PB/LDH/2020/09/0204,Punjab,Ludhiana,Viral Hepatitis,10,0,2020-02-24,2020-02-24,0,,,,,,,,,,,
-2020,26,2020_26.pdf,3,on_time,MH/KOP/2020/26/355,Maharashtra,Kolhapur,Acute Diarrheal Disease,39,0,2020-06-21,2020-06-28,7,,,,,,,,,,,
-2020,6,2020_06.pdf,4,on_time,JH/WSI/2020/06/0106,Jharkhand,West Singhbhum,Chickenpox,22,0,2020-02-01,2020-02-07,6,,,,,,,,,,,
-2020,5,2020_05.pdf,3,on_time,CT/BAS/2020/05/0074,Chhattisgarh,Baster,Japanese Encephalitis,6,1,2020-01-04,2020-01-29,25,,,,,,,,,,,
-2021,48,2021_48.pdf,5,late,MH/SIN/2021/48/0686,Maharashtra,Sindhudurg (Kudal),Malaria,4,0,2021-11-24,,,5,,,,,,,,,,
-2021,9,2021_09.pdf,4,late,AS/BPT/2021/09/0108,Assam,Barpeta,Acute Flaccid Paralysis,1,0,2021-02-20,,,9,,,,,,,,,,
-2021,39,2021_39.pdf,3,on_time,HR/GRG/2021/39/0488,Haryana,Gurugram,Acute Diarrheal Disease,20,0,2021-09-30,2021-10-01,1,,,,,,,,,,,
-2021,37,2021_37.pdf,6,late,HR/MWT/2021/37/0465,Haryana,Nuh,Dengue,13,0,2021-09-09,,,4,,,,,,,,,,
-2021,45,2021_45.pdf,5,on_time,PB/PTL/2021/45/0627,Punjab,Patiala,Suspected Food Poisoning,9,0,2021-11-11,2021-11-13,2,,,,,,,,,,,
-2021,8,2021_08.pdf,4,on_time,TN/PUD/2021/08/0093,Tamil Nadu,Pudukottai,Acute Diarrheal Disease,41,0,2021-02-22,2021-02-22,0,,,,,,,,,,,
-2021,41,2021_41.pdf,4,on_time,MH/BED/2021/41/0549,Maharashtra,Beed,Dengue,6,0,2021-10-13,2021-10-14,1,,,,,,,,,,,
-2021,1,2021_01.pdf,3,on_time,KL/ERN/2021/01/0001,Kerala,Ernakulam,Acute Diarrheal Disease,92,0,2021-01-01,2021-01-06,5,,,,,,,,,,,
-2021,47,2021_47.pdf,4,on_time,MH/NAN/2021/47/0666,Maharashtra,Nanded,Chikungunya,9,0,2021-11-23,2021-11-28,5,,,,,,,,,,,
-2021,34,2021_34.pdf,4,on_time,TN/SLM/2021/34/0408,Tamil Nadu,Salem,Dengue,23,0,2021-08-24,2021-08-25,1,,,,,,,,,,,
-2022,34,2022_34.pdf,6,on_time,MP/SNA/2022/34/667,Madhya Pradesh,Satna,Acute Diarrheal Disease,35,0,2022-08-22,2022-08-24,2,,,,,,,,,,,
-2022,42,2022_42.pdf,5,on_time,MH/SGL/2022/42/835,Maharashtra,Sangli,Dengue,12,0,2022-10-20,2022-10-20,0,,,,,,,,,,,
-2022,44,2022_44.pdf,3,on_time,KN/NGP/2022/44/859,Karnataka,Dakshin Kannad,Hepatitis A,10,0,2022-11-03,2022-11-03,0,,,,,,,,,,,
-2022,14,2022_14.pdf,4,left_out,TL/HYD/2022/14/130,Telangana,Hyderabad,Acute Diarrheal Disease,95,0,2022-04-08,2022-04-07,,,reported before it started,report_before_start,,,,,,,,
-2022,47,2022_47.pdf,4,on_time,MH/KOP/2022/47/927,Maharashtra,Kolhapur,Acute Diarrheal Disease,14,0,2022-11-23,2022-11-23,0,,,,,,,,,,,
-2022,41,2022_41.pdf,3,on_time,JH/KUT/2022/41/808,Jharkhand,Khunti,Fever with Rash,3,0,2022-10-15,2022-10-15,0,,,,,,,,,,,
-2022,29,2022_29.pdf,8,on_time,WB/BWN/2022/29/574,West Bengal,Burdhawan,Food Poisoning,17,0,2022-07-18,2022-07-19,1,,,,,,,,,,,
-2022,36,2022_36.pdf,5,on_time,OR/MBJ/2022/36/717,Odisha,Mayurbhanj,Acute Diarrheal Disease,11,0,2022-09-10,2022-09-13,3,,,,,,,,,,,
-2022,23,2022_23.pdf,7,on_time,KN/HAV/2022/23/413,Karnataka,Haveri,Japanese Encephalitis,2,0,2022-06-08,2022-06-08,0,,,,,,,,,,,
-2022,19,2022_19.pdf,16,late,KN/SHI/2022/19/268,Karnataka,Shivamogga,Kyasanur Forest Disease,4,1,2022-05-03,,,6,,,,,,,,,,
-2023,34,2023_34.pdf,18,late,RJ/KOT/2023/34/1071,Rajasthan,Kota,Dengue,362,1,2023-07-22,,,30,,,,,,,,,,
-2023,8,2023_08.pdf,7,on_time,OR/BAG/2023/08/170,Odisha,Bargarh,Food Poisoning,14,0,2023-02-23,2023-02-23,0,,,,,,,,,,,
-2023,47,2023_47.pdf,20,late,TN/VIR/2023/47/1702,Tamil Nadu,Virudhunagar,Dengue & Leptospirosis,11,0,2023-11-14,,,6,,,,,,,,,,
-2023,18,2023_18.pdf,4,on_time,JH/JAT/2023/18/351,Gujarat,Valsad,Acute Diarrheal Disease,10,0,2023-05-04,2023-05-04,0,,,,,,,,,,,
-2023,42,2023_42.pdf,4,on_time,CT/BMA/2023/42/1449,Chhattisgarh,Bemetara,Acute Diarrheal Disease,44,0,2023-10-18,2023-10-18,0,,,,,,,,,,,
-2023,14,2023_14.pdf,4,on_time,KL/WYN/2023/14/272,Kerala,Wayanad,Food Poisoning,16,0,2023-04-04,2023-04-05,1,,,,,,,,,,,
-2023,22,2023_22.pdf,17,late,MH/GAD/2023/22/485,Maharashtra,Gadchiroli,Malaria,6,1,2023-05-25,,,4,,,,,,,,,,
-2023,39,2023_39.pdf,13,on_time,KL/CNR/2023/39/1333,Kerala,Kannur,Food Poisoning,20,0,2023-09-25,2023-09-27,2,,,,,,,,,,,
-2023,10,2023_10.pdf,3,on_time,AS/BPT/2023/10/201,Assam,Barpeta,Acute Diarrheal Disease,22,0,2023-03-07,2023-03-08,1,,,,,,,,,,,
-2023,49,2023_49.pdf,7,on_time,JK/SNR/2023/49/1743,Jammu and Kashmir,Srinagar,Hepatitis A,8,0,2023-12-08,2023-12-08,0,,,,,,,,,,,
-2024,41,2024_41.pdf,8,on_time,,Maharashtra,Buldhana,Acute Diarrheal Disease,170,0,2024-10-06,2024-10-07,1,,,extra_cells;state_corrected_from_district:Madhya Pradesh,,,,,,,,
-2024,41,2024_41.pdf,4,on_time,GJ/SRD/2024/41/2475,Gujarat,Surendranagar,Food Poisoning,42,0,2024-10-10,2024-10-11,1,,,,,,,,,,,
-2024,31,2024_31.pdf,19,on_time,OR/KDM/2024/31/1831,Odisha,Kandhamal,,16,0,2024-07-31,2024-08-02,2,,,district_carried;district_was_in_disease_cell,,,,,,,,
-2024,31,2024_31.pdf,7,on_time,CT/RAI/2024/31/1789,Chhattisgarh,Raipur,,50,0,2024-07-29,2024-07-30,1,,,district_carried;district_was_in_disease_cell,,,,,,,,
-2024,49,2024_49.pdf,11,on_time,TN/NMK/2024/49/2896,Tamil Nadu,Namakkal,Mumps,12,0,2024-12-04,2024-12-04,0,,,,,,,,,,,
-2024,2,2024_02.pdf,6,on_time,KL/ALP/2024/02/37,Kerala,Alappuzha,Mumps,18,0,2024-01-12,2024-01-12,0,,,,,,,,,,,
-2024,24,2024_24.pdf,9,on_time,GJ/GAN/2024/24/1190,Gujarat,Gandhinagar,Cholera,138,0,2024-06-13,2024-06-14,1,,,,,,,,,,,
-2024,31,2024_31.pdf,10,on_time,KN/RCR/2024/31/1798,Karnataka,Raichur,,52,0,2024-07-30,2024-07-30,0,,,district_carried;district_was_in_disease_cell,,,,,,,,
-2024,12,2024_12.pdf,8,on_time,JH/WSI/2024/12/477,Jharkhand,West Singhbhum,Fever with Rash,12,0,2024-03-21,2024-03-22,1,,,,,,,,,,,
-2024,30,2024_30.pdf,39,on_time,OR/MYB/2024/30/1749,Odisha,Mayurbhanj,Acute Diarrheal Disease,23,0,2024-07-24,2024-07-24,0,,,,,,,,,,,
-2025,9,2025_09.pdf,5,on_time,BH/BEG/2025/09/360,Bihar,Begusarai,Fever with Rash,13,0,2025-02-24,2025-02-25,1,,,,,,,,,,,
-2025,33,2025_33.pdf,24,on_time,MH/GAD/2025/33/1522,Maharashtra,Gadchiroli,Dengue,68,2,2025-08-08,2025-08-11,3,,,,,,,,,,,
-2025,39,2025_39.pdf,27,on_time,MH/DHA/2025/39/1810,Maharashtra,Dharashiv,Dengue,14,0,2025-09-26,2025-09-26,0,,,,,,,,,,,
-2025,23,2025_23.pdf,16,late,MP/GUN/2025/23/996,Madhya Pradesh,Guna,Measles,10,0,2025-05-22,,,11,,,,,,,,,,
-2025,11,2025_11.pdf,8,on_time,KL/ERN/2025/11/474,Kerala,Ernakulam,Meningitis,5,0,2025-03-11,2025-03-13,2,,,,,,,,,,,
-2025,31,2025_31.pdf,20,on_time,MH/RAI/2025/31/1425,Maharashtra,Raigad,Fever,20,0,2025-07-28,2025-07-31,3,,,,,,,,,,,
-2025,3,2025_03.pdf,10,on_time,WB/COB/2025/03/87,West Bengal,Coochbehar,Food Poisoning,11,1,2025-01-13,2025-01-13,0,,,,,,,,,,,
-2025,6,2025_06.pdf,8,on_time,KL/KNR/2025/06/209,Kerala,Kannur,Acute Gastroenterit is,1529,0,2025-01-30,2025-02-03,4,,,,,,,,,,,
-2025,30,2025_30.pdf,32,late,KL/THR/2025/30/1394,Kerala,Mpox,1 (Clade I),0,,2025-07-14,,,7,,extra_cells,,,,,,,,
-2025,15,2025_15.pdf,14,late,AP/KON/2025/15/657,Andhra Pradesh,Konaseema,Hepatitis B&C,306,0,2025-03-24,,,14,,,,,,,,,,
-2026,11,2026_11.pdf,15,on_time,MG/EAS/2026/11/434,Meghalaya,East Jaintia Hills,Suspected Typhoid,110,0,2026-03-12,2026-03-12,0,,,,,,,,,,,
-2026,15,2026_15.pdf,27,late,BH/JEH/2026/15/616,Bihar,Jehanabad,Fever with Rash,5,0,2026-03-14,,,23,,,,,,,,,,
-2026,27,2026_27.pdf,10,on_time,JH/RAN/2026/27/1074,Jharkhand,Ranchi,Malaria,71,0,2026-07-02,2026-07-03,1,,,,,,,,,,,
-2026,20,2026_20.pdf,15,on_time,MP/GWA/2026/20/797,Madhya Pradesh,Gwalior,Measles,6,0,2026-05-13,2026-05-14,1,,,,,,,,,,,
-2026,11,2026_11.pdf,15,on_time,MZ/MAM/2026/11/435,Mizoram,Mamit,Suspected Food Poisoning,11,0,2026-03-09,2026-03-09,0,,,,,,,,,,,
-2026,2,2026_02.pdf,14,on_time,TN/SAL/2026/2/52,Tamil Nadu,Salem,Chickenpox,27,0,2026-01-10,2026-01-10,0,,,,,,,,,,,
-2026,4,2026_04.pdf,14,on_time,OR/SUN/2026/4/106,Odisha,Sundargarh,Chickenpox,6,0,2026-01-19,2026-01-19,0,,,,,,,,,,,
-2026,16,2026_16.pdf,6,on_time,JH/SAH/2026/16/630,Jharkhand,Sahebganj,Malaria,21,0,2026-04-16,2026-04-16,0,,,,,,,,,,,
-2026,28,2026_28.pdf,15,on_time,TN/TIR/2026/28/1136,Tamil Nadu,Tiruppur,Fever,13,0,2026-07-10,2026-07-10,0,,,,,,,,,,,
-2026,27,2026_27.pdf,15,on_time,KL/KAN/2026/27/1084,Kerala,Kannur,Dengue,52,0,2026-07-03,2026-07-03,0,,,,,,,,,,,
+2009,32,2009_32.pdf,3,on_time,,Tamil Nadu,Virudhunagar,Chikungunya?,26,0,2009-08-05,2009-08-06,1,,,,2009-08-05,2009-08-06,y,y,y,y,y,"State cell is merged and continues from page 2, where Tamil Nadu is printed (Salem row)."
+2009,34,2009_34.pdf,4,late,,Madhya Pradesh,Dewas,Dengue,2,0,2009-07-28,,,20,,,2009-07-28,none,y,y,y,y,y,"Reported-late section, no reporting date column."
+2009,32,2009_32.pdf,4,late,,Karnataka,Bellary,Food Poisoning,53,0,2009-07-28,,,6,,,2009-07-28,none,y,y,y,y,y,Reported-late section; Karnataka merged cell covers Dharwad and Bellary.
+2009,41,2009_41.pdf,3,on_time,,Odisha,Nayagarh,Acute Diarrhoeal Disease,30,0,2009-10-02,2009-10-09,7,,,,2009-10-02,2009-10-09,y,y,y,y,y,Printed as Orissa.
+2009,39,2009_39.pdf,2,on_time,,West Bengal,Dakshin Dinajpur,Acute Diarrhoeal Disease,43,2,2009-09-23,2009-09-30,7,,,,2009-09-23,2009-09-30,y,y,y,y,y,West Bengal merged cell covers Bankura and Dakshin Dinajpur.
+2009,43,2009_43.pdf,5,late,,West Bengal,South24 Parganas,Acute Diarrhoeal Disease,4485,0,2009-09-23,,,26,,,2009-09-23,none,y,y,y,y,y,Reported-late section.
+2009,38,2009_38.pdf,4,late,,Tamil Nadu,Ramanathapuram,Chikungunya,49,0,2009-09-09,,,5,,,2009-09-09,none,y,y,y,y,y,Reported-late section.
+2009,27,2009_27.pdf,4,on_time,,Tamil Nadu,Peramballur,Viral fever,47,0,2009-07-03,2009-07-06,3,,,,2009-07-03,2009-07-06,y,y,y,y,y,"Tamil Nadu merged cell covers Krishnagiri, Peramballur, Thanjavur."
+2009,25,2009_25.pdf,3,on_time,,Kerala,Malappuram,Chickenpox,13,0,2009-06-17,2009-06-17,0,,,,2009-06-17,2009-06-17,y,y,y,y,y,"Kerala merged cell covers Malappuram, Trivandrum, Kannur."
+2009,34,2009_34.pdf,3,on_time,,Punjab,Gurdaspur,Acute Diarrhoeal Disease,20,0,2009-08-15,2009-08-15,0,,,,2009-08-15,2009-08-15,y,y,y,y,y,
+2010,17,2010_17.pdf,2,on_time,,Tamil Nadu,Villupuram,Acute Diarrhoeal Disease,12,0,2010-04-20,2010-04-26,6,,,,2010-04-20,2010-04-26,y,y,y,y,y,
+2010,21,2010_21.pdf,5,on_time,,West Bengal,Paschim Medinipur,Acute Diarrhoeal Disease,14,0,2010-05-22,2010-05-25,3,,,,2010-05-22,2010-05-25,y,y,y,y,y,"Two Paschim Medinipur ADD rows on this page; chose the first per row_on_page 1. Second row is 18/0, 15.05.10, 21.05.10."
+2010,44,2010_44.pdf,5,late,,Maharashtra,Thane,Measles,12,0,2010-10-12,,,20,,,2010-10-12,none,y,y,y,y,y,Reported-late section; no reporting date column.
+2010,33,2010_33.pdf,7,on_time,,Uttarakhand,Pratap nagar,Food poisoning,17,0,2010-08-04,2010-08-05,1,,,,2010-08-04,2010-08-05,y,y,y,y,y,State in merged cell covering Pratap nagar and Rudraprayag.
+2010,10,2010_10.pdf,5,late,,Maharashtra,Nagpur,Acute Diarrhoeal Disease,81,0,2010-02-25,,,11,,,2010-02-25,none,y,y,y,y,y,Reported-late section; no reporting date column.
+2010,6,2010_06.pdf,2,on_time,,Tamil Nadu,Puddukottai,Measles,16,0,2010-02-03,2010-02-06,3,,,,2010-02-03,2010-02-06,y,y,y,y,y,
+2010,1,2010_01.pdf,3,late,,Uttar Pradesh,Jalaun,Chickenpox,15,0,2009-12-02,,,33,,,2009-12-02,none,y,y,y,y,y,"Reported-late section (first row of that section, third outbreak row on page)."
+2010,6,2010_06.pdf,4,late,,Uttar Pradesh,Budaun,Chickenpox,16,0,2009-12-27,,,43,,,2009-12-27,none,y,y,y,y,y,Reported-late section; no reporting date column.
+2010,52,2010_52.pdf,2,on_time,,Gujarat,Anand,Measles,32,0,2010-12-18,2010-12-18,0,,,,2010-12-18,2010-12-18,y,y,y,y,y,State in merged cell covering Anand and Ahmedabad.
+2010,10,2010_10.pdf,4,on_time,,Uttar Pradesh,Basti,Food poisoning,33,2,2010-03-02,2010-03-04,2,,,,2010-03-02,2010-03-04,y,y,y,y,y,State in merged cell (Sr. 9) covering five rows; name printed on this page.
+2011,49,2011_49.pdf,3,on_time,,Assam,Bongaigaon,Measles,19,0,2011-12-05,2011-12-07,2,,,,2011-12-05,2011-12-07,y,y,y,y,y,State in merged cell (Sl. 2) printed on this page.
+2011,45,2011_45.pdf,5,on_time,,West Bengal,Burdwan,Acute Diarrhoeal Disease,16,0,2011-11-04,2011-11-09,5,,,district_carried,2011-11-04,2011-11-09,y,y,y,y,y,"Burdwan merged district cell has three ADD rows (xviii, xix, xx); used row_on_page 3 = xix. Others: xviii 30/0 08.11.11/09.11.11; xx 75/0 30.10.11/08.11.11."
+2011,50,2011_50.pdf,6,late,,Maharashtra,Thane,Malaria / Leptospirosis,124,0,2011-11-16,,,26,,,2011-11-16,none,y,y,y,y,y,Reported-late section; state in merged cell (Sl. 4).
+2011,18,2011_18.pdf,4,on_time,,Odisha,Sundargarh,Food Poisoning,5,1,2011-05-01,2011-05-02,1,,,,2011-05-01,2011-05-02,y,y,y,y,y,Page prints Orissa.
+2011,27,2011_27.pdf,2,on_time,,Andhra Pradesh,Anantpur,Food Poisoning,82,0,2011-06-26,2011-06-27,1,,,,2011-06-26,2011-06-27,y,y,y,y,y,Printed 'Anantpur'; cases/deaths printed as '82/ 0'.
+2011,35,2011_35.pdf,2,on_time,,Bihar,Aurangabad,Acute Diarrhoeal Disease,9,1,2011-08-28,2011-08-30,2,,,,2011-08-28,2011-08-30,y,y,y,y,y,
+2011,5,2011_05.pdf,4,on_time,,Tamil Nadu,Villupuram,Acute Diarrhoeal Disease,12,0,2011-02-01,2011-02-04,3,,,,2011-02-01,2011-02-04,y,y,y,y,y,Printed 'Villupuram'; Tamil Nadu merged state cell.
+2011,22,2011_22.pdf,5,on_time,,Uttarakhand,Tehri Garhwal,Food Poisoning,31,0,2011-06-02,2011-06-04,2,,,,2011-06-02,2011-06-04,y,y,y,y,y,Uttarakhand merged state cell.
+2011,51,2011_51.pdf,2,on_time,,Karnataka,Dakshin Kannada,Food Poisoning,39,0,2011-12-22,2011-12-23,1,,,,2011-12-22,2011-12-23,y,y,y,y,y,"Karnataka merged state cell (Dakshin Kannada, Hassan)."
+2011,40,2011_40.pdf,4,on_time,,Tamil Nadu,Karur,Acute Diarrhoeal Disease,13,0,2011-10-06,2011-10-07,1,,,,2011-10-06,2011-10-07,y,y,y,y,y,Tamil Nadu merged state cell.
+2012,6,2012_06.pdf,6,late,,Maharashtra,Sindhudurg,Measles,15,1,2012-01-23,,,14,,,2012-01-23,none,y,y,y,y,y,Reported-late section; no reporting date column.
+2012,12,2012_12.pdf,5,on_time,,Tamil Nadu,Peramballur,Acute Diarrhoeal Disease,42,0,2012-03-20,2012-03-21,1,,,,2012-03-20,2012-03-21,y,y,y,y,y,"Peramballur has three ADD rows on the page (xxiii 42/0 20/03-21/03; xxiv 23/0 21/03-22/03; xxv 10/0 19/03-22/03). Chose xxiii by row_on_page 3 (after Jalore, Kalahandi)."
+2012,1,2012_01.pdf,5,late,,West Bengal,Howrah,Measles,21,0,2011-12-16,,,17,,,2011-12-16,none,y,y,y,y,y,"Reported-late section; West Bengal merged cell (Howrah, South 24 Paraganas)."
+2012,36,2012_36.pdf,7,late,,Andhra Pradesh,Nalgonda,?Dengue,78,1,2012-08-27,,,7,,,2012-08-27,none,y,y,y,y,y,Reported-late section; disease printed '?Dengue'.
+2012,38,2012_38.pdf,2,on_time,,Assam,Sibsagar,Acute Diarrhoeal Disease,59,0,2012-09-18,2012-09-19,1,,,,2012-09-18,2012-09-19,y,y,y,y,y,"Assam merged cell (Sibsagar, Sonitpur)."
+2012,50,2012_50.pdf,2,on_time,,Andhra Pradesh,Vizianagaram,Acute Diarrhoeal Disease,33,0,2012-12-10,2012-12-16,6,,,district_carried,2012-12-10,2012-12-16,y,y,y,y,y,"Vizianagaram has two ADD rows (ii 56/0, iii 33/0, both 10/12/12-16/12/12); chose iii by row_on_page 3."
+2012,28,2012_28.pdf,5,left_out,,Punjab,,,0,,2012-07-10,2012-07-12,,,row could not be read cleanly,no_disease,2012-07-10,2012-07-12,n,n,n,n,n,"page deaths 0, reader blank. page cases 37, reader 0. page state West Bengal, reader Punjab. Question district and disease blank; used row_on_page 3: printed district Hoogly, disease xxi Cholera. State merged cell (Sl. 12) West Bengal."
+2012,7,2012_07.pdf,2,on_time,,Jammu and Kashmir,Pulwama,Viral Hepatitis E,14,0,2012-02-10,2012-02-18,8,,,,2012-02-10,2012-02-18,y,y,y,y,y,
+2012,24,2012_24.pdf,2,on_time,,Jammu and Kashmir,Baramulla,Acute Diarrhoeal Disease,87,0,2012-06-09,2012-06-13,4,,,,2012-06-09,2012-06-13,y,y,y,y,y,
+2012,11,2012_11.pdf,4,on_time,,Karnataka,Bellary,Rubella,34,0,2012-03-12,2012-03-16,4,,,,2012-03-12,2012-03-16,y,y,y,y,y,"Karnataka merged state cell covering Tumkur, Udupi, Bellary."
+2013,17,2013_17.pdf,7,late,,Odisha,Balasore,Rubella,45,0,2013-04-15,,,7,,,2013-04-15,none,y,y,y,y,y,"Reported-late section, no reporting date column."
+2013,11,2013_11.pdf,7,late,,Karnataka,Raichur,Acute Diarrhoeal Disease,54,0,2013-03-04,,,7,,,2013-03-04,none,y,y,y,y,y,"Reported-late section, no reporting date column."
+2013,3,2013_03.pdf,2,on_time,,Gujarat,Dahod,Food Poisoning,12,0,2013-01-18,2013-01-19,1,,,,2013-01-18,2013-01-19,y,y,y,y,y,
+2013,39,2013_39.pdf,3,on_time,,Gujarat,Kheda,Acute Diarrhoeal Disease,41,0,2013-09-28,2013-09-28,0,,,,2013-09-28,2013-09-28,y,y,y,y,y,
+2013,16,2013_16.pdf,2,on_time,,Andhra Pradesh,Chittoor,Acute Diarrhoe al Disease,16,0,2013-04-20,2013-04-21,1,,,district_carried,2013-04-20,2013-04-21,y,y,y,y,y,"Chittoor has two rows (Food Poisoning, ADD); this is the iii ADD row."
+2013,26,2013_26.pdf,5,on_time,,Karnataka,Mandya,Acute Diarrhoeal Disease,80,0,2013-06-26,2013-06-28,2,,,,2013-06-26,2013-06-28,y,y,y,y,y,"Two Mandya ADD rows on page; row_on_page 4 = xix (row 5 xx is 38 cases, 28/6/13, 29/6/13). State cell blank on page 5, merged from page 4 Karnataka (Sl. 9)."
+2013,16,2013_16.pdf,8,on_time,,West Bengal,Nadia,Food Poisoning,26,0,2013-04-18,2013-04-20,2,,,,2013-04-18,2013-04-20,y,y,y,y,y,
+2013,31,2013_31.pdf,2,on_time,,Andhra Pradesh,RangaReddy,Acute Diarrhoeal Disease,56,0,2013-08-02,2013-08-04,2,,,,2013-08-02,2013-08-04,y,y,y,y,y,"Two RangaReddy ADD rows; row_on_page 4 = iv (row iii is 91 cases, 1 death, same dates)."
+2013,11,2013_11.pdf,5,on_time,,Sikkim,West Sikkim,Acute Diarrhoeal Disease,22,0,2013-03-14,2013-03-17,3,,,,2013-03-14,2013-03-17,y,y,y,y,y,
+2013,36,2013_36.pdf,4,on_time,,Jammu and Kashmir,Baramulla,Chickenpox,12,0,2013-09-02,2013-09-06,4,,,,2013-09-02,2013-09-06,y,y,y,y,y,State is a merged cell covering Srinagar and Baramulla rows.
+2014,36,2014_36.pdf,10,left_out,,West Bengal,Birbhum,Acute Diarrhoeal Disease,32,0,2014-08-29,2012-09-02,,,reported before it started,report_before_start,2014-08-29,2014-09-02,y,y,y,y,y,"Reporting date printed as 02/09/12 (year 12), an obvious misprint for 02/09/14 in this 2014 report; checked on enlarged image."
+2014,4,2014_04.pdf,2,on_time,,Jammu and Kashmir,Baramulla,Viral Hepatitis?,13,0,2014-01-21,2014-01-24,3,,,,2014-01-21,2014-01-24,y,y,y,y,y,State printed as 'Jammu & Kashmir'.
+2014,8,2014_08.pdf,2,on_time,,Karnataka,Hassan,Chickenpo x,24,0,2014-02-20,2014-02-20,0,,,,2014-02-20,2014-02-20,y,y,y,y,y,Disease printed line-wrapped 'Chickenpo x'. State Karnataka is a merged cell covering Kodagu and Hassan.
+2014,30,2014_30.pdf,15,left_out,,Maharashtra,Beed,Dengue,34,0,2014-07-17,,,,same outbreak listed in an earlier report,also_in:2014_29.pdf,2014-07-17,none,y,y,y,y,y,Page is the 'reported late' section; no reporting-date column.
+2014,24,2014_24.pdf,6,on_time,,Tamil Nadu,Ramanathapura m,Leptospirosis?,19,0,2014-06-10,2014-06-15,5,,,,2014-06-10,2014-06-15,y,y,y,y,y,District line-wrapped 'Ramanathapura m'. State is a merged cell covering Ramanathapuram and Tiruvannamalai.
+2014,27,2014_27.pdf,5,on_time,,Karnataka,Haveri,Food Poisoning,115,0,2014-07-04,2014-07-05,1,,,,2014-07-04,2014-07-05,y,y,y,y,y,"State Karnataka is a merged cell covering Ramanagara, Haveri, Dharwad."
+2014,23,2014_23.pdf,17,late,,Uttar Pradesh,Unnao,Acute diarrheal disease,119,0,2014-05-21,,,12,,,2014-05-21,none,n,y,y,y,y,"page state none, reader Uttar Pradesh. Reported-late section, no reporting-date column. The Unnao row's state cell (and Sl. No. cell) is blank and ruled off from the Uttar Pradesh merged cell above (which ends after Lakhimpur Kheri), checked on enlarged image. Unnao is in Uttar Pradesh, which is evidently intended."
+2014,39,2014_39.pdf,10,on_time,,Tamil Nadu,Virudhunagar,Chikungunya,18,0,2014-09-24,2014-09-28,4,,,,2014-09-24,2014-09-28,y,y,y,y,y,State 'Tamil Nadu' printed at top of merged cell covering Virudhunagar and Thanjavur on this page.
+2014,41,2014_41.pdf,2,on_time,,Bihar,Saharsa,Acute Diarrhoeal Disease,80,6,2014-10-04,2014-10-08,4,,,,2014-10-04,2014-10-08,y,y,y,y,y,State Bihar is a merged cell covering Araria and Saharsa.
+2014,16,2014_16.pdf,6,on_time,,West Bengal,North 24 Paraganas,Food Poisoning,29,0,2014-04-17,2014-04-17,0,,,,2014-04-17,2014-04-17,y,y,y,y,y,"Two North 24 Paraganas rows on page; this is the Food Poisoning one (row 2), the other is Measles?. State West Bengal is a merged cell."
+2015,1,2015_01.pdf,4,on_time,,Karnataka,Ramanagara,Food Poisoning,16,0,2015-01-03,2015-01-05,2,,,,2015-01-03,2015-01-05,y,y,y,y,y,State Karnataka is a merged cell covering all four rows on the page.
+2015,8,2015_08.pdf,2,on_time,,Himachal Pradesh,Mandi,Acute Diarrheal Disease,39,0,2015-02-21,2015-02-23,2,,,,2015-02-21,2015-02-23,y,y,y,y,y,
+2015,1,2015_01.pdf,7,on_time,,Uttar Pradesh,Hathras,Measles,22,0,2014-12-27,2014-12-29,2,,,extra_cells;state_corrected_from_district:Punjab;unknown_first_cell:Uttar Pradesh Uttar Pradesh,2014-12-27,2014-12-29,y,y,y,y,y,
+2015,48,2015_48.pdf,3,on_time,,Rajasthan,Dausa,Food Poisoning,18,0,2015-11-26,2015-11-26,0,,,,2015-11-26,2015-11-26,y,y,y,y,y,Printed deaths 00.
+2015,29,2015_29.pdf,9,late,,Uttar Pradesh,Lakhimpur Kheri,Measles?,9,0,2015-06-28,,,15,,,2015-06-28,none,y,y,y,y,y,"Reported-late section, no reporting date column. Printed deaths 00."
+2015,5,2015_05.pdf,8,late,,West Bengal,Purulia,Fever with Rash,22,0,2015-01-17,,,9,,,2015-01-17,none,y,y,y,y,y,"Reported-late section, no reporting date column."
+2015,22,2015_22.pdf,3,left_out,,Gujarat,Kheda,Food Poisoning,14,0,2015-05-20,2015-05-25,,,same outbreak listed in an earlier report,also_in:2015_21.pdf,2015-05-20,2015-05-25,y,y,y,y,y,First row on page; Gujarat merged cell covers Kheda and Surat and is printed on this page. Printed deaths 00.
+2015,7,2015_07.pdf,4,on_time,,Tamil Nadu,Sivaganga,Dengue,20,0,2015-02-09,2015-02-11,2,,,state_corrected_from_district:Kerala,2015-02-09,2015-02-11,y,y,y,y,y,
+2015,26,2015_26.pdf,10,late,,Maharashtra,Yavatmal,Acute Diarrheal Disease,58,0,2015-06-15,,,7,,,2015-06-15,none,y,y,y,y,y,"Reported-late section, no reporting date column. Printed deaths 00."
+2015,51,2015_51.pdf,2,on_time,,Bihar,Supaul,Measles?,10,0,2015-12-14,2015-12-20,6,,,,2015-12-14,2015-12-20,y,y,y,y,y,"Two Supaul Measles? rows on page (S.N. 2 and 3); used row_on_page 2 = S.N. 2. The other row is 12 cases, 13-12-15, 14-12-15."
+2016,7,2016_07.pdf,8,on_time,UP/RBL/2016/7/0296,Uttar Pradesh,Rae-Bareilly,Food Poisoning,33,1,2016-02-15,2016-02-19,4,,,,2016-02-15,2016-02-19,y,y,y,y,y,Unique ID UP/RBL/2016/7/0296.
+2016,30,2016_30.pdf,14,late,BH/MBN/2016/30/1804,Bihar,Madhubani,Acute Diarrheal Disease,9,2,2016-07-13,,,12,,,2016-07-13,none,y,y,y,y,y,"Reported-late section, no reporting date column. Unique ID BH/MBN/2016/30/1804."
+2016,15,2016_15.pdf,6,on_time,UP/JHN/2016/15/0811,Uttar Pradesh,Jhansi,Chickenpox,8,0,2016-04-07,2016-04-12,5,,,,2016-04-07,2016-04-12,y,y,y,y,y,
+2016,11,2016_11.pdf,5,on_time,JH/GDA/2016/11/0547,Jharkhand,Godda,Suspected Measles,21,0,2016-03-15,2016-03-16,1,,,,2016-03-15,2016-03-16,y,y,y,y,y,
+2016,38,2016_38.pdf,4,on_time,CT/JAN/2016/38/2222,Chhattisgarh,Janjgir,Acute Diarrheal Disease,49,0,2016-09-16,2016-09-24,8,,,,2016-09-16,2016-09-24,y,y,y,y,y,
+2016,30,2016_30.pdf,6,on_time,KN/HAV/2016/30/1762,Karnataka,Haveri,Suspected Mumps,21,0,2016-07-23,2016-07-28,5,,,,2016-07-23,2016-07-28,y,y,y,y,y,
+2016,5,2016_05.pdf,7,on_time,TN/KRI/2016/5/0167,Tamil Nadu,Krishnagiri,Fever with Rash,7,0,2016-01-28,2016-02-04,7,,,,2016-01-28,2016-02-04,y,y,y,y,y,
+2016,18,2016_18.pdf,7,on_time,PB/SUR/2016/18/1001,Punjab,Sangrur,Chickenpox,9,0,2016-05-02,2016-05-03,1,,,,2016-05-02,2016-05-03,y,y,y,y,y,
+2016,32,2016_32.pdf,3,on_time,AP/CTR/2016/32/1890,Andhra Pradesh,Chittoor,Acute Diarrheal Disease,32,0,2016-08-07,2016-08-14,7,,,,2016-08-07,2016-08-14,y,y,y,y,y,
+2016,29,2016_29.pdf,3,on_time,AP/SKA/2016/29/1688,Andhra Pradesh,Srikakulam,Dengue,22,0,2016-07-21,2016-07-24,3,,,,2016-07-21,2016-07-24,y,y,y,y,y,
+2017,39,2017_39.pdf,6,on_time,TN/TVL/2017/39/1416,Tamil Nadu,Tiruvallur,Fever,62,0,2017-09-25,2017-09-28,3,,,,2017-09-25,2017-09-28,y,y,y,y,y,
+2017,34,2017_34.pdf,5,on_time,UP/GHP/2017/34/1241,Uttar Pradesh,Ghazipur,Acute Diarrheal Disease,14,0,2017-08-25,2017-08-25,0,,,,2017-08-25,2017-08-25,y,y,y,y,y,
+2017,15,2017_15.pdf,4,on_time,MH/JGA/2017/15/0499,Maharashtra,Jalgaon,Food Poisoning,12,0,2017-04-09,2017-04-10,1,,,,2017-04-09,2017-04-10,y,y,y,y,y,
+2017,24,2017_24.pdf,4,on_time,GJ/RJK/2017/24/0869,Gujarat,Rajkot,Food Poisoning,23,0,2017-06-13,2017-06-14,1,,,,2017-06-13,2017-06-14,y,y,y,y,y,
+2017,42,2017_42.pdf,3,on_time,BH/NAW/2017/42/1476,Bihar,Nawada,Suspected Measles,12,1,2017-10-17,2017-10-20,3,,,,2017-10-17,2017-10-20,y,y,y,y,y,Deaths printed as 01.
+2017,22,2017_22.pdf,5,on_time,KN/KOD/2017/22/0800,Karnataka,Kodagu,Suspected Viral Hepatitis,11,0,2017-05-26,2017-05-26,0,,,,2017-05-26,2017-05-26,y,y,y,y,y,
+2017,30,2017_30.pdf,6,on_time,MH/GAD/2017/30/1100,Maharashtra,Gadchiroli,Malaria,127,1,2017-07-20,2017-07-24,4,,,,2017-07-20,2017-07-24,y,y,y,y,y,Deaths printed as 01.
+2017,32,2017_32.pdf,9,late,UP/CKH/2017/32/1190,Uttar Pradesh,Chandauli,Acute Diarrheal Disease,22,0,2017-07-29,,,9,,,2017-07-29,none,y,y,y,y,y,Reported-late section. Four Chandauli ADD rows on page; used row_on_page 3 (UP/CKH/2017/32/1190).
+2017,36,2017_36.pdf,6,on_time,WB/WDN/2017/36/1306,West Bengal,Uttar Dinajpur,Food Poisoning,77,0,2017-09-09,2017-09-09,0,,,,2017-09-09,2017-09-09,y,y,y,y,y,
+2017,39,2017_39.pdf,3,on_time,MH/KOP/2017/39/1403,Maharashtra,Kolhapur,Acute Diarrheal Disease,107,0,2017-09-19,2017-09-26,7,,,,2017-09-19,2017-09-26,y,y,y,y,y,
+2018,22,2018_22.pdf,8,on_time,PB/RUP/2018/22/750,Punjab,Rupnagar,Chickenpox,13,0,2018-05-31,2018-05-31,0,,,,2018-05-31,2018-05-31,y,y,y,y,y,
+2018,37,2018_37.pdf,5,on_time,OR/NYG/2018/37/1245,Odisha,Nayagarh,Acute Diarrheal Disease,12,0,2018-09-15,2018-09-17,2,,,,2018-09-15,2018-09-17,y,y,y,y,y,
+2018,17,2018_17.pdf,13,late,KL/ERN/2018/17/578,Kerala,Ernakulam,Dengue,37,0,2018-04-10,,,13,,,2018-04-10,none,y,y,y,y,y,Page has no reporting-date column (reported-late table continued).
+2018,38,2018_38.pdf,9,late,JK/KWR/2018/38/1282,Jammu and Kashmir,Kupwara,Acute Diarrheal Disease,42,0,2018-07-31,,,48,,,2018-07-31,none,y,y,y,y,y,Page has no reporting-date column (reported-late table continued).
+2018,28,2018_28.pdf,3,on_time,AS/DHE/2018/28/986,Assam,Dhemaji,Japanese Encephalitis,1,1,2018-07-07,2018-07-13,6,,,,2018-07-07,2018-07-13,y,y,y,y,y,Cases and deaths printed as 01 and 01.
+2018,48,2018_48.pdf,4,on_time,PN/KAR/2018/48/1527,Puducherry,Puducherry & Karaikal,Dengue,49,0,2018-11-26,2018-11-26,0,,,,2018-11-26,2018-11-26,y,y,y,y,y,
+2018,23,2018_23.pdf,11,on_time,WB/NCP/2018/23/800,West Bengal,North 24 Parganas,Acute Diarrheal Diseases,112,0,2018-06-08,2018-06-08,0,,,,2018-06-08,2018-06-08,y,y,y,y,y,ID WB/NCP/2018/23/800
+2018,29,2018_29.pdf,14,left_out,,Gujarat,,,,,2017-05-21,,,,row could not be read cleanly,no_case_count;no_disease,2017-05-21,none,n,n,n,n,n,"page deaths 0, reader blank. page cases 04, reader blank. page state Himachal Pradesh, reader Gujarat. Question district/disease blank; used row_on_page 2: HP/SLN/2018/29/1068, district Solan, disease Acute Encephalitis Syndrome. Table on this page has only a start-date column (no reporting date). Start printed 21-05-17, year 17 looks odd for a 2018 week-29 report but is printed so."
+2018,50,2018_50.pdf,5,on_time,MH/AKL/2018/50/1579,Maharashtra,Akola,Measles,5,0,2018-12-13,2018-12-14,1,,,,2018-12-13,2018-12-14,y,y,y,y,y,ID MH/AKL/2018/50/1579; first row on page (Akola also has a Dengue row below)
+2018,22,2018_22.pdf,14,late,UP/PRT/2018/22/773,Uttar Pradesh,Pratapgarh,Measles,11,0,2018-05-18,,,10,,,2018-05-18,none,y,y,y,y,y,ID UP/PRT/2018/22/773; table has only start-date column
+2019,6,2019_06.pdf,5,on_time,KN/TUM/2019/06/0150,Karnataka,Tumkur,Mumps,20,0,2019-02-02,2019-02-04,2,,,,2019-02-02,2019-02-04,y,y,y,y,y,ID KN/TUM/2019/06/0150
+2019,7,2019_07.pdf,7,late,KL/THI/2019/07/0185,Kerala,Trivandrum,Chickenpox,7,0,2019-01-04,,,38,,,2019-01-04,none,y,y,y,y,y,"ID KL/THI/2019/07/0185, reported-late section"
+2019,9,2019_09.pdf,6,on_time,OR/CUT/2019/09/0221,Odisha,Cuttack,Viral Hepatitis A,17,0,2019-02-25,2019-02-26,1,,,,2019-02-25,2019-02-26,y,y,y,y,y,ID OR/CUT/2019/09/0221
+2019,36,2019_36.pdf,11,late,OR/BAG/2019/36/1167,Odisha,Bolangir,Acute Diarrheal Disease,19,0,2019-08-28,,,5,,,2019-08-28,none,y,y,y,y,y,"Two Bolangir ADD rows on page (1166: 65 cases; 1167: 19 cases), both start 28-08-19; chose 1167 by row_on_page 5. Only start-date column on page."
+2019,31,2019_31.pdf,3,on_time,AS/GLG/2019/31/0953,Assam,Golaghat,Food Poisoning,16,0,2019-07-31,2019-08-01,1,,,,2019-07-31,2019-08-01,y,y,y,y,y,ID AS/GLG/2019/31/0953
+2019,15,2019_15.pdf,9,late,KN/DKK/2019/15/0390,Karnataka,Dakshina Kannada,Viral Hepatitis E,10,0,2019-03-30,,,9,,,2019-03-30,none,y,y,y,y,y,"ID KN/DKK/2019/15/0390, reported-late section"
+2019,47,2019_47.pdf,10,late,KN/TUM/2019/47/1556,Karnataka,Tumkur,Chikungunya,16,0,2019-11-12,,,6,,,2019-11-12,none,y,y,y,y,y,ID KN/TUM/2019/47/1556; only start-date column on page
+2019,31,2019_31.pdf,6,late,AR/LSB/2019/31/0968,Arunachal Pradesh,Kamle,Suspected Enteric Fever,19,0,2019-07-19,,,10,,,2019-07-19,none,y,y,y,y,y,"ID AR/LSB/2019/31/0968, reported-late section"
+2019,19,2019_19.pdf,5,left_out,MH/AMR/2019/19/0488,Maharashtra,,,86,0,2019-05-11,2019-05-11,,,row could not be read cleanly,no_disease,2019-05-11,2019-05-11,y,n,n,y,y,"Question district and disease blank; used row_on_page 3: page prints district Amravati, disease Food Poisoning (MH/AMR/2019/19/0488)."
+2019,43,2019_43.pdf,3,on_time,AP/KUR/2019/43/1383,Andhra Pradesh,Kurnool,Acute Diarrheal Disease,26,0,2019-09-30,2019-09-30,0,,,,2019-09-30,2019-09-30,y,y,y,y,y,
+2020,6,2020_06.pdf,3,on_time,CT/BLD/2020/06/0102,Chhattisgarh,Balod,Chickenpox,29,0,2020-02-05,2020-02-07,2,,,,2020-02-05,2020-02-07,y,y,y,y,y,
+2020,5,2020_05.pdf,6,on_time,KL/KAS/2020/05/0080,Kerala,Kasaragod,COVID-19,1,0,2020-02-03,2020-02-03,0,,,,2020-02-03,2020-02-03,y,y,y,y,y,Cases printed as 01.
+2020,18,2020_18.pdf,5,on_time,MH/RTG/2020/18/295,Maharashtra,Ratnagiri,Viral Hepatitis,7,0,2020-03-28,2020-04-29,32,,,,2020-03-28,2020-04-29,y,y,y,y,y,Start date 28-03-20 confirmed on enlarged image (about a month before reporting). Cases printed 07.
+2020,5,2020_05.pdf,5,on_time,KL/TRC/2020/05/0079,Kerala,Thrissur,COVID-19,1,0,2020-01-27,2020-02-01,5,,,,2020-01-27,2020-02-01,y,y,y,y,y,Cases printed as 01.
+2020,8,2020_08.pdf,3,on_time,AS/TIN/2020/08/0152,Assam,Tinsukia,Chickenpox,16,0,2020-02-15,2020-02-21,6,,,,2020-02-15,2020-02-21,y,y,y,y,y,
+2020,9,2020_09.pdf,6,on_time,MH/SIN/2020/09/0196,Maharashtra,Sindudurng (Kudal),Acute Diarrheal Disease,49,0,2020-02-22,2020-02-25,3,,,,2020-02-22,2020-02-25,y,y,y,y,y,Two Sindudurng (Kudal) rows on page; the ADD one is row 5 (the other is KFD). State printed wrapped as 'Maharash tra'.
+2020,9,2020_09.pdf,8,on_time,PB/LDH/2020/09/0204,Punjab,Ludhiana,Viral Hepatitis,10,0,2020-02-24,2020-02-24,0,,,,2020-02-24,2020-02-24,y,y,y,y,y,
+2020,26,2020_26.pdf,3,on_time,MH/KOP/2020/26/355,Maharashtra,Kolhapur,Acute Diarrheal Disease,39,0,2020-06-21,2020-06-28,7,,,,2020-06-21,2020-06-28,y,y,y,y,y,
+2020,6,2020_06.pdf,4,on_time,JH/WSI/2020/06/0106,Jharkhand,West Singhbhum,Chickenpox,22,0,2020-02-01,2020-02-07,6,,,,2020-02-01,2020-02-07,y,y,y,y,y,
+2020,5,2020_05.pdf,3,on_time,CT/BAS/2020/05/0074,Chhattisgarh,Baster,Japanese Encephalitis,6,1,2020-01-04,2020-01-29,25,,,,2020-01-04,2020-01-29,y,y,y,y,y,District printed 'Baster' (Bastar).
+2021,48,2021_48.pdf,5,late,MH/SIN/2021/48/0686,Maharashtra,Sindhudurg (Kudal),Malaria,4,0,2021-11-24,,,5,,,2021-11-24,none,y,y,y,y,y,"Reported-late section, no reporting-date column."
+2021,9,2021_09.pdf,4,late,AS/BPT/2021/09/0108,Assam,Barpeta,Acute Flaccid Paralysis,1,0,2021-02-20,,,9,,,2021-02-20,none,y,y,y,y,y,"Reported-late section, no reporting-date column."
+2021,39,2021_39.pdf,3,on_time,HR/GRG/2021/39/0488,Haryana,Gurugram,Acute Diarrheal Disease,20,0,2021-09-30,2021-10-01,1,,,,2021-09-30,2021-10-01,y,y,y,y,y,
+2021,37,2021_37.pdf,6,late,HR/MWT/2021/37/0465,Haryana,Nuh,Dengue,13,0,2021-09-09,,,4,,,2021-09-09,none,y,y,y,y,y,"Two Nuh Dengue rows on page (06 cases 03-09-21 and 13 cases 09-09-21); used row_on_page 3 = 13 cases. Page continues the reported-late table, no reporting-date column."
+2021,45,2021_45.pdf,5,on_time,PB/PTL/2021/45/0627,Punjab,Patiala,Suspected Food Poisoning,9,0,2021-11-11,2021-11-13,2,,,,2021-11-11,2021-11-13,y,y,y,y,y,
+2021,8,2021_08.pdf,4,on_time,TN/PUD/2021/08/0093,Tamil Nadu,Pudukottai,Acute Diarrheal Disease,41,0,2021-02-22,2021-02-22,0,,,,2021-02-22,2021-02-22,y,y,y,y,y,
+2021,41,2021_41.pdf,4,on_time,MH/BED/2021/41/0549,Maharashtra,Beed,Dengue,6,0,2021-10-13,2021-10-14,1,,,,2021-10-13,2021-10-14,y,y,y,y,y,
+2021,1,2021_01.pdf,3,on_time,KL/ERN/2021/01/0001,Kerala,Ernakulam,Acute Diarrheal Disease,92,0,2021-01-01,2021-01-06,5,,,,2021-01-01,2021-01-06,y,y,y,y,y,
+2021,47,2021_47.pdf,4,on_time,MH/NAN/2021/47/0666,Maharashtra,Nanded,Chikungunya,9,0,2021-11-23,2021-11-28,5,,,,2021-11-23,2021-11-28,y,y,y,y,y,
+2021,34,2021_34.pdf,4,on_time,TN/SLM/2021/34/0408,Tamil Nadu,Salem,Dengue,23,0,2021-08-24,2021-08-25,1,,,,2021-08-24,2021-08-25,y,y,y,y,y,
+2022,34,2022_34.pdf,6,on_time,MP/SNA/2022/34/667,Madhya Pradesh,Satna,Acute Diarrheal Disease,35,0,2022-08-22,2022-08-24,2,,,,2022-08-22,2022-08-24,y,y,y,y,y,
+2022,42,2022_42.pdf,5,on_time,MH/SGL/2022/42/835,Maharashtra,Sangli,Dengue,12,0,2022-10-20,2022-10-20,0,,,,2022-10-20,2022-10-20,y,y,y,y,y,
+2022,44,2022_44.pdf,3,on_time,KN/NGP/2022/44/859,Karnataka,Dakshin Kannad,Hepatitis A,10,0,2022-11-03,2022-11-03,0,,,,2022-11-03,2022-11-03,y,y,y,y,y,District printed 'Dakshin Kannad' (line-wrapped).
+2022,14,2022_14.pdf,4,left_out,TL/HYD/2022/14/130,Telangana,Hyderabad,Acute Diarrheal Disease,95,0,2022-04-08,2022-04-07,,,reported before it started,report_before_start,2022-04-08,2022-04-07,y,y,y,y,y,Page prints reporting date 07-04-22 before start date 08-04-22 (confirmed on enlarged page); likely misprint on the page.
+2022,47,2022_47.pdf,4,on_time,MH/KOP/2022/47/927,Maharashtra,Kolhapur,Acute Diarrheal Disease,14,0,2022-11-23,2022-11-23,0,,,,2022-11-23,2022-11-23,y,y,y,y,y,Dates printed with 4-digit year (23-11-2022).
+2022,41,2022_41.pdf,3,on_time,JH/KUT/2022/41/808,Jharkhand,Khunti,Fever with Rash,3,0,2022-10-15,2022-10-15,0,,,,2022-10-15,2022-10-15,y,y,y,y,y,
+2022,29,2022_29.pdf,8,on_time,WB/BWN/2022/29/574,West Bengal,Burdhawan,Food Poisoning,17,0,2022-07-18,2022-07-19,1,,,,2022-07-18,2022-07-19,y,y,y,y,y,"Row is in the main table at top of page 8, above the reported-late section. District printed 'Burdhawan'."
+2022,36,2022_36.pdf,5,on_time,OR/MBJ/2022/36/717,Odisha,Mayurbhanj,Acute Diarrheal Disease,11,0,2022-09-10,2022-09-13,3,,,,2022-09-10,2022-09-13,y,y,y,y,y,
+2022,23,2022_23.pdf,7,on_time,KN/HAV/2022/23/413,Karnataka,Haveri,Japanese Encephalitis,2,0,2022-06-08,2022-06-08,0,,,,2022-06-08,2022-06-08,y,y,y,y,y,
+2022,19,2022_19.pdf,16,late,KN/SHI/2022/19/268,Karnataka,Shivamogga,Kyasanur Forest Disease,4,1,2022-05-03,,,6,,,2022-05-03,none,y,y,y,y,y,Reported-late table (no reporting-date column).
+2023,34,2023_34.pdf,18,late,RJ/KOT/2023/34/1071,Rajasthan,Kota,Dengue,362,1,2023-07-22,,,30,,,2023-07-22,none,y,y,y,y,y,Reported-late table (no reporting-date column).
+2023,8,2023_08.pdf,7,on_time,OR/BAG/2023/08/170,Odisha,Bargarh,Food Poisoning,14,0,2023-02-23,2023-02-23,0,,,,2023-02-23,2023-02-23,y,y,y,y,y,Dates printed with 4-digit year.
+2023,47,2023_47.pdf,20,late,TN/VIR/2023/47/1702,Tamil Nadu,Virudhunagar,Dengue & Leptospirosis,11,0,2023-11-14,,,6,,,2023-11-14,none,y,y,y,y,y,Reported-late table (no reporting-date column). Another Virudhunagar row below is Leptospirosis only (row 3).
+2023,18,2023_18.pdf,4,on_time,JH/JAT/2023/18/351,Gujarat,Valsad,Acute Diarrheal Disease,10,0,2023-05-04,2023-05-04,0,,,,2023-05-04,2023-05-04,y,y,y,y,y,State column prints Gujarat although the Unique ID is JH/JAT/2023/18/351 (ID prefix looks wrong on the page).
+2023,42,2023_42.pdf,4,on_time,CT/BMA/2023/42/1449,Chhattisgarh,Bemetara,Acute Diarrheal Disease,44,0,2023-10-18,2023-10-18,0,,,,2023-10-18,2023-10-18,y,y,y,y,y,
+2023,14,2023_14.pdf,4,on_time,KL/WYN/2023/14/272,Kerala,Wayanad,Food Poisoning,16,0,2023-04-04,2023-04-05,1,,,,2023-04-04,2023-04-05,y,y,y,y,y,Deaths printed as 00.
+2023,22,2023_22.pdf,17,late,MH/GAD/2023/22/485,Maharashtra,Gadchiroli,Malaria,6,1,2023-05-25,,,4,,,2023-05-25,none,y,y,y,y,y,"Page has only one date column (reported-late table). Cases/deaths printed as 06 / 01. Two Gadchiroli Malaria rows on page; used row 1 (MH/GAD/2023/22/485). Row 2 is 21/01, start 23-05-2023."
+2023,39,2023_39.pdf,13,on_time,KL/CNR/2023/39/1333,Kerala,Kannur,Food Poisoning,20,0,2023-09-25,2023-09-27,2,,,,2023-09-25,2023-09-27,y,y,y,y,y,
+2023,10,2023_10.pdf,3,on_time,AS/BPT/2023/10/201,Assam,Barpeta,Acute Diarrheal Disease,22,0,2023-03-07,2023-03-08,1,,,,2023-03-07,2023-03-08,y,y,y,y,y,
+2023,49,2023_49.pdf,7,on_time,JK/SNR/2023/49/1743,Jammu and Kashmir,Srinagar,Hepatitis A,8,0,2023-12-08,2023-12-08,0,,,,2023-12-08,2023-12-08,y,y,y,y,y,
+2024,41,2024_41.pdf,8,on_time,,Maharashtra,Buldhana,Acute Diarrheal Disease,170,0,2024-10-06,2024-10-07,1,,,extra_cells;state_corrected_from_district:Madhya Pradesh,2024-10-06,2024-10-07,y,y,y,y,y,Unique ID printed as H/BUL/2024/41/2491 (MH prefix missing).
+2024,41,2024_41.pdf,4,on_time,GJ/SRD/2024/41/2475,Gujarat,Surendranagar,Food Poisoning,42,0,2024-10-10,2024-10-11,1,,,,2024-10-10,2024-10-11,y,y,y,y,y,
+2024,31,2024_31.pdf,19,on_time,OR/KDM/2024/31/1831,Odisha,Kandhamal,,16,0,2024-07-31,2024-08-02,2,,,district_carried;district_was_in_disease_cell,2024-07-31,2024-08-02,y,y,n,y,y,Question disease blank; page prints Acute Diarrheal Disease.
+2024,31,2024_31.pdf,7,on_time,CT/RAI/2024/31/1789,Chhattisgarh,Raipur,,50,0,2024-07-29,2024-07-30,1,,,district_carried;district_was_in_disease_cell,2024-07-29,2024-07-30,y,y,n,y,y,Question disease blank; page prints Acute Diarrheal Disease.
+2024,49,2024_49.pdf,11,on_time,TN/NMK/2024/49/2896,Tamil Nadu,Namakkal,Mumps,12,0,2024-12-04,2024-12-04,0,,,,2024-12-04,2024-12-04,y,y,y,y,y,
+2024,2,2024_02.pdf,6,on_time,KL/ALP/2024/02/37,Kerala,Alappuzha,Mumps,18,0,2024-01-12,2024-01-12,0,,,,2024-01-12,2024-01-12,y,y,y,y,y,
+2024,24,2024_24.pdf,9,on_time,GJ/GAN/2024/24/1190,Gujarat,Gandhinagar,Cholera,138,0,2024-06-13,2024-06-14,1,,,,2024-06-13,2024-06-14,y,y,y,y,y,"Two Gandhinagar Cholera rows on page; chose row 2 (GJ/GAN/2024/24/1190) per row_on_page. Row 3 (ID 1191) is 12 cases, 09-06-2024 / 10-06-2024."
+2024,31,2024_31.pdf,10,on_time,KN/RCR/2024/31/1798,Karnataka,Raichur,,52,0,2024-07-30,2024-07-30,0,,,district_carried;district_was_in_disease_cell,2024-07-30,2024-07-30,y,y,n,y,y,Question disease blank; page prints 'Acute Diarrheal Disease' for this row (KN/RCR/2024/31/1798).
+2024,12,2024_12.pdf,8,on_time,JH/WSI/2024/12/477,Jharkhand,West Singhbhum,Fever with Rash,12,0,2024-03-21,2024-03-22,1,,,,2024-03-21,2024-03-22,y,y,y,y,y,
+2024,30,2024_30.pdf,39,on_time,OR/MYB/2024/30/1749,Odisha,Mayurbhanj,Acute Diarrheal Disease,23,0,2024-07-24,2024-07-24,0,,,,2024-07-24,2024-07-24,y,y,y,y,y,
+2025,9,2025_09.pdf,5,on_time,BH/BEG/2025/09/360,Bihar,Begusarai,Fever with Rash,13,0,2025-02-24,2025-02-25,1,,,,2025-02-24,2025-02-25,y,y,y,y,y,"Two Begusarai Fever with Rash rows; chose row 2 (BH/BEG/2025/09/360) per row_on_page. Row 1 (ID 359) is 27 cases, 25-02-2025 / 27-02-2025."
+2025,33,2025_33.pdf,24,on_time,MH/GAD/2025/33/1522,Maharashtra,Gadchiroli,Dengue,68,2,2025-08-08,2025-08-11,3,,,,2025-08-08,2025-08-11,y,y,y,y,y,Dates wrapped over two lines in cells.
+2025,39,2025_39.pdf,27,on_time,MH/DHA/2025/39/1810,Maharashtra,Dharashiv,Dengue,14,0,2025-09-26,2025-09-26,0,,,,2025-09-26,2025-09-26,y,y,y,y,y,State printed wrapped as 'Maharashtr a'.
+2025,23,2025_23.pdf,16,late,MP/GUN/2025/23/996,Madhya Pradesh,Guna,Measles,10,0,2025-05-22,,,11,,,2025-05-22,none,y,y,y,y,y,Reported-late table continued from previous page; no reporting date column.
+2025,11,2025_11.pdf,8,on_time,KL/ERN/2025/11/474,Kerala,Ernakulam,Meningitis,5,0,2025-03-11,2025-03-13,2,,,,2025-03-11,2025-03-13,y,y,y,y,y,
+2025,31,2025_31.pdf,20,on_time,MH/RAI/2025/31/1425,Maharashtra,Raigad,Fever,20,0,2025-07-28,2025-07-31,3,,,,2025-07-28,2025-07-31,y,y,y,y,y,
+2025,3,2025_03.pdf,10,on_time,WB/COB/2025/03/87,West Bengal,Coochbehar,Food Poisoning,11,1,2025-01-13,2025-01-13,0,,,,2025-01-13,2025-01-13,y,y,y,y,y,"Comments mention death on 12-01-2025, a day before printed start date."
+2025,6,2025_06.pdf,8,on_time,KL/KNR/2025/06/209,Kerala,Kannur,Acute Gastroenterit is,1529,0,2025-01-30,2025-02-03,4,,,,2025-01-30,2025-02-03,y,y,y,y,y,Disease printed 'Acute Gastroenteritis' wrapped as 'Gastroenterit is'.
+2025,30,2025_30.pdf,32,late,KL/THR/2025/30/1394,Kerala,Mpox,1 (Clade I),0,,2025-07-14,,,7,,extra_cells,2025-07-14,none,y,n,n,n,n,"page deaths 0, reader blank. page cases 1, reader 0. Question fields garbled; used row_on_page 1. Printed district Thrissur, disease Mpox; cases cell reads '1 (Clade I)'. Reported-late section, no reporting date column."
+2025,15,2025_15.pdf,14,late,AP/KON/2025/15/657,Andhra Pradesh,Konaseema,Hepatitis B&C,306,0,2025-03-24,,,14,,,2025-03-24,none,y,y,y,y,y,"Reported-late section, no reporting date column."
+2026,11,2026_11.pdf,15,on_time,MG/EAS/2026/11/434,Meghalaya,East Jaintia Hills,Suspected Typhoid,110,0,2026-03-12,2026-03-12,0,,,,2026-03-12,2026-03-12,y,y,y,y,y,
+2026,15,2026_15.pdf,27,late,BH/JEH/2026/15/616,Bihar,Jehanabad,Fever with Rash,5,0,2026-03-14,,,23,,,2026-03-14,none,y,y,y,y,y,Page has no reporting date column (continuation of reported-late table).
+2026,27,2026_27.pdf,10,on_time,JH/RAN/2026/27/1074,Jharkhand,Ranchi,Malaria,71,0,2026-07-02,2026-07-03,1,,,,2026-07-02,2026-07-03,y,y,y,y,y,
+2026,20,2026_20.pdf,15,on_time,MP/GWA/2026/20/797,Madhya Pradesh,Gwalior,Measles,6,0,2026-05-13,2026-05-14,1,,,,2026-05-13,2026-05-14,y,y,y,y,y,
+2026,11,2026_11.pdf,15,on_time,MZ/MAM/2026/11/435,Mizoram,Mamit,Suspected Food Poisoning,11,0,2026-03-09,2026-03-09,0,,,,2026-03-09,2026-03-09,y,y,y,y,y,
+2026,2,2026_02.pdf,14,on_time,TN/SAL/2026/2/52,Tamil Nadu,Salem,Chickenpox,27,0,2026-01-10,2026-01-10,0,,,,2026-01-10,2026-01-10,y,y,y,y,y,
+2026,4,2026_04.pdf,14,on_time,OR/SUN/2026/4/106,Odisha,Sundargarh,Chickenpox,6,0,2026-01-19,2026-01-19,0,,,,2026-01-19,2026-01-19,y,y,y,y,y,
+2026,16,2026_16.pdf,6,on_time,JH/SAH/2026/16/630,Jharkhand,Sahebganj,Malaria,21,0,2026-04-16,2026-04-16,0,,,,2026-04-16,2026-04-16,y,y,y,y,y,
+2026,28,2026_28.pdf,15,on_time,TN/TIR/2026/28/1136,Tamil Nadu,Tiruppur,Fever,13,0,2026-07-10,2026-07-10,0,,,,2026-07-10,2026-07-10,y,y,y,y,y,
+2026,27,2026_27.pdf,15,on_time,KL/KAN/2026/27/1084,Kerala,Kannur,Dengue,52,0,2026-07-03,2026-07-03,0,,,,2026-07-03,2026-07-03,y,y,y,y,y,"Two Kannur Dengue rows on page; used row_on_page 1 (KL/KAN/2026/27/1084). Second row: 47 cases, start 01-07-2026, report 03-07-2026."

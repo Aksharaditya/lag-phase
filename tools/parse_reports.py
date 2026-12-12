@@ -163,6 +163,40 @@ def refill(page, table):
                     break
             else:
                 kept.append((b[0], b[2], j))
+    # Some text is in no cell at all. A name that wraps onto three lines can be taller than its row, so its
+    # first line pokes above the row's top edge and the table finder gives the row no cell in that column.
+    # For every outbreak row, the words that lie in the row's height (moved up a little, to catch the line
+    # that pokes out) but under no cell that already holds text are gathered, grouped by column, and put
+    # back into the row in their place from left to right. Words a cell already holds are never added twice.
+    data_rows = [i for i in range(len(raw)) if kind[i] == 'data' and tops[i] is not None]
+    for n, i in enumerate(data_rows):
+        below = [tops[k] for k in range(i + 1, len(raw)) if kind[k] and tops[k] is not None]
+        top, bottom = tops[i] - 9, (below[0] if below else table.bbox[3]) - 9
+        if n == 0 or bottom - top < 6:
+            top = tops[i] - 3                               # first outbreak row: do not reach up into the heading
+            bottom = max(bottom, tops[i] + 6)
+        cells = [(b[0], b[2], clean(raw[i][j])) for j, b in enumerate(table.rows[i].cells)
+                 if b and j < len(raw[i]) and clean(raw[i][j])]
+        if not cells:
+            continue
+        loose = []
+        for w in page.get_text('words', clip=pymupdf.Rect(table.bbox[0], top, table.bbox[2], bottom)):
+            cx, cy = (w[0] + w[2]) / 2, (w[1] + w[3]) / 2
+            if top <= cy < bottom and not any(x0 - 1 <= cx <= x1 + 1 for x0, x1, _ in cells):
+                loose.append(w)
+        if not loose:
+            continue
+        groups = []                                         # words that share a stretch from left to right: one column
+        for w in sorted(loose, key=lambda w: w[0]):
+            if groups and w[0] <= groups[-1][1] + 4:
+                groups[-1][1] = max(groups[-1][1], w[2])
+                groups[-1][2].append(w)
+            else:
+                groups.append([w[0], w[2], [w]])
+        for x0, x1, ws in groups:
+            text = ' '.join(w[4] for w in sorted(ws, key=lambda w: (round(w[1] / 3), w[0])))
+            cells.append((x0, x1, text))
+        raw[i] = [t for _, _, t in sorted(cells, key=lambda c: (c[0] + c[1]) / 2)]
     return raw
 
 
@@ -221,6 +255,15 @@ def parse_file(args):
                 if text and squash(text[0]) in STATES:
                     state = STATES[squash(text.pop(0))]
                     district = ''
+                # A roman numeral standing in a cell of its own ("ii" then "Acute Diarrhoeal Disease") belongs
+                # to the disease after it. The district cell of such a row was not found, so it is left blank
+                # (not carried down from the row above, which would be a different district).
+                for k in range(len(text) - 1):
+                    if re.fullmatch(r'[ivxlc]{1,7}\.?', text[k], re.I) and not ROMAN.match(text[k + 1]):
+                        text[k:k + 2] = [text[k].rstrip('.') + '. ' + text[k + 1]]
+                        if len(text) == 1:
+                            flags.add('district_not_found')
+                        break
                 numbered = next((k for k in range(1, len(text)) if ROMAN.match(text[k])), None)
                 if numbered and numbered > 1 and re.fullmatch(r'[ivxlc]{1,6}', text[numbered - 1], re.I):
                     text[numbered - 1:numbered + 1] = [text[numbered - 1] + text[numbered]]   # "x" + "xvi. Acute"
@@ -241,6 +284,8 @@ def parse_file(args):
                         state = STATES[lead]
                 elif len(text) >= 2:
                     district, disease = text[0], ' '.join(text[1:])
+                elif len(text) == 1 and 'district_not_found' in flags:
+                    district, disease = '', text[0]
                 elif len(text) == 1:
                     disease = text[0]                       # district cell is merged with the row above
                     flags.add('district_carried')

@@ -1,0 +1,163 @@
+{
+ "checked_by": "Claude Opus, reading a picture of each page, without seeing what the reader got",
+ "sampled": 180,
+ "checked": 180,
+ "rows_all_ok": 171,
+ "fields": {
+  "start date": {
+   "match": 180,
+   "checked": 180
+  },
+  "reporting date": {
+   "match": 179,
+   "checked": 180
+  },
+  "state": {
+   "match": 177,
+   "checked": 180
+  },
+  "district": {
+   "match": 176,
+   "checked": 180
+  },
+  "disease": {
+   "match": 173,
+   "checked": 180
+  },
+  "cases": {
+   "match": 177,
+   "checked": 180
+  },
+  "deaths": {
+   "match": 177,
+   "checked": 180
+  }
+ },
+ "by_kind": {
+  "on_time": 134,
+  "late": 39,
+  "left_out": 7
+ },
+ "not_matched": [
+  {
+   "source": "2012_28.pdf",
+   "page": "5",
+   "state": "Punjab",
+   "district": "",
+   "disease": "",
+   "kind": "left_out",
+   "problems": [
+    "state",
+    "district",
+    "disease",
+    "cases",
+    "deaths"
+   ],
+   "note": "page deaths 0, reader blank. page cases 37, reader 0. page state West Bengal, reader Punjab. Question district and disease blank; used row_on_page 3: printed district Hoogly, disease xxi Cholera. State merged cell (Sl. 12) West Bengal."
+  },
+  {
+   "source": "2014_36.pdf",
+   "page": "10",
+   "state": "West Bengal",
+   "district": "Birbhum",
+   "disease": "Acute Diarrhoeal Disease",
+   "kind": "left_out",
+   "problems": [
+    "reporting date: page 2014-09-02, reader 2012-09-02"
+   ],
+   "note": "Reporting date printed as 02/09/12 (year 12), an obvious misprint for 02/09/14 in this 2014 report; checked on enlarged image."
+  },
+  {
+   "source": "2014_23.pdf",
+   "page": "17",
+   "state": "Uttar Pradesh",
+   "district": "Unnao",
+   "disease": "Acute diarrheal disease",
+   "kind": "late",
+   "problems": [
+    "state"
+   ],
+   "note": "page state none, reader Uttar Pradesh. Reported-late section, no reporting-date column. The Unnao row's state cell (and Sl. No. cell) is blank and ruled off from the Uttar Pradesh merged cell above (which ends after Lakhimpur Kheri), checked on enlarged image. Unnao is in Uttar Pradesh, which is evidently intended."
+  },
+  {
+   "source": "2018_29.pdf",
+   "page": "14",
+   "state": "Gujarat",
+   "district": "",
+   "disease": "",
+   "kind": "left_out",
+   "problems": [
+    "state",
+    "district",
+    "disease",
+    "cases",
+    "deaths"
+   ],
+   "note": "page deaths 0, reader blank. page cases 04, reader blank. page state Himachal Pradesh, reader Gujarat. Question district/disease blank; used row_on_page 2: HP/SLN/2018/29/1068, district Solan, disease Acute Encephalitis Syndrome. Table on this page has only a start-date column (no reporting date). Start printed 21-05-17, year 17 looks odd for a 2018 week-29 report but is printed so."
+  },
+  {
+   "source": "2019_19.pdf",
+   "page": "5",
+   "state": "Maharashtra",
+   "district": "",
+   "disease": "",
+   "kind": "left_out",
+   "problems": [
+    "district",
+    "disease"
+   ],
+   "note": "Question district and disease blank; used row_on_page 3: page prints district Amravati, disease Food Poisoning (MH/AMR/2019/19/0488)."
+  },
+  {
+   "source": "2024_31.pdf",
+   "page": "19",
+   "state": "Odisha",
+   "district": "Kandhamal",
+   "disease": "",
+   "kind": "on_time",
+   "problems": [
+    "disease"
+   ],
+   "note": "Question disease blank; page prints Acute Diarrheal Disease."
+  },
+  {
+   "source": "2024_31.pdf",
+   "page": "7",
+   "state": "Chhattisgarh",
+   "district": "Raipur",
+   "disease": "",
+   "kind": "on_time",
+   "problems": [
+    "disease"
+   ],
+   "note": "Question disease blank; page prints Acute Diarrheal Disease."
+  },
+  {
+   "source": "2024_31.pdf",
+   "page": "10",
+   "state": "Karnataka",
+   "district": "Raichur",
+   "disease": "",
+   "kind": "on_time",
+   "problems": [
+    "disease"
+   ],
+   "note": "Question disease blank; page prints 'Acute Diarrheal Disease' for this row (KN/RCR/2024/31/1798)."
+  },
+  {
+   "source": "2025_30.pdf",
+   "page": "32",
+   "state": "Kerala",
+   "district": "Mpox",
+   "disease": "1 (Clade I)",
+   "kind": "late",
+   "problems": [
+    "district",
+    "disease",
+    "cases",
+    "deaths"
+   ],
+   "note": "page deaths 0, reader blank. page cases 1, reader 0. Question fields garbled; used row_on_page 1. Printed district Thrissur, disease Mpox; cases cell reads '1 (Clade I)'. Reported-late section, no reporting date column."
+  }
+ ]
+}

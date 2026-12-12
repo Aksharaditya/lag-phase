@@ -51,6 +51,8 @@
 <li>In many reports from 2019 on, the table finder returns a tall merged cell twice: the cell, and a smaller box inside it. Left alone, the second copy of the start date is taken for the reporting date and the outbreak looks as if it was reported the day it began. The reader drops the inner copy. We found this fault by checking rows against their pages, fixed it, and read all the reports again.</li>
 <li>The same outbreak is sometimes printed again in a later report, often with a new case count, or first in the weekly list and later on the late list. Same state, district, disease and start date in a later report is counted once, as first listed.</li>
 <li>Some rows are a whole state's running total for a season ("All districts"). They have no single start, so no delay is worked out and their cases and deaths are not added to any sum.</li>
+<li>From 2016 on each outbreak carries a code such as <code>JH/ESI/2020/01/0015</code>: state, district, year, week, number. The same code in a later report is the same outbreak and is counted once. When the code's week is earlier than the week of the report that lists the outbreak as late, the floor is counted to the earlier week, which can only make it shorter.</li>
+<li>A gap of more than a year between start and report (or, for a late outbreak, between start and listing) is nearly always the right day and month with the wrong year typed. Those rows are left out.</li>
 </ul>
 
 <h2>What was left out, and why</h2>
@@ -90,7 +92,9 @@
 </div>
 
 <h2>How we checked the reading</h2>
-<p id="check">The check against the original pages is under way. Its result, with every row that did not match, will be published here before the numbers are called final.</p>
+<p>The reader's work was checked against the original pages by a second reader that did not see what the reader had got. Rows were drawn at random, the same number from every year so that every layout of the report is tested. For each row the second reader was given only the report, the page, the district and the disease, and had to find the row in a picture of the page and write down the state, both dates, the cases and the deaths as printed. A picture of the page is a different route from the reader's table finder, so the two do not share their mistakes. The second reader was an AI model (named below). Its answers and the comparison are in the public data files.</p>
+<div id="check"><p>The check against the original pages is under way. Its result, with every row that did not match, will be published here before the numbers are called final.</p></div>
+<p id="check-story" hidden>The first round was run on the table as first built. Its misses were not wrong dates; they were slips in which cell a value landed in: a starred count such as <code>*17 / 15</code> or a mistyped date such as <code>27..07.09</code> left stuck to the disease name, a disease name cut off after its first line, a district that landed in the disease column, and a state carried down from the row above when the state cell could not be read. Rules for each kind of slip were then added, and every row they touch carries a flag in the data file. From 2016 on each outbreak has a code that begins with its state, and that code is now used to catch a misread state. The second round then drew fresh rows, none from a page used in the first, from the repaired table.</p>
 <p><span class="n" data-n="receipts.tests.run">…</span> automatic tests cover the parts that are easy to get wrong (date formats, week numbers, disease names, district spellings, the sums); <span class="n" data-n="receipts.tests.failed">…</span> are failing.</p>
 <p>An outside count: an independent study of these same reports, published in <a href="https://doi.org/10.1016/j.lansea.2025.100601">The Lancet Regional Health - Southeast Asia</a> in 2025, counted <span class="n" data-n="receipts.outside_count.their_count">…</span> outbreaks in the reports of 2018 to 2023. Our reader counts <span class="n" data-n="receipts.outside_count.our_count">…</span> for the same years, a difference of <span class="n" data-n="receipts.outside_count.difference_pct">…</span>%. The two counts were made separately and by different rules (we count an outbreak printed in two reports once, and we read some reports from the web archive), so they are not expected to match exactly.</p>
 
@@ -147,25 +151,34 @@ fetch('data/summary.json').then(r => r.json()).then(s => {
   const share = g => g.on_time ? g.same_day_pct + '% (' + g.same_day.toLocaleString('en-IN') + ' of ' + g.on_time.toLocaleString('en-IN') + ')' : null;
   (sd.by_period || []).forEach(p => row('same-day', [p.years, share(p.food_poisoning), share(p.slow_onset_diseases), share(p.all)]));
   document.getElementById('slow-list').textContent = (sd.slow_onset_diseases || []).join(', ').toLowerCase();
-  const c = (s.receipts || {}).check_against_original_pages;
-  if (c && c.checked) {
-    const el = document.getElementById('check');
-    el.textContent = c.checked.toLocaleString('en-IN') + ' rows were drawn at random, the same number from every year, and each was compared with its original page' + (c.checked_by ? ' (' + c.checked_by + ')' : '') + '. ' + c.rows_all_ok.toLocaleString('en-IN') + ' matched the page in every field checked (' + (Math.round(1000 * c.rows_all_ok / c.checked) / 10) + '%). ';
-    const parts = Object.entries(c.fields || {}).filter(([, v]) => v.checked).map(([k, v]) => k + ' ' + v.match + ' of ' + v.checked);
-    el.textContent += 'Field by field: ' + parts.join('; ') + '.';
-    if ((c.not_matched || []).length) {
-      const ul = document.createElement('ul');
-      c.not_matched.forEach(w => { const li = document.createElement('li'); li.textContent = w.source + ' page ' + w.page + ', ' + w.state + ', ' + w.district + ', ' + w.disease + ': ' + w.problems.join('; ') + (w.note ? ' (' + w.note + ')' : ''); ul.appendChild(li); });
-      const p2 = document.createElement('p'); p2.textContent = 'Rows that did not match:'; el.after(p2); p2.after(ul);
-    }
-  }
   document.getElementById('archived-n').textContent = (s.reports_from_web_archive || []).length;
   document.getElementById('archived').textContent = (s.reports_from_web_archive || []).join('; ') || 'none';
+  const rounds = (s.receipts || {}).check_rounds || [];
+  if (rounds.length) {
+    const box = document.getElementById('check');
+    box.textContent = '';
+    rounds.forEach((c, i) => {
+      const p1 = document.createElement('p');
+      const strong = document.createElement('strong');
+      strong.textContent = (rounds.length > 1 ? 'Round ' + (i + 1) + (i ? ', after the repairs' : ', the table as first built') + '. ' : '');
+      p1.appendChild(strong);
+      const parts = Object.entries(c.fields || {}).filter(([, v]) => v.checked).map(([k, v]) => k + ' ' + v.match + ' of ' + v.checked);
+      p1.appendChild(document.createTextNode(c.checked.toLocaleString('en-IN') + ' rows checked' + (c.checked_by ? ' (second reader: ' + c.checked_by + ')' : '') + '. ' + c.rows_all_ok.toLocaleString('en-IN') + ' matched the page in every field (' + (Math.round(1000 * c.rows_all_ok / c.checked) / 10) + '%). Field by field: ' + parts.join('; ') + '.'));
+      box.appendChild(p1);
+      if ((c.not_matched || []).length) {
+        const p2 = document.createElement('p'); p2.className = 'note'; p2.textContent = 'Rows that did not match in round ' + (i + 1) + ':'; box.appendChild(p2);
+        const ul = document.createElement('ul'); ul.className = 'note';
+        c.not_matched.forEach(w => { const li = document.createElement('li'); li.textContent = w.source + ' page ' + w.page + ', ' + [w.state, w.district, w.disease].filter(Boolean).join(', ') + ': ' + w.problems.join('; ') + (w.note ? ' (' + w.note + ')' : ''); ul.appendChild(li); });
+        box.appendChild(ul);
+      }
+    });
+    if (rounds.length > 1) document.getElementById('check-story').hidden = false;
+  }
   fill('left-out', s.rows_left_out);
   fill('placing', s.district_placing, {
     exact: 'name matched exactly',
     close: 'matched by close spelling within the state',
-    other_state: 'found in a neighbouring or newer state (for example Telangana districts listed under Andhra Pradesh before 2014)',
+    other_state: 'found in another state: the district moved to a newer state (Telangana districts listed under Andhra Pradesh before 2014) or the state cell was misread',
     state_centre: 'not placed: drawn at the centre of the state',
     none: 'not placed: state unknown',
   });
