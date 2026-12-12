@@ -2,7 +2,7 @@
 
 **Every outbreak map shows where the disease is. This one shows how long it took anyone to notice.**
 
-India's Integrated Disease Surveillance Programme (IDSP) has published a weekly report of disease outbreaks since 2009. Each outbreak row carries the date the outbreak started and the date it was reported. Lag Phase reads every weekly report that is still online and measures the gap between those two dates: by year, state, district and disease.
+India's Integrated Disease Surveillance Programme (IDSP) has published a weekly report of disease outbreaks since 2009. Each outbreak row carries the date the outbreak started and the date it was reported. Lag Phase reads every weekly report on the government's list (the few whose links are dead, from the Internet Archive's saved copy) and measures the gap between those two dates: by year, state, district and disease.
 
 Built solo for HackOdisha 6.0 (12 and 13 December 2026).
 
@@ -25,12 +25,13 @@ Things this project cannot tell you, and does not claim to:
 - **Start dates are filled in afterwards** by the people investigating, and "date of reporting" is not defined in the reports. We measure what the record says.
 - **Outbreaks nobody reported are not in the data.** The slowest places may be the ones that look quiet.
 - Many outbreaks on the on-time list show the same start and reporting date. The site states that share openly instead of guessing how many are real.
-- Some weekly reports are missing from the government site; the count is on the "How we read it" page.
+- Some weekly reports are no longer on the government site. They were read from the Internet Archive's copy; the list is on the "How we read it" page.
 
 ## How it works
 
 ```
 tools/fetch_reports.py   download every weekly report listed on the IDSP site (about 500 MB, kept outside the repo)
+tools/fetch_from_archive.py  fetch the few reports whose link is dead from the Internet Archive's saved copy
 tools/parse_reports.py   read every outbreak row from every report: one row per outbreak, with a flag for anything repaired
 tools/make_geo.py        district centre points and a light outline of India from open boundary data
 tools/build_data.py      clean the rows, group the diseases, place the districts, work out every number
@@ -46,6 +47,7 @@ Needs Python 3.10 or newer.
 ```bash
 pip install -r requirements.txt
 python3 tools/fetch_reports.py ../cache/idsp_pdfs        # about 20 minutes, polite pacing
+python3 tools/fetch_from_archive.py ../cache/idsp_pdfs   # reports whose government link is dead, from the Wayback Machine
 python3 tools/parse_reports.py ../cache/idsp_pdfs data/outbreaks_raw.csv   # safe to stop and re-run; it resumes
 python3 tools/build_data.py
 python3 -m http.server -d site 8000                      # then open http://localhost:8000

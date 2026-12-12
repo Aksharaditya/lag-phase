@@ -165,12 +165,13 @@ class Places:
     def __init__(self):
         self.by_state = collections.defaultdict(dict)
         self.by_name = collections.defaultdict(list)
-        for r in csv.DictReader(open(os.path.join(DATA, 'districts.csv'))):
-            rec = (r['district'], r['state'], float(r['lat']), float(r['lon']))
-            self.by_state[r['state']][key(r['district'])] = rec
-            self.by_name[key(r['district'])].append(rec)
-        self.states = {r['state']: (float(r['lat']), float(r['lon']))
-                       for r in csv.DictReader(open(os.path.join(DATA, 'states.csv')))}
+        with open(os.path.join(DATA, 'districts.csv')) as fh:
+            for r in csv.DictReader(fh):
+                rec = (r['district'], r['state'], float(r['lat']), float(r['lon']))
+                self.by_state[r['state']][key(r['district'])] = rec
+                self.by_name[key(r['district'])].append(rec)
+        with open(os.path.join(DATA, 'states.csv')) as fh:
+            self.states = {r['state']: (float(r['lat']), float(r['lon'])) for r in csv.DictReader(fh)}
         self.cache = {}
 
     def find(self, state, district):
@@ -301,7 +302,11 @@ def main():
             else:
                 kind = 'late'
         if kind != 'left_out':
-            dup = (r['state'], key(r['district']), group, r['start_date'], r['section'], cases)
+            # The same outbreak is sometimes printed again in a later report: in the same list, or first
+            # on the on-time list and weeks later on the late list, often with an updated case count.
+            # Same state, district, disease group and start date in a later report is counted once,
+            # as it was first listed. (Rows are in report order, so the first listing is the one kept.)
+            dup = (r['state'], key(r['district']), group, r['start_date'])
             if dup in seen and seen[dup] != r['source']:
                 kind, why = 'left_out', 'same outbreak listed in an earlier report'
                 flags.add('also_in:' + seen[dup])
@@ -365,6 +370,10 @@ def main():
         'reports_listed': len(listed),
         'reports_read': len(files),
         'reports_missing_at_source': [f'{y} week {w}' for y, w in missing],
+        # links that are dead on the government site; these were read from the Internet Archive's saved copy
+        'reports_from_web_archive': [f"{e['year']} week {e['week']}" for e in
+                                     sorted(listed, key=lambda e: (e['year'], e['week']))
+                                     if e.get('archive_url') and e.get('file') in have],
         'reports_with_no_outbreak_rows': sum(1 for f in files if not f.get('rows')),
         'reports_unreadable': [f['file'] for f in files if f.get('error')],
         'rows_read': len(rows),
@@ -419,7 +428,8 @@ def main():
         }, fh, separators=(',', ':'))
 
     with open(os.path.join(ROOT, 'site', 'data', 'reports.json'), 'w') as fh:    # link to each original report
-        json.dump({e['file']: e['url'] for e in listed if e.get('file')}, fh, separators=(',', ':'))
+        json.dump({e['file']: e.get('archive_url') or e['url'] for e in listed if e.get('file')},
+                  fh, separators=(',', ':'))
 
     a = summary['all']
     print(f"{summary['reports_read']} reports, {len(rows)} rows read, {len(used)} used")

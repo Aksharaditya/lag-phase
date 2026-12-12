@@ -25,7 +25,7 @@
 <p class="lede">Every number on this site comes from the government's own weekly outbreak reports. This page says exactly how each one was read, what was left out, and what the numbers cannot tell you.</p>
 
 <h2>The source</h2>
-<p>India's Integrated Disease Surveillance Programme (IDSP) publishes a report of disease outbreaks for every week since 2009. The programme's site lists <span class="n" data-n="reports_listed">…</span> weekly reports. We read <span class="n" data-n="reports_read">…</span> of them, from <span class="n" data-n="first_week">…</span> to <span class="n" data-n="last_week">…</span>. <span class="n" data-n="reports_with_no_outbreak_rows">…</span> of those hold no outbreak table. The other links on the government listing no longer return a file: <span class="n" id="missing">…</span>.</p>
+<p>India's Integrated Disease Surveillance Programme (IDSP) publishes a report of disease outbreaks for every week since 2009. The programme's site lists <span class="n" data-n="reports_listed">…</span> weekly reports. We read <span class="n" data-n="reports_read">…</span> of them, from <span class="n" data-n="first_week">…</span> to <span class="n" data-n="last_week">…</span>. <span class="n" data-n="reports_with_no_outbreak_rows">…</span> of those hold no outbreak table. <span class="n" id="archived-n">…</span> of the links on the government listing no longer return a file; we read those reports from the copy saved by the Internet Archive's Wayback Machine (<span class="n" id="archived">…</span>). Reports we could not get from either place: <span class="n" id="missing">…</span>.</p>
 
 <h2>Two kinds of row, never mixed</h2>
 <p>Each report lists outbreaks in two places.</p>
@@ -71,7 +71,7 @@
 <li><strong>Same-day rows.</strong> <span class="n" data-n="all.on_time_same_day_pct">…</span>% of outbreaks with both dates show the same start and reporting date. Some are real (a food poisoning at a wedding is noticed at once). Some may be the start date being set to the day of reporting. We cannot tell which, so we state the share.</li>
 <li><strong>Outbreaks nobody reported are not here.</strong> A district with few outbreaks on record may be healthy, or may be the slowest of all.</li>
 <li><strong>Late rows are floors.</strong> An outbreak listed as "at least 21 days" may have taken 21 days or 60.</li>
-<li><strong>Reports missing at the source</strong> leave gaps in some weeks.</li>
+<li><strong>Weeks with no report.</strong> The government listing has no entry for some weeks, and a few reports hold no outbreak table. Outbreaks from those weeks appear only if a later report lists them as reported late.</li>
 </ul>
 
 <h2>Check it yourself</h2>
@@ -108,6 +108,8 @@ fetch('data/summary.json').then(r => r.json()).then(s => {
     });
   };
   document.getElementById('missing').textContent = (s.reports_missing_at_source || []).join('; ') || 'none';
+  document.getElementById('archived-n').textContent = (s.reports_from_web_archive || []).length;
+  document.getElementById('archived').textContent = (s.reports_from_web_archive || []).join('; ') || 'none';
   fill('left-out', s.rows_left_out);
   fill('placing', s.district_placing, {
     exact: 'name matched exactly',

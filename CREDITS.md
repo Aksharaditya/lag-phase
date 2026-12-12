@@ -2,11 +2,12 @@
 
 ## Data
 - **Weekly outbreak reports, 2009 to 2026.** Integrated Disease Surveillance Programme (IDSP), National Centre for Disease Control, Ministry of Health and Family Welfare, Government of India. Listing page: https://idsp.mohfw.gov.in/index4.php?lang=1&level=0&linkid=406&lid=3689
+- **Copies of reports whose government link is dead.** Internet Archive, Wayback Machine (https://web.archive.org). Each such report is listed on the "How we read it" page, and its link on this site points to the archived copy.
 - **State and district boundaries.** geoBoundaries (William & Mary geoLab), India ADM1 and ADM2, 2021 boundaries, sourced from Pathways Data Pvt. Ltd. and lgdirectory.gov.in. Open Data Commons Open Database License 1.0. https://www.geoboundaries.org
   Runfola, D. et al. (2020) geoBoundaries: A global database of political administrative boundaries. PLoS ONE 15(4): e0231866.
 
 ## Prior work this project builds on
-- Mogan et al. (2025), on zoonotic outbreaks in the IDSP weekly reports, The Lancet Regional Health Southeast Asia (PMC12148586). Their paper notes that the delay between start and reporting could not be calculated for outbreaks listed as reported late; that gap is the starting point of this project.
+- Kaviprawin M., Raju M., Sakthivel M., Ramalingam A. et al. (2025). Zoonotic disease outbreaks reported under India's Integrated Disease Surveillance Programme, 2018–2023: a cross-sectional analysis of national surveillance data. The Lancet Regional Health - Southeast Asia 37: 100601. https://doi.org/10.1016/j.lansea.2025.100601 (PMC12148586). The authors write that the weekly reports lack the date of reporting for delayed outbreaks, "which prevented us from calculating the median reporting delay", and recommend adding those dates. That gap is the starting point of this project. Their count of all outbreaks in the 2018 to 2023 reports is also used as an outside check on our reading.
 - The 7-1-7 target for outbreak detection, notification and response (Frieden T. R. et al., The Lancet, 2021).
 
 ## Software
