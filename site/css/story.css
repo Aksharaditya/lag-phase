@@ -41,8 +41,166 @@
 .story [data-needs][hidden], .story .screen[hidden], .story [data-slot][hidden] { display: none !important; }
 .lp-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
-/* the masthead: a hairline under it, as on a newspaper's front page */
-.story .site-head { border-bottom: 1px solid var(--hair); }
+/* the masthead: a hairline under it, as on a newspaper's front page. It sits in the flow now that
+   the front's instruments, not the title, open the page. */
+.story .site-head { position: relative; border-bottom: 1px solid var(--hair); }
+
+/* ---------- 0. the front: the auditor's three instruments (js/front.js) ----------
+   Panels on a 12-column grid. Wide screens: the Dark Count and the look-up on the left, press
+   against record on the right. Narrow screens: one column, in that order. */
+.front {
+  width: 100%;
+  max-width: calc(80rem + 2 * var(--edge));
+  margin: 0 auto;
+  padding: clamp(40px, 7vh, 72px) var(--edge) clamp(24px, 4vh, 48px);
+}
+.front-head { max-width: 52rem; }
+.front-head h1 {
+  margin: 0;
+  font: 500 clamp(2rem, 1.2rem + 3vw, 3.75rem)/1.06 var(--sans);
+  letter-spacing: -.02em;
+  color: var(--white);
+  text-wrap: balance;
+}
+.front-dek {
+  margin: 16px 0 0;
+  max-width: 40rem;
+  font: 400 clamp(1.0625rem, 1rem + .4vw, 1.3125rem)/1.5 var(--sans);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.front-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+  margin-top: clamp(32px, 5vh, 48px);
+}
+.panel {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding: 24px;
+  background: var(--lift);
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+}
+.panel[hidden] { display: none; }
+@media (min-width: 1000px) {
+  .panel.dark, .panel.look { grid-column: 1 / span 5; }
+  .panel.press { grid-column: 6 / -1; grid-row: 1 / span 2; }
+}
+.panel-title { margin: 0; font: 500 1rem/1.4 var(--sans); color: var(--white); }
+.panel-small { margin: 16px 0 0; font: 400 .875rem/1.55 var(--sans); color: var(--ink); text-wrap: pretty; }
+.panel-small .n { font-weight: 500; }
+.panel-link { display: inline-block; margin-top: 16px; font: 400 .875rem/1.5 var(--sans); }
+
+/* a. the Dark Count: the big figure is red, because these outbreaks are late by definition */
+.dark-n { margin: 16px 0 0; }
+.dark-num {
+  display: block;
+  font: 500 clamp(4rem, 2.4rem + 5vw, 6.5rem)/1 var(--mono);
+  letter-spacing: -.02em;
+  color: var(--red-hot);
+  font-variant-numeric: tabular-nums;
+}
+.dark-line { margin: 12px 0 0; max-width: 30ch; font: 400 1.125rem/1.4 var(--sans); color: var(--white); text-wrap: pretty; }
+.dark-strip { margin: 24px 0 0; }
+.dark-strip[hidden] { display: none; }
+.dark-bars { display: flex; align-items: flex-end; gap: 2px; height: 64px; border-bottom: 1px solid var(--hair); }
+.wk { display: flex; flex-direction: column; justify-content: flex-end; flex: 1 1 0; min-width: 0; height: 100%; }
+.wk-in { display: block; background: var(--dim); }
+.wk-out { display: block; box-shadow: inset 0 0 0 1px var(--red-hot); }
+.dark-axis { display: flex; justify-content: space-between; gap: 16px; margin-top: 8px; font: 400 .75rem/1.4 var(--mono); color: var(--quiet); }
+.dark-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font: 400 .8125rem/1.4 var(--sans); color: var(--quiet); }
+.dk::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; vertical-align: 0; }
+.dk-in::before { background: var(--dim); }
+.dk-out::before { box-shadow: inset 0 0 0 1px var(--red-hot); }
+
+/* b. press against record: the counts, one case side by side, then the list */
+.press-head { margin: 16px 0 0; max-width: 40rem; font: 400 clamp(1.125rem, 1.05rem + .3vw, 1.25rem)/1.45 var(--sans); color: var(--white); text-wrap: pretty; }
+.press-head .n { font-weight: 500; }
+.vs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin-top: 24px;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+.vs[hidden] { display: none; }
+.vs-place { grid-column: 1 / -1; margin: 0; padding: 16px 0 0; font: 500 1rem/1.4 var(--sans); color: var(--white); }
+.vs-side { display: flex; flex-direction: column; min-width: 0; padding: 12px 20px 20px 0; }
+.vs-record { padding: 12px 0 20px 20px; border-left: 1px solid var(--hair); }
+.vs-label { margin: 0; font: 400 .8125rem/1.4 var(--sans); color: var(--quiet); }
+.vs-big { margin: 12px 0 0; }
+.vs-num {
+  display: block;
+  font: 500 clamp(2.75rem, 1.9rem + 2.6vw, 4rem)/1 var(--mono);
+  letter-spacing: -.02em;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+.vs-unit { display: block; margin-top: 4px; font: 400 .875rem/1.4 var(--sans); color: var(--ink); }
+.vs-text { margin: 12px 0 0; font: 400 .9375rem/1.5 var(--sans); color: var(--ink); text-wrap: pretty; }
+.vs-text .n { font-weight: 500; }
+.vs-link { margin-top: auto; padding-top: 12px; font: 400 .875rem/1.5 var(--sans); align-self: flex-start; }
+.press-sub { margin: 24px 0 0; font: 500 .9375rem/1.4 var(--sans); color: var(--white); }
+.press-sub[hidden] { display: none; }
+.press-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.press-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--hair);
+  font: 400 .875rem/1.45 var(--sans);
+}
+.press-list li:last-child { border-bottom: 1px solid var(--hair); }
+.miss-place { color: var(--white); }
+.miss-what { grid-column: 1; color: var(--ink); }
+.miss-deaths { grid-column: 2; grid-row: 1; color: var(--white); text-align: right; white-space: nowrap; }
+.miss-link { grid-column: 2; grid-row: 2; justify-self: end; color: var(--ink); }
+.press-list .m { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* c. look up a district */
+.look-form { display: flex; gap: 8px; margin-top: 16px; }
+.look-form input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 48px;
+  padding: 0 16px;
+  background: var(--bg);
+  border: 1px solid var(--dim);
+  border-radius: var(--r-control);
+  color: var(--white);
+  font: 400 1rem/1 var(--sans);
+}
+.look-form input::placeholder { color: var(--quiet); }
+.look-form input:focus-visible { outline: 2px solid var(--red-hot); outline-offset: 2px; }
+.look-go {
+  flex: none;
+  height: 48px;
+  padding: 0 20px;
+  background: var(--white);
+  border: 0;
+  border-radius: var(--r-control);
+  color: var(--bg);
+  font: 500 1rem/1 var(--sans);
+  cursor: pointer;
+  transition-property: background-color, scale;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) { .look-go:hover { background: var(--white-dim); } }
+@media (prefers-reduced-motion: no-preference) { .look-go:active { scale: 0.96; } }
+.look-said { margin: 8px 0 0; min-height: 1.4em; font: 400 .875rem/1.4 var(--sans); color: var(--ink); }
+
+@media (max-width: 599px) {
+  .panel { padding: 20px 16px; }
+  .vs { grid-template-columns: minmax(0, 1fr); }
+  .vs-side { padding: 12px 0 16px; }
+  .vs-record { padding: 12px 0 16px; border-left: 0; border-top: 1px solid var(--hair); }
+}
 
 /* ---------- the article ----------
    Every screen after the title is one block of the article. All of them share one left edge;
@@ -149,7 +307,7 @@
 }
 
 /* ---------- 1. the title: the cover, the lettering alone ---------- */
-.story .title { padding: 128px var(--edge) 48px; gap: 0; }
+.story .title { padding: clamp(64px, 10vh, 112px) var(--edge) 48px; gap: 0; }
 
 /* --lh is the height of the letters. One row is about 4.5 times that wide. */
 .title-word {
@@ -604,8 +762,7 @@
 }
 
 @media (max-width: 719px) {
-  /* the header takes several lines here, so the title starts lower; LAG and PHASE take a row each */
-  .story .title { padding-top: 176px; }
+  /* LAG and PHASE take a row each */
   .title-word { --lh: min(33vw, 22vh); flex-direction: column; align-items: center; }
   .story .screen:where(:not(.map-screen, .title)) { padding-top: 72px; }
   .case-card { padding: 16px; }

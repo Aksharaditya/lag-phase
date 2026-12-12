@@ -78,6 +78,9 @@
 }
 .card-state { display: block; margin-top: 8px; font: 15px/20px var(--sans); color: var(--quiet); }
 .card-note { margin: 8px 0 0; font: 13px/20px var(--sans); color: var(--quiet); }
+.card-dark { margin: 16px 0 0; max-width: 46rem; font: 15px/24px var(--sans); color: var(--ink); }
+.card-dark[hidden] { display: none; }
+.card-dark .n { color: var(--white); font-weight: 500; }
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; max-width: 100%; }
 .share .btn { padding: 12px 16px; }
 .share-said { font: 13px/20px var(--sans); color: var(--ink); }

@@ -29,6 +29,7 @@
   var rows = [];           // summary.json by_district
   var blind = null;        // blindspot.json, indexed: { by, rankOf, total }
   var st = { row: null, all: false, matches: [], active: -1, open: false };
+  var dark = null;   // state (as LP.norm gives it) -> the Dark Count estimate, from nowcast.json
 
   /* ---------- writing one value ---------- */
 
@@ -60,6 +61,19 @@
     });
     var range = $('year-range');
     if (range) range.hidden = !LP.isNum(r.last_year) || r.last_year === r.first_year;
+    fillDark(r);
+  }
+
+  /* The Dark Count for the district's state, from nowcast.json states[] (loaded at start). */
+  function fillDark(r) {
+    var p = $('card-dark');
+    if (!p) return;
+    var v = dark && r ? dark[LP.norm(r.state)] : null;
+    p.hidden = !LP.isNum(v);
+    if (p.hidden) return;
+    all('[data-dark]', p).forEach(function (n) {
+      n.textContent = n.getAttribute('data-dark') === 'state' ? r.state : LP.num(v);
+    });
   }
 
   function fillCountry() {
@@ -536,6 +550,12 @@
   all('[data-default-state]', main).forEach(function (n) {
     if (n !== main) n.textContent = main.getAttribute('data-default-state');
   });
+
+  LP.load('nowcast.json').then(function (N) {
+    dark = {};
+    (N.states || []).forEach(function (x) { if (x && x.state) dark[LP.norm(x.state)] = x.estimate; });
+    if (st.row) fillDark(st.row);
+  }).catch(function (e) { if (window.console) console.warn(e); });
 
   LP.load('summary.json').then(function (s) {
     S = s;
