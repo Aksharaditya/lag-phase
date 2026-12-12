@@ -112,13 +112,25 @@
     each('[data-needs]', function (el) { el.hidden = !P.needsMet(s, el.getAttribute('data-needs')); });
   }
 
-  /* ---------- the title: stop its small motions when it is off screen; count the figures up once ---------- */
+  /* ---------- the title: a rare flicker while it is on screen; the two figures count up once ---------- */
   function title() {
     var t = document.getElementById('title');
-    if (!t || !('IntersectionObserver' in window)) return;
+    if (!t || !motion) return;
     new IntersectionObserver(function (entries) {
       t.classList.toggle('is-away', !entries[entries.length - 1].isIntersecting);
     }, { threshold: 0 }).observe(t);
+    // The flicker: a short dip in the light on the letters, at an uneven interval, only while they are seen.
+    var row = t.querySelector('.tile-row');
+    if (!row) return;
+    (function wait() {
+      window.setTimeout(function () {
+        if (!t.classList.contains('is-away') && !document.hidden) {
+          row.classList.add('flick');
+          window.setTimeout(function () { row.classList.remove('flick'); }, 800);
+        }
+        wait();
+      }, 9000 + Math.random() * 7000);
+    })();
   }
 
   function countUps(s) {
