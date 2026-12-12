@@ -496,6 +496,8 @@
     safe(function () { fixChart(s); });
     safe(function () { slowest(s); });
     safe(function () { caseFiles(s, reports); });
+    // The longer it waited: share of outbreaks with a death, step by step of delay.
+    safe(function () { LP.stepBars(document.getElementById('waited-chart'), LP.get(s, 'deaths_by_delay.all')); });
     safe(cues);
   }).catch(function (e) {
     safe(cues);

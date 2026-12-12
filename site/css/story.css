@@ -482,3 +482,9 @@
   .story .slow li { grid-template-columns: 2rem minmax(0, 1fr); }
   .story .slow .pct { grid-column: 2; text-align: left; }
 }
+
+/* ---------- 13b. the longer it waited ---------- */
+/* Main Chat's three sentences are long for one screen, so this screen's text runs a step smaller. */
+.story .waited .waited-text { display: grid; gap: 16px; justify-items: center; max-width: 46rem; }
+.story .waited .say { max-width: 40ch; font-size: clamp(1.2rem, 1rem + .7vw, 1.6rem); line-height: 1.4; }
+.story .waited .aside { margin: 0; max-width: 52ch; }

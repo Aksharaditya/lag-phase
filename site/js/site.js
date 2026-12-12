@@ -240,6 +240,54 @@
     if (e) e.hidden = false;
   };
 
+  /* Step bars: one column per step of a list from the data (for example deaths_by_delay.all),
+     the bar's height from one field, its value printed above it, the step's own label under it
+     and "n = <count>" under that. The words come from the container: data-n-word (default "n =")
+     and data-suffix (default "%"). The first step's bar is neutral so the climb reads.
+     opts: { value: field for the height, label: field for the label, count: field for n }.
+     Returns false (and draws nothing) when no step has a value. */
+  LP.stepBars = function (el, steps, opts) {
+    opts = opts || {};
+    var key = opts.value || 'with_a_death_pct', lab = opts.label || 'delay', cnt = opts.count || 'outbreaks';
+    var rows = (steps || []).filter(function (r) { return r && LP.isNum(r[key]); });
+    if (!el || !rows.length) return false;
+    var max = Math.max.apply(null, rows.map(function (r) { return r[key]; }));
+    var nWord = el.getAttribute('data-n-word') || 'n =';
+    var suffix = el.hasAttribute('data-suffix') ? el.getAttribute('data-suffix') : '%';
+    var list = document.createElement('ol');
+    list.className = 'steps-list';
+    list.style.setProperty('--steps', rows.length);
+    rows.forEach(function (r, i) {
+      var h = max > 0 ? 88 * r[key] / max : 0;          // the tallest bar leaves room for its value
+      var li = document.createElement('li');
+      li.className = 'step' + (i === 0 ? ' is-first' : '') + (i === rows.length - 1 ? ' is-last' : '');
+      var plot = document.createElement('span');
+      plot.className = 'step-plot';
+      var bar = document.createElement('span');
+      bar.className = 'step-bar';
+      bar.style.height = h + '%';
+      var v = document.createElement('span');
+      v.className = 'step-v';
+      v.style.bottom = 'calc(' + h + '% + 6px)';
+      v.textContent = LP.num(r[key]) + suffix;
+      plot.appendChild(bar);
+      plot.appendChild(v);
+      var l = document.createElement('span');
+      l.className = 'step-l';
+      l.textContent = r[lab] == null ? DASH : String(r[lab]);
+      var n = document.createElement('span');
+      n.className = 'step-n';
+      n.textContent = nWord + ' ' + LP.num(r[cnt]);
+      li.appendChild(plot);
+      li.appendChild(l);
+      li.appendChild(n);
+      list.appendChild(li);
+    });
+    el.textContent = '';
+    el.appendChild(list);
+    return true;
+  };
+
   LP.reducedMotion = function () {
     return !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
   };

@@ -210,6 +210,20 @@
 @media (min-width: 1000px) {
   .blind { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; }
 }
+
+/* ---------- the longer it waited (compact copy of the story's chart) ---------- */
+.waited { display: grid; gap: 24px; max-width: 60rem; scroll-margin-top: 24px; }
+.waited h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.5rem);
+  line-height: 1.15;
+  color: var(--white);
+  text-wrap: balance;
+}
+.waited .steps { --plot-h: 200px; }
+.waited-text { max-width: 46rem; }
+.waited-text p { margin: 0; }
+.waited-text .slot-small { margin-top: 12px; font: 14px/22px var(--sans); color: var(--quiet); }
 .bands { margin: 0; min-width: 0; }
 .bands figcaption { margin: 0 0 24px; font: 13px/20px var(--sans); color: var(--quiet); }
 .bands figcaption [data-n] { font-family: var(--mono); font-variant-numeric: tabular-nums; }

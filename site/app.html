@@ -60,7 +60,9 @@
       <div>
         <p class="kicker">District scorecard</p>
         <h2 id="card-title"><span data-d="name" data-type="text">…</span> <span class="card-state" data-d="state" data-type="text"></span></h2>
-        <p class="card-note" id="default-note" hidden>Shown first: the district in <span data-default-state></span> with the most outbreaks on record.</p>
+        <!-- Shown first: summary.default_place (its own reason, written by Main Chat) when the data has it,
+             otherwise the district in data-default-state with the most outbreaks on record. -->
+        <p class="card-note" id="default-note" hidden><span id="default-why" hidden>Shown first: <span id="default-why-text">…</span>.</span><span id="default-most">Shown first: the district in <span data-default-state></span> with the most outbreaks on record.</span></p>
       </div>
       <div class="share">
         <button type="button" class="btn" id="copy-link">Copy link</button>
@@ -220,6 +222,19 @@
         </li>
       </template>
     </figure>
+  </section>
+
+  <!-- The longer it waited: share of outbreaks with at least one death, by how long they took to reach
+       the record (summary.deaths_by_delay; bars drawn by LP.stepBars in js/site.js). Words by Main Chat:
+       do not reword. js/app.js shows it only when the data has the steps the sentences use. -->
+  <section class="waited" id="waited" aria-labelledby="waited-title" data-from="summary" hidden>
+    <h2 id="waited-title">The longer it waited</h2>
+    <figure class="steps" id="waited-chart" data-n-word="n =" data-suffix="%" aria-labelledby="waited-title"></figure>
+    <div class="waited-text">
+      <p>Of the outbreaks reported within a day, <span class="n" data-n="deaths_by_delay.all.0.with_a_death_pct">…</span>% had at least one death. Of those that took more than 60 days to reach the record, <span class="n" data-n="deaths_by_delay.all.6.with_a_death_pct">…</span>%. At every longer delay the share is higher than it is within a day.</p>
+      <p class="slot-small">It holds when only outbreaks with both dates printed are counted: <span class="n" data-n="deaths_by_delay.only_outbreaks_with_both_dates_printed.0.with_a_death_pct">…</span>% within a day, <span class="n" data-n="deaths_by_delay.only_outbreaks_with_both_dates_printed.3.with_a_death_pct">…</span>% at 8 to 14 days.</p>
+      <p class="slot-small">This shows what goes together, not what caused what. A place far from a hospital is also far from a reporting desk, and a late listing counts deaths up to the day it was written. Late-listed outbreaks are placed by their floor, so some belong further right.</p>
+    </div>
   </section>
 
   <!-- Two findings. Words by Main Chat: do not reword. js/app.js shows each only when the data has it:

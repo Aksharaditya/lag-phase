@@ -240,9 +240,22 @@
     fillFiles();
   }
 
-  /* The district with the most outbreaks in the state named in data-default-state;
-     if that state is not in the data, the district with the most outbreaks anywhere. */
+  /* The district shown first: summary.default_place when the data names one that exists in
+     by_district (its own reason goes in the note); otherwise the district with the most outbreaks
+     in the state named in data-default-state, or anywhere if that state is not in the data. */
   function defaultRow() {
+    var same = function (a, b) {
+      return LP.norm ? LP.norm(a) === LP.norm(b) : String(a).toLowerCase() === String(b).toLowerCase();
+    };
+    var dp = S && S.default_place;
+    var pick = dp && dp.state && dp.name ? rows.filter(function (r) {
+      return same(r.state, dp.state) && same(r.name, dp.name);
+    })[0] : null;
+    var why = pick && dp.why ? String(dp.why) : '';
+    $('default-why-text').textContent = why;
+    $('default-why').hidden = !why;
+    $('default-most').hidden = !!why;
+    if (pick) return pick;
     var state = main.getAttribute('data-default-state');
     var pool = rows.filter(function (r) { return r.state === state; });
     return LP.topBy(pool.length ? pool : rows, 'outbreaks', 1)[0] || null;
@@ -459,6 +472,22 @@
     });
   }
 
+  /* ---------- the longer it waited ---------- */
+
+  /* Shown only when the data has every step its sentences use; the bars come from LP.stepBars. */
+  function fillWaited() {
+    var box = $('waited');
+    if (!box) return;
+    var need = [
+      'deaths_by_delay.all.0.with_a_death_pct',
+      'deaths_by_delay.all.6.with_a_death_pct',
+      'deaths_by_delay.only_outbreaks_with_both_dates_printed.0.with_a_death_pct',
+      'deaths_by_delay.only_outbreaks_with_both_dates_printed.3.with_a_death_pct'
+    ];
+    var ok = need.every(function (p) { return LP.isNum(LP.get(S, p)); });
+    box.hidden = !(ok && LP.stepBars($('waited-chart'), LP.get(S, 'deaths_by_delay.all')));
+  }
+
   /* ---------- start ---------- */
 
   all('[data-default-state]', main).forEach(function (n) {
@@ -470,6 +499,7 @@
     rows = (s.by_district || []).filter(function (r) { return r && r.name && r.state; });
     fillReceipts();
     fillFindings();
+    fillWaited();
     fillCountry();
     fromAddress();
 
