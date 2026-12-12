@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How we read it | Lag Phase</title>
+<link rel="stylesheet" href="css/site.css">
+<style>
+/* Fallback look, used until the shared stylesheet (css/site.css) exists. Same palette: red and black, no white. */
+:root { --bg:#0a0808; --ink:#a8a29e; --dim:#6b6460; --red:#8f1d1d; --line:#241c1c; }
+body { background:var(--bg); color:var(--ink); font:17px/1.6 Georgia, 'Times New Roman', serif; margin:0; }
+main.method { max-width:44rem; margin:0 auto; padding:4rem 16px 6rem; }
+.method h1 { font-size:2.2rem; line-height:1.15; color:var(--ink); margin:0 0 .5rem; font-weight:normal; }
+.method h2 { font-size:1.25rem; color:var(--red); margin:3rem 0 .6rem; font-weight:normal; letter-spacing:.02em; }
+.method p, .method li { max-width:40rem; }
+.method .lede { color:var(--dim); margin-bottom:2.5rem; }
+.method code, .method .n, .method td, .method th { font-family:ui-monospace, 'DejaVu Sans Mono', Menlo, Consolas, monospace; font-size:.9em; }
+.method .n { color:var(--red); }
+.method table { border-collapse:collapse; width:100%; margin:1rem 0; }
+.method th, .method td { text-align:left; padding:.4rem .6rem .4rem 0; border-bottom:1px solid var(--line); vertical-align:top; }
+.method th { color:var(--dim); font-weight:normal; }
+.method td.num { text-align:right; color:var(--red); white-space:nowrap; }
+.method a { color:var(--ink); }
+.method .scroll { overflow-x:auto; }
+.method .note { color:var(--dim); font-size:.92em; }
+</style>
+</head>
+<body>
+<main class="method">
+
+<h1>How we read it</h1>
+<p class="lede">Every number on this site comes from the government's own weekly outbreak reports. This page says exactly how each one was read, what was left out, and what the numbers cannot tell you.</p>
+
+<h2>The source</h2>
+<p>India's Integrated Disease Surveillance Programme (IDSP) publishes a report of disease outbreaks for every week since 2009. The programme's site lists <span class="n" data-n="reports_listed">…</span> weekly reports. We read <span class="n" data-n="reports_read">…</span> of them, from <span class="n" data-n="first_week">…</span> to <span class="n" data-n="last_week">…</span>. <span class="n" data-n="reports_with_no_outbreak_rows">…</span> of those hold no outbreak table. The other links on the government listing no longer return a file: <span class="n" id="missing">…</span>.</p>
+
+<h2>Two kinds of row, never mixed</h2>
+<p>Each report lists outbreaks in two places.</p>
+<div class="scroll"><table>
+<tr><th>Where it is listed</th><th>What is printed</th><th>What we work out</th></tr>
+<tr><td>Outbreaks reported in that week</td><td>date of start, date of reporting</td><td>the delay: reporting date minus start date</td></tr>
+<tr><td>"Disease outbreaks of previous weeks reported late"</td><td>date of start only</td><td>a floor: the Monday of the report's week minus the start date. The real delay is that long <em>or longer</em>.</td></tr>
+</table></div>
+<p>The late list prints no reporting date at all. That is why earlier work could not calculate the delay for those outbreaks. We do not guess it. We give the earliest moment the national record could have had the outbreak, and every such figure on this site says "at least".</p>
+<p>Of <span class="n" data-n="all.outbreaks">…</span> outbreaks used, <span class="n" data-n="all.on_time">…</span> have both dates and <span class="n" data-n="all.late">…</span> are on the late list.</p>
+
+<h2>Reading seventeen years of layouts</h2>
+<p>The report changed shape several times. The reader handles each case and writes a flag on every row it had to repair, so any repair can be checked against the page it came from.</p>
+<ul>
+<li>Dates written as <code>21.03.10</code>, <code>21/03/10</code>, <code>21-03-2010</code>, and dates split across two lines.</li>
+<li>In some 2026 reports the dates are stored as spreadsheet serial numbers with day and month swapped (2 October saved as 10 February). When both readings are real dates, we keep the one nearer the week of the report.</li>
+<li>Cases and deaths printed together as <code>26 / 0</code> in early years, in separate columns later.</li>
+<li>State and district cells merged across several outbreaks.</li>
+<li>Disease names that wrap onto two or three lines.</li>
+<li>A start given only as a month ("January 2011"). These rows are kept and counted, but no delay is worked out for them.</li>
+</ul>
+
+<h2>What was left out, and why</h2>
+<p>We read <span class="n" data-n="rows_read">…</span> outbreak rows and used <span class="n" data-n="rows_used">…</span>. The rest are still in the public data file, each with its reason. Nothing is silently dropped.</p>
+<div class="scroll"><table id="left-out"><tr><th>Reason</th><th>Rows</th></tr></table></div>
+
+<h2>Placing outbreaks on the map</h2>
+<p>District names in the reports are matched to 2021 district boundaries. Spellings changed over the years (Burdwan and Barddhaman, Trivandrum and Thiruvananthapuram), so each name goes through a list of known old spellings, then a close-spelling match inside its own state.</p>
+<div class="scroll"><table id="placing"><tr><th>How the district was placed</th><th>Outbreaks</th></tr></table></div>
+<p class="note">Outbreaks whose district could not be placed are drawn at the centre of their state and marked as such.</p>
+
+<h2>Diseases</h2>
+<p>The reports spell diseases many ways ("Acute Diarrhoeal Disease", "Acute Diarrheal Disease", "ADD", "Acute Gastroenteritis"). We group them under one name each; the original wording is kept in the data file. A question mark or the word "suspected" in the report is kept as a separate marker.</p>
+
+<h2>How we checked the reading</h2>
+<p id="check">The check against the original pages is under way. Its result, with every row that did not match, will be published here before the numbers are called final.</p>
+
+<h2>What these numbers cannot tell you</h2>
+<ul>
+<li><strong>This is not an early warning.</strong> The weekly reports appear weeks after the events. The site shows where reporting has been slow, so that it can be fixed; it cannot flag an outbreak happening today.</li>
+<li><strong>The start date is written down afterwards</strong> by the team that investigates. If they date the start late, the delay looks shorter than it was.</li>
+<li><strong>"Date of reporting" is not defined in the reports.</strong> We take it as printed.</li>
+<li><strong>Same-day rows.</strong> <span class="n" data-n="all.on_time_same_day_pct">…</span>% of outbreaks with both dates show the same start and reporting date. Some are real (a food poisoning at a wedding is noticed at once). Some may be the start date being set to the day of reporting. We cannot tell which, so we state the share.</li>
+<li><strong>Outbreaks nobody reported are not here.</strong> A district with few outbreaks on record may be healthy, or may be the slowest of all.</li>
+<li><strong>Late rows are floors.</strong> An outbreak listed as "at least 21 days" may have taken 21 days or 60.</li>
+<li><strong>Reports missing at the source</strong> leave gaps in some weeks.</li>
+</ul>
+
+<h2>Check it yourself</h2>
+<p>The code that downloads, reads and counts is public, and so is the table of every row with the report file and page number it was read from. Pick any outbreak on this site, open that report on the IDSP site, and turn to that page.</p>
+
+</main>
+<script>
+// Every number on this page is read from the data file. None is typed in.
+fetch('data/summary.json').then(r => r.json()).then(s => {
+  const week = w => 'week ' + w[1] + ' of ' + w[0];
+  const get = path => path.split('.').reduce((o, k) => (o == null ? o : o[k]), s);
+  document.querySelectorAll('[data-n]').forEach(el => {
+    let v = get(el.dataset.n);
+    if (Array.isArray(v)) v = week(v);
+    else if (typeof v === 'number') v = v.toLocaleString('en-IN');
+    el.textContent = v == null ? '(not available)' : v;
+  });
+  const fill = (id, obj, names) => {
+    const t = document.getElementById(id);
+    Object.entries(obj).sort((a, b) => b[1] - a[1]).forEach(([k, n]) => {
+      const tr = t.insertRow();
+      tr.insertCell().textContent = (names && names[k]) || k;
+      const c = tr.insertCell(); c.textContent = n.toLocaleString('en-IN'); c.className = 'num';
+    });
+  };
+  document.getElementById('missing').textContent = (s.reports_missing_at_source || []).join('; ') || 'none';
+  fill('left-out', s.rows_left_out);
+  fill('placing', s.district_placing, {
+    exact: 'name matched exactly',
+    close: 'matched by close spelling within the state',
+    other_state: 'found in a neighbouring or newer state (for example Telangana districts listed under Andhra Pradesh before 2014)',
+    state_centre: 'not placed: drawn at the centre of the state',
+    none: 'not placed: state unknown',
+  });
+}).catch(() => {
+  document.querySelectorAll('[data-n]').forEach(el => { el.textContent = '(data not loaded)'; });
+});
+</script>
+</body>
+</html>

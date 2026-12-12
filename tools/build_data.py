@@ -356,9 +356,15 @@ def main():
                             key=lambda r: -r['deaths'])[:60]
 
     match = collections.Counter(r['match'] for r in used)
+    # data/reports.json is the list of every weekly report on the government listing page, with its link.
+    listed = json.load(open(os.path.join(DATA, 'reports.json')))
+    have = {f['file'] for f in files}
+    missing = sorted((e['year'], e['week']) for e in listed if not e.get('file') or e['file'] not in have)
     summary = {
         'made_on': dt.date.today().isoformat(),
+        'reports_listed': len(listed),
         'reports_read': len(files),
+        'reports_missing_at_source': [f'{y} week {w}' for y, w in missing],
         'reports_with_no_outbreak_rows': sum(1 for f in files if not f.get('rows')),
         'reports_unreadable': [f['file'] for f in files if f.get('error')],
         'rows_read': len(rows),
@@ -411,6 +417,9 @@ def main():
                         'placed_at_state_centre', 'district', 'ref'],
             'day_zero': EPOCH.isoformat(), 'states': states, 'diseases': groups, 'points': points,
         }, fh, separators=(',', ':'))
+
+    with open(os.path.join(ROOT, 'site', 'data', 'reports.json'), 'w') as fh:    # link to each original report
+        json.dump({e['file']: e['url'] for e in listed if e.get('file')}, fh, separators=(',', ':'))
 
     a = summary['all']
     print(f"{summary['reports_read']} reports, {len(rows)} rows read, {len(used)} used")
