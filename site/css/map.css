@@ -232,7 +232,7 @@
   color: var(--lp-text);
   background: transparent;
   border: 1px solid var(--lp-hair);
-  border-radius: 8px;
+  border-radius: var(--r-control, 4px);
   cursor: pointer;
   transition: color 150ms var(--lp-ease), border-color 150ms var(--lp-ease), background-color 150ms var(--lp-ease), transform 150ms var(--lp-ease);
 }
@@ -249,7 +249,7 @@
   color: var(--lp-text);
   background: transparent;
   border: 1px solid var(--lp-hair);
-  border-radius: 8px;
+  border-radius: var(--r-control, 4px);
   cursor: pointer;
   transition: color 150ms var(--lp-ease), border-color 150ms var(--lp-ease);
 }
