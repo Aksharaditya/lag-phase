@@ -47,9 +47,10 @@
     ringGrowth: 0.9,       //   radius growing with the square root of days waited,
     ringMax: 6,            //   up to this many mark-widths; stronger after 2 and 6 weeks
     flashDays: 1,          // the report moment...
-    flashSeconds: 0.55,    // ...lasts at least this long in real time:
+    flashSeconds: 0.4,     // ...lasts at least this long in real time:
     snap: 0.35,            //   this share closes the waiting ring onto the mark,
-    bloom: 7,              //   then a red glow this many mark-widths across fades out
+    bloom: 4,              //   then a red glow this many mark-widths across fades out
+    bloomAlpha: 0.55,
     fadeDays: 56,          // then it settles to dull red and fades over about eight weeks...
     fadeSeconds: 1.2,      // ...or at least this long in real time
     litAlpha: 0.9
@@ -758,13 +759,18 @@
 
       // Keep the map clear of the title card above, the controls below and,
       // on tall screens, the legend.
+      // On wide screens the title card stands to the left of the map, so India
+      // can use the full height; on tall screens it sits above.
       var edge = Math.max(12, Math.min(cssW, cssH) * 0.04);
       var pad = [edge, edge, edge, edge];
       var tall = cssW / cssH < 1.1;
+      var side = opt.hud && !compact && cssW / cssH >= 1.15;
+      root.classList.toggle('lp-side', side);
       var barH = bar ? bar.offsetHeight : 0;
       legend.style.bottom = bar ? (barH + 8) + 'px' : '';
       pad[2] = edge + barH;
-      if (opt.hud && (!compact || tall)) pad[0] = Math.max(edge, hud.offsetTop + hud.offsetHeight + edge * 0.6);
+      if (side) pad[3] = Math.max(edge, hud.offsetLeft + hud.offsetWidth + edge);
+      else if (opt.hud && (!compact || tall)) pad[0] = Math.max(edge, hud.offsetTop + hud.offsetHeight + edge * 0.6);
       if (opt.legend && tall) pad[2] = Math.max(pad[2], cssH - legend.offsetTop + 12);
       for (var i = 0; i < 4; i++) pad[i] *= dpr;
       proj = fitProjection(bounds, W, H, pad);
@@ -1092,7 +1098,7 @@
           id = flashList[k];
           var v = flashAfterSnap(id, t, snap);
           if (v < 0 || Math.min(RING_STEPS - 1, (v * RING_STEPS) | 0) !== step) continue;
-          if (!any) { ctx.globalAlpha = 0.85 * Math.pow(1 - (step + 0.5) / RING_STEPS, 2); any = true; }
+          if (!any) { ctx.globalAlpha = look.bloomAlpha * Math.pow(1 - (step + 0.5) / RING_STEPS, 2); any = true; }
           var gs = rad[id] * look.bloom * (1 - 0.35 * v);
           ctx.drawImage(glow, px[id] - gs, py[id] - gs, 2 * gs, 2 * gs);
         }

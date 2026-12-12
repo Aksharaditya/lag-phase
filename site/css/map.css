@@ -66,9 +66,20 @@
 }
 .lp-ready .lp-hud { animation: lp-rise 900ms var(--lp-ease-out) 300ms both; }
 
+/* Wide screens: the title card stands at the left, a little above the middle. */
+.lp-side .lp-hud {
+  top: 42%;
+  left: clamp(20px, 5vw, 72px);
+  max-width: min(18rem, 30%);
+  transform: translateY(-50%);
+  text-align: left;
+}
+.lp-side .lp-date { padding-left: 0; }
+.lp-side .lp-count-label { max-width: 14em; }
+
 @keyframes lp-rise {
-  from { opacity: 0; transform: translate(-50%, 8px); }
-  to { opacity: 1; transform: translate(-50%, 0); }
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
 }
 
 .lp-date {
@@ -233,7 +244,7 @@
 .lp-idle .lp-stage { cursor: none; }
 
 .lp-field { display: flex; min-width: 0; }
-.lp-field-scrub { flex: 1 1 240px; min-width: 160px; }
+.lp-field-scrub { flex: 1 1 200px; min-width: 120px; }
 
 .lp-btn {
   flex: none;
@@ -252,7 +263,7 @@
 .lp-btn[aria-pressed="true"] { color: var(--red-hot, #c1272d); border-color: var(--red, #8f1d1d); }
 
 .lp-select {
-  max-width: 12rem;
+  max-width: 9rem;
   padding: 0.4em 0.2em;
   font: inherit;
   font-size: 0.78rem;
