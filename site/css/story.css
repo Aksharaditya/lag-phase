@@ -86,8 +86,66 @@
 }
 .panel[hidden] { display: none; }
 @media (min-width: 1000px) {
+  .panel.two { grid-column: 1 / -1; grid-row: 1; }
   .panel.dark, .panel.look { grid-column: 1 / span 5; }
-  .panel.press { grid-column: 6 / -1; grid-row: 1 / span 2; }
+  .panel.press { grid-column: 6 / -1; grid-row: 2 / span 2; }
+}
+.front-kicker { margin: 0 0 12px; font: 400 .875rem/1.4 var(--mono); color: var(--quiet); }
+
+/* Two records: the first instrument. The year chart gets the full width: it is the picture. */
+.panel.two { padding: clamp(20px, 3vw, 32px); }
+.two-year { margin-top: 24px; }
+.lane-name { margin: 0 0 8px; font: 400 .8125rem/1.4 var(--sans); color: var(--quiet); }
+.lane-press + .lane-name { margin: 8px 0 0; }
+.lane { display: flex; gap: 2px; }
+.lane > span { display: flex; flex-direction: column; flex: 1 1 0; min-width: 0; }
+.lane-gov { height: clamp(96px, 16vh, 160px); }
+.lane-gov > span { justify-content: flex-end; }
+.lane-gov i { display: block; background: var(--ink); border-radius: 2px 2px 0 0; }
+.lane-gov > span.off { background: repeating-linear-gradient(135deg, transparent 0 4px, rgba(193, 39, 45, .28) 4px 5px); }
+.lane-rule { height: 1px; margin: 4px 0; background: var(--hair); }
+.lane-press { min-height: 64px; }
+.lane-press b { display: block; height: 6px; margin-bottom: 2px; }
+.lane-press b.both, .two-key b.both { background: var(--ink); }
+.lane-press b.missing, .two-key b.missing { background: var(--red-hot); }
+.lane-press b.after, .two-key b.after { background: var(--white); }
+.lane-press b.open, .two-key b.open { box-shadow: inset 0 0 0 1px var(--ink); }
+.lane-months { display: flex; gap: 2px; margin-top: 8px; font: 400 .75rem/1.4 var(--mono); color: var(--quiet); }
+.lane-months span { flex: 1 1 0; min-width: 0; overflow: visible; white-space: nowrap; }
+.two-key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 16px 0 0; font: 400 .8125rem/1.4 var(--sans); color: var(--quiet); }
+.two-key b, .two-key i { display: inline-block; width: 10px; height: 10px; margin-right: 8px; vertical-align: -1px; }
+.two-key i { background: repeating-linear-gradient(135deg, transparent 0 3px, rgba(193, 39, 45, .6) 3px 4px); }
+
+.two-counts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 24px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hair);
+}
+.two-counts p { margin: 0; font: 400 .875rem/1.4 var(--sans); color: var(--ink); }
+.two-n {
+  display: block;
+  margin-bottom: 8px;
+  font: 500 clamp(2.25rem, 1.6rem + 2vw, 3.5rem)/1 var(--mono);
+  letter-spacing: -.02em;
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+.two-counts .red .two-n { color: var(--red-hot); }
+.two-limits { max-width: 52rem; color: var(--quiet); }
+.two-lines {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 32px;
+  margin-top: 24px;
+}
+.two-lines p { margin: 0; font: 400 clamp(1rem, .96rem + .25vw, 1.125rem)/1.55 var(--sans); color: var(--white); text-wrap: pretty; }
+.two-link { margin-top: 24px; }
+@media (max-width: 799px) {
+  .two-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .two-lines { grid-template-columns: minmax(0, 1fr); }
 }
 .panel-title { margin: 0; font: 500 1rem/1.4 var(--sans); color: var(--white); }
 .panel-small { margin: 16px 0 0; font: 400 .875rem/1.55 var(--sans); color: var(--ink); text-wrap: pretty; }
