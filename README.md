@@ -35,6 +35,7 @@ Printed from `site/data/` by `tools/readme_findings.py`. The press record is wha
 
 - **Two records.** India's outbreaks of 2026 in two records side by side: the government's weekly reports, and a press record that six AI readers built from the news in English, Hindi, Odia, Marathi, Malayalam and other languages, without sight of the government's reports. Plain code holds each press outbreak against the government record: in both, in the record as another disease, not in the public record, or reported after the public record ends. For outbreaks in both, it shows who had it first and how the death counts differ. Every entry links to the news report and to the government page.
 - **What to fix.** The audit turned into work: State by State, the outbreaks in the news to check and add to the public record, the rows where the news reported more deaths than the row prints, and the outbreaks reported since the record ends. Each State's list prints as one sheet, with the news page and the government page for every item.
+- **Ask the record.** A page where a journalist or an official asks a question in plain words and an AI assistant (Claude, through OpenRouter) answers from one file, `site/data/brief.md`, which a script prints from the site's data. It is told to answer only from that file and to say so when the answer is not there. The key stays on the server (`tools/ask_server.py` locally, `api/ask.js` when hosted).
 - **The Dark Count.** A live estimate of how many outbreaks have begun in India that the public record does not show yet, built from seventeen years of measured delays and tested by hiding past reports and counting what later ones revealed.
 - **Who reported at all.** From the first page of every report: how many States sent in a weekly report. About thirty of 36 answered each week in 2019; about seventeen do now, and "nothing to report" returns have almost stopped.
 - **Press against record.** An AI model searched the news for outbreaks reported with deaths, without sight of the weekly reports; plain code then looked each one up in the record. Some are there, some are there under another name (cholera in Jajpur, Odisha, in June 2025 is filed as food poisoning with no deaths), and some are not there at all. Every entry links to the press page and to the government page.
@@ -83,6 +84,8 @@ tools/press_check.py     look up press-reported outbreaks (data/press_outbreaks.
 tools/two_records.py     hold the press record of 2026 (data/press_record_2026.json) against the government record
 tools/check_press_links.py   open every source page of the press record and write down which opened
 tools/check_press_sources.py open every source page again, with no AI model, and look for the place and the count each entry gives
+tools/make_brief.py          print site/data/brief.md, the one file the Ask assistant answers from
+tools/ask_server.py          serve the site and answer POST /api/ask (the key is read from the environment, never from the repository)
 tools/fix_list.py            the What to fix list, State by State, from the two records (site/data/fix_list.json and a CSV)
 tools/fetch_press_headlines.py   the headline each news page gives for itself, in its own script (no model writes them)
 tools/make_row_picture.py    cut one outbreak's row out of the government page it was printed on (the Indore row on the front page)
@@ -147,14 +150,15 @@ See [CREDITS.md](CREDITS.md).
 
 The idea, the question, the story, the look and the video are the builder's. The code in this repo was written with Claude (Anthropic) under his direction, and that is said here plainly.
 
-No AI model runs inside the site, on purpose: every number is computed by the scripts in `tools/` from the government's own reports, and the check job fails if a number in the repository is not what the code produces. The blind-spot score and the Dark Count are plain arithmetic that anyone can read.
+No AI model writes any number on the site, on purpose: every number is computed by the scripts in `tools/` from the government's own reports, and the check job fails if a number in the repository is not what the code produces. The blind-spot score and the Dark Count are plain arithmetic that anyone can read.
 
-AI did four jobs around that code, each labelled where it appears and each checked:
+AI did five jobs around that code, each labelled where it appears and each checked:
 
 1. **A second reader.** Claude Opus re-read sampled rows from pictures of the original pages without seeing what the reader had got ("How we checked the reading" on the site).
 2. **A news reader.** Claude Sonnet searched the web for press-reported deadly outbreaks, told not to open the weekly reports. Its list, with a source page for every entry, is `data/press_outbreaks.json`; the comparison with the record is code, and every "not found" was read by eye on the government pages.
 3. **Six readers of the news, for the second record.** Six Claude Sonnet models each took one part of the country and read the news of 2026, in English and in local languages, for local outbreaks, told not to open the weekly reports. Their list, with a source page for every entry, is `data/press_record_2026.json`. This is the one part of the project that only a language model can do: no script reads an Odia or Marathi news story and works out which outbreak it is about. The matching with the government record is plain code, and every outbreak the code did not find was looked for a second way and the pages read.
 4. **Reviewers told to break the findings.** Each headline finding was handed to two AI reviewers with the instruction to refute it from the data. What they found, and what changed, is on the "How we read it" page.
+5. **The Ask page.** The one place on the site where a model speaks: it answers questions from `site/data/brief.md` only, and the page says it can be wrong.
 
 ## Licence
 
