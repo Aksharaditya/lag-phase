@@ -30,3 +30,17 @@ Each entry in `data/press_outbreaks.json` names the page it came from (newspaper
 
 ## Press reports used in "Two records"
 - The source page of every outbreak in the press record of 2026 is listed with its entry in `data/press_record_2026.json` and linked from the Two records page. No article text is copied; only the place, the dates and the counts each report gives.
+
+## Photographs
+
+All photographs on the site are from the Wellcome Collection (https://wellcomecollection.org) under the Public Domain Mark. They show outbreaks in India in the 1890s and 1910s, not the outbreaks of 2026. Each caption on the site is the title the Wellcome Collection gives the photograph.
+
+- `site/img/photos/bombay-plague-inoculation.jpg`: Bombay plague epidemic, 1896-1897: inoculation against plague. Photograph attributed to Clifton & Co. https://wellcomecollection.org/works/w8qna525
+- `site/img/photos/karachi-man-injected-by-doctor.jpg`: Man being injected by doctor, during the outbreak of bubonic plague in Karachi, India. Photograph, 1897. https://wellcomecollection.org/works/fer536p9
+- `site/img/photos/bombay-plague-hospital-interior.jpg`: Bombay plague epidemic, 1896-1897: interior of a plague hospital. Photograph attributed to Clifton & Co. https://wellcomecollection.org/works/qh3s5xg6
+- `site/img/photos/bombay-plague-hospital-stretcher-carriers.jpg`: Bombay plague epidemic, 1896-1897: plague hospital, with stretcher carriers and staff standing outside the buildings. Photograph by Clifton & Co. https://wellcomecollection.org/works/hh7wy3sw
+- `site/img/photos/karachi-plague-house-marked.jpg`: Plague house being marked with paint, during an outbreak of bubonic plague in Karachi, India. Photograph, 1897. https://wellcomecollection.org/works/fk83d8qq
+- `site/img/photos/karachi-staff-disinfecting-patients.jpg`: Hospital staff disinfecting patients during the outbreak of bubonic plague in Karachi, India. Photograph, 1897. https://wellcomecollection.org/works/vhsmutfu
+- `site/img/photos/kasauli-patients-awaiting-treatment.jpg`: The Pasteur Institute Hospital, Kasauli, India: Indian patients awaiting treatment (with the rabies vaccine?). Photograph, ca. 1910. https://wellcomecollection.org/works/m5gkfc6t
+- `site/img/photos/karachi-examining-post.jpg`: An examining post set up by the Karachi Plague Committee, India. Photograph, 1897. https://wellcomecollection.org/works/jmy483bk
+- `site/img/photos/karachi-patients-about-to-be-discharged.jpg`: Patients who are about to be discharged from hospital, during bubonic plague outbreak, Karachi, India. Photograph, 1897. https://wellcomecollection.org/works/zqbuywvd

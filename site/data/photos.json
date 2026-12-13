@@ -1,0 +1,95 @@
+{
+ "about": "Photographs shown on the site. All are from the Wellcome Collection under the Public Domain Mark. Each caption on the site is the title the Wellcome Collection gives the photograph. They show outbreaks in India in the 1890s and 1910s, not the outbreaks of 2026.",
+ "photos": [
+  {
+   "file": "img/photos/bombay-plague-inoculation.jpg",
+   "title": "Bombay plague epidemic, 1896-1897: inoculation against plague. Photograph attributed to Clifton & Co.",
+   "source": "Wellcome Collection",
+   "licence": "Public Domain Mark",
+   "page": "https://wellcomecollection.org/works/w8qna525",
+   "original_width": 2239,
+   "original_height": 1756,
+   "iiif": "https://iiif.wellcomecollection.org/image/V0030463"
+  },
+  {
+   "file": "img/photos/karachi-man-injected-by-doctor.jpg",
+   "title": "Man being injected by doctor, during the outbreak of bubonic plague in Karachi, India. Photograph, 1897.",
+   "source": "Wellcome Collection",
+   "licence": "Public Domain Mark",
+   "page": "https://wellcomecollection.org/works/fer536p9",
+   "original_width": 3306,
+   "original_height": 2180,
+   "iiif": "https://iiif.wellcomecollection.org/image/V0029287"
+  },
+  {
+   "file": "img/photos/bombay-plague-hospital-interior.jpg",
+   "title": "Bombay plague epidemic, 1896-1897: interior of a plague hospital. Photograph attributed to Clifton & Co.",
+   "source": "Wellcome Collection",
+   "licence": "Public Domain Mark",
+   "page": "https://wellcomecollection.org/works/qh3s5xg6",
+   "original_width": 3100,
+   "original_height": 2351,
+   "iiif": "https://iiif.wellcomecollection.org/image/V0030464"
+  },
+  {
+   "file": "img/photos/bombay-plague-hospital-stretcher-carriers.jpg",
+   "title": "Bombay plague epidemic, 1896-1897: plague hospital, with stretcher carriers and staff standing outside the buildings. Photograph by Clifton & Co.",
+   "source": "Wellcome Collection",
+   "licence": "Public Domain Mark",
+   "page": "https://wellcomecollection.org/works/hh7wy3sw",
+   "original_width": 3104,
+   "original_height": 2424,
+   "iiif": "https://iiif.wellcomecollection.org/image/V0030461"
+  },
+  {
+   "file": "img/photos/karachi-plague-house-marked.jpg",
+   "title": "Plague house being marked with paint, during an outbreak of bubonic plague in Karachi, India. Photograph, 1897.",
+   "source": "Wellcome Collection",
+   "licence": "Public Domain Mark",
+   "page": "https://wellcomecollection.org/works/fk83d8qq",
+   "original_width": 3252,
+   "original_height": 2623,
+   "iiif": "https://iiif.wellcomecollection.org/image/V0029299"
+  },
+  {
+   "file": "img/photos/karachi-staff-disinfecting-patients.jpg",
+   "title": "Hospital staff disinfecting patients during the outbreak of bubonic plague in Karachi, India. Photograph, 1897.",
+   "source": "Wellcome Collection",
+   "licence": "Public Domain Mark",
+   "page": "https://wellcomecollection.org/works/vhsmutfu",
+   "original_width": 3071,
+   "original_height": 2361,
+   "iiif": "https://iiif.wellcomecollection.org/image/V0029290"
+  },
+  {
+   "file": "img/photos/kasauli-patients-awaiting-treatment.jpg",
+   "title": "The Pasteur Institute Hospital, Kasauli, India: Indian patients awaiting treatment (with the rabies vaccine?). Photograph, ca. 1910.",
+   "source": "Wellcome Collection",
+   "licence": "Public Domain Mark",
+   "page": "https://wellcomecollection.org/works/m5gkfc6t",
+   "original_width": 3081,
+   "original_height": 2266,
+   "iiif": "https://iiif.wellcomecollection.org/image/V0030175"
+  },
+  {
+   "file": "img/photos/karachi-examining-post.jpg",
+   "title": "An examining post set up by the Karachi Plague Committee, India. Photograph, 1897.",
+   "source": "Wellcome Collection",
+   "licence": "Public Domain Mark",
+   "page": "https://wellcomecollection.org/works/jmy483bk",
+   "original_width": 3069,
+   "original_height": 2430,
+   "iiif": "https://iiif.wellcomecollection.org/image/V0029249"
+  },
+  {
+   "file": "img/photos/karachi-patients-about-to-be-discharged.jpg",
+   "title": "Patients who are about to be discharged from hospital, during bubonic plague outbreak, Karachi, India. Photograph, 1897.",
+   "source": "Wellcome Collection",
+   "licence": "Public Domain Mark",
+   "page": "https://wellcomecollection.org/works/zqbuywvd",
+   "original_width": 3071,
+   "original_height": 2421,
+   "iiif": "https://iiif.wellcomecollection.org/image/V0029281"
+  }
+ ]
+}
