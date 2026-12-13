@@ -41,7 +41,7 @@ function open(url) {
 // The order follows the short script. Times are in milliseconds.
 const steps = [
   // 1. "Every outbreak map shows where the disease is..."            2. "There is one public record... nobody checks it."
-  ['index.html', async w => { await sleep(9500); await to(w, '.case-pair', 2600, 90); await sleep(7000); }],
+  ['index.html', async w => { await sleep(11500); await to(w, '.case-pair', 2600, 90); await sleep(7000); }],
   // 3. "So we built an auditor. 904 reports. Six AI readers... village by village."   4. "Of 124... 35 are not... 44 days ahead."
   ['two-records.html', async w => { await sleep(6500); await by(w, 640, 2800); await sleep(6000); await by(w, 600, 2800); await sleep(7500); }],
   // the tool: one clipping dealt, one guess, the stamp
@@ -55,7 +55,7 @@ const steps = [
   // 6. "So every State gets a to-do list: 88 items in 22 States. Odisha's has 12."
   ['fix.html#Odisha', async w => { await sleep(3600); await to(w, '#fx-pick', 2400, 110); await sleep(3200); await by(w, 380, 2600); await sleep(3600); }],
   // 7. "We do not stop outbreaks. We fix the record of them."
-  ['index.html', async w => { await sleep(900); await to(w, '#frames', 1, 150); await sleep(8500); }],
+  ['index.html', async w => { await sleep(1800); await to(w, '#frames', 1, 150); await sleep(8500); }],
 ];
 let running = false;
 async function run() {
