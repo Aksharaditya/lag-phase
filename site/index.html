@@ -149,9 +149,31 @@
   <section class="tr-screen tr-case" id="tr-case" hidden>
     <p class="tr-label"><span class="ic" data-ic="newspaper-fold" aria-hidden="true"></span>One case</p>
     <p class="tr-line tr-place" id="case-head">…</p>
-    <p class="tr-line"><span class="tr-huge" id="case-news">…</span> deaths in the news.</p>
-    <p class="tr-line"><span class="tr-huge" id="case-official">…</span> confirmed by officials.</p>
-    <p class="tr-line"><span class="tr-huge red" id="case-record">…</span> in the government's record.</p>
+    <div class="case-pair">
+      <div class="case-side">
+        <!-- the first news report's own headline, set as a clipping (text from the data, linked to the page) -->
+        <a class="case-cut case-cut-news" id="case-clip" target="_blank" rel="noopener" hidden>
+          <span class="case-paper">
+            <span class="case-mast" id="case-mast">…</span>
+            <span class="case-dateline"><span id="case-dateline-place">…</span><span id="case-dateline-day">…</span></span>
+            <span class="case-headline" id="case-headline">…</span>
+          </span>
+        </a>
+        <p class="tr-line"><span class="tr-huge" id="case-news">…</span> deaths in the news.</p>
+        <p class="tr-line"><span class="tr-huge" id="case-official">…</span> confirmed by officials.</p>
+      </div>
+      <div class="case-side">
+        <!-- the row cut from the government's report page, as printed (tools/make_row_picture.py) -->
+        <a class="case-cut case-cut-gov" id="case-doc" target="_blank" rel="noopener" hidden>
+          <span class="case-paper">
+            <span class="case-slip" id="case-slip">…</span>
+            <span class="case-row"><img id="case-doc-img" alt=""><span class="case-ring" aria-hidden="true"></span></span>
+          </span>
+        </a>
+        <p class="tr-line"><span class="tr-huge red" id="case-record">…</span> in the government's record.</p>
+        <p class="tr-cap" id="case-doc-cap"></p>
+      </div>
+    </div>
     <p class="tr-small" id="case-small">…</p>
     <p class="tr-links"><a id="case-news-link" target="_blank" rel="noopener">Open the news report</a><a id="case-gov-link" target="_blank" rel="noopener">Open the government page</a></p>
   </section>

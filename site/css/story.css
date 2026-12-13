@@ -1131,3 +1131,32 @@ html:has(body.story), body.story { background: #000; }
 .tr-year { padding-top: 48px; }
 .tr-year .lane-gov { height: 32vh; }
 @media (max-width: 599px) { .tr-year { padding-top: 96px; } .tr-year .lane-gov { height: 30vh; } }
+
+
+/* ---- One case: the two real pieces of paper (Main Chat, 13 Dec). The news report's own headline set as a
+   newspaper clipping, and the row cut from the government's report page as printed. Newsprint: a warm grey
+   paper with grain, torn top and bottom edges, a hard shadow. The grain is an inline SVG, no image file. */
+.case-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px clamp(24px, 4vw, 64px); align-items: start; width: min(1180px, 100%); margin-top: 14px; }
+.case-side { display: flex; flex-direction: column; align-items: center; gap: 12px; min-width: 0; }
+.case-cut { display: block; width: 100%; max-width: 500px; margin-bottom: 8px; color: #16130f; text-decoration: none; filter: drop-shadow(0 16px 22px rgba(0, 0, 0, .75)); transition: transform .5s cubic-bezier(.165, .84, .44, 1); }
+.case-cut[hidden] { display: none; }
+.case-cut-news { transform: rotate(-1.4deg); }
+.case-cut-gov { transform: rotate(1deg); }
+.case-cut:hover, .case-cut:focus-visible { transform: rotate(0deg) scale(1.02); }
+.case-paper { display: block; padding: 20px 22px 24px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .42 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>"), linear-gradient(180deg, #e6dfd0, #d9d1c0); text-align: left; }
+.case-cut-news .case-paper { clip-path: polygon(0.0% 0.5%, 3.8% 0.2%, 7.7% 1.0%, 11.5% 0.1%, 15.4% 0.9%, 19.2% 0.6%, 23.1% 0.1%, 26.9% 0.8%, 30.8% 0.1%, 34.6% 0.7%, 38.5% 0.1%, 42.3% 0.1%, 46.2% 0.7%, 50.0% 1.3%, 53.8% 0.2%, 57.7% 0.4%, 61.5% 1.0%, 65.4% 1.5%, 69.2% 0.9%, 73.1% 0.6%, 76.9% 1.6%, 80.8% 0.1%, 84.6% 1.4%, 88.5% 0.5%, 92.3% 0.2%, 96.2% 0.2%, 100.0% 0.5%, 99.6% 12.5%, 99.9% 25.0%, 99.7% 37.5%, 99.7% 50.0%, 99.8% 62.5%, 99.7% 75.0%, 100.0% 87.5%, 100.0% 99.9%, 96.2% 99.7%, 92.3% 98.9%, 88.5% 99.3%, 84.6% 99.5%, 80.8% 99.1%, 76.9% 99.3%, 73.1% 99.5%, 69.2% 98.7%, 65.4% 98.9%, 61.5% 99.6%, 57.7% 99.1%, 53.8% 99.2%, 50.0% 98.6%, 46.2% 98.8%, 42.3% 99.5%, 38.5% 98.4%, 34.6% 99.8%, 30.8% 99.3%, 26.9% 98.8%, 23.1% 99.8%, 19.2% 99.2%, 15.4% 99.9%, 11.5% 98.9%, 7.7% 98.8%, 3.8% 99.1%, 0.0% 98.6%, 0.2% 87.5%, 0.3% 75.0%, 0.3% 62.5%, 0.3% 50.0%, 0.2% 37.5%, 0.4% 25.0%, 0.5% 12.5%); }
+.case-cut-gov .case-paper { padding: 16px 14px 20px; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .42 0'/></filter><rect width='100%25' height='100%25' filter='url(%23g)'/></svg>"), linear-gradient(180deg, #ecebe6, #dddbd3); clip-path: polygon(0.0% 1.0%, 4.5% 1.5%, 9.1% 0.1%, 13.6% 1.5%, 18.2% 1.4%, 22.7% 2.2%, 27.3% 1.8%, 31.8% 0.6%, 36.4% 0.8%, 40.9% 1.5%, 45.5% 0.0%, 50.0% 1.0%, 54.5% 0.4%, 59.1% 0.3%, 63.6% 0.1%, 68.2% 1.7%, 72.7% 0.3%, 77.3% 0.5%, 81.8% 0.9%, 86.4% 1.9%, 90.9% 0.2%, 95.5% 1.0%, 100.0% 1.2%, 99.6% 12.5%, 99.6% 25.0%, 99.6% 37.5%, 99.9% 50.0%, 99.8% 62.5%, 99.8% 75.0%, 99.6% 87.5%, 100.0% 97.9%, 95.5% 99.7%, 90.9% 99.6%, 86.4% 99.5%, 81.8% 99.5%, 77.3% 98.9%, 72.7% 98.7%, 68.2% 99.4%, 63.6% 100.0%, 59.1% 99.1%, 54.5% 99.2%, 50.0% 98.8%, 45.5% 97.9%, 40.9% 98.5%, 36.4% 98.9%, 31.8% 98.6%, 27.3% 98.5%, 22.7% 99.9%, 18.2% 98.0%, 13.6% 98.3%, 9.1% 98.1%, 4.5% 98.2%, 0.0% 99.1%, 0.2% 87.5%, 0.1% 75.0%, 0.3% 62.5%, 0.0% 50.0%, 0.0% 37.5%, 0.1% 25.0%, 0.1% 12.5%); }
+.case-mast { display: block; padding: 2px 0 8px; border-bottom: 3px double #16130f; font: 400 clamp(1.05rem, .8rem + 1vw, 1.6rem)/1 var(--serif-display); letter-spacing: .1em; text-transform: uppercase; text-align: center; }
+.case-dateline { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid #16130f; font: 500 10px/1.2 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+.case-headline { display: block; margin-top: 14px; font: 400 clamp(1.7rem, 1rem + 2.3vw, 3rem)/.98 var(--serif-display); letter-spacing: -.015em; text-wrap: balance; }
+.case-slip { display: block; margin-bottom: 10px; font: 500 10px/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #5b554c; }
+.case-row { position: relative; display: block; }
+.case-row img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.25); }
+.case-ring { position: absolute; left: calc(var(--zx, .5) * 100%); top: calc(var(--zy, .5) * 100%); width: 13%; aspect-ratio: 1; border: 3px solid var(--red-hot); border-radius: 50%; transform: translate(-50%, -50%) rotate(-8deg); }
+.tr-case .case-side .tr-huge { font-size: clamp(3rem, 1.4rem + 4.4vw, 6rem); }
+.tr-case .tr-cap { max-width: 30rem; letter-spacing: .02em; text-wrap: pretty; }
+@media (max-width: 760px) {
+  .case-pair { grid-template-columns: 1fr; gap: 28px; }
+  .tr-case { padding-top: 72px; padding-bottom: 72px; }
+}
+@media (prefers-reduced-motion: reduce) { .case-cut { transition: none; } }

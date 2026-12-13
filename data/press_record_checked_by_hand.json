@@ -8,7 +8,18 @@
     "https://medicaldialogues.in/news/health/indore-water-contamination-mp-govt-reports-7-deaths-cause-unknown-162755",
     "https://www.rediff.com/news/report/indore-deaths-possibly-linked-to-water-contamination-mp-govt-tells-hc/20260128.htm",
     "https://www.hindustantimes.com/india-news/24-people-in-indore-died-drinking-sewage-tainted-water-via-municipal-lines-probe-101788080695757.html"
-   ]
+   ],
+   "first_report_headline": "MP News: Bhagirathpura Turns Into A Death Zone",
+   "first_report_paper": "The Free Press Journal",
+   "record_row_picture": {
+    "file": "img/indore-row.png",
+    "made_by": "tools/make_row_picture.py",
+    "shows": "the cells of the row from the district to the date of reporting, as printed",
+    "deaths_at": [
+     0.679,
+     0.187
+    ]
+   }
   },
   "Rajasthan|Salumbar|https://www.freepressjournal.in/india/rajasthan-mysterious-illness-in-salumbar-claims-five-young-children-in-five-days-triggering-panic-and-emergency-medical-response": {
    "what_the_sources_say": "A report of 13 April puts the toll at 13, seven of them from Lasadiya tehsil of Salumbar district and the rest from the neighbouring Dhariyawad block. No row of the government's 2026 reports names Salumbar, Lasadiya or Dhariyawad.",

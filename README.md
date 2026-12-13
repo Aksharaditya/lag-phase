@@ -82,6 +82,7 @@ tools/press_check.py     look up press-reported outbreaks (data/press_outbreaks.
 tools/two_records.py     hold the press record of 2026 (data/press_record_2026.json) against the government record
 tools/check_press_links.py   open every source page of the press record and write down which opened
 tools/check_press_sources.py open every source page again, with no AI model, and look for the place and the count each entry gives
+tools/make_row_picture.py    cut one outbreak's row out of the government page it was printed on (the Indore row on the front page)
 tools/readme_findings.py     print the "What it found" block of this README from the data
 tools/update.py          the weekly job: read only the reports that are new on the government list, then rebuild
 tools/sample_for_check.py, tools/blind_check.py, tools/score_check.py   the check of the reading against the original pages

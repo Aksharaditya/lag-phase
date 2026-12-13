@@ -322,6 +322,28 @@
       var a = $('case-news-link'), g = $('case-gov-link');
       if (safeUrl(o.first_press_url)) a.href = o.first_press_url; else a.remove();
       if (safeUrl(r0.url)) g.href = r0.url; else g.remove();
+      // the two real pieces of paper: the news report's headline, and the row as the government printed it
+      var again = o.sources_read_again || {}, pic = again.record_row_picture, clip = $('case-clip'), doc = $('case-doc');
+      if (clip && again.first_report_headline) {
+        var when = new Date(o.first_press_date + 'T00:00:00Z');
+        set('case-mast', again.first_report_paper);
+        set('case-dateline-place', o.district);
+        set('case-dateline-day', ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][when.getUTCDay()] + ', ' + longDate(o.first_press_date));
+        set('case-headline', again.first_report_headline);
+        if (safeUrl(o.first_press_url)) clip.href = o.first_press_url;
+        clip.hidden = false;
+      }
+      if (doc && pic) {
+        var img = $('case-doc-img');
+        img.src = pic.file;
+        img.alt = 'The row for ' + o.district + ' in the government weekly outbreak report: ' + n(o.record_cases) + ' cases, ' + n(o.record_deaths) + ' deaths.';
+        doc.style.setProperty('--zx', pic.deaths_at[0]);
+        doc.style.setProperty('--zy', pic.deaths_at[1]);
+        set('case-slip', 'IDSP weekly outbreak report · week ' + r0.week + ', ' + r0.year + ' · page ' + r0.page);
+        set('case-doc-cap', 'The row as the government printed it: ' + o.district + ', ' + (o.record_calls_it || []).join(', ') + ', ' + n(o.record_cases) + ' cases, ' + n(o.record_deaths) + ' deaths.');
+        if (safeUrl(r0.url)) doc.href = r0.url;
+        doc.hidden = false;
+      }
       $('tr-case').hidden = false;
     }
 
