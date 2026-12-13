@@ -8,6 +8,29 @@ Built solo for HackOdisha 6.0 (12 and 13 December 2026).
 
 The name: in biology, the lag phase is the quiet stretch before growth takes off.
 
+## What it found
+
+<!-- findings:start -->
+**The two records of 2026.**
+
+- The press record holds 182 local outbreaks, read from the news in 10 languages; 76 come from news not in English.
+- Of 124 from weeks the government record already covers, 89 are in it and **35 are not in the public weekly record**.
+- For half of the outbreaks in both records, the news had reported it at least **44 days** before the government's weekly report was made.
+- The districts usually told the programme as early as the press did: before the news in 25, the same day in 12, after it in 17. What comes late is the public record.
+- In 13 outbreaks in both records where the press reported deaths: 83 deaths in the news (60 counting only what officials confirmed), 4 in the government's rows. A press count can be wrong; the site shows both.
+- The government's public record ends on 11 October 2026. The press record has 41 outbreaks since then, with 3,492 people reported ill.
+
+**The government record on its own, 2009 to 2026.**
+
+- 904 weekly reports read, 28,229 outbreaks.
+- Three in four outbreaks carry both dates: half were reported within 1 day.
+- 25.2% are listed as "reported late" with no reporting date: half of those took **at least 13 days**.
+- Those late-listed outbreaks hold 2,487 of the 6,411 deaths on record.
+- The Dark Count: about 292 outbreaks have probably begun that the public record does not show yet (likely 170 to 520).
+
+Printed from `site/data/` by `tools/readme_findings.py`. The press record is what six AI readers found in the news, not every story printed, and "not in the record" means the public weekly outbreak record: a State's own files may hold the outbreak.
+<!-- findings:end -->
+
 ## What is in it
 
 - **Two records.** India's outbreaks of 2026 in two records side by side: the government's weekly reports, and a press record that six AI readers built from the news in English, Hindi, Odia, Marathi, Malayalam and other languages, without sight of the government's reports. Plain code holds each press outbreak against the government record: in both, in the record as another disease, not in the public record, or reported after the public record ends. For outbreaks in both, it shows who had it first and how the death counts differ. Every entry links to the news report and to the government page.
@@ -59,6 +82,7 @@ tools/press_check.py     look up press-reported outbreaks (data/press_outbreaks.
 tools/two_records.py     hold the press record of 2026 (data/press_record_2026.json) against the government record
 tools/check_press_links.py   open every source page of the press record and write down which opened
 tools/check_press_sources.py open every source page again, with no AI model, and look for the place and the count each entry gives
+tools/readme_findings.py     print the "What it found" block of this README from the data
 tools/update.py          the weekly job: read only the reports that are new on the government list, then rebuild
 tools/sample_for_check.py, tools/blind_check.py, tools/score_check.py   the check of the reading against the original pages
 tests/                   tests for dates, week numbers, disease names, district spellings and the sums
@@ -81,6 +105,8 @@ python3 tools/build_data.py
 python3 tools/blindspot.py
 python3 tools/nowcast.py
 python3 tools/press_check.py
+python3 tools/two_records.py                             # the two records of 2026; gives the same output with or without the reports
+python3 tools/readme_findings.py                        # prints the numbers in this README from the data
 python3 -m unittest discover tests
 python3 -m http.server -d site 8000                      # then open http://localhost:8000
 ```
