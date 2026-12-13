@@ -1,0 +1,4165 @@
+{
+ "about": "The press record was written by AI models, and a model can misread a story or name a page that does not carry it. This opens the source page of every entry again, with plain code and no model, and looks for two things in the page's own text: the place the entry names, and the count it gives (people ill, or deaths).",
+ "limits": "It is a floor, not a verdict. A page in Hindi or Odia writes the place in its own script, so the place test is run only on pages in English. A count can be on the page as a word (\"a dozen\") or in a later report (the entry's second link is opened too). A page that refuses automatic readers cannot be checked.",
+ "checked_on": "2026-12-13",
+ "entries": 183,
+ "page_opened": 178,
+ "page_did_not_open": 5,
+ "in_english_and_opened": 102,
+ "in_english_and_names_the_place": 101,
+ "opened_with_a_count_to_look_for": 177,
+ "count_found_on_the_page": 161,
+ "in_english_place_and_count_both_found": 98,
+ "by_language_opened": {
+  "English": 102,
+  "Hindi": 47,
+  "Marathi": 11,
+  "Odia": 6,
+  "Malayalam": 5,
+  "Gujarati": 2,
+  "Telugu": 2,
+  "Assamese": 1,
+  "Kannada": 1,
+  "Tamil": 1
+ },
+ "to_read_by_eye": [
+  {
+   "state": "Chhattisgarh",
+   "district": "Janjgir-Champa",
+   "first_press_date": "2026-05-12",
+   "first_press_url": "https://www.theweek.in/news/india/2026/05/12/teen-dies-after-eating-watermelon-in-chhattisgarh-three-more-hospitalised-probe-underway.html",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": false,
+   "place_words": [
+    "akaltara",
+    "campa",
+    "dalha",
+    "janjgir"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 4,
+    "deaths": 1
+   }
+  },
+  {
+   "state": "Gujarat",
+   "district": "Gandhinagar",
+   "first_press_date": "2026-01-03",
+   "first_press_url": "https://www.tribuneindia.com/news/india/gandhinagar-typhoid-surge-over-100-persons-hospitalised-amit-shah-reviews-situation/",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "adivada",
+    "gandinagar",
+    "sector",
+    "sectors"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 200,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Telangana",
+   "district": "Peddapalli",
+   "first_press_date": "2026-02-12",
+   "first_press_url": "https://telanganatoday.com/peddapalli-over-30-balasadan-students-fall-ill-four-hospitalised",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "balasadan",
+    "pedapali"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 32,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Angul",
+   "first_press_date": "2026-02-28",
+   "first_press_url": "https://www.dharitri.com/more-than-200-fall-ill-after-eating-wedding-feast/",
+   "language": "Odia",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": false,
+   "place_words": [
+    "angul",
+    "anugul"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 200,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Balangir",
+   "first_press_date": "2026-05-09",
+   "first_press_url": "https://www.dharitri.com/over-80-people-infected-after-eating-at-wedding-feast-in-balangir/",
+   "language": "Odia",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "balangir",
+    "bartia",
+    "bolangir",
+    "kaprakol",
+    "rengali"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 80,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Chhattisgarh",
+   "district": "Janjgir-Champa",
+   "first_press_date": "2026-05-12",
+   "first_press_url": "https://www.theweek.in/news/india/2026/05/12/teen-dies-after-eating-watermelon-in-chhattisgarh-three-more-hospitalised-probe-underway.html",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": false,
+   "place_words": [
+    "akaltara",
+    "campa",
+    "dalha",
+    "janjgir"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 4,
+    "deaths": 1
+   }
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Guna",
+   "first_press_date": "2026-06-08",
+   "first_press_url": "https://www.aajtak.in/madhya-pradesh/story/mp-guna-municipal-negligence-ward-9-kids-suffer-jaundice-hepatitis-a-ntc-dhrj-rpti-2573070-2026-06-08",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": false,
+   "place_words": [
+    "cuncil"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 18,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Uttarakhand",
+   "district": "Chamoli",
+   "first_press_date": "2026-06-13",
+   "first_press_url": "https://www.amarujala.com/uttarakhand/chamoli/many-children-in-kimoli-village-are-suffering-from-jaundice-karnpryag-news-c-48-1-kpg1001-124524-2026-06-13",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "camoli",
+    "kimoli",
+    "naraianbagad"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 10,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Indore",
+   "first_press_date": "2026-06-16",
+   "first_press_url": "https://www.amarujala.com/madhya-pradesh/indore/indore-after-bhagirathpura-a-borehole-in-the-bangarda-area-has-now-spewed-contaminated-water-leaving-more-t-2026-06-16",
+   "language": "Hindi",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "bangarda",
+    "indore",
+    "mahavir"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 12,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Jharkhand",
+   "district": "Garhwa",
+   "first_press_date": "2026-06-26",
+   "first_press_url": "https://www.prabhatkhabar.com/state/jharkhand/garhwa/kasturba-school-garhwa-food-poisoning-100-girls-hospitalized",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": false,
+   "place_words": [
+    "balika",
+    "bavanatpur",
+    "garhva",
+    "karaundi"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 100,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Maharashtra",
+   "district": "Amravati",
+   "first_press_date": "2026-07-26",
+   "first_press_url": "https://navbharatlive.com/maharashtra/amravati/melghat-70-80-tribal-students-suffer-food-poisoning-at-government-ashram-school-dharni-1889083.html",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "amravati",
+    "darni",
+    "melgat",
+    "titamba"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 75,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Balasore",
+   "first_press_date": "2026-08-06",
+   "first_press_url": "https://knewsodisha.com/state/over-70-people-hospitalized-with-diarrhea-and-vomiting-after-a-feast-784327",
+   "language": "Odia",
+   "pages_tried": 2,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "balasore",
+    "balesvar",
+    "jalesvar",
+    "karida"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 100,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Assam",
+   "district": "Dhemaji",
+   "first_press_date": "2026-09-07",
+   "first_press_url": "https://www.headline8.news/as/assam/10-seriously-ill-due-to-food-poisoning-in-jonai-14903/",
+   "language": "Assamese",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": false,
+   "place_words": [
+    "demaji",
+    "jonai",
+    "ratker"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 10,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Nabarangpur",
+   "first_press_date": "2026-09-18",
+   "first_press_url": "https://knewsodisha.com/state/diarrhoea-outbreak-in-nabarangpur-over-20-affected-790929",
+   "language": "Odia",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "kendugat",
+    "nabarangpur",
+    "novrangpur",
+    "pujariguda",
+    "umarkote",
+    "umerkote"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 25,
+    "deaths": 1
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Ganjam",
+   "first_press_date": "2026-09-29",
+   "first_press_url": "https://www.prameyanews7.com/diarrhea-outbreak-in-the-village",
+   "language": "Odia",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": false,
+   "place_words": [
+    "berhampur",
+    "brahmapur",
+    "darakote",
+    "ganjam",
+    "martapur",
+    "patasala",
+    "rajanapali",
+    "sanakemundi"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 19,
+    "deaths": 4
+   }
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Balaghat",
+   "first_press_date": "2026-11-22",
+   "first_press_url": "https://www.thehindu.com/news/national/madhya-pradesh/over-100-children-12-adults-hospitalised-after-eating-chowmein-at-village-fair-in-madhya-pradesh/article71730680.ece",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "balagat",
+    "kirnapur"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 130,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Bihar",
+   "district": "Bhagalpur",
+   "first_press_date": "2026-12-03",
+   "first_press_url": "https://www.bhaskar.com/local/bihar/bhagalpur/kharik/news/a-health-team-arrived-to-investigate-the-deaths-of-a-father-and-daughter-due-to-vomiting-and-diarrhea-within-17-days-dbp-139869324.html",
+   "language": "Hindi",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "bagalpur",
+    "bahatra",
+    "karik"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 2,
+    "deaths": 2
+   }
+  }
+ ],
+ "entries_checked": [
+  {
+   "state": "Madhya Pradesh",
+   "district": "Indore",
+   "first_press_date": "2026-01-01",
+   "first_press_url": "https://www.freepressjournal.in/indore/mp-news-bhagirathpura-turns-into-a-death-zone",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "bagiratpura",
+    "bavna",
+    "indore"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 440,
+    "deaths": 23
+   }
+  },
+  {
+   "state": "Gujarat",
+   "district": "Gandhinagar",
+   "first_press_date": "2026-01-03",
+   "first_press_url": "https://www.tribuneindia.com/news/india/gandhinagar-typhoid-surge-over-100-persons-hospitalised-amit-shah-reviews-situation/",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "adivada",
+    "gandinagar",
+    "sector",
+    "sectors"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 200,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Khordha",
+   "first_press_date": "2026-01-04",
+   "first_press_url": "https://odishatv.in/odisha/35-navodaya-vidyalaya-students-in-odisha-affected-by-jaundice-10971217",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "bubanesvar",
+    "gurujang",
+    "javahar",
+    "korda",
+    "kurda",
+    "navodaia"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 70,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Tamil Nadu",
+   "district": "Coimbatore",
+   "first_press_date": "2026-01-06",
+   "first_press_url": "https://www.freepressjournal.in/education/tamil-nadu-over-33-students-fall-ill-after-mid-day-meal-at-coimbatore-school-investigation-underway",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "coimbatore",
+    "odakalpalaiam",
+    "sultanpet",
+    "union"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 33,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Kerala",
+   "district": "Kollam",
+   "first_press_date": "2026-01-23",
+   "first_press_url": "https://keralakaumudi.com/lifestyle/health/health-alerts-in-kollam-1686673",
+   "language": "Malayalam",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "including",
+    "kolam",
+    "kotankara",
+    "kuilon"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 82,
+    "deaths": 3
+   }
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Indore",
+   "first_press_date": "2026-01-24",
+   "first_press_url": "https://m.thewire.in/article/government/madhya-pradesh-at-least-12-fall-ill-due-to-contaminated-water-temporary-hospitals-set-up-in-mhow",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "bajar",
+    "candar",
+    "cantonment",
+    "indore"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 22,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Karnataka",
+   "district": "Shivamogga",
+   "first_press_date": "2026-01-28",
+   "first_press_url": "https://www.etvbharat.com/en/state/man-dies-of-kyasanur-forest-disease-in-karnatakas-manipal-enn26012804323",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "katagaru",
+    "simoga",
+    "sivamoga",
+    "tirtahali"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 1,
+    "deaths": 1
+   }
+  },
+  {
+   "state": "West Bengal",
+   "district": "North 24 Parganas",
+   "first_press_date": "2026-01-29",
+   "first_press_url": "https://www.dvm360.com/view/two-nipah-virus-infections-confirmed-in-west-bengal-who-urges-one-health-surveillance",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "barasat",
+    "parganas"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 2,
+    "deaths": 1
+   }
+  },
+  {
+   "state": "Assam",
+   "district": "Kamrup",
+   "first_press_date": "2026-01-29",
+   "first_press_url": "https://www.indiatodayne.in/assam/video/assam-suspected-food-poisoning-triggers-health-scare-in-boko-over-150-fall-ill-across-three-villages-1338226-2026-01-29",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "bogdabari",
+    "jobepara",
+    "kamrup",
+    "rongsepara"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 127,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Andhra Pradesh",
+   "district": "Polavaram",
+   "first_press_date": "2026-02-09",
+   "first_press_url": "https://thesouthfirst.com/andhrapradesh/andhra-cm-directs-criminal-proceedings-as-suspected-food-poisoning-affect-92-students-in-government-hostel",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "aluri",
+    "anakapali",
+    "devarapali",
+    "maredumili",
+    "polavaram",
+    "rampacodavaram",
+    "sitarama"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 105,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Gujarat",
+   "district": "Jamnagar",
+   "first_press_date": "2026-02-11",
+   "first_press_url": "https://english.gujaratsamachar.com/news/gujarat/15-cholera-cases-confirmed-in-jamnagar-31-hospitalised-25664837259.html",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 0
+  },
+  {
+   "state": "Telangana",
+   "district": "Peddapalli",
+   "first_press_date": "2026-02-12",
+   "first_press_url": "https://telanganatoday.com/peddapalli-over-30-balasadan-students-fall-ill-four-hospitalised",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "balasadan",
+    "pedapali"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 32,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Gujarat",
+   "district": "Navsari",
+   "first_press_date": "2026-02-13",
+   "first_press_url": "https://www.gujaratsamachar.com/news/gujarat/amalsad-wedding-feast-triggers-food-poisoning-groom-and-150-guests-hospitalised-in-navsari-70093675344",
+   "language": "Gujarati",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "amalsad",
+    "faliu",
+    "jalalpore",
+    "navsari",
+    "vikas"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 155,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Haryana",
+   "district": "Palwal",
+   "first_press_date": "2026-02-16",
+   "first_press_url": "https://www.businesstoday.in/india/story/12-deaths-in-just-two-weeks-in-haryana-village-raise-fears-of-contaminated-drinking-water-outbreak-516242-2026-02-16",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "caiansa",
+    "cainsa",
+    "chainsa",
+    "palval"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 17,
+    "deaths": 20
+   }
+  },
+  {
+   "state": "Himachal Pradesh",
+   "district": "Mandi",
+   "first_press_date": "2026-02-17",
+   "first_press_url": "https://www.gktoday.in/jaundice-cases-in-gohar-exceed-137/",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "bagsiad",
+    "gohar",
+    "mandi"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 137,
+    "deaths": 1
+   }
+  },
+  {
+   "state": "Haryana",
+   "district": "Ambala",
+   "first_press_date": "2026-02-23",
+   "first_press_url": "https://www.amarujala.com/haryana/ambala/more-than-16-children-are-affected-by-jaundice-in-ugala-one-is-in-critical-condition-ambala-news-c-36-1-amb1002-158722-2026-02-23",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "ambala",
+    "barada",
+    "barara",
+    "punjabi",
+    "ugala"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 16,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Andhra Pradesh",
+   "district": "Srikakulam",
+   "first_press_date": "2026-02-24",
+   "first_press_url": "https://deccanchronicle.com/amp/southern-states/andhra-pradesh/19-fall-ill-in-suspected-diarrhoea-outbreak-in-srikakulam-1939457",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "damalavidi",
+    "gudividi",
+    "kakividi",
+    "manguvaritota",
+    "municipaliti",
+    "srikakulam"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 76,
+    "deaths": 2
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Angul",
+   "first_press_date": "2026-02-28",
+   "first_press_url": "https://www.dharitri.com/more-than-200-fall-ill-after-eating-wedding-feast/",
+   "language": "Odia",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": false,
+   "place_words": [
+    "angul",
+    "anugul"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 200,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Bargarh",
+   "first_press_date": "2026-03-06",
+   "first_press_url": "https://pragativadi.com/bargarh-cholera-outbreak-19-infected-three-critical-in-goudpali/",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 0
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Ratlam",
+   "first_press_date": "2026-03-09",
+   "first_press_url": "https://www.freepressjournal.in/indore/mp-news-measles-outbreak-in-sailana-villages-mla-seeks-survey",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "ajanavar",
+    "bedavalia",
+    "devla",
+    "pacampada",
+    "ratlam",
+    "sailana",
+    "senjan"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 35,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Telangana",
+   "district": "Bhadradri Kothagudem",
+   "first_press_date": "2026-03-09",
+   "first_press_url": "https://telanganatoday.com/15-students-fell-ill-due-to-food-poison-at-manuguru-bc-gurukul-in-kothagudem",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "badradri",
+    "gurukul",
+    "jiotiba",
+    "kotagudem",
+    "mahatma",
+    "manuguru"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 28,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Tamil Nadu",
+   "district": "Coimbatore",
+   "first_press_date": "2026-03-11",
+   "first_press_url": "https://thelogicalindian.com/tamil-nadu-43-coimbatore-students-fall-ill-after-lizard-contaminates-midday-meal-officials-investigate/",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "coimbatore",
+    "kavundampalaiam"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 43,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Jharkhand",
+   "district": "Palamu",
+   "first_press_date": "2026-03-13",
+   "first_press_url": "https://avenuemail.in/palamu-food-poisoning-bohita-village-wedding-feast/",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "bohita",
+    "medininagar",
+    "palamau",
+    "palamu",
+    "satbarva"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 100,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Himachal Pradesh",
+   "district": "Hamirpur",
+   "first_press_date": "2026-03-13",
+   "first_press_url": "https://newsarenaindia.com/states/jaundice-outbreak-in-hamirpur-39-fall-ill/72139",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "balih",
+    "hamirpur",
+    "mohin",
+    "svahal"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 39,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Goa",
+   "district": "South Goa",
+   "first_press_date": "2026-03-20",
+   "first_press_url": "https://www.thegoan.net/goa-news/%EF%BB%BFdiarrhoeal-disease-situation-linked-to-contamination-of-stp-water-situation-under-control-south-goa-collector/145289.html",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "builders",
+    "complex",
+    "dabolim",
+    "mormugao",
+    "prabu",
+    "vasco"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 156,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Assam",
+   "district": "Karbi Anglong",
+   "first_press_date": "2026-03-23",
+   "first_press_url": "https://english.hindusthansamachar.in/Encyc/2026/3/23/Wedding-Feast-Mishap-Leaves-35.php",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "adarsa",
+    "anglong",
+    "bahoni",
+    "bakaliagat",
+    "bokoliagat",
+    "karbi",
+    "pator",
+    "timung"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 500,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Jammu and Kashmir",
+   "district": "Pulwama",
+   "first_press_date": "2026-03-26",
+   "first_press_url": "https://kashmirlife.net/jaundice-outbreak-in-south-kashmir-village-nearly-30-cases-reported-429669/",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "jarihard",
+    "pulvama"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 30,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Barabanki",
+   "first_press_date": "2026-03-29",
+   "first_press_url": "https://www.siasat.com/over-30-people-hospitalised-after-consuming-food-at-wedding-in-up-3442642/",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "barabanki",
+    "lalapur"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 30,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Mayurbhanj",
+   "first_press_date": "2026-03-30",
+   "first_press_url": "https://ommcomnews.com/odisha-news/over-a-dozen-schoolgirls-fall-sick-after-eating-hostel-food-in-mayurbhanj/",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "baliadiha",
+    "baripada",
+    "maiurbanj",
+    "morada"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 14,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Rajasthan",
+   "district": "Jaipur",
+   "first_press_date": "2026-04-04",
+   "first_press_url": "https://www.business-standard.com/india-news/hundreds-fall-ill-after-suspected-water-contamination-in-jaipur-locality-126040400197_1.html",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "civil",
+    "jaipur",
+    "lines",
+    "susilpura"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 150,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Gujarat",
+   "district": "Ahmedabad",
+   "first_press_date": "2026-04-05",
+   "first_press_url": "https://english.gujaratsamachar.com/news/gujarat/60-girl-students-from-sp-hostel-in-memnagar-fall-ill-after-meal-food-poisoning-suspected-86129674154",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "ahmedabad",
+    "memnagar"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 60,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Rajasthan",
+   "district": "Salumbar",
+   "first_press_date": "2026-04-07",
+   "first_press_url": "https://www.freepressjournal.in/india/rajasthan-mysterious-illness-in-salumbar-claims-five-young-children-in-five-days-triggering-panic-and-emergency-medical-response",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "lalpura",
+    "lasadia",
+    "parsola",
+    "pratapgarh",
+    "salumbar",
+    "salumber",
+    "semari",
+    "udaipur"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 275,
+    "deaths": 13
+   }
+  },
+  {
+   "state": "Maharashtra",
+   "district": "Raigad",
+   "first_press_date": "2026-04-08",
+   "first_press_url": "https://www.freepressjournal.in/mumbai/maharashtra-news-15-dengue-cases-reported-in-urans-koprolipandive-village-health-teams-intensify-fogging-and-surveillance-measures",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "koproli",
+    "pandive",
+    "raigad"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 15,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Maharashtra",
+   "district": "Nanded",
+   "first_press_date": "2026-04-08",
+   "first_press_url": "https://pudhari.news/maharashtra/marathwada/nanded/nanded-news-umri-kawalguda-bhandara-food-poisoning-250-people-hospitalized-mk94",
+   "language": "Marathi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "budruk",
+    "kavalguda",
+    "nanded"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 250,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Burhanpur",
+   "first_press_date": "2026-04-09",
+   "first_press_url": "https://www.etvbharat.com/hi/state/burhanpur-heat-intensifies-outbreak-vomiting-diarrhea-additional-beds-district-hospital-madhya-pradesh-news-mps26040904311",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "burhanpur",
+    "catcment"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 70,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Mayurbhanj",
+   "first_press_date": "2026-04-13",
+   "first_press_url": "https://www.orissapost.com/suspected-food-poisoning-leaves-128-students-sick/",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "baripada",
+    "kakaband",
+    "maiurbanj",
+    "rasgovindpur"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 146,
+    "deaths": 1
+   }
+  },
+  {
+   "state": "Telangana",
+   "district": "Hyderabad",
+   "first_press_date": "2026-04-15",
+   "first_press_url": "https://telanganatoday.com/heatwave-triggers-surge-in-gastroenteritis-cases-in-hyderabad",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "cilkalguda",
+    "cintabai",
+    "dudibavi",
+    "hiderabad",
+    "secunderabad"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 65,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Telangana",
+   "district": "Hyderabad",
+   "first_press_date": "2026-04-16",
+   "first_press_url": "https://medicaldialogues.in/amp/news/education/medical-colleges/over-30-gandhi-medical-college-hyderabad-students-fall-ill-after-water-contamination-1-contracts-hepatitis-report-168759",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "hiderabad",
+    "musirabad",
+    "secunderabad",
+    "undergraduate"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 30,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Cuttack",
+   "first_press_date": "2026-04-23",
+   "first_press_url": "https://odishatv.in/odisha/over-60-fall-sick-after-eating-funeral-meal-in-odishas-banki-11757199",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "baidesvar",
+    "banki",
+    "cutack",
+    "kalapatar",
+    "limits"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 60,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Jharkhand",
+   "district": "Giridih",
+   "first_press_date": "2026-04-27",
+   "first_press_url": "https://khabargaon.com/state/jharkhand-giridih-food-poisoning-bajto-panchayat-child-dies/25884",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "bajto",
+    "giridih",
+    "palmo",
+    "sadar"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 60,
+    "deaths": 1
+   }
+  },
+  {
+   "state": "Jammu and Kashmir",
+   "district": "Srinagar",
+   "first_press_date": "2026-05-02",
+   "first_press_url": "https://kashmirobserver.net/2026/05/02/hepatitis-outbreak-among-children-in-srinagar-locality/",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "jadibal",
+    "kimber",
+    "resipora",
+    "srinagar"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 18,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Jajpur",
+   "first_press_date": "2026-05-02",
+   "first_press_url": "https://odishaconnect.com/jajpur-dahi-bara-food-poisoning-40-ill/",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "dasaratapur",
+    "dasaratpur",
+    "jajpur",
+    "patapur"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 58,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Kalahandi",
+   "first_press_date": "2026-05-08",
+   "first_press_url": "https://odishatv.in/odisha/jaundice-outbreak-infects-13-in-kalahandi-village-16-more-under-suspicion-11812900",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "bavanipatna",
+    "kairmal",
+    "kalahandi",
+    "sadar"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 13,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Balangir",
+   "first_press_date": "2026-05-09",
+   "first_press_url": "https://www.dharitri.com/over-80-people-infected-after-eating-at-wedding-feast-in-balangir/",
+   "language": "Odia",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "balangir",
+    "bartia",
+    "bolangir",
+    "kaprakol",
+    "rengali"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 80,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Chhattisgarh",
+   "district": "Janjgir-Champa",
+   "first_press_date": "2026-05-12",
+   "first_press_url": "https://www.theweek.in/news/india/2026/05/12/teen-dies-after-eating-watermelon-in-chhattisgarh-three-more-hospitalised-probe-underway.html",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": false,
+   "place_words": [
+    "akaltara",
+    "campa",
+    "dalha",
+    "janjgir"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 4,
+    "deaths": 1
+   }
+  },
+  {
+   "state": "Chhattisgarh",
+   "district": "Durg",
+   "first_press_date": "2026-05-13",
+   "first_press_url": "https://www.patrika.com/bhilai-news/vomiting-and-diarrhea-spread-in-former-cm-bhupesh-baghel-s-home-village-20575160",
+   "language": "Hindi",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "belaudi",
+    "gadadih",
+    "patan"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 51,
+    "deaths": 1
+   }
+  },
+  {
+   "state": "Mizoram",
+   "district": "Lawngtlai",
+   "first_press_date": "2026-05-14",
+   "first_press_url": "https://article.wn.com/view/2026/05/14/Suspected_gastroenteritis_kills_53yearold_in_Mizoram_s_Lawng/",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 0
+  },
+  {
+   "state": "Rajasthan",
+   "district": "Sri Ganganagar",
+   "first_press_date": "2026-05-14",
+   "first_press_url": "https://newswav.com/article/48-students-from-private-school-in-sri-ganganagar-suffer-food-poisoning-aft-A2605_fzPeYG",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "ganga",
+    "ganganagar",
+    "johad",
+    "netevala",
+    "sriganganagar",
+    "vater"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 48,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Jaunpur",
+   "first_press_date": "2026-05-14",
+   "first_press_url": "https://www.amarujala.com/uttar-pradesh/jaunpur/smallpox-outbreak-30-people-in-the-same-settlement-fall-ill-jaunpur-news-c-193-1-svns1025-155127-2026-05-14",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "jafrabad",
+    "jaunpur",
+    "nasahi"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 30,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Kendrapara",
+   "first_press_date": "2026-05-16",
+   "first_press_url": "https://pragativadi.com/suspected-watermelon-poisoning-in-kendrapara-village-claims-minors-life-family-hospitalised/",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "dihapada",
+    "kendrapada",
+    "kendrapara",
+    "kupuni",
+    "patamundai"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 5,
+    "deaths": 1
+   }
+  },
+  {
+   "state": "Assam",
+   "district": "Tamulpur",
+   "first_press_date": "2026-05-17",
+   "first_press_url": "https://www.headline8.news/assam/mass-food-poisoning-in-goreswar-leaves-over-100-people-ill-34642/",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "baksa",
+    "betna",
+    "digalipar",
+    "gandicok",
+    "goresvar",
+    "tamulpur"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 100,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Himachal Pradesh",
+   "district": "Mandi",
+   "first_press_date": "2026-05-22",
+   "first_press_url": "https://newsarenaindia.com/states/17-jaundice-cases-reported-in-sundernagar/77981",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "cuncil",
+    "mandi",
+    "sundernagar"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 17,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Sundargarh",
+   "first_press_date": "2026-05-24",
+   "first_press_url": "https://pragativadi.com/diarrhoea-outbreak-kills-two-in-sundargarh-village/",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "hemgir",
+    "hemgiri",
+    "jharsuguda",
+    "nuadihi",
+    "sundargarh",
+    "victims"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 30,
+    "deaths": 4
+   }
+  },
+  {
+   "state": "Himachal Pradesh",
+   "district": "Shimla",
+   "first_press_date": "2026-05-25",
+   "first_press_url": "https://medicaldialogues.in/state-news/himachal-pradesh/viral-hepatitis-cases-rise-among-children-shimla-health-dept-intensifies-surveillance-171278",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "daial",
+    "jonal",
+    "simla",
+    "upadiai"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 11,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Punjab",
+   "district": "Sangrur",
+   "first_press_date": "2026-05-27",
+   "first_press_url": "https://hindi.oneindia.com/news/punjab/punjab-sangrur-wedding-ceremony-70-people-fall-ill-after-having-food-news-hindi-1573215.html",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "munak",
+    "sangrur"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 72,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Kerala",
+   "district": "Wayanad",
+   "first_press_date": "2026-06-06",
+   "first_press_url": "https://www.onmanorama.com/news/kerala/2026/06/06/over-40-students-under-treatment-for-suspected-food-poisoning-in-wayanad.html",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "baselios",
+    "bateri",
+    "koliadi",
+    "sultan",
+    "vaianad"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 150,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Guna",
+   "first_press_date": "2026-06-08",
+   "first_press_url": "https://www.aajtak.in/madhya-pradesh/story/mp-guna-municipal-negligence-ward-9-kids-suffer-jaundice-hepatitis-a-ntc-dhrj-rpti-2573070-2026-06-08",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": false,
+   "place_words": [
+    "cuncil"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 18,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Kerala",
+   "district": "Kozhikode",
+   "first_press_date": "2026-06-11",
+   "first_press_url": "https://www.onmanorama.com/news/kerala/2026/06/11/77-people-on-nipah-contact-list-in-kozhikode-two-in-highest-risk-category.amp.html",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "calicut",
+    "kojhikode",
+    "ramanatukara"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 1,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Chhattisgarh",
+   "district": "Bemetara",
+   "first_press_date": "2026-06-12",
+   "first_press_url": "https://www.patrika.com/bemetara-news/21-children-fall-ill-after-eating-gupchup-in-chhattisgarh-20662417",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "bemetara",
+    "biloni",
+    "navagarh",
+    "vikli"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 21,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Uttarakhand",
+   "district": "Chamoli",
+   "first_press_date": "2026-06-13",
+   "first_press_url": "https://www.amarujala.com/uttarakhand/chamoli/many-children-in-kimoli-village-are-suffering-from-jaundice-karnpryag-news-c-48-1-kpg1001-124524-2026-06-13",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "camoli",
+    "kimoli",
+    "naraianbagad"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 10,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Indore",
+   "first_press_date": "2026-06-16",
+   "first_press_url": "https://www.amarujala.com/madhya-pradesh/indore/indore-after-bhagirathpura-a-borehole-in-the-bangarda-area-has-now-spewed-contaminated-water-leaving-more-t-2026-06-16",
+   "language": "Hindi",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "bangarda",
+    "indore",
+    "mahavir"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 12,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Assam",
+   "district": "Barpeta",
+   "first_press_date": "2026-06-19",
+   "first_press_url": "https://www.indiatodayne.in/assam/video/two-die-of-japanese-encephalitis-in-assams-barpeta-four-cases-confirmed-1410928-2026-06-19",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "barpeta"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 4,
+    "deaths": 2
+   }
+  },
+  {
+   "state": "Assam",
+   "district": "Kamrup",
+   "first_press_date": "2026-06-22",
+   "first_press_url": "https://www.indiatodayne.in/assam/story/rangia-reports-rise-in-japanese-encephalitis-cases-two-dead-health-department-intensifies-response-1412023-2026-06-22",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "kamrup",
+    "rangia"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": null,
+    "deaths": 2
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Jajpur",
+   "first_press_date": "2026-06-22",
+   "first_press_url": "https://ommcomnews.com/odisha-news/over-50-fall-ill-in-suspected-diarrhoea-outbreak-in-jajpur-village/",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "binjharpur",
+    "haladidiha",
+    "jajpur"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 50,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Kerala",
+   "district": "Kottayam",
+   "first_press_date": "2026-06-22",
+   "first_press_url": "https://keralakaumudi.com/kerala/general/a-young-man-died-of-food-poisoning-after-eating-food-from-a-toddy-shop-1769379",
+   "language": "Malayalam",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "aimanam",
+    "culabagam",
+    "kotaiam",
+    "kumarakom",
+    "victim"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 6,
+    "deaths": 1
+   }
+  },
+  {
+   "state": "Jharkhand",
+   "district": "Garhwa",
+   "first_press_date": "2026-06-26",
+   "first_press_url": "https://www.prabhatkhabar.com/state/jharkhand/garhwa/kasturba-school-garhwa-food-poisoning-100-girls-hospitalized",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": false,
+   "place_words": [
+    "balika",
+    "bavanatpur",
+    "garhva",
+    "karaundi"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 100,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Mau",
+   "first_press_date": "2026-06-27",
+   "first_press_url": "https://www.amarujala.com/uttar-pradesh/mau/31-children-suffering-from-diarrhea-admitted-in-three-days-mau-news-c-295-1-svns1028-147689-2026-06-27",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": false,
+   "place_words": [
+    "paediatric"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 31,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Assam",
+   "district": "Dhemaji",
+   "first_press_date": "2026-07-04",
+   "first_press_url": "https://www.sentinelassam.com/north-east-india-news/assam-news/assam-58-people-hospitalised-after-suspected-food-poisoning-at-jonai-nam-kirtan",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "demaji",
+    "dibrugarh",
+    "event",
+    "jonai",
+    "kirtan",
+    "patients",
+    "prasad",
+    "treated"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 58,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Karnataka",
+   "district": "Chikkaballapur",
+   "first_press_date": "2026-07-05",
+   "first_press_url": "https://news.webindia123.com/news/articles/India/20260705/4471530.html",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "cikabalapur",
+    "cikabalapura",
+    "cikatekahali",
+    "sidlagata"
+   ],
+   "count_found": null,
+   "counts_looked_for": {
+    "ill": null,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Jharkhand",
+   "district": "Dumka",
+   "first_press_date": "2026-07-06",
+   "first_press_url": "https://www.amarujala.com/jharkhand/ranchi/21-students-fall-ill-after-consuming-contaminated-food-in-dumkas-masalia-inquiry-demanded-ranchi-news-c-1-1-noi1475-4472142-2026-07-06",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "dindaial",
+    "dumka",
+    "kausal",
+    "masalia"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 21,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Telangana",
+   "district": "Kamareddy",
+   "first_press_date": "2026-07-06",
+   "first_press_url": "https://www.deccanchronicle.com/amp/southern-states/telangana/12-gurukulam-students-fall-ill-after-meals-1968851",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "bansvada",
+    "biknur",
+    "gurukulam",
+    "kamaredi"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 12,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Gujarat",
+   "district": "Sabarkantha",
+   "first_press_date": "2026-07-09",
+   "first_press_url": "https://www.etvbharat.com/en/state/three-children-die-of-chandipura-virus-in-gujarats-sabarkantha-enn26070903718",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "civil",
+    "himatnagar",
+    "sabarkanta"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 7,
+    "deaths": 3
+   }
+  },
+  {
+   "state": "Telangana",
+   "district": "Nagarkurnool",
+   "first_press_date": "2026-07-09",
+   "first_press_url": "https://www.deccanchronicle.com/amp/southern-states/telangana/over-40-pvtg-gurukul-students-fall-ill-after-eating-khichdi-in-nagarkurnool-food-samples-sent-for-testing-1969723",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "acampet",
+    "amrabad",
+    "gurukul",
+    "kurnul",
+    "mananur",
+    "nagarkurnul"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 40,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Karnataka",
+   "district": "Kalaburagi",
+   "first_press_date": "2026-07-10",
+   "first_press_url": "https://www.nationalheraldindia.com/national/over-45-students-fall-ill-after-hostel-meal-in-karnatakas-kalaburagi",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "citapur",
+    "dandoti",
+    "desai",
+    "gulbarga",
+    "kalaburagi",
+    "minoriti",
+    "morarji"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 45,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Karnataka",
+   "district": "Bengaluru South",
+   "first_press_date": "2026-07-10",
+   "first_press_url": "https://www.republicworld.com/india/11-students-hospitalised-after-suspected-food-poisoning-at-residential-school-in-karnataka-2026-07-10-131890",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "ambedkar",
+    "basavanapura",
+    "bengaluru",
+    "ramanagara",
+    "ramanagaram"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 11,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Maharashtra",
+   "district": "Nandurbar",
+   "first_press_date": "2026-07-12",
+   "first_press_url": "https://www.freepressjournal.in/mumbai/maharashtra-40-hostel-students-fall-ill-after-consuming-suspected-poisonous-meal-in-nandurbar-food-samples-taken-for-further-investigation",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "nandurbar",
+    "sahada",
+    "social",
+    "velfare"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 40,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Ratlam",
+   "first_press_date": "2026-07-18",
+   "first_press_url": "https://freepressjournal.in/indore/contaminated-well-water-sickens-more-than-80-villagers-in-mps-ratlam-21-hospitalised-discharged",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "ajampur",
+    "dodia",
+    "piploda",
+    "ratlam"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 80,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Himachal Pradesh",
+   "district": "Kullu",
+   "first_press_date": "2026-07-21",
+   "first_press_url": "https://www.amarujala.com/himachal-pradesh/kullu/jaundice-outbreak-in-the-city-28-people-including-15-children-hospitalized-kullu-news-c-89-1-ssml1012-182066-2026-07-21",
+   "language": "Hindi",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": false,
+   "place_words": [
+    "akara",
+    "bajar",
+    "gadsa",
+    "lagvalei",
+    "sisamati",
+    "sultanpur",
+    "valei"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 38,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Mayurbhanj",
+   "first_press_date": "2026-07-23",
+   "first_press_url": "https://www.orissapost.com/?p=885950",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "balika",
+    "baripada",
+    "bijatala",
+    "maiurbanj",
+    "rairangpur",
+    "saragada"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 50,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Maharashtra",
+   "district": "Amravati",
+   "first_press_date": "2026-07-26",
+   "first_press_url": "https://navbharatlive.com/maharashtra/amravati/melghat-70-80-tribal-students-suffer-food-poisoning-at-government-ashram-school-dharni-1889083.html",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "amravati",
+    "darni",
+    "melgat",
+    "titamba"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 75,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Chhattisgarh",
+   "district": "Kanker",
+   "first_press_date": "2026-07-26",
+   "first_press_url": "https://www.etvbharat.com/hi/state/kanker-malaria-outbreak-2-students-death-11-hostel-children-test-positive-cts26072603674",
+   "language": "Hindi",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "bastar",
+    "domahra",
+    "irada",
+    "kanker",
+    "mardapoti"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 14,
+    "deaths": 2
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Puri",
+   "first_press_date": "2026-07-28",
+   "first_press_url": "https://www.etvbharat.com/en/state/33-students-ill-after-eating-midday-meal-containing-dead-lizard-in-puri-school-enn26072806727",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "aragarh",
+    "delang",
+    "matiapada",
+    "nimapada"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 33,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Chhattisgarh",
+   "district": "Kabirdham",
+   "first_press_date": "2026-07-30",
+   "first_press_url": "https://www.patrika.com/kawardha-news/3-dead-and-50-malaria-positive-20789222",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "bodla",
+    "kabirdam",
+    "kavarda",
+    "mudvahi"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 50,
+    "deaths": 3
+   }
+  },
+  {
+   "state": "Kerala",
+   "district": "Kannur",
+   "first_press_date": "2026-08-01",
+   "first_press_url": "https://keralakaumudi.com/local/kannur/local-news-kannur-1786096",
+   "language": "Malayalam",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "aralam",
+    "cananore",
+    "iriti",
+    "kanur",
+    "kijhpali"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 44,
+    "deaths": 1
+   }
+  },
+  {
+   "state": "Gujarat",
+   "district": "Patan",
+   "first_press_date": "2026-08-03",
+   "first_press_url": "https://www.patrika.com/ahmedabad-news/chandipura-virus-case-detected-in-patan-7-year-old-girl-tests-positive-20802338",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "patan",
+    "sankari"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 4,
+    "deaths": 2
+   }
+  },
+  {
+   "state": "Telangana",
+   "district": "Warangal",
+   "first_press_date": "2026-08-03",
+   "first_press_url": "https://telanganatoday.com/students-taken-ill-after-food-poisoning-at-girls-ashram-school-in-warangals-wardhannapet",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "varangal",
+    "vardanapet"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 27,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Telangana",
+   "district": "Nalgonda",
+   "first_press_date": "2026-08-03",
+   "first_press_url": "https://www.deccanchronicle.com/amp/southern-states/telangana/22-students-fall-ill-food-poisoning-at-private-school-hostel-1976383",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "nakrekal",
+    "nalgonda"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 22,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Shivpuri",
+   "first_press_date": "2026-08-04",
+   "first_press_url": "https://www.amarujala.com/madhya-pradesh/shivpuri-news-56-suffer-food-poisoning-after-consuming-stale-kheer-at-religious-feast-one-critical-2026-08-04",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "bagvala",
+    "hanuman",
+    "kalan",
+    "satanvada",
+    "sivpuri"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 56,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Uttarakhand",
+   "district": "Pithoragarh",
+   "first_press_date": "2026-08-05",
+   "first_press_url": "https://www.amarujala.com/uttarakhand/pithoragarh/viral-and-diarrhea-outbreak-in-kanar-village-pithoragarh-2026-08-05",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "bangapani",
+    "kanar",
+    "munsiari",
+    "pitoragarh"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 255,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Haryana",
+   "district": "Sirsa",
+   "first_press_date": "2026-08-05",
+   "first_press_url": "https://www.etvbharat.com/hi/state/more-than-30-people-infected-by-contaminated-drinking-water-in-sirsa-more-than-30-people-infected-due-to-contaminated-drinking-water-in-sirsa-health-department-surveyed-423-households-and-sent-samples-for-testing-hrs26080503509",
+   "language": "Hindi",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "sirsa"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 216,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Gautam Buddha Nagar",
+   "first_press_date": "2026-08-06",
+   "first_press_url": "https://www.amarujala.com/delhi-ncr/noida/25-people-fall-ill-after-drinking-contaminated-water-at-saviour-greenarch-noida-news-c-23-1-lko1064-102494-2026-08-06",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "bisrak",
+    "gautam",
+    "greater",
+    "grinarc",
+    "noida",
+    "saviur",
+    "societi"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 25,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Balasore",
+   "first_press_date": "2026-08-06",
+   "first_press_url": "https://knewsodisha.com/state/over-70-people-hospitalized-with-diarrhea-and-vomiting-after-a-feast-784327",
+   "language": "Odia",
+   "pages_tried": 2,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "balasore",
+    "balesvar",
+    "jalesvar",
+    "karida"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 100,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Nagaland",
+   "district": "Wokha",
+   "first_press_date": "2026-08-07",
+   "first_press_url": "https://nagalandtribune.in/suspected-food-poisoning-leaves-28-ill-after-wokha-birthday-gathering/",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "birtdai",
+    "gatering"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 28,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Kerala",
+   "district": "Malappuram",
+   "first_press_date": "2026-08-07",
+   "first_press_url": "https://keralakaumudi.com/local/malappuram/local-news--malappuram-1788803",
+   "language": "Malayalam",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "cokad",
+    "kalikavu",
+    "karuvarakundu",
+    "malapuram",
+    "nariakam",
+    "region",
+    "tuvur"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 150,
+    "deaths": 1
+   }
+  },
+  {
+   "state": "Chhattisgarh",
+   "district": "Surguja",
+   "first_press_date": "2026-08-08",
+   "first_press_url": "https://www.amarujala.com/chhattisgarh/ambikapur/malaria-wreaks-havoc-in-udaipur-region-39-patients-from-pahari-korwa-and-pando-communities-test-positive-ambikapur-news-c-1-1-noi1488-4589182-2026-08-08",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "karanagar",
+    "matringa",
+    "musardand",
+    "sarguja",
+    "surguja",
+    "udaipur"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 39,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Bihar",
+   "district": "Khagaria",
+   "first_press_date": "2026-08-11",
+   "first_press_url": "https://bilkulonline.com/2026/08/11/over-165-fall-ill-after-consuming-prasad-in-bihars-khagaria/",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "hiadatpur",
+    "kagaria",
+    "mansi"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 165,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Assam",
+   "district": "Dima Hasao",
+   "first_press_date": "2026-08-12",
+   "first_press_url": "https://www.headline8.news/assam/suspected-food-poisoning-in-dima-hasao-leaves-60-hospitalised-after-community-event-40537/",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "haflong",
+    "hasao",
+    "lasang",
+    "mahur"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 60,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Telangana",
+   "district": "Siddipet",
+   "first_press_date": "2026-08-17",
+   "first_press_url": "https://telanganatoday.com/twenty-five-students-taken-ill-after-having-sunday-dinner-at-kgbv-maddur",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "balika",
+    "cerial",
+    "madur",
+    "sidipet"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 25,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Himachal Pradesh",
+   "district": "Kullu",
+   "first_press_date": "2026-08-19",
+   "first_press_url": "https://www.etvbharat.com/en/state/nearly-40-children-fall-ill-several-hospitalised-after-eating-kheer-mid-day-meal-in-himachal-pradesh-kullu-school-enn26081900743",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "patlikuhal"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 40,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Balaghat",
+   "first_press_date": "2026-08-24",
+   "first_press_url": "https://dailypioneer.com/india/24-tribal-children-die-in-mps-balaghat",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "baiga",
+    "baihar",
+    "balagat",
+    "birsa",
+    "bondari",
+    "matla"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 431,
+    "deaths": 29
+   }
+  },
+  {
+   "state": "Maharashtra",
+   "district": "Palghar",
+   "first_press_date": "2026-08-24",
+   "first_press_url": "https://saamtv.esakal.com/maharashtra/palghar-tribal-ashram-school-incident-1st-class-student-dies-under-suspicious-circumstances-in-masvan-ashram-bbj88",
+   "language": "Marathi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "masvan",
+    "palgar",
+    "vikramgad"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 26,
+    "deaths": 2
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Rayagada",
+   "first_press_date": "2026-08-24",
+   "first_press_url": "https://odishatv.in/odisha/fever-outbreak-in-odishas-rayagada-2-children-die-quack-treatment-under-scanner-12425193",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 0
+  },
+  {
+   "state": "Rajasthan",
+   "district": "Kota",
+   "first_press_date": "2026-08-25",
+   "first_press_url": "https://openthemagazine.com/india/when-school-lunch-becomes-a-health-scare-why-the-kota-incident-is-putting-indias-mid-day-meal-system-back-in-focus",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "devli",
+    "mandi",
+    "punia",
+    "ramganj"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 27,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Maharashtra",
+   "district": "Chandrapur",
+   "first_press_date": "2026-09-01",
+   "first_press_url": "https://pudhari.news/maharashtra/vidarbha/chandrapur/chandrapur-jivati-ashram-school-food-poisoning-lizard-found-in-meal-30-students-ill-ng81",
+   "language": "Marathi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "amaru",
+    "candrapur",
+    "jivati",
+    "nagarala"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 30,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Shivpuri",
+   "first_press_date": "2026-09-02",
+   "first_press_url": "https://www.amarujala.com/madhya-pradesh/shivpuri/four-children-from-the-same-family-died-in-shivpuri-within-10-days-their-condition-deteriorated-following-fever-vomiting-and-diarrhea-shivpuri-news-c-1-1-noi1227-4677471-2026-09-02",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "famili",
+    "fisical",
+    "sivpuri"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 4,
+    "deaths": 4
+   }
+  },
+  {
+   "state": "Maharashtra",
+   "district": "Nashik",
+   "first_press_date": "2026-09-05",
+   "first_press_url": "https://www.esakal.com/uttar-maharashtra/nashik/todays-latest-marathi-news-klw26b04662-txt-khamain3-20260905043336",
+   "language": "Marathi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": false,
+   "place_words": [
+    "kalvan",
+    "nasik",
+    "visapur"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 34,
+    "deaths": 1
+   }
+  },
+  {
+   "state": "Assam",
+   "district": "Dhemaji",
+   "first_press_date": "2026-09-07",
+   "first_press_url": "https://www.headline8.news/as/assam/10-seriously-ill-due-to-food-poisoning-in-jonai-14903/",
+   "language": "Assamese",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": false,
+   "place_words": [
+    "demaji",
+    "jonai",
+    "ratker"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 10,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Uttarakhand",
+   "district": "Nainital",
+   "first_press_date": "2026-09-07",
+   "first_press_url": "https://news24online.com/india/jaundice-outbreak-in-nainital-over-100-fall-sick-2-dead-as-suspected-water-contamination-sparks-fear/917184/",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "haldvani",
+    "jeolikote",
+    "jiolikot",
+    "nainital"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 250,
+    "deaths": 2
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Bhadrak",
+   "first_press_date": "2026-09-07",
+   "first_press_url": "https://sambadenglish.com/latest-news/bhadrak-sevashram-school-students-fall-ill-after-lizard-found-in-mid-day-meal-all-stable-12504139",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "badrak",
+    "damnagar",
+    "jaianagar",
+    "munsipatna"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 130,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Bihar",
+   "district": "West Champaran",
+   "first_press_date": "2026-09-12",
+   "first_press_url": "https://www.aajtak.in/bihar/story/bagaha-golgappa-food-poisoning-bhawal-village-lclcn-strc-2641536-2026-09-12",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "bagaha",
+    "baval",
+    "camparan",
+    "pascim",
+    "ramnagar"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 12,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Bihar",
+   "district": "Patna",
+   "first_press_date": "2026-09-16",
+   "first_press_url": "https://www.aajtak.in/bihar/story/patna-bihta-shraddh-feast-food-poisoning-20-people-hospitalized-lcla-strc-2643547-2026-09-16",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "bihta",
+    "kadakpur",
+    "kancanpur",
+    "patna"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 20,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Nabarangpur",
+   "first_press_date": "2026-09-18",
+   "first_press_url": "https://knewsodisha.com/state/diarrhoea-outbreak-in-nabarangpur-over-20-affected-790929",
+   "language": "Odia",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "kendugat",
+    "nabarangpur",
+    "novrangpur",
+    "pujariguda",
+    "umarkote",
+    "umerkote"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 25,
+    "deaths": 1
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Rayagada",
+   "first_press_date": "2026-09-18",
+   "first_press_url": "https://odishabytes.com/jaundice-outbreak-at-govt-residential-school-in-odishas-rayagada-70-girls-test-positive/",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "kolnara",
+    "raiagada",
+    "rebadi"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 70,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Kerala",
+   "district": "Alappuzha",
+   "first_press_date": "2026-09-18",
+   "first_press_url": "https://www.onmanorama.com/news/kerala/2026/09/18/chickenpox-outbreak-kayamkulam.amp.html",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "alapujha",
+    "alepei",
+    "kaiamkulam",
+    "mainli",
+    "municipaliti"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 24,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Tamil Nadu",
+   "district": "Chennai",
+   "first_press_date": "2026-09-19",
+   "first_press_url": "https://ddindia.co.in/2026/09/dengue-cases-rise-across-tamil-nadu-amid-monsoon-chennai-worst-affected/",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "cenai",
+    "madras"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 87,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Tamil Nadu",
+   "district": "Tiruvallur",
+   "first_press_date": "2026-09-25",
+   "first_press_url": "https://www.businesstoday.in/india/story/dead-lizard-in-sambhar-40-students-fall-ill-after-consuming-school-breakfast-authorities-clean-school-kitchen-557839-2026-09-25",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "kotaiur",
+    "mapedu",
+    "tiruvalur",
+    "union"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 40,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Maharashtra",
+   "district": "Satara",
+   "first_press_date": "2026-09-27",
+   "first_press_url": "https://pudhari.news/maharashtra/satara/satara-taliye-contaminated-water-gastro-like-infection-250-affected-sk95",
+   "language": "Marathi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "koregaon",
+    "satara",
+    "talie"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 250,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Assam",
+   "district": "Kokrajhar",
+   "first_press_date": "2026-09-28",
+   "first_press_url": "https://www.indiatodayne.in/assam/video/assam-cit-kokrajhar-students-protest-after-over-60-fall-ill-in-suspected-food-poisoning-case-1456262-2026-09-28",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "balagaon",
+    "gambari",
+    "institute",
+    "kokrajhar",
+    "sikla",
+    "tecnologi"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 60,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Gujarat",
+   "district": "Gandhinagar",
+   "first_press_date": "2026-09-29",
+   "first_press_url": "https://english.gujaratsamachar.com/news/ahmedabad/gnlu-students-at-health-risk-177-students-fall-sick-that-includes-93-dengue-cases-amid-severe-outbreak-and-sanitation-crisis-80146667251",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "gandinagar",
+    "gujarat",
+    "national",
+    "universiti"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 93,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Ganjam",
+   "first_press_date": "2026-09-29",
+   "first_press_url": "https://www.prameyanews7.com/diarrhea-outbreak-in-the-village",
+   "language": "Odia",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": false,
+   "place_words": [
+    "berhampur",
+    "brahmapur",
+    "darakote",
+    "ganjam",
+    "martapur",
+    "patasala",
+    "rajanapali",
+    "sanakemundi"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 19,
+    "deaths": 4
+   }
+  },
+  {
+   "state": "Jharkhand",
+   "district": "Koderma",
+   "first_press_date": "2026-09-30",
+   "first_press_url": "https://palpalindia.com/2026/09/30/Jharkhand-48-children-fall-ill-after-eating-mid-day-meal-in-Koderma-hospitalised-with-stomach-pain-and-food-poisoning.html",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": false,
+   "place_words": [
+    "harijan",
+    "kodarma",
+    "koderma",
+    "marakcho",
+    "markaco",
+    "pratmik",
+    "utkramit"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 48,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Maharashtra",
+   "district": "Satara",
+   "first_press_date": "2026-10-02",
+   "first_press_url": "https://pudhari.news/maharashtra/satara/satara-bhuinj-region-dengue-outbreak-250-patients-sk95",
+   "language": "Marathi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "buinj",
+    "degaon",
+    "ojarde",
+    "oters",
+    "satara"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 250,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Morena",
+   "first_press_date": "2026-10-07",
+   "first_press_url": "https://www.amarujala.com/madhya-pradesh/morena/outbreak-of-dengue-and-viral-fever-panic-following-the-deaths-of-two-women-morena-news-c-1-1-noi1227-4806812-2026-10-07",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "kailaras",
+    "madogarh",
+    "morena"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 150,
+    "deaths": 2
+   }
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Budaun",
+   "first_press_date": "2026-10-08",
+   "first_press_url": "https://www.amarujala.com/uttar-pradesh/budaun/fever-outbreak-wreaks-havoc-in-naithu-village-six-dead-including-a-boy-and-two-teenage-girls-in-20-days-badaun-news-c-123-1-sbly1001-174899-2026-10-08",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "badaun",
+    "budaun",
+    "jagat",
+    "naitu"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": null,
+    "deaths": 6
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Mayurbhanj",
+   "first_press_date": "2026-10-08",
+   "first_press_url": "https://www.orissapost.com/46-girls-fall-ill-at-manatri-ssd-hostel/",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "badasahi",
+    "baripada",
+    "maiurbanj",
+    "manatri"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 46,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Assam",
+   "district": "Kokrajhar",
+   "first_press_date": "2026-10-10",
+   "first_press_url": "https://www.headline8.news/assam/four-family-members-fall-ill-after-suspected-food-poisoning-in-fakiragram-13-year-old-girl-dies-44053/",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "fakiragram",
+    "kasibari",
+    "kokrajhar"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 4,
+    "deaths": 1
+   }
+  },
+  {
+   "state": "Rajasthan",
+   "district": "Pali",
+   "first_press_date": "2026-10-10",
+   "first_press_url": "https://www.patrika.com/en/pali-news/rajasthan-pali-people-fall-sick-after-feast-children-admitted-bangar-hospital-20973221",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "chipon",
+    "piara"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 250,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Bhopal",
+   "first_press_date": "2026-10-11",
+   "first_press_url": "https://www.freepressjournal.in/bhopal/13-students-hospitalised-after-suspected-food-poisoning-at-government-residential-school-in-bhopal-lizard-allegedly-found-in-meal",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "bopal",
+    "mugalia",
+    "nilbad",
+    "sramodaia"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 13,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Bhopal",
+   "first_press_date": "2026-10-11",
+   "first_press_url": "https://www.freepressjournal.in/bhopal/40-students-hospitalised-after-eating-manit-hostel-mess-food-in-bhopal-seven-samples-sent-for-testing",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "bopal",
+    "manit"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 40,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Mayurbhanj",
+   "first_press_date": "2026-10-11",
+   "first_press_url": "https://ommcomnews.com/odisha-news/couple-dies-of-suspected-food-poisoning-in-mayurbhanj/",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "baripada",
+    "bisoi",
+    "caturisahi",
+    "limits",
+    "maiurbanj",
+    "manada",
+    "rairangpur"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 2,
+    "deaths": 2
+   }
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Rampur",
+   "first_press_date": "2026-10-12",
+   "first_press_url": "https://www.prabhatkhabar.com/state/uttar-pradesh/rampur-news-navratri-kuttu-atta-food-poisoning-25-people-sick-seven-family-members-hospitalized",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "mohalas",
+    "rampur"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 25,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Ghaziabad",
+   "first_press_date": "2026-10-12",
+   "first_press_url": "https://www.jagran.com/uttar-pradesh/noida-16-ill-in-ghaziabad-after-eating-kuttu-atta-during-navratri-40402078.html",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "gajiabad",
+    "sector",
+    "vijai"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 16,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Jammu and Kashmir",
+   "district": "Doda",
+   "first_press_date": "2026-10-14",
+   "first_press_url": "https://indianexpress.com/article/india/dengue-cases-surge-jammu-district-10921232/",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "badervah"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 200,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Kerala",
+   "district": "Malappuram",
+   "first_press_date": "2026-10-14",
+   "first_press_url": "https://www.uniindia.com/south-india/health-kerala-jaundice/213238",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "farsa",
+    "hotel",
+    "kalikavu",
+    "malapuram",
+    "manjeri",
+    "restaurant",
+    "tiruvali",
+    "vandur"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 114,
+    "deaths": 2
+   }
+  },
+  {
+   "state": "Manipur",
+   "district": "Imphal West",
+   "first_press_date": "2026-10-15",
+   "first_press_url": "https://www.rediff.com/news/commentary/2026/oct/15/manipur-84-bsf-jawans-hospitalised-for-food-poisoning/255c25e1ba9938c7522ac0598860cd7d",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "construction",
+    "imfal",
+    "lamsang",
+    "patients",
+    "temporari"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 84,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Mandsaur",
+   "first_press_date": "2026-10-18",
+   "first_press_url": "https://www.etvbharat.com/hi/state/mandsaur-malaria-outbreaks-two-children-death-100-villagers-ill-jabalpur-road-accident-3-death-mps26101801278",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "banpura",
+    "choti",
+    "kotdi",
+    "mandsaur"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 100,
+    "deaths": 2
+   }
+  },
+  {
+   "state": "Maharashtra",
+   "district": "Bhandara",
+   "first_press_date": "2026-10-21",
+   "first_press_url": "https://www.uniindia.com/west-india/health-navratri-feast-illness/221246",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "bandara",
+    "karasi",
+    "lakani"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 300,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Varanasi",
+   "first_press_date": "2026-10-24",
+   "first_press_url": "https://www.amarujala.com/uttar-pradesh/varanasi/four-deaths-in-one-month-in-mangalpur-village-people-suffering-from-fever-and-joint-pain-in-varanasi-2026-10-24",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "mangalpur",
+    "varanasi",
+    "vidiapit"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 10,
+    "deaths": 4
+   }
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Amethi",
+   "first_press_date": "2026-10-30",
+   "first_press_url": "https://health.medicaldialogues.in/latest-news/17-hospitalised-in-amethi-after-consuming-food-at-fair-182347",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "ameti",
+    "kotva"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 102,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Maharashtra",
+   "district": "Mumbai Suburban",
+   "first_press_date": "2026-11-02",
+   "first_press_url": "https://www.esakal.com/mumbai/bhandup-news-70-to-100-people-suffer-food-poisoning-at-wedding-feast-bride-groom-and-wedding-guests-admitted-hospital-mvk02",
+   "language": "Marathi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "bandup",
+    "mumbai",
+    "suburban"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 70,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Maharashtra",
+   "district": "Pune",
+   "first_press_date": "2026-11-03",
+   "first_press_url": "https://www.hindustantimes.com/cities/pune-news/pune-logs-843-dengue-cases-in-october-highest-monthly-tally-this-year-101793646257502.html",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "baner",
+    "ieravada",
+    "kotrud"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 843,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Assam",
+   "district": "Kamrup Metropolitan",
+   "first_press_date": "2026-11-03",
+   "first_press_url": "https://www.sentinelassam.com/breakingnews/assam-engineering-college-students-fall-ill-after-dead-monkey-found-in-hostel-water-tank",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "enginiring",
+    "guvahati",
+    "jalukbari",
+    "kamrup",
+    "metropolitan"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 50,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Khordha",
+   "first_press_date": "2026-11-03",
+   "first_press_url": "https://knewsodisha.com/state/diarrhoea-outbreak-at-vani-vihar-womens-hostel-798086",
+   "language": "Odia",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "bubanesvar",
+    "korda",
+    "kurda",
+    "universiti",
+    "utkal",
+    "vihar",
+    "vomen"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 12,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Kerala",
+   "district": "Wayanad",
+   "first_press_date": "2026-11-03",
+   "first_press_url": "https://news.careers360.com/kerala-wayanad-school-shut-for-week-after-around-100-students-fell-ill/amp",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "josef",
+    "kalpeta",
+    "vaianad"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 100,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Sambalpur",
+   "first_press_date": "2026-11-04",
+   "first_press_url": "https://www.newindianexpress.com/states/odisha/2026/Nov/04/over-300-students-of-vedic-college-in-jaundice-grip-biju-janata-dal",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "international",
+    "sambalpur",
+    "vedic"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 300,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Maharashtra",
+   "district": "Raigad",
+   "first_press_date": "2026-11-06",
+   "first_press_url": "https://pudhari.news/maharashtra/raigad/alibag-borlipanchatan-308-diarrhea-cases-health-department-survey-ab96",
+   "language": "Marathi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "alibag",
+    "borlipancatan",
+    "raigad",
+    "srivardan"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 308,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Siddharthnagar",
+   "first_press_date": "2026-11-08",
+   "first_press_url": "https://telanganatoday.com/suspected-food-poisoning-leaves-30-hospitalised-in-ups-siddharthnagar",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "kalanakor",
+    "kesraha",
+    "pedari",
+    "sidartnagar"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 150,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Lucknow",
+   "first_press_date": "2026-11-12",
+   "first_press_url": "https://www.amarujala.com/lucknow/malihabad-three-children-from-one-household-die-within-four-days-panic-ensues-in-the-village-2026-11-12",
+   "language": "Hindi",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "kandsara",
+    "lucknov",
+    "malihabad"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 3,
+    "deaths": 3
+   }
+  },
+  {
+   "state": "Maharashtra",
+   "district": "Wardha",
+   "first_press_date": "2026-11-15",
+   "first_press_url": "https://www.esakal.com/vidarbha/dengue-outbreak-kutki-village-hinganghat-wardha-health-alert-vss03",
+   "language": "Marathi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "hingangat",
+    "kutki",
+    "varda"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 15,
+    "deaths": 1
+   }
+  },
+  {
+   "state": "Rajasthan",
+   "district": "Sirohi",
+   "first_press_date": "2026-11-15",
+   "first_press_url": "https://www.etvbharat.com/hi/state/sirohi-pindwara-bhula-unknown-disease-two-children-death-health-department-alert-rjs26111503561",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "chitaria",
+    "mahadev",
+    "pindvara",
+    "sirohi"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 3,
+    "deaths": 2
+   }
+  },
+  {
+   "state": "Kerala",
+   "district": "Thiruvananthapuram",
+   "first_press_date": "2026-11-17",
+   "first_press_url": "https://www.keralakaumudi.com/en/kerala/general/kariavattom-campus-closed-following-dengue-outbreak-1827281",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 0
+  },
+  {
+   "state": "Andhra Pradesh",
+   "district": "Anantapur",
+   "first_press_date": "2026-11-17",
+   "first_press_url": "https://www.thehindu.com/news/national/andhra-pradesh/nearly-40-students-of-kgbv-at-gummagatta-in-andhras-anantapur-district-fall-ill-after-dinner/article71710864.ece",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "anantapur",
+    "anantapuramu",
+    "balika",
+    "gumagata"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 40,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Maharashtra",
+   "district": "Satara",
+   "first_press_date": "2026-11-18",
+   "first_press_url": "https://www.esakal.com/satara/40-people-contract-dengue-like-illness-in-mundhe-panic-grips-village-pjp78",
+   "language": "Marathi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "karad",
+    "munde",
+    "satara"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 40,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Telangana",
+   "district": "Hyderabad",
+   "first_press_date": "2026-11-20",
+   "first_press_url": "https://www.eenadu.net/breaking-news/426013421",
+   "language": "Telugu",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "gacibovli",
+    "hiderabad",
+    "universiti"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 45,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Muzaffarnagar",
+   "first_press_date": "2026-11-21",
+   "first_press_url": "https://www.ibc24.in/muzaffarnagar/up-40-people-fell-ill-after-eating-carrot-halwa-at-a-wedding-ceremony-in-muzaffarnagar-3837666.html",
+   "language": "Hindi",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "budana",
+    "mujafarnagar",
+    "nagva"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 100,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Balaghat",
+   "first_press_date": "2026-11-22",
+   "first_press_url": "https://www.thehindu.com/news/national/madhya-pradesh/over-100-children-12-adults-hospitalised-after-eating-chowmein-at-village-fair-in-madhya-pradesh/article71730680.ece",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "balagat",
+    "kirnapur"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 130,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Jharkhand",
+   "district": "Palamu",
+   "first_press_date": "2026-11-22",
+   "first_press_url": "https://lagatar.in/jharkhand-over-200-people-fall-ill-after-housewarming-feast-in-palamu-dc-ordered-to-treatment-and-an-investigation",
+   "language": "Hindi",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "bajar",
+    "chatarpur",
+    "jamua",
+    "kardiha",
+    "naudiha",
+    "palamau",
+    "palamu"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 400,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Rajasthan",
+   "district": "Kota",
+   "first_press_date": "2026-11-22",
+   "first_press_url": "https://timesofindia.indiatimes.com/city/jaipur/10-test-positive-for-hepatitis-a-after-water-contamination-in-kota-village/articleshow/136080857.cms",
+   "language": "Hindi",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "girdarpura"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 97,
+    "deaths": 1
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Angul",
+   "first_press_date": "2026-11-22",
+   "first_press_url": "https://www.utkalpost.com/food-poisoning-in-angul-15-critical-after-consuming-biryani/",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "angul",
+    "anugul",
+    "baliabeda",
+    "kaniha",
+    "valiabeda"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 20,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Maharashtra",
+   "district": "Thane",
+   "first_press_date": "2026-11-24",
+   "first_press_url": "https://www.jaimaharashtranews.com/maharashtra-marathi-news/bhiwandi-food-poisoning-incident-after-shawarma-consumption-leaves-seventeen-people-including-children-hospitalized/992291",
+   "language": "Marathi",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "bivandi",
+    "roadside",
+    "savarma",
+    "vanjarpati"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 120,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Telangana",
+   "district": "Sangareddy",
+   "first_press_date": "2026-11-25",
+   "first_press_url": "https://www.hmtvlive.com/telugu-news/medak-sangareddy/jogipet-hostel-food-poisoning-15-girls-ill-probe-demanded-217090",
+   "language": "Telugu",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "andole",
+    "jogipet",
+    "sangaredi"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 15,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Rajasthan",
+   "district": "Bundi",
+   "first_press_date": "2026-11-26",
+   "first_press_url": "https://www.etvbharat.com/en/state/bundi-food-poisoning-sawamani-feast-leaves-many-hospitalized-panic-in-hindoli-pipaliya-village-enn26112608415",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "bundi",
+    "hindoli",
+    "pipalia"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 60,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Etawah",
+   "first_press_date": "2026-11-27",
+   "first_press_url": "https://www.bhaskar.com/local/uttar-pradesh/etawah/takha/news/etawah-mohri-village-viral-fever-health-checkup-dengue-malaria-test-139816459.html",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "etavah",
+    "itavah",
+    "mohri",
+    "navar",
+    "sarsai"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 45,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Amroha",
+   "first_press_date": "2026-11-29",
+   "first_press_url": "https://hindi.news18.com/news/uttar-pradesh/amroha-food-poisoning-50-people-fall-ill-after-bhaat-feast-paneer-local18-11021154.html",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "adampur",
+    "amroha",
+    "jiotiba",
+    "sergarh",
+    "serpur"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 50,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Ballia",
+   "first_press_date": "2026-12-01",
+   "first_press_url": "https://www.jagran.com/uttar-pradesh/ballia-in-belthara-road-ballia-two-sisters-died-under-suspicious-circumstances-within-24-hours-three-other-children-in-the-family-have-also-fallen-ill-40454359.html",
+   "language": "Hindi",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "balia",
+    "bauldi",
+    "beltara",
+    "farsatar"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 4,
+    "deaths": 2
+   }
+  },
+  {
+   "state": "Kerala",
+   "district": "Thiruvananthapuram",
+   "first_press_date": "2026-12-02",
+   "first_press_url": "https://www.onmanorama.com/kerala/top-news/2026/12/02/125-students-hospitalised-after-food-poisoning-during-biriyani-challenge-at-tvm-school.html",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "ariancode",
+    "biriani",
+    "calenge",
+    "cembur",
+    "fundraising",
+    "neiatinkara",
+    "tiruvanantapuram",
+    "trivandrum"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 266,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Chhattisgarh",
+   "district": "Bilaspur",
+   "first_press_date": "2026-12-03",
+   "first_press_url": "https://www.bhaskar.com/local/chhattisgarh/bilaspur/news/bilaspur-prayas-residential-school-jaundice-outbreak-health-update-139874946.html",
+   "language": "Hindi",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "bilaspur",
+    "praias"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 22,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Bihar",
+   "district": "Bhagalpur",
+   "first_press_date": "2026-12-03",
+   "first_press_url": "https://www.bhaskar.com/local/bihar/bhagalpur/kharik/news/a-health-team-arrived-to-investigate-the-deaths-of-a-father-and-daughter-due-to-vomiting-and-diarrhea-within-17-days-dbp-139869324.html",
+   "language": "Hindi",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "bagalpur",
+    "bahatra",
+    "karik"
+   ],
+   "count_found": false,
+   "counts_looked_for": {
+    "ill": 2,
+    "deaths": 2
+   }
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Basti",
+   "first_press_date": "2026-12-03",
+   "first_press_url": "https://www.bhaskar.com/local/uttar-pradesh/basti/nagarbazar/news/nagar-bazar-mali-tola-measles-outbreak-health-department-investigation-139871058.html",
+   "language": "Hindi",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": false,
+   "place_words": [
+    "bajar",
+    "malitola"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 10,
+    "deaths": 1
+   }
+  },
+  {
+   "state": "Kerala",
+   "district": "Malappuram",
+   "first_press_date": "2026-12-03",
+   "first_press_url": "https://www.newindianexpress.com/kerala/2026/Dec/03/38-year-old-man-dies-of-jaundice-after-allegedly-contracting-infection-from-hotel-food-in-manjeri",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "farja",
+    "hotel",
+    "malapuram",
+    "manjeri",
+    "ojhukur"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 100,
+    "deaths": 1
+   }
+  },
+  {
+   "state": "Kerala",
+   "district": "Kottayam",
+   "first_press_date": "2026-12-04",
+   "first_press_url": "https://www.keralakaumudi.com/local/kottayam/local-news-kottayam-1832773",
+   "language": "Malayalam",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "arund",
+    "cempu",
+    "kotaiam",
+    "mainli",
+    "maravanturut",
+    "mulakulam",
+    "talaiolaparambu",
+    "udaianapuram",
+    "vaikom",
+    "velur"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 133,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Karnataka",
+   "district": "Davanagere",
+   "first_press_date": "2026-12-04",
+   "first_press_url": "https://www.prajavani.net/news/karnataka-news/channagiri-workers-food-poisoning-illness-4440097",
+   "language": "Kannada",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "areca",
+    "canagiri",
+    "davanagere",
+    "donihali",
+    "vorkers"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 15,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Andhra Pradesh",
+   "district": "Guntur",
+   "first_press_date": "2026-12-06",
+   "first_press_url": "https://www.uniindia.com/south-india/health-ap-students/268424",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "amaravati",
+    "campus",
+    "guntur",
+    "mangalagiri",
+    "nirukonda",
+    "universiti"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 200,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Telangana",
+   "district": "Jagtial",
+   "first_press_date": "2026-12-07",
+   "first_press_url": "https://www.indiatoday.in/health/story/nipah-virus-telangana-jagtial-suspected-cluster-deaths-tests-toddy-ban-3055689-2026-12-07",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "atmakur",
+    "jagtial",
+    "karimnagar",
+    "raikal",
+    "spread"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 7,
+    "deaths": 5
+   }
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Bhopal",
+   "first_press_date": "2026-12-08",
+   "first_press_url": "https://hindi.news18.com/news/madhya-pradesh/bhopal-dengue-cases-rises-health-dept-and-municipal-corporation-starts-campaign-local18-11041266.html",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "bopal"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 49,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Meghalaya",
+   "district": "West Garo Hills",
+   "first_press_date": "2026-12-08",
+   "first_press_url": "https://themeghalayanexpress.com/27-children-down-with-measles-in-a-garo-hills-village-but-only-11-of-45-have-taken-the-vaccine/",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "anogre",
+    "asanang",
+    "kamagre",
+    "rongram"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 27,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Rajasthan",
+   "district": "Jaipur",
+   "first_press_date": "2026-12-08",
+   "first_press_url": "https://www.etvbharat.com/hi/state/more-than-30-people-who-attended-wedding-at-hotel-have-fallen-ill-due-to-food-poisoning-in-jaipur-rjs26120804206",
+   "language": "Hindi",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "destination",
+    "during",
+    "hotel",
+    "jaipur",
+    "sitapura"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 150,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Odisha",
+   "district": "Rayagada",
+   "first_press_date": "2026-12-08",
+   "first_press_url": "https://www.newindianexpress.com/states/odisha/2026/Dec/08/2-scrub-typhus-deaths-in-odishas-rayagada-town-put-health-officials-on-toes",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "kaliansingpur",
+    "raiagada",
+    "raniguda"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": null,
+    "deaths": 3
+   }
+  },
+  {
+   "state": "Tamil Nadu",
+   "district": "Kancheepuram",
+   "first_press_date": "2026-12-08",
+   "first_press_url": "https://www.dinamalar.com/news/tamil-nadu-district-news-kancheepuram/15-people-admitted-to-hospital-after-eating-food-from-lizard-fall/4397807",
+   "language": "Tamil",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": false,
+   "place_words": [
+    "factori",
+    "kancipuram",
+    "oragadam",
+    "orakadam"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 15,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Indore",
+   "first_press_date": "2026-12-10",
+   "first_press_url": "https://www.amarujala.com/madhya-pradesh/indore/dengue-cases-in-indore-over-200-patients-identified-health-department-marks-three-areas-2026-12-10",
+   "language": "Hindi",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "banvarkuan",
+    "indore",
+    "kajrana"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 200,
+    "deaths": 0
+   }
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Balaghat",
+   "first_press_date": "2026-12-11",
+   "first_press_url": "https://indianexpress.com/article/india/balaghat-children-deaths-hospital-outbreak-madhya-pradesh-11001295/",
+   "language": "English",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "balagat",
+    "birsa"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": null,
+    "deaths": 37
+   }
+  },
+  {
+   "state": "Assam",
+   "district": "Lakhimpur",
+   "first_press_date": "2026-12-11",
+   "first_press_url": "https://hubnetwork.in/mysterious-illness-claims-two-childrens-lives-in-lakhimpurhealth-teams-rush-to-village/",
+   "language": "English",
+   "pages_tried": 2,
+   "pages_opened": 2,
+   "place_named": true,
+   "place_words": [
+    "cakulibaria",
+    "lakimpur"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 7,
+    "deaths": 2
+   }
+  },
+  {
+   "state": "Gujarat",
+   "district": "Rajkot",
+   "first_press_date": "2026-12-12",
+   "first_press_url": "https://www.gujaratsamachar.com/news/rajkot/rajkot-contaminated-water-outbreak-kagvad-jetpur-30-ill-37991677990",
+   "language": "Gujarati",
+   "pages_tried": 1,
+   "pages_opened": 1,
+   "place_named": true,
+   "place_words": [
+    "jetpur",
+    "kagvad",
+    "rajkot"
+   ],
+   "count_found": true,
+   "counts_looked_for": {
+    "ill": 30,
+    "deaths": 0
+   }
+  }
+ ]
+}
