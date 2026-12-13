@@ -34,6 +34,8 @@
 
   var RAW = [], ALL = [], POOL = [], DECK = [], DISTRICTS = [], T = {}, at = 0, ENDS = '';
   var cur = null, answered = false, inRound = 0, rightInRound = 0, dealtAt = 0, streak = 0, RECORD_ENDS = '';
+  var called = false;           // the clipping on the desk was guessed (so it goes to a pile on the next deal)
+  var PILE_MAX = 7;             // slips drawn in a pile
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   /* ---- The clipping ---- */
@@ -67,6 +69,7 @@
 
   function show(o, judged) {
     cur = o;
+    called = false;
     answered = false;
     $('desk').hidden = false;
     $('c-paper').textContent = o.first_press_paper || '';
@@ -148,6 +151,48 @@
       else done();
     }
     race = requestAnimationFrame(step);
+  }
+
+  /* ---- The two piles: on the next deal the stamped clipping shrinks and flies to its pile ---- */
+  var piled = { 'in': 0, 'out': 0 };
+  function clearPiles() {
+    piled = { 'in': 0, 'out': 0 };
+    ['in', 'out'].forEach(function (k) {
+      $('pile-' + k + '-n').textContent = '0';
+      $('pile-' + k).querySelector('.chk-pile-stack').textContent = '';
+    });
+    $('piles').hidden = true;
+  }
+  function addSlip(k) {
+    piled[k]++;
+    $('pile-' + k + '-n').textContent = num(piled[k]);
+    var stack = $('pile-' + k).querySelector('.chk-pile-stack');
+    if (stack.children.length < PILE_MAX) {
+      var i = stack.children.length, slip = document.createElement('i');
+      slip.className = 'chk-slip' + (k === 'out' ? ' is-out' : '');
+      slip.style.setProperty('--r', ((i % 2 ? 1 : -1) * (2 + i * 1.6)).toFixed(1) + 'deg');
+      slip.style.setProperty('--y', (-i * 3) + 'px');
+      stack.appendChild(slip);
+    }
+  }
+  function toPile(o) {
+    var k = TRUTH[o.verdict];
+    if (!k) return;
+    $('piles').hidden = false;
+    var clip = $('clip'), stack = $('pile-' + k).querySelector('.chk-pile-stack');
+    var from = clip.getBoundingClientRect(), to = stack.getBoundingClientRect();
+    if (reduce || !clip.animate || !from.width || !to.width) { addSlip(k); return; }
+    var ghost = document.createElement('div');
+    ghost.className = 'chk-ghost' + (k === 'out' ? ' is-out' : '');
+    ghost.style.cssText = 'left:' + from.left + 'px;top:' + from.top + 'px;width:' + from.width + 'px;height:' + from.height + 'px';
+    document.body.appendChild(ghost);
+    var dx = to.left + to.width / 2 - (from.left + from.width / 2), dy = to.top + to.height / 2 - (from.top + from.height / 2);
+    var sc = Math.max(.06, to.width / from.width);
+    var a = ghost.animate([
+      { transform: 'translate(0, 0) scale(1) rotate(-1.2deg)', opacity: 1 },
+      { transform: 'translate(' + dx + 'px, ' + dy + 'px) scale(' + sc + ') rotate(' + (k === 'out' ? -14 : 14) + 'deg)', opacity: .9 }
+    ], { duration: 460, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
+    a.onfinish = function () { if (ghost.parentNode) ghost.parentNode.removeChild(ghost); addSlip(k); };
   }
 
   /* ---- The district in the government's reports since 2009 ---- */
@@ -245,6 +290,7 @@
       said.textContent = 'You said: ' + GUESS[guess] + '. ' + (ok ? 'Right.' : 'The record says otherwise.');
       said.classList.toggle('is-wrong', !ok);
       tally();
+      called = true;
       tell('guess', o, { guess: guess, right: ok });
     }
     if (endingDue()) { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
@@ -268,7 +314,8 @@
     if (!DECK.length) return;
     if (at >= DECK.length) { shuffle(DECK); at = 0; }
     var o = DECK[at++];
-    if (inRound >= ROUND) { inRound = 0; rightInRound = 0; }   // a deal after the seventh call starts a new round
+    if (inRound >= ROUND) { inRound = 0; rightInRound = 0; clearPiles(); }   // a deal after the seventh call starts a new round
+    else if (called && cur) toPile(cur);
     show(o, true);
     dealtAt = Date.now();
     tally();
@@ -316,7 +363,7 @@
     if (i !== -1) { DECK.splice(i, 1); if (i < at) at--; DECK.splice(at, 0, o); at++; }
     show(o, !!TRUTH[o.verdict]);
     if (TRUTH[o.verdict]) {
-      if (inRound >= ROUND) { inRound = 0; rightInRound = 0; }
+      if (inRound >= ROUND) { inRound = 0; rightInRound = 0; clearPiles(); }
       dealtAt = Date.now();
       tally();
       tell('deal', o);

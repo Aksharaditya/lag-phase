@@ -273,3 +273,44 @@
   .chk-clock-label { font-size: 19px; max-width: 48rem; }
   .chk-streak { font-size: 18px; }
 }
+
+/* ---- batch 4b (13 Dec, 19:25): the two piles at the desk's bottom corners ---- */
+.chk-desk { grid-template-areas: "left clock" "left right" "piles piles"; grid-template-rows: auto 1fr auto; }
+.chk-piles { grid-area: piles; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; width: 100%; }
+.chk-piles[hidden] { display: none; }
+.chk-pile { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 9rem; }
+.chk-pile-n { margin: 0; font: 400 15px/1 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+.chk-pile-stack { position: relative; width: 64px; height: 56px; }
+.chk-pile-label { margin: 0; font: 400 11px/1.35 var(--mono); letter-spacing: .03em; color: var(--quiet); text-align: center; }
+.chk-slip {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  width: 56px;
+  height: 40px;
+  background: linear-gradient(180deg, #e6dfd0, #d9d1c0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .6);
+  rotate: var(--r, 0deg);
+  translate: 0 var(--y, 0);
+}
+/* a thin ink line where the stamp sat: red on the slips no row lists */
+.chk-slip::after { content: ''; position: absolute; right: 6px; bottom: 7px; width: 22px; height: 9px; border: 2px solid #1b1916; border-radius: 2px; rotate: -8deg; }
+.chk-slip.is-out::after { border-color: var(--red-hot); }
+.chk-ghost { position: fixed; z-index: 50; pointer-events: none; background: linear-gradient(180deg, #e6dfd0, #d9d1c0); box-shadow: 0 16px 24px rgba(0, 0, 0, .6); transform-origin: 50% 50%; }
+@media (max-width: 899px) {
+  .chk-desk { grid-template-areas: "clock" "left" "right" "piles"; grid-template-rows: auto; }
+  .chk-pile { width: 8rem; }
+}
+@media (min-width: 2000px) {
+  .chk-pile { width: 13rem; }
+  .chk-pile-n { font-size: 20px; }
+  .chk-pile-label { font-size: 15px; }
+  .chk-pile-stack { width: 88px; height: 76px; }
+  .chk-slip { width: 78px; height: 56px; }
+}
+/* the video's 2560 screen: the piles sit in the empty margins beside the desk, so they add no height */
+@media (min-width: 2400px) {
+  .chk-desk { position: relative; grid-template-areas: "left clock" "left right"; grid-template-rows: auto 1fr; }
+  .chk-piles { position: absolute; left: -10.5rem; right: -10.5rem; bottom: 0; width: auto; }
+  .chk-pile { width: 8.5rem; }
+}
