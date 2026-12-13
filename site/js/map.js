@@ -543,7 +543,7 @@
     var marksCanvas = el('canvas', 'lp-marks');
     outlineCanvas.setAttribute('aria-hidden', 'true');
     marksCanvas.setAttribute('role', 'img');
-    marksCanvas.setAttribute('aria-label', 'Map of India. Each outbreak appears as a red mark on the day it started and turns grey on the day it was reported.');
+    marksCanvas.setAttribute('aria-label', 'Map of India. Each outbreak appears as a red mark, not yet reported, on the day it started and turns grey on the day it was reported.');
     stage.appendChild(outlineCanvas);
     stage.appendChild(marksCanvas);
     // The outline is drawn once into a hidden canvas and copied each frame
@@ -1239,7 +1239,7 @@
       unpin();
       gameCard.innerHTML = '';
       gameCard.appendChild(el('h2', 'lp-game-title', 'Beat the record'));
-      gameCard.appendChild(el('p', 'lp-game-text', 'A year of real outbreaks plays. Red marks have begun but are not in the public record yet. Tap one before it turns grey.'));
+      gameCard.appendChild(el('p', 'lp-game-text', 'A year of real outbreaks plays. Red marks have begun but have not been reported yet. Tap one before it turns grey.'));
       gameCard.appendChild(el('p', 'lp-game-text lp-game-muted', 'You score the days you were ahead of the record.'));
       var row = el('div', 'lp-game-actions');
       row.appendChild(button('Start', startGame));
@@ -1453,7 +1453,7 @@
       darkTint.hidden = true;
       darkLink.textContent = 'The two records, side by side';
       darkLink.href = 'two-records.html';
-      marksCanvas.setAttribute('aria-label', 'Map of India in ' + (+t.year || 2026) + '. Government outbreaks appear as dots, red until reported; outbreaks in the press record appear as rings on the day the news reported them.');
+      marksCanvas.setAttribute('aria-label', 'Map of India in ' + (+t.year || 2026) + '. Government outbreaks appear as dots, red while not yet reported; outbreaks in the press record appear as rings on the day the news reported them.');
     }
 
     function placeTwo() {
