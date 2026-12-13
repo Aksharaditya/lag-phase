@@ -199,7 +199,7 @@ fetch('data/two_records.json').then(r => r.json()).then(t => {
   const langs = Object.keys(t.source_languages).filter(l => l !== 'not stated');
   set('year', t.year);
   set('sub', `One is the government's weekly outbreak report. The other was built by AI models reading the news in ${langs.length} languages, ` +
-    `told not to open the government's reports. It holds ${num(t.press_record_outbreaks)} outbreaks so far, ${num(t.from_sources_not_in_english)} of them from news not in English. ` +
+    `told not to open the government's reports. It holds ${num(t.press_record_outbreaks)} outbreaks, ${num(t.from_sources_not_in_english)} of them from news not in English. ` +
     `Plain code then holds each one against the government record.`);
 
   // the year in two lanes
