@@ -2,7 +2,8 @@
  "about": "A press record of disease outbreaks in India in 2026. Compiled on 2026-12-13 by AI models (Claude Sonnet) reading the news region by region, in English and in local languages, told not to open the weekly outbreak reports. Each entry names the page it came from. It is what the models found, not every story printed.",
  "readers": 6,
  "entries_left_out": {
-  "same outbreak found twice (kept once)": 14
+  "same outbreak found twice (kept once)": 14,
+  "a season's count for a whole district or city, not one outbreak": 11
  },
  "outbreaks": [
   {
@@ -1471,32 +1472,6 @@
    "region_read": "North"
   },
   {
-   "state": "Kerala",
-   "district": "Ernakulam",
-   "district_other_names": [
-    "Kochi",
-    "Cochin",
-    "Kalamassery",
-    "Aluva",
-    "Kakkanad",
-    "Thrikkakara"
-   ],
-   "place": "Kochi and surrounding Ernakulam localities",
-   "disease": "Dengue surge with leptospirosis, malaria and chikungunya during monsoon",
-   "disease_family": "dengue",
-   "began": "2026-06-20",
-   "first_press_date": "2026-06-30",
-   "first_press_url": "https://keralakaumudi.com/local/ernakulam/local-news-ernakulam-1772931",
-   "peak_date": "2026-07-19",
-   "peak_url": "https://keralakaumudi.com/local/ernakulam/local-news-ernakulam-1780678",
-   "cases_reported": 280,
-   "deaths_reported": 5,
-   "deaths_official": null,
-   "source_language": "Malayalam",
-   "note": "Dengue counts were 131 in ten days in late June and 280 in the first 17 days of July, with about five confirmed leptospirosis deaths in July and over 10,000 fever patients at government hospitals.",
-   "region_read": "South"
-  },
-  {
    "state": "Assam",
    "district": "Dhemaji",
    "district_other_names": [
@@ -2138,27 +2113,6 @@
    "region_read": "East and north-east"
   },
   {
-   "state": "Maharashtra",
-   "district": "Nashik",
-   "district_other_names": [
-    "Nashik city"
-   ],
-   "place": "Nashik city",
-   "disease": "Dengue surge after monsoon rain",
-   "disease_family": "dengue",
-   "began": "2026-08",
-   "first_press_date": "2026-08-12",
-   "first_press_url": "https://www.freepressjournal.in/pune/nashik-dengue-cases-rise-after-rains-19-new-cases-670-suspected-cases-reported-in-a-week",
-   "peak_date": "2026-10-13",
-   "peak_url": "https://www.freepressjournal.in/pune/nashik-81-dengue-cases-reported-in-september-mosquito-menace-persists",
-   "cases_reported": 182,
-   "deaths_reported": 0,
-   "deaths_official": null,
-   "source_language": "English",
-   "note": "Nashik city logged 19 dengue cases and 670 suspected cases in one August week, then 81 in September, 182 for the first nine months.",
-   "region_read": "Centre and west"
-  },
-  {
    "state": "Assam",
    "district": "Dima Hasao",
    "district_other_names": [
@@ -2223,28 +2177,6 @@
    "source_language": "English",
    "note": "Thirty to forty pupils fell ill after the school kheer and several were hospitalised; the cause was under investigation.",
    "region_read": "North"
-  },
-  {
-   "state": "Manipur",
-   "district": "Churachandpur",
-   "district_other_names": [
-    "Lamka",
-    "New Lamka"
-   ],
-   "place": "district-wide",
-   "disease": "dengue",
-   "disease_family": "dengue",
-   "began": "2026-04",
-   "first_press_date": "2026-08-23",
-   "first_press_url": "https://ukhrultimes.com/13-yr-old-dies-dengue-churachandpur-cases-752/",
-   "peak_date": "2026-10-22",
-   "peak_url": "https://nenow.in/north-east-news/manipur/manipur-churachandpur-records-3713-dengue-cases-nine-deaths-since-april.html",
-   "cases_reported": 3713,
-   "deaths_reported": 9,
-   "deaths_official": 4,
-   "source_language": "English",
-   "note": "Dengue climbed from 752 cases in late August to 3,713 by 20 October with nine reported deaths, of which only four were lab-confirmed.",
-   "region_read": "East and north-east"
   },
   {
    "state": "Madhya Pradesh",
@@ -2334,44 +2266,6 @@
    "region_read": "North"
   },
   {
-   "state": "Uttar Pradesh",
-   "district": "Sitapur",
-   "district_other_names": [],
-   "place": "Sitapur district",
-   "disease": "malaria surge (season total)",
-   "disease_family": "malaria",
-   "began": "",
-   "first_press_date": "2026-08-27",
-   "first_press_url": "https://www.amarujala.com/lucknow/lucknow-malaria-cases-surge-amidst-dengue-scare-1-084-cases-of-malaria-and-135-cases-of-dengue-2026-08-27",
-   "peak_date": "2026-08-27",
-   "peak_url": "https://www.amarujala.com/lucknow/lucknow-malaria-cases-surge-amidst-dengue-scare-1-084-cases-of-malaria-and-135-cases-of-dengue-2026-08-27",
-   "cases_reported": 563,
-   "deaths_reported": 0,
-   "deaths_official": null,
-   "source_language": "Hindi",
-   "note": "Sitapur had 563 malaria cases up to 24 August this year, the highest in the Lucknow division, with no deaths reported.",
-   "region_read": "North"
-  },
-  {
-   "state": "Uttar Pradesh",
-   "district": "Lucknow",
-   "district_other_names": [],
-   "place": "Lucknow district",
-   "disease": "dengue (season total, with malaria)",
-   "disease_family": "dengue",
-   "began": "",
-   "first_press_date": "2026-08-27",
-   "first_press_url": "https://www.amarujala.com/lucknow/lucknow-malaria-cases-surge-amidst-dengue-scare-1-084-cases-of-malaria-and-135-cases-of-dengue-2026-08-27",
-   "peak_date": "2026-08-27",
-   "peak_url": "https://www.amarujala.com/lucknow/lucknow-malaria-cases-surge-amidst-dengue-scare-1-084-cases-of-malaria-and-135-cases-of-dengue-2026-08-27",
-   "cases_reported": 98,
-   "deaths_reported": 0,
-   "deaths_official": null,
-   "source_language": "Hindi",
-   "note": "Lucknow district recorded 98 dengue cases and 212 malaria cases up to 24 August, with no deaths and an alert issued.",
-   "region_read": "North"
-  },
-  {
    "state": "Maharashtra",
    "district": "Chandrapur",
    "district_other_names": [
@@ -2414,27 +2308,6 @@
    "source_language": "Hindi",
    "note": "Four children and relatives from one family died within about ten days after fever, vomiting and diarrhoea; the cause was unconfirmed and a waterfall visit on 16 August was noted.",
    "region_read": "Centre and west"
-  },
-  {
-   "state": "Odisha",
-   "district": "Malkangiri",
-   "district_other_names": [
-    "Kudumulugumma"
-   ],
-   "place": "Kudumulugumma block (about 40 percent of cases) and other blocks",
-   "disease": "Malaria",
-   "disease_family": "malaria",
-   "began": "2026-01",
-   "first_press_date": "2026-09-03",
-   "first_press_url": "https://pragativadi.com/malaria-cases-surge-in-malkangiri-7239-detected/",
-   "cases_reported": 7239,
-   "deaths_reported": 3,
-   "note": "Seven-month malaria count for the district passed 7,200 with 2,816 in July alone, three deaths, and a state team was sent to review.",
-   "deaths_official": null,
-   "source_language": "English",
-   "peak_date": "2026-09-03",
-   "peak_url": "https://pragativadi.com/malaria-cases-surge-in-malkangiri-7239-detected/",
-   "region_read": "Odisha"
   },
   {
    "state": "Maharashtra",
@@ -2548,25 +2421,6 @@
    "region_read": "East and north-east"
   },
   {
-   "state": "West Bengal",
-   "district": "Murshidabad",
-   "district_other_names": [],
-   "place": "district-wide; most dengue hotspot panchayats in the state are here",
-   "disease": "dengue",
-   "disease_family": "dengue",
-   "began": "2026-08",
-   "first_press_date": "2026-09-14",
-   "first_press_url": "https://urbanacres.in/bengal-dengue-cases-double-past-5000-as-murshidabad-leads-surge/",
-   "peak_date": "2026-09-14",
-   "peak_url": "https://urbanacres.in/bengal-dengue-cases-double-past-5000-as-murshidabad-leads-surge/",
-   "cases_reported": 1072,
-   "deaths_reported": 0,
-   "deaths_official": null,
-   "source_language": "English",
-   "note": "A state bulletin up to 11 September put Murshidabad first among districts with 1,072 dengue cases; the report gives no district death count.",
-   "region_read": "East and north-east"
-  },
-  {
    "state": "Bihar",
    "district": "Patna",
    "district_other_names": [
@@ -2675,28 +2529,6 @@
    "source_language": "English",
    "note": "Chennai was named the worst-hit district in a monsoon dengue rise, with 87 of 156 fever admissions in one day testing positive; the district death count was not given.",
    "region_read": "South"
-  },
-  {
-   "state": "Odisha",
-   "district": "Sundargarh",
-   "district_other_names": [
-    "Rourkela",
-    "Tangarpali"
-   ],
-   "place": "Rourkela city hotspot; district-wide, death at Ujjalpur village, Tangarpali block",
-   "disease": "Scrub typhus",
-   "disease_family": "scrub_typhus",
-   "began": "2026-01",
-   "first_press_date": "2026-09-20",
-   "first_press_url": "https://odishaconnect.com/scrub-typhus-cases-rise-to-910-in-sundargarh-62-new-cases-reported/",
-   "peak_date": "2026-10-24",
-   "peak_url": "https://www.prameyanews.com/scrub-typhus-claims-63-year-old-mans-life-in-sundargarh-raises-health-concerns",
-   "cases_reported": 910,
-   "deaths_reported": 1,
-   "note": "District scrub typhus count passed 900 since January with 62 new in a day; a 63-year-old man's death at Ujjalpur was reported in late October, though a health centre doctor said he knew nothing of it.",
-   "deaths_official": null,
-   "source_language": "English",
-   "region_read": "Odisha"
   },
   {
    "state": "Tamil Nadu",
@@ -2850,29 +2682,6 @@
    "deaths_official": null,
    "source_language": "Marathi",
    "note": "About 250 suspected dengue cases were counted across eight villages in the Bhuinj health centre area.",
-   "region_read": "Centre and west"
-  },
-  {
-   "state": "Gujarat",
-   "district": "Ahmedabad",
-   "district_other_names": [
-    "Ahmedabad city",
-    "Gota",
-    "Chandlodia"
-   ],
-   "place": "Ahmedabad city, with Gota and Chandlodia as hotspots",
-   "disease": "Dengue surge",
-   "disease_family": "dengue",
-   "began": "2026-09",
-   "first_press_date": "2026-10-06",
-   "first_press_url": "https://english.gujaratsamachar.com/news/ahmedabad/ahmedabad-dengue-cases-september-72231579824",
-   "peak_date": "2026-12-08",
-   "peak_url": "https://english.gujaratsamachar.com/news/ahmedabad/ahmedabad-records-32percent-rise-in-dengue-cases-2105-infections-reported-in-11-months-66017121368",
-   "cases_reported": 2105,
-   "deaths_reported": 0,
-   "deaths_official": null,
-   "source_language": "English",
-   "note": "Municipal figures showed 756 dengue cases in September alone and 2,105 for the year to 6 December, about 32 percent above 2025; no deaths were mentioned.",
    "region_read": "Centre and west"
   },
   {
@@ -3265,28 +3074,6 @@
    "source_language": "Marathi",
    "note": "The headline gave 70 to 100 people ill after a Bhandup wedding feast, including the couple; the visible text gave no exact count.",
    "region_read": "Centre and west"
-  },
-  {
-   "state": "Bihar",
-   "district": "Patna",
-   "district_other_names": [
-    "Patna city",
-    "Kamla Nehru Nagar"
-   ],
-   "place": "Patna district",
-   "disease": "dengue",
-   "disease_family": "dengue",
-   "began": "2026-08",
-   "first_press_date": "2026-11-02",
-   "first_press_url": "https://www.etvbharat.com/hi/state/third-death-due-to-dengue-in-patna-number-of-infected-cases-crosses-537-this-year-brs26110202652",
-   "peak_date": "2026-11-02",
-   "peak_url": "https://www.etvbharat.com/hi/state/third-death-due-to-dengue-in-patna-number-of-infected-cases-crosses-537-this-year-brs26110202652",
-   "cases_reported": 537,
-   "deaths_reported": 3,
-   "deaths_official": null,
-   "source_language": "Hindi",
-   "note": "The district dengue-malaria officer put Patna at more than 537 cases this year, with three deaths, the latest a 23-year-old who died at PMCH; the first death was on 10 September.",
-   "region_read": "East and north-east"
   },
   {
    "state": "Maharashtra",
@@ -3812,25 +3599,6 @@
    "source_language": "Hindi",
    "note": "Many villagers had fever and the health team took blood samples from about 45 patients at a camp; dengue and malaria tests came back negative.",
    "region_read": "North"
-  },
-  {
-   "state": "Bihar",
-   "district": "Muzaffarpur",
-   "district_other_names": [],
-   "place": "Muzaffarpur district, SKMCH dengue ward",
-   "disease": "Dengue",
-   "disease_family": "dengue",
-   "began": "2026-11",
-   "first_press_date": "2026-11-29",
-   "first_press_url": "https://www.prabhatkhabar.com/state/bihar/muzaffarpur/skmch-dengue-ward-11-year-old-admitted-56-patients",
-   "peak_date": "2026-11-29",
-   "peak_url": "https://www.prabhatkhabar.com/state/bihar/muzaffarpur/skmch-dengue-ward-11-year-old-admitted-56-patients",
-   "cases_reported": 56,
-   "deaths_reported": 0,
-   "deaths_official": null,
-   "source_language": "Hindi",
-   "note": "The district's confirmed dengue count this season reached 56, with an 11-year-old girl admitted to the medical college dengue ward.",
-   "region_read": "East and north-east"
   },
   {
    "state": "Uttar Pradesh",

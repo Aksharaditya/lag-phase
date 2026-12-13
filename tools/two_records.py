@@ -40,6 +40,10 @@ LATE_LISTING_ROOM = 56          # days: an outbreak reported this close to the r
 FAMILIES = set(pc.FAMILY) | {'other'}
 # An outbreak that starts and is noticed within days (a feast, a water pipe) must be matched closely in time, or one
 # school's food poisoning in March is paired with another's in February. A slow one (jaundice, measles) gets more room.
+# The readers were asked for local outbreaks. A few entries are a district's dengue or malaria count for the season:
+# the government lists outbreaks, not season totals, so those cannot be held against it and are left out by name.
+SEASON = re.compile(r"\bsurge\b|season total|count this season|\bthis year\b|district[- ]wide|since january|[- ]month \w+ count|"
+                    r"for the year|climbed from", re.I)
 SEARCH_PAGES = True      # tests turn this off: they have no reports to search
 QUICK = {'food_poisoning', 'cholera_diarrhoea', 'nipah'}
 ROOM = {True: (7, 5), False: (30, 14)}        # days before the start the press gives, days after its first report
@@ -222,6 +226,8 @@ def tidy(entry, region):
         return None, 'report not dated in %d' % YEAR
     if not str(e.get('first_press_url') or '').startswith('http'):
         return None, 'no source page'
+    if SEASON.search(' '.join(str(e.get(k) or '') for k in ('place', 'disease', 'note'))):
+        return None, "a season's count for a whole district or city, not one outbreak"
     e['disease_family'] = e.get('disease_family') if e.get('disease_family') in FAMILIES else 'other'
     e['district_other_names'] = [n for n in (e.get('district_other_names') or []) if isinstance(n, str)]
     for k in ('cases_reported', 'deaths_reported', 'deaths_official'):

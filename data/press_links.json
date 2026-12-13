@@ -1,0 +1,24 @@
+{
+ "about": "Open the source page of every outbreak in the press record and write down which ones opened. A page that does not open here may only be refusing automatic readers.",
+ "checked_on": "2026-12-13",
+ "tried": 195,
+ "opened": 185,
+ "answers": {
+  "200": 185,
+  "403": 5,
+  "URLError": 4,
+  "308": 1
+ },
+ "did_not_open": {
+  "https://article.wn.com/view/2026/05/14/Suspected_gastroenteritis_kills_53yearold_in_Mizoram_s_Lawng/": "URLError",
+  "https://english.gujaratsamachar.com/news/gujarat/15-cholera-cases-confirmed-in-jamnagar-31-hospitalised-25664837259.html": 308,
+  "https://www.jaimaharashtranews.com/maharashtra-marathi-news/bhiwandi-food-poisoning-incident-after-shawarma-consumption-leaves-seventeen-people-including-children-hospitalized/992291": "URLError",
+  "https://www.orissapost.com/?p=885950": "URLError",
+  "https://www.orissapost.com/suspected-food-poisoning-leaves-128-students-sick/": "URLError",
+  "https://www.patrika.com/ahmedabad-news/chandipura-virus-case-detected-in-patan-7-year-old-girl-tests-positive-20802338": 403,
+  "https://www.patrika.com/bemetara-news/21-children-fall-ill-after-eating-gupchup-in-chhattisgarh-20662417": 403,
+  "https://www.patrika.com/bhilai-news/vomiting-and-diarrhea-spread-in-former-cm-bhupesh-baghel-s-home-village-20575160": 403,
+  "https://www.patrika.com/en/pali-news/rajasthan-pali-people-fall-sick-after-feast-children-admitted-bangar-hospital-20973221": 403,
+  "https://www.patrika.com/kawardha-news/3-dead-and-50-malaria-positive-20789222": 403
+ }
+}

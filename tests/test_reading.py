@@ -540,6 +540,13 @@ class TwoRecords(unittest.TestCase):
         self.assertFalse(self.t.same_place(a, b))
         self.assertTrue(self.t.same_place(a, dict(self.item, place='Puniya Devari school')))
 
+    def test_a_seasons_count_for_a_district_is_not_an_outbreak(self):
+        season = dict(self.item, first_press_url='https://example.org/a', disease='Dengue surge', place='Kota city',
+                      note='Municipal figures showed 756 cases in September and 2,105 for the year.')
+        self.assertIsNone(self.t.tidy(season, 'north')[0])
+        one = dict(self.item, first_press_url='https://example.org/a', note='The first death of the season in one village.')
+        self.assertIsNotNone(self.t.tidy(one, 'north')[0])
+
     def test_an_entry_without_a_dated_source_is_left_out(self):
         self.assertIsNone(self.t.tidy(dict(self.item, first_press_url='', first_press_date='2026-08-25'), 'north')[0])
         self.assertIsNone(self.t.tidy(dict(self.item, first_press_url='https://example.org/a', first_press_date='2026-08'), 'north')[0])
