@@ -1,122 +1,131 @@
 {
- "about": "Photographs shown on the site, each with its source, licence and a caption that says what it really shows. The modern ones (era \"modern\") are from Wikimedia Commons under the licence named, shown in black and white by the page's styles (the files are unchanged). The archive ones are from the Wellcome Collection under the Public Domain Mark. None is a picture of an outbreak of 2026: they show vaccination, testing and hospital work in India in 2020 and 2021, and outbreak work in the 1890s and 1910s.",
+ "about": "Photographs shown on the site, each with its source, licence and a caption that says what it really shows. The modern ones (era \"modern\") are from Wikimedia Commons under the licence named, shown in black and white by the page's styles. They show the everyday ground of the outbreaks in this record: drinking water, hand pumps, mosquito control, a school kitchen, village health centres. None is a picture of an outbreak of 2026, and none is of a place named in the record. The archive ones are from the Wellcome Collection under the Public Domain Mark (outbreak work in India in the 1890s and 1910s).",
  "photos": [
   {
-   "file": "img/photos/bihar-vaccination-cards-2021.jpg",
+   "file": "img/photos/gujarat-women-fetching-drinking-water-2013.jpg",
    "era": "modern",
-   "title": "Frontline workers filling out COVID-19 vaccination cards in Bihar before a vaccination, May 2021.",
-   "author": "DiplomatTesterMan",
-   "date": "2021-05-13 1",
+   "author": "Ranbir S Phogat",
+   "date": "2013-04-10",
    "licence": "CC BY-SA 4.0",
    "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Frontline_workers_filling_out_COVID19_vaccination_cards_in_Bihar.jpg",
-   "original_width": 3456,
-   "original_height": 3360,
-   "title_as_given_by_the_photographer": "Frontline workers filling out COVID19 vaccination cards in Bihar before a vaccination in May 2021"
+   "page": "https://commons.wikimedia.org/wiki/File:Women_at_Poshina_fetching_potable_water_for_home_use.jpg",
+   "original_width": 7360,
+   "original_height": 4912,
+   "commons_title": "File:Women at Poshina fetching potable water for home use.jpg",
+   "title_as_given_by_the_photographer": "Poshina is a small town inhabited by 4000 should in northeast Gujarat. It is a rocky region interspersed by agricultural fields and populated by Adivasis that settled in villages. Rainy stream flow an",
+   "title": "A woman carrying drinking water home at Poshina, north-east Gujarat, 2013."
   },
   {
-   "file": "img/photos/bihar-vaccine-vial-2021.jpg",
+   "file": "img/photos/howrah-mosquito-fogging-2016.jpg",
    "era": "modern",
-   "title": "A vial of Covaxin in use in a sub-district of Bihar, May 2021.",
-   "author": "DTM",
-   "date": "2021-05-13 1",
-   "licence": "CC BY-SA 4.0",
+   "author": "Biswarup Ganguly",
+   "date": "2016-12-04",
+   "licence": "CC BY 3.0",
    "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:BBV152.jpg",
-   "original_width": 3525,
-   "original_height": 2168,
-   "title_as_given_by_the_photographer": "A 5ml vial of Covaxin BBV152 being used in a sub-district of Bihar"
+   "page": "https://commons.wikimedia.org/wiki/File:Adulticide_Spray_-_Howrah_2016-12-04_2019.JPG",
+   "original_width": 4000,
+   "original_height": 6016,
+   "commons_title": "File:Adulticide Spray - Howrah 2016-12-04 2019.JPG",
+   "title_as_given_by_the_photographer": "Adulticide is being used in fogging and spraying to control adult mosquitoes by the Howrah Municipal Corporation. Photographed in Howrah.",
+   "title": "Fogging against adult mosquitoes in a lane in Howrah, West Bengal, by the municipal corporation, December 2016."
   },
   {
-   "file": "img/photos/nagpur-vaccination-queue-2021.jpg",
+   "file": "img/photos/rajasthan-village-hand-pump.jpg",
    "era": "modern",
-   "title": "A COVID-19 vaccination queue in Nagpur on 1 May 2021, the day vaccination opened to ages 18 to 45.",
-   "author": "Ganesh Dhamodkar",
-   "date": "1 May 2021 (",
-   "licence": "CC BY-SA 4.0",
+   "author": "Deccantrap",
+   "date": "14 Februar",
+   "licence": "CC BY-SA 3.0",
    "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:COVID-19_vaccination_queue_01052021.jpg",
-   "original_width": 4128,
-   "original_height": 1908,
-   "title_as_given_by_the_photographer": "Covid-19 vaccination queue on 1st May 2021, the day when vaccination rolled out for age 18-45."
+   "page": "https://commons.wikimedia.org/wiki/File:Hand_pump_in_Rajasthan,_India.jpg",
+   "original_width": 3200,
+   "original_height": 2400,
+   "commons_title": "File:Hand pump in Rajasthan, India.jpg",
+   "title_as_given_by_the_photographer": "An 'India Mark II' hand pump in Jhanjar village, Kotra tehsil, Udaipur district",
+   "title": "An India Mark II hand pump in Jhanjar village, Kotra tehsil, Udaipur district, Rajasthan."
   },
   {
-   "file": "img/photos/nagpur-testing-centre-queue.jpg",
+   "file": "img/photos/odisha-women-fetching-water-2022.jpg",
    "era": "modern",
-   "title": "People queuing at a COVID-19 testing centre at the Urban Primary Health Centre, Bidipeth, Nagpur.",
-   "author": "Ganesh Dhamodkar",
-   "date": "21 September",
+   "author": "Amitt M Patell",
+   "date": "2022-11-02",
    "licence": "CC BY-SA 4.0",
    "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:Urban_Primary_Health_Centre_Ayushman_Bharat_Bidipeth_Nagpur.jpg",
-   "original_width": 4128,
-   "original_height": 2322,
-   "title_as_given_by_the_photographer": "People queuing up at a COVID testing centre at Urban Primary Health Centre, Bidipeth, Nagpur."
+   "page": "https://commons.wikimedia.org/wiki/File:DONGARIA_KONDH_TRIBE_LADIES_FETCHING_WATER_FROM_WELL.jpg",
+   "original_width": 8256,
+   "original_height": 5504,
+   "commons_title": "File:DONGARIA KONDH TRIBE LADIES FETCHING WATER FROM WELL.jpg",
+   "title_as_given_by_the_photographer": " This media has been taken in the country: India ",
+   "title": "Women of the Dongria Kondh community fetching water, Odisha, 2022."
   },
   {
-   "file": "img/photos/ernakulam-rt-pcr-lab-2020.jpg",
+   "file": "img/photos/midday-meal-being-cooked-2014.jpg",
    "era": "modern",
-   "title": "The RT-PCR laboratory at Government Medical College, Ernakulam, set up for COVID-19 testing, April 2020.",
-   "author": "Gokulsanjeevan",
-   "date": "2020-04-16",
-   "licence": "CC BY-SA 4.0",
+   "author": "Biswarup Ganguly",
+   "date": "2014-11-11",
+   "licence": "CC BY 3.0",
    "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:RT-PCR_Lab_EMC.jpg",
-   "original_width": 6000,
+   "page": "https://commons.wikimedia.org/wiki/File:Bulk_Meal_Preparation_-_Ramakrishna_Mission_Ashrama_-_Sargachi_-_Murshidabad_2014-11-11_8338.JPG",
+   "original_width": 4288,
+   "original_height": 2848,
+   "commons_title": "File:Bulk Meal Preparation - Ramakrishna Mission Ashrama - Sargachi - Murshidabad 2014-11-11 8338.JPG",
+   "title_as_given_by_the_photographer": "The mid-day meal is being prepared for nine hundred school students at Ramakrishna Mission Ashrama, Sargachi, Murshidabad.",
+   "title": "The mid-day meal being cooked for nine hundred school students at Ramakrishna Mission Ashrama, Sargachi, West Bengal, 2014."
+  },
+  {
+   "file": "img/photos/dhenkanal-primary-health-centre-2018.jpg",
+   "era": "modern",
+   "author": "Biswarup Ganguly",
+   "date": "2018-01-25",
+   "licence": "CC BY 3.0",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Primary_Health_Centre_-_Bata_Gaon_-_Dhenkanal_2018-01-25_9846.JPG",
+   "original_width": 5907,
+   "original_height": 3927,
+   "commons_title": "File:Primary Health Centre - Bata Gaon - Dhenkanal 2018-01-25 9846.JPG",
+   "title_as_given_by_the_photographer": "Photographed in Odisha.",
+   "title": "A primary health centre at Bata Gaon, Dhenkanal district, Odisha, 2018."
+  },
+  {
+   "file": "img/photos/school-hand-pump-2015.jpg",
+   "era": "modern",
+   "author": "SuSanA Secretariat",
+   "date": "2015-11-20",
+   "licence": "CC BY-SA 2.0",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Hand_pump_-_WASH_in_schools_-_India_(38435071821).jpg",
+   "original_width": 2592,
+   "original_height": 1936,
+   "commons_title": "File:Hand pump - WASH in schools - India (38435071821).jpg",
+   "title_as_given_by_the_photographer": "Photos taken for this report: <a href=\" http://www.wateraid.org/what-we-do/our-approach/research-and-pub ..\" rel=\"nofollow\">www.wateraid.org/what-we-do/our-approach/research-and-pub..</a>. See also he",
+   "title": "A hand pump at a school in India, photographed for a WaterAid report on water and sanitation in schools, 2015."
+  },
+  {
+   "file": "img/photos/sasapasi-primary-health-centre-2018.jpg",
+   "era": "modern",
+   "author": "Biswarup Ganguly",
+   "date": "2018-01-25",
+   "licence": "CC BY 3.0",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Primary_Health_Centre_-_Sasapasi_-_Dhenkanal_2018-01-25_9705.JPG",
+   "original_width": 6016,
    "original_height": 4000,
-   "title_as_given_by_the_photographer": "Biocabinet of the RT-PCR lab setup in Government Medical College Ernakulam for testing Covid 19 infection."
+   "commons_title": "File:Primary Health Centre - Sasapasi - Dhenkanal 2018-01-25 9705.JPG",
+   "title_as_given_by_the_photographer": "Photographed in Odisha.",
+   "title": "A primary health centre at Sasapasi, Dhenkanal district, Odisha, 2018."
   },
   {
-   "file": "img/photos/kerala-testing-kiosk-2020.jpg",
+   "file": "img/photos/howrah-mosquito-spray-2016.jpg",
    "era": "modern",
-   "title": "A COVID-19 testing kiosk in Kerala, June 2020.",
-   "author": "Shabeer KPO",
-   "date": "2020-06-11 1",
-   "licence": "CC0",
+   "author": "Biswarup Ganguly",
+   "date": "2016-12-04",
+   "licence": "CC BY 3.0",
    "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:COVID-19_testing_kiosk_1.jpg",
-   "original_width": 3000,
-   "original_height": 4000,
-   "title_as_given_by_the_photographer": "COVID-19 testing kiosk in Kerala, India"
-  },
-  {
-   "file": "img/photos/kolkata-rg-kar-hospital-2020.jpg",
-   "era": "modern",
-   "title": "R. G. Kar Medical College and Hospital, Kolkata, during the COVID-19 crisis, May 2020.",
-   "author": "Indrajit Das",
-   "date": "2020-05-18 1",
-   "licence": "CC BY-SA 4.0",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:R._G._Kar_Medical_College_%26_Hospital_during_Covid-19_01.jpg",
-   "original_width": 4032,
-   "original_height": 3024,
-   "title_as_given_by_the_photographer": "R. G. Kar Medical College & Hospital during Corona crisis in Kolkata, West Bengal, India."
-  },
-  {
-   "file": "img/photos/waiting-for-second-dose-2021.jpg",
-   "era": "modern",
-   "title": "People waiting for a second dose of vaccine, August 2021.",
-   "author": "Sumita Roy Dutta",
-   "date": "2021-08-02 1",
-   "licence": "CC BY-SA 4.0",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:People_waiting_for_2nd_dose_of_vaccination_to_prevent_spreading_of_COVID-19_pandemic-Abahan_KMC_Kolkata_West_Bengal-August_2021_IMG_20210802_122417.jpg",
-   "original_width": 4160,
-   "original_height": 3120,
-   "title_as_given_by_the_photographer": "People waiting for 2nd dose of vaccination"
-  },
-  {
-   "file": "img/photos/warora-antigen-testing-centre-2020.jpg",
-   "era": "modern",
-   "title": "A COVID-19 antigen testing centre at Warora, Maharashtra, September 2020.",
-   "author": "Ganesh Dhamodkar",
-   "date": "2020-09-02 1",
-   "licence": "CC BY-SA 4.0",
-   "source": "Wikimedia Commons",
-   "page": "https://commons.wikimedia.org/wiki/File:COVID-19_antigen_testing_centre_Warora_Maharashtra_India.jpg",
-   "original_width": 3993,
-   "original_height": 2246,
-   "title_as_given_by_the_photographer": "COVID-19 antigen testing centre Warora, Maharashtra, India."
+   "page": "https://commons.wikimedia.org/wiki/File:Adulticide_Spray_-_Howrah_2016-12-04_2029.JPG",
+   "original_width": 4000,
+   "original_height": 6016,
+   "commons_title": "File:Adulticide Spray - Howrah 2016-12-04 2029.JPG",
+   "title_as_given_by_the_photographer": "Adulticide is being used in fogging and spraying to control adult mosquitoes by the Howrah Municipal Corporation. Photographed in Howrah.",
+   "title": "Mosquito-control spraying in Howrah, West Bengal, by the municipal corporation, December 2016."
   },
   {
    "file": "img/photos/bombay-plague-inoculation.jpg",
@@ -227,5 +236,43 @@
    "author": ""
   }
  ],
- "hero": "img/photos/bihar-vaccination-cards-2021.jpg"
+ "hero": "img/photos/gujarat-women-fetching-drinking-water-2013.jpg",
+ "set_aside": [
+  {
+   "file": "img/photos/bihar-vaccination-cards-2021.jpg",
+   "why": "about COVID-19, which this record is not about"
+  },
+  {
+   "file": "img/photos/bihar-vaccine-vial-2021.jpg",
+   "why": "about COVID-19, which this record is not about"
+  },
+  {
+   "file": "img/photos/nagpur-vaccination-queue-2021.jpg",
+   "why": "about COVID-19, which this record is not about"
+  },
+  {
+   "file": "img/photos/nagpur-testing-centre-queue.jpg",
+   "why": "about COVID-19, which this record is not about"
+  },
+  {
+   "file": "img/photos/ernakulam-rt-pcr-lab-2020.jpg",
+   "why": "about COVID-19, which this record is not about"
+  },
+  {
+   "file": "img/photos/kerala-testing-kiosk-2020.jpg",
+   "why": "about COVID-19, which this record is not about"
+  },
+  {
+   "file": "img/photos/kolkata-rg-kar-hospital-2020.jpg",
+   "why": "about COVID-19, which this record is not about"
+  },
+  {
+   "file": "img/photos/waiting-for-second-dose-2021.jpg",
+   "why": "about COVID-19, which this record is not about"
+  },
+  {
+   "file": "img/photos/warora-antigen-testing-centre-2020.jpg",
+   "why": "about COVID-19, which this record is not about"
+  }
+ ]
 }
