@@ -1,0 +1,42 @@
+{
+ "checked_by": "Claude (Fable), reading a picture of each page before seeing what the reader got",
+ "sampled": 36,
+ "checked": 36,
+ "rows_all_ok": 36,
+ "fields": {
+  "start date": {
+   "match": 36,
+   "checked": 36
+  },
+  "reporting date": {
+   "match": 36,
+   "checked": 36
+  },
+  "state": {
+   "match": 36,
+   "checked": 36
+  },
+  "district": {
+   "match": 36,
+   "checked": 36
+  },
+  "disease": {
+   "match": 36,
+   "checked": 36
+  },
+  "cases": {
+   "match": 36,
+   "checked": 36
+  },
+  "deaths": {
+   "match": 36,
+   "checked": 36
+  }
+ },
+ "by_kind": {
+  "on_time": 22,
+  "late": 13,
+  "left_out": 1
+ },
+ "not_matched": []
+}

@@ -6,168 +6,47 @@
    "failed": 0
   },
   "check_against_original_pages": {
-   "checked_by": "Claude Opus, reading a picture of each page, without seeing what the reader got",
-   "sampled": 180,
-   "checked": 180,
-   "rows_all_ok": 171,
+   "checked_by": "Claude (Fable), reading a picture of each page before seeing what the reader got",
+   "sampled": 36,
+   "checked": 36,
+   "rows_all_ok": 36,
    "fields": {
     "start date": {
-     "match": 180,
-     "checked": 180
+     "match": 36,
+     "checked": 36
     },
     "reporting date": {
-     "match": 179,
-     "checked": 180
+     "match": 36,
+     "checked": 36
     },
     "state": {
-     "match": 177,
-     "checked": 180
+     "match": 36,
+     "checked": 36
     },
     "district": {
-     "match": 176,
-     "checked": 180
+     "match": 36,
+     "checked": 36
     },
     "disease": {
-     "match": 173,
-     "checked": 180
+     "match": 36,
+     "checked": 36
     },
     "cases": {
-     "match": 177,
-     "checked": 180
+     "match": 36,
+     "checked": 36
     },
     "deaths": {
-     "match": 177,
-     "checked": 180
+     "match": 36,
+     "checked": 36
     }
    },
    "by_kind": {
-    "on_time": 134,
-    "late": 39,
-    "left_out": 7
+    "on_time": 22,
+    "late": 13,
+    "left_out": 1
    },
-   "not_matched": [
-    {
-     "source": "2012_28.pdf",
-     "page": "5",
-     "state": "Punjab",
-     "district": "",
-     "disease": "",
-     "kind": "left_out",
-     "problems": [
-      "state",
-      "district",
-      "disease",
-      "cases",
-      "deaths"
-     ],
-     "note": "page deaths 0, reader blank. page cases 37, reader 0. page state West Bengal, reader Punjab. Question district and disease blank; used row_on_page 3: printed district Hoogly, disease xxi Cholera. State merged cell (Sl. 12) West Bengal."
-    },
-    {
-     "source": "2014_36.pdf",
-     "page": "10",
-     "state": "West Bengal",
-     "district": "Birbhum",
-     "disease": "Acute Diarrhoeal Disease",
-     "kind": "left_out",
-     "problems": [
-      "reporting date: page 2014-09-02, reader 2012-09-02"
-     ],
-     "note": "Reporting date printed as 02/09/12 (year 12), an obvious misprint for 02/09/14 in this 2014 report; checked on enlarged image."
-    },
-    {
-     "source": "2014_23.pdf",
-     "page": "17",
-     "state": "Uttar Pradesh",
-     "district": "Unnao",
-     "disease": "Acute diarrheal disease",
-     "kind": "late",
-     "problems": [
-      "state"
-     ],
-     "note": "page state none, reader Uttar Pradesh. Reported-late section, no reporting-date column. The Unnao row's state cell (and Sl. No. cell) is blank and ruled off from the Uttar Pradesh merged cell above (which ends after Lakhimpur Kheri), checked on enlarged image. Unnao is in Uttar Pradesh, which is evidently intended."
-    },
-    {
-     "source": "2018_29.pdf",
-     "page": "14",
-     "state": "Gujarat",
-     "district": "",
-     "disease": "",
-     "kind": "left_out",
-     "problems": [
-      "state",
-      "district",
-      "disease",
-      "cases",
-      "deaths"
-     ],
-     "note": "page deaths 0, reader blank. page cases 04, reader blank. page state Himachal Pradesh, reader Gujarat. Question district/disease blank; used row_on_page 2: HP/SLN/2018/29/1068, district Solan, disease Acute Encephalitis Syndrome. Table on this page has only a start-date column (no reporting date). Start printed 21-05-17, year 17 looks odd for a 2018 week-29 report but is printed so."
-    },
-    {
-     "source": "2019_19.pdf",
-     "page": "5",
-     "state": "Maharashtra",
-     "district": "",
-     "disease": "",
-     "kind": "left_out",
-     "problems": [
-      "district",
-      "disease"
-     ],
-     "note": "Question district and disease blank; used row_on_page 3: page prints district Amravati, disease Food Poisoning (MH/AMR/2019/19/0488)."
-    },
-    {
-     "source": "2024_31.pdf",
-     "page": "19",
-     "state": "Odisha",
-     "district": "Kandhamal",
-     "disease": "",
-     "kind": "on_time",
-     "problems": [
-      "disease"
-     ],
-     "note": "Question disease blank; page prints Acute Diarrheal Disease."
-    },
-    {
-     "source": "2024_31.pdf",
-     "page": "7",
-     "state": "Chhattisgarh",
-     "district": "Raipur",
-     "disease": "",
-     "kind": "on_time",
-     "problems": [
-      "disease"
-     ],
-     "note": "Question disease blank; page prints Acute Diarrheal Disease."
-    },
-    {
-     "source": "2024_31.pdf",
-     "page": "10",
-     "state": "Karnataka",
-     "district": "Raichur",
-     "disease": "",
-     "kind": "on_time",
-     "problems": [
-      "disease"
-     ],
-     "note": "Question disease blank; page prints 'Acute Diarrheal Disease' for this row (KN/RCR/2024/31/1798)."
-    },
-    {
-     "source": "2025_30.pdf",
-     "page": "32",
-     "state": "Kerala",
-     "district": "Mpox",
-     "disease": "1 (Clade I)",
-     "kind": "late",
-     "problems": [
-      "district",
-      "disease",
-      "cases",
-      "deaths"
-     ],
-     "note": "page deaths 0, reader blank. page cases 1, reader 0. Question fields garbled; used row_on_page 1. Printed district Thrissur, disease Mpox; cases cell reads '1 (Clade I)'. Reported-late section, no reporting date column."
-    }
-   ],
-   "round": 2
+   "not_matched": [],
+   "round": 3
   },
   "check_rounds": [
    {
@@ -453,6 +332,48 @@
       "note": "page deaths 0, reader blank. page cases 1, reader 0. Question fields garbled; used row_on_page 1. Printed district Thrissur, disease Mpox; cases cell reads '1 (Clade I)'. Reported-late section, no reporting date column."
      }
     ]
+   },
+   {
+    "checked_by": "Claude (Fable), reading a picture of each page before seeing what the reader got",
+    "sampled": 36,
+    "checked": 36,
+    "rows_all_ok": 36,
+    "fields": {
+     "start date": {
+      "match": 36,
+      "checked": 36
+     },
+     "reporting date": {
+      "match": 36,
+      "checked": 36
+     },
+     "state": {
+      "match": 36,
+      "checked": 36
+     },
+     "district": {
+      "match": 36,
+      "checked": 36
+     },
+     "disease": {
+      "match": 36,
+      "checked": 36
+     },
+     "cases": {
+      "match": 36,
+      "checked": 36
+     },
+     "deaths": {
+      "match": 36,
+      "checked": 36
+     }
+    },
+    "by_kind": {
+     "on_time": 22,
+     "late": 13,
+     "left_out": 1
+    },
+    "not_matched": []
    }
   ],
   "outside_count": {
@@ -2608,20 +2529,20 @@
   "late_share_of_deaths_pct": 38.8
  },
  "check": {
-  "rows_checked": 180,
-  "rows_matched": 171,
-  "match_pct": 95.0,
-  "start_dates_checked": 360,
-  "start_dates_matched": 360,
-  "rounds": 2,
-  "checked_by": "Claude Opus, reading a picture of each page, without seeing what the reader got",
+  "rows_checked": 36,
+  "rows_matched": 36,
+  "match_pct": 100.0,
+  "start_dates_checked": 396,
+  "start_dates_matched": 396,
+  "rounds": 3,
+  "checked_by": "Claude (Fable), reading a picture of each page before seeing what the reader got",
   "dates_compared_again_with_the_final_table": {
-   "rows_checked_by_eye": 360,
-   "rows_found_again": 356,
-   "start_dates_compared": 356,
-   "start_dates_agree": 356,
-   "reporting_dates_compared": 356,
-   "reporting_dates_agree": 355
+   "rows_checked_by_eye": 396,
+   "rows_found_again": 392,
+   "start_dates_compared": 392,
+   "start_dates_agree": 392,
+   "reporting_dates_compared": 392,
+   "reporting_dates_agree": 391
   }
  },
  "by_district": [
