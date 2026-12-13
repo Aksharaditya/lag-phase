@@ -473,3 +473,30 @@
   }
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { live = e[e.length - 1].isIntersecting; }).observe(title);
 })();
+
+/*
+  The LAG PHASE title screen (section#title): its 904 glass tiles, one per weekly report read, are
+  spread to fill the whole screen over the photograph, edge to edge, instead of sitting in a band
+  across the middle. Same tiles, same count; only their size changes with the screen.
+*/
+(function () {
+  'use strict';
+  var wall = document.querySelector('#title .title-wall');
+  if (!wall) return;
+  function size() {
+    var n = wall.children.length, W = wall.clientWidth - 48, H = wall.clientHeight - 48, gap = 4;
+    if (n < 2 || W < 50 || H < 50) return;
+    for (var a = 60; a >= 6; a -= 0.5) {   // the largest tile (3 wide by 4 tall) whose rows still fit the height
+      var cols = Math.max(1, Math.floor((W + gap) / (a + gap))), rows = Math.ceil(n / cols);
+      if (rows * (a * 4 / 3 + gap) - gap <= H) break;
+    }
+    rows = Math.ceil(n / cols);
+    wall.style.gridTemplateColumns = 'repeat(' + cols + ', 1fr)';
+    wall.style.gridAutoRows = ((H - gap * (rows - 1)) / rows).toFixed(2) + 'px';
+    wall.style.alignContent = 'stretch';
+  }
+  size();
+  var q = 0;
+  window.addEventListener('resize', function () { if (q) return; q = requestAnimationFrame(function () { q = 0; size(); }); });
+  if (window.MutationObserver) new MutationObserver(size).observe(wall, { childList: true });   // the tiles arrive with the data
+})();

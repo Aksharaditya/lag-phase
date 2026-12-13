@@ -257,3 +257,7 @@
 
 /* While the loading cover is up (index.html), the opening waits: its animations hold at their start. */
 html.lp-covered .tr-title > *, html.lp-covered .tr-title .sm-w { animation-play-state: paused !important; }
+
+/* The title screen's photograph and tile wall fill it from the first frame: they fade in with the
+   screen but never slide (a slide would open a black band at the top while the screen arrives). */
+.lp-sm .sm-screen:not(.sm-in) > .title-photo, .lp-sm .sm-screen:not(.sm-in) > .title-wall { translate: none; }
