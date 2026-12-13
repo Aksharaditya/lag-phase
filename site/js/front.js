@@ -413,5 +413,14 @@
     LP.load('reports.json').catch(function () { return {}; })
   ]).then(function (res) { fillPress(res[0], res[1]); })
     .catch(function (e) { if (window.console) console.warn(e); });
+  /* Behind the LAG PHASE title: one tile for every weekly report read, the archive the story opens. */
+  function fillTitleWall(S) {
+    var wall = $('title-wall'), n = S && S.reports_read;
+    if (!wall || !LP.isNum(n)) return;
+    var frag = document.createDocumentFragment();
+    for (var i = 0; i < n; i++) frag.appendChild(document.createElement('i'));
+    wall.appendChild(frag);
+  }
+  LP.load('summary.json').then(fillTitleWall).catch(function () {});
   LP.load('summary.json').then(fillLook).catch(function (e) { if (window.console) console.warn(e); });
 })();
