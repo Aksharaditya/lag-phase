@@ -363,3 +363,9 @@
 .lp-black .files-box table.cases td, .lp-black .files-box table.cases th { border-color: var(--hair); }
 .lp-black .receipts { border-color: var(--hair); }
 .lp-black .slot { border-left-color: var(--hair); }
+
+/* display pairing A: the names in Instrument Serif italic, the key figure in Anton */
+.lp-black .card h2 { font: italic 400 clamp(2.75rem, 1rem + 5vw, 6rem)/.96 var(--serif-display); letter-spacing: -.012em; text-transform: none; }
+.lp-black .combo-input { font: italic 400 clamp(1.75rem, 1.2rem + 2vw, 2.75rem)/1.1 var(--serif-display); letter-spacing: -.012em; text-transform: none; }
+.lp-black .stat-lead .v, .lp-black .stat-lead .v .al, .lp-black .stat-lead .v .unit { font-family: var(--display); font-weight: 400; }
+.lp-black .stat-lead .v { line-height: .92; }

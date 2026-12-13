@@ -630,17 +630,17 @@ html:has(body.lp-black), body.lp-black { background: #000; }
 .lp-black .ic[data-ic="archive-drawer-1"] { --ic: url('../icons/archive-drawer-1.svg'); }
 .lp-claim {
   margin: 0;
-  font: 800 clamp(3rem, 1rem + 7vw, 8rem)/.9 var(--cond);
-  text-transform: uppercase;
+  font: italic 400 clamp(3rem, 1.1rem + 6.2vw, 8rem)/.96 var(--serif-display);
+  letter-spacing: -.012em;
   color: var(--white);
   text-wrap: balance;
 }
 
 /* the table page */
-.lp-black .page h1 { margin: 16px 0 12px; font: 800 clamp(3rem, 1rem + 7vw, 8rem)/.9 var(--cond); text-transform: uppercase; }
+.lp-black .page h1 { margin: 16px 0 12px; font: italic 400 clamp(3rem, 1.1rem + 6.2vw, 8rem)/.96 var(--serif-display); letter-spacing: -.012em; text-transform: none; }
 .lp-black .lede { font-size: 15px; }
 .lp-black .tabs { border-bottom-color: var(--hair); }
-.lp-black .tabs button { font: 800 clamp(1.125rem, 1rem + .8vw, 1.75rem)/1 var(--cond); text-transform: uppercase; letter-spacing: .02em; }
+.lp-black .tabs button { font: 500 12px/1.4 var(--sans); text-transform: uppercase; letter-spacing: .1em; }
 .lp-black .search input { background: none; border: 0; border-bottom: 1px solid var(--quiet); border-radius: 0; }
 .lp-black .search input:focus-visible { outline: 0; border-bottom-color: var(--red-hot); }
 .lp-black .table-box { border: 0; }
@@ -649,4 +649,4 @@ html:has(body.lp-black), body.lp-black { background: #000; }
 .lp-black table.data td.num, .lp-black table.data th.num { font-family: var(--mono); }
 .lp-black table.data th[aria-sort] button { color: var(--white); text-decoration: underline; text-decoration-color: var(--red-hot); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .lp-black .files { border: 0; border-radius: 0; padding: 20px 0; border-top: 1px solid var(--hair); }
-.lp-black .files h2 { font: 800 clamp(1.75rem, 1.2rem + 2vw, 3rem)/.95 var(--cond); text-transform: uppercase; }
+.lp-black .files h2 { font: italic 400 clamp(1.75rem, 1.2rem + 2vw, 3rem)/.96 var(--serif-display); letter-spacing: -.012em; text-transform: none; }
