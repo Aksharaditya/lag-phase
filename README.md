@@ -1,6 +1,6 @@
 # Lag Phase
 
-**An AI auditor for India's outbreak record.** Every outbreak map shows where the disease is. This one shows how long it took anyone to notice, and what never reached the record at all.
+**An AI auditor for India's outbreak record.** India has two records of its outbreaks: the government's weekly report, and the news. Lag Phase makes AI read both and holds them side by side. It shows how long the government's record took to notice each outbreak, and which outbreaks in the news are not in it.
 
 India's Integrated Disease Surveillance Programme (IDSP) has published a weekly report of disease outbreaks since 2009. Each outbreak row carries the date the outbreak started and the date it was reported. Lag Phase reads every weekly report on the government's list (the few whose links are dead, from the Internet Archive's saved copy) and measures the gap between those two dates: by year, state, district and disease.
 
