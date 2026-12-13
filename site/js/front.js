@@ -435,8 +435,14 @@
   LP.load('fix_list.json').then(fillFix).catch(function () {});
 
   /* The framed row: six photographs, each with the Wellcome Collection's own title as its caption. */
-  var FRAMED = ['karachi-man-injected-by-doctor', 'bombay-plague-hospital-stretcher-carriers', 'karachi-staff-disinfecting-patients',
-    'kasauli-patients-awaiting-treatment', 'karachi-examining-post', 'karachi-patients-about-to-be-discharged'];
+  // modern photographs first (photos.json era "modern"); the archive ones are no longer in this row
+  var FRAMED = ['bihar-vaccination-cards-2021', 'nagpur-vaccination-queue-2021', 'ernakulam-rt-pcr-lab-2020',
+    'kerala-testing-kiosk-2020', 'nagpur-testing-centre-queue', 'waiting-for-second-dose-2021'];
+  /* Under every photograph: its title, then who made it and under what licence. */
+  function credit(ph) {
+    return ph.era === 'archive' ? ph.title + ' Wellcome Collection, public domain.'
+      : ph.title + ' Photograph by ' + ph.author + ', ' + ph.licence + ', ' + (ph.source || 'Wikimedia Commons') + '.';
+  }
   function fillFrames(P) {
     var box = $('frames'), list = (P && P.photos) || [];
     if (!box) return;
@@ -444,7 +450,7 @@
     FRAMED.forEach(function (key) {
       var ph = list.filter(function (x) { return String(x.file).indexOf(key) !== -1; })[0];
       if (!ph) return;
-      var fig = el('figure', 'frame'), img = el('img'), cap = el('figcaption', null, ph.title);
+      var fig = el('figure', 'frame'), img = el('img'), cap = el('figcaption', null, credit(ph));
       fig.style.setProperty('--i', n++);
       img.src = ph.file;
       img.alt = ph.title;
