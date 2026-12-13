@@ -119,44 +119,86 @@
      press_check.json (press against record), reports.json (report links), summary.json (the look-up).
      Words by Main Chat: do not reword. Never write "hidden", "covered up", "undetected" or "nobody knows":
      the claim is only about the public weekly record. Each data panel stays hidden until its file loads. -->
-<section class="front" id="front" aria-labelledby="front-title">
-  <div class="front-head">
-    <p class="front-kicker">An AI auditor for India's outbreak record</p>
-    <h1 id="front-title">India's outbreaks in two records: the government's, and the news.</h1>
-    <p class="front-dek" id="two-sub" hidden>…</p>
-  </div>
+<!-- Two records, one thing per screen (brief from Main Chat, 13 Dec 12:30). Every sentence is Main Chat's;
+     js/front.js fills every number from data/two_records.json at load. Banned words: hidden, covered up,
+     the government lied, nobody knows, undetected, first. Each screen is full height with nothing else on it. -->
+<div class="tr" id="two" data-loading>
 
+  <!-- 1. Title -->
+  <section class="tr-screen tr-title" aria-labelledby="front-title">
+    <p class="tr-label">An AI auditor for India's outbreak record</p>
+    <h1 class="tr-claim" id="front-title">India's outbreaks in two records: the government's, and the news.</h1>
+    <p class="tr-body" id="two-sub">…</p>
+    <a class="tr-cue" href="#tr-year">Scroll</a>
+  </section>
+
+  <!-- 2. The year, as the picture: draws January to December when it comes into view -->
+  <section class="tr-screen tr-year" id="tr-year" aria-labelledby="tr-year-label">
+    <p class="tr-label" id="tr-year-label"><span class="ic" data-ic="office-stamp-document" aria-hidden="true"></span>The government's weekly record, and the press record, week by week</p>
+    <div class="tr-chart" id="tr-chart">
+      <div class="lane lane-gov" id="two-gov" role="img" aria-label="Outbreaks in the government record for each week of the year. The record stops in October."></div>
+      <div class="lane-rule"></div>
+      <div class="lane lane-press" id="two-press" role="img" aria-label="Outbreaks in the press record for each week of the year, by whether the government record has them."></div>
+      <div class="tr-stop" id="tr-stop" hidden><p id="tr-stop-line">…</p></div>
+      <div class="lane-months" id="two-months" aria-hidden="true"></div>
+    </div>
+    <p class="two-key"><span><i class="k-gov"></i>government record, by the week outbreaks began</span><span><b class="both"></b>news, in both records</span><span><b class="missing"></b>news, not in the government record</span><span><b class="open"></b>too recent to judge</span><span><b class="after"></b>news, after the public record ends</span></p>
+  </section>
+
+  <!-- 3. One case: Indore (the outbreak whose record_rows hold MP/IND/2026/01/16) -->
+  <section class="tr-screen tr-case" id="tr-case" hidden>
+    <p class="tr-label"><span class="ic" data-ic="newspaper-fold" aria-hidden="true"></span>One case</p>
+    <p class="tr-line tr-place" id="case-head">…</p>
+    <p class="tr-line"><span class="tr-huge" id="case-news">…</span> deaths in the news.</p>
+    <p class="tr-line"><span class="tr-huge" id="case-official">…</span> confirmed by officials.</p>
+    <p class="tr-line"><span class="tr-huge red" id="case-record">…</span> in the government's record.</p>
+    <p class="tr-small" id="case-small">…</p>
+    <p class="tr-links"><a id="case-news-link" target="_blank" rel="noopener">Open the news report</a><a id="case-gov-link" target="_blank" rel="noopener">Open the government page</a></p>
+  </section>
+
+  <!-- 4. One number -->
+  <section class="tr-screen tr-one">
+    <p class="tr-label"><span class="ic" data-ic="time-hourglass-triangle" aria-hidden="true"></span>The news, against the government's weekly report</p>
+    <p class="tr-huge tr-mega" id="ahead-n">…</p>
+    <p class="tr-body">For half of the outbreaks in both records, the news had reported it at least this long before the government's weekly report was even made.</p>
+    <p class="tr-small" id="ahead-small">…</p>
+  </section>
+
+  <!-- 5. Deaths -->
+  <section class="tr-screen tr-deaths">
+    <p class="tr-label"><span class="ic" data-ic="notes-paper" aria-hidden="true"></span>Deaths</p>
+    <div class="tr-pair">
+      <p><span class="tr-huge" id="d-press">…</span><span class="tr-cap">deaths in the news</span></p>
+      <p><span class="tr-huge red" id="d-record">…</span><span class="tr-cap">in the government's rows</span></p>
+    </div>
+    <p class="tr-small" id="d-small">…</p>
+  </section>
+
+  <!-- 6. After the record ends -->
+  <section class="tr-screen tr-after">
+    <p class="tr-label"><span class="ic" data-ic="calendar-date" aria-hidden="true"></span>After the record ends</p>
+    <p class="tr-huge tr-mega light" id="after-n">…</p>
+    <p class="tr-body" id="after-line">…</p>
+    <p class="tr-links"><a href="map.html?view=two-records">Watch it on the map</a></p>
+  </section>
+
+  <!-- 7. What could be compared -->
+  <section class="tr-screen tr-count">
+    <p class="tr-label"><span class="ic" data-ic="archive-drawer-1" aria-hidden="true"></span>Held against each other</p>
+    <p class="tr-body" id="two-held">…</p>
+    <div class="two-counts">
+      <p><span class="two-n" id="n-both">…</span>in both records</p>
+      <p class="red"><span class="two-n" id="n-other">…</span>in the record under another disease</p>
+      <p class="red"><span class="two-n" id="n-missing">…</span>not in the government record</p>
+      <p><span class="two-n" id="n-after">…</span>after the public record ends</p>
+    </div>
+    <p class="tr-small" id="two-limits">…</p>
+    <p class="tr-links"><a href="two-records.html">See every outbreak in both records</a></p>
+  </section>
+</div>
+
+<section class="front" id="front" aria-label="The auditor's instruments">
   <div class="front-grid">
-    <!-- Two records (two_records.json, Main Chat's sentences, filled by js/front.js): the year in two
-         lanes, the four counts with the limits beside them, then four sentences. -->
-    <article class="panel two" id="two" hidden aria-labelledby="two-title">
-      <h2 class="panel-title" id="two-title">The same year, in both records</h2>
-      <div class="two-year">
-        <p class="lane-name">The government's weekly record: outbreaks by the week they began</p>
-        <div class="lane lane-gov" id="two-gov" role="img" aria-label="Outbreaks in the government record for each week of the year. The record stops in October."></div>
-        <div class="lane-rule"></div>
-        <div class="lane lane-press" id="two-press" role="img" aria-label="Outbreaks in the press record for each week of the year, by whether the government record has them."></div>
-        <p class="lane-name">The press record: one mark for each outbreak, by the week the news reported it</p>
-        <div class="lane-months" id="two-months" aria-hidden="true"></div>
-        <p class="two-key"><span><b class="both"></b>in both records</span><span><b class="missing"></b>not in the government record</span><span><b class="open"></b>too recent to judge</span><span><b class="after"></b>after the public record ends</span><span><i></i>no public record yet</span></p>
-      </div>
-
-      <div class="two-counts">
-        <p><span class="two-n" id="n-both">…</span>in both records</p>
-        <p class="red"><span class="two-n" id="n-other">…</span>in the record under another disease</p>
-        <p class="red"><span class="two-n" id="n-missing">…</span>not in the government record</p>
-        <p><span class="two-n" id="n-after">…</span>after the public record ends</p>
-      </div>
-      <p class="panel-small two-limits" id="two-limits">…</p>
-
-      <div class="two-lines">
-        <p id="two-held">…</p>
-        <p id="two-ahead">…</p>
-        <p id="two-deaths">…</p>
-        <p id="two-ends">…</p>
-      </div>
-      <a class="play two-link" href="two-records.html">See every outbreak in both records</a>
-    </article>
 
     <!-- a. The Dark Count. The big number is the estimate counted on by the day (js/front.js). -->
     <article class="panel dark" id="dark" hidden aria-labelledby="dark-title">

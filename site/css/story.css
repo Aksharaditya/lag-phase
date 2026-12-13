@@ -88,7 +88,7 @@
 @media (min-width: 1000px) {
   .panel.two { grid-column: 1 / -1; grid-row: 1; }
   .panel.dark, .panel.look { grid-column: 1 / span 5; }
-  .panel.press { grid-column: 6 / -1; grid-row: 2 / span 2; }
+  .panel.press { grid-column: 6 / -1; grid-row: 1 / span 2; }
 }
 .front-kicker { margin: 0 0 12px; font: 400 .875rem/1.4 var(--mono); color: var(--quiet); }
 
@@ -836,4 +836,209 @@
 @media (max-width: 600px) {
   .story .slow li { grid-template-columns: 2rem minmax(0, 1fr); }
   .story .slow .pct { grid-column: 2; text-align: left; }
+}
+
+/* ---------- Two records, one thing per screen (Main Chat's brief, 13 Dec 12:30) ----------
+   True black edge to edge, no cards or borders; a tiny letter-spaced label, then one enormous thing.
+   Three voices: Fira Sans Extra Condensed 800 in capitals for claims and numbers, Fira Sans small for
+   labels and body, Fira Mono for dates and codes. Motion: 0.5s, one eased curve, transform and opacity. */
+@font-face {
+  font-family: 'Fira Sans Extra Condensed';
+  /* Fira Sans Compressed ExtraBold, the original font packed as WOFF2, SIL OFL (fonts/Fira-OFL.txt) */
+  src: url('../fonts/FiraSansCompressed-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+html:has(body.story), body.story { background: #000; }
+.story {
+  --cond: 'Fira Sans Extra Condensed', 'Fira Sans Condensed', 'Arial Narrow', sans-serif;
+  --tr-ease: cubic-bezier(.165, .84, .44, 1);
+}
+/* the menu: tiny, in the top corners, over the first screen */
+.story .site-head {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 3;
+  border-bottom: 0;
+  padding: 16px var(--edge);
+  font-size: 12px;
+  letter-spacing: .04em;
+}
+.story .site-head nav { gap: 4px 16px; }
+
+.tr-screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 96px var(--edge);
+  text-align: center;
+}
+.tr-screen[hidden] { display: none; }
+.tr-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font: 400 12px/1.4 var(--sans);
+  letter-spacing: .08em;
+  color: var(--quiet);
+  max-width: 100%;
+  padding: 0 var(--edge);
+}
+.tr-year .tr-label { padding: 0 var(--edge); }
+.ic {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  background: var(--red-hot);
+  -webkit-mask: var(--ic) center / contain no-repeat;
+  mask: var(--ic) center / contain no-repeat;
+}
+.ic[data-ic="office-stamp-document"] { --ic: url('../icons/office-stamp-document.svg'); }
+.ic[data-ic="newspaper-fold"] { --ic: url('../icons/newspaper-fold.svg'); }
+.ic[data-ic="time-hourglass-triangle"] { --ic: url('../icons/time-hourglass-triangle.svg'); }
+.ic[data-ic="notes-paper"] { --ic: url('../icons/notes-paper.svg'); }
+.ic[data-ic="calendar-date"] { --ic: url('../icons/calendar-date.svg'); }
+.ic[data-ic="archive-drawer-1"] { --ic: url('../icons/archive-drawer-1.svg'); }
+
+.tr-claim {
+  margin: 0;
+  max-width: 20ch;
+  font: 800 clamp(2.75rem, .9rem + 5.4vw, 7.25rem)/.9 var(--cond);
+  text-transform: uppercase;
+  color: var(--white);
+  text-wrap: balance;
+}
+.tr-body {
+  margin: 0;
+  max-width: 36rem;
+  font: 400 clamp(1rem, .95rem + .3vw, 1.1875rem)/1.55 var(--sans);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+.tr-small {
+  margin: 0;
+  max-width: 38rem;
+  font: 400 12px/1.65 var(--sans);
+  letter-spacing: .02em;
+  color: var(--quiet);
+  text-wrap: pretty;
+}
+.tr-huge {
+  font: 800 clamp(4.5rem, 2rem + 10vw, 11rem)/.86 var(--cond);
+  color: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+.tr-huge.red { color: var(--red-hot); }
+.tr-mega { display: block; margin: 0; font-size: clamp(7rem, 3rem + 17vw, 19rem); }
+.tr-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 .25em;
+  margin: 0;
+  font: 800 clamp(1.25rem, .7rem + 2.2vw, 2.75rem)/1 var(--cond);
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.tr-place { color: var(--white); }
+.tr-case { gap: 12px; }
+.tr-case .tr-huge { font-size: clamp(3.5rem, 1.6rem + 5.4vw, 7.5rem); }
+.tr-case .tr-small { margin-top: 16px; }
+.tr-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; margin: 0; font: 400 12px/1.6 var(--sans); letter-spacing: .06em; }
+.tr-links a { color: var(--white); }
+.tr-cue {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  translate: -50% 0;
+  padding: 12px 16px;
+  font: 400 12px/1.4 var(--sans);
+  letter-spacing: .08em;
+  color: var(--quiet);
+  text-decoration: none;
+}
+.tr-cue::after { content: '\2193'; margin-left: 8px; }
+
+.tr-pair { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px clamp(48px, 10vw, 160px); }
+.tr-pair p { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0; }
+.tr-cap { font: 400 12px/1.4 var(--sans); letter-spacing: .08em; color: var(--quiet); }
+.tr-after .tr-mega { color: var(--white); }
+
+/* 2. the year: edge to edge and tall */
+.tr-year { padding: 72px 0 48px; gap: 20px; }
+.tr-chart { position: relative; width: 100%; padding: 0 var(--edge); }
+.tr-year .lane-gov { height: 40vh; }
+.tr-year .lane-gov i { border-radius: 2px 2px 0 0; }
+.tr-year .lane-press { min-height: 0; }
+.tr-year .lane-press b { height: clamp(10px, 2.1vh, 20px); margin-bottom: 3px; border-radius: 1px; }
+.tr-year .lane-months { margin-top: 12px; font-size: 11px; letter-spacing: .04em; }
+.tr-year .two-key { justify-content: center; padding: 0 var(--edge); font-size: 11px; letter-spacing: .04em; }
+.two-key i.k-gov { background: var(--ink); }
+/* the day the government's public record stops: a line, and Main Chat's sentence beside it */
+.tr-stop {
+  position: absolute;
+  top: -8px;
+  bottom: 24px;
+  left: calc(var(--edge) + (100% - 2 * var(--edge)) * var(--at, 1));
+  border-left: 1px solid var(--white);
+  pointer-events: none;
+}
+.tr-stop p {
+  position: absolute;
+  top: 0;
+  right: 12px;
+  width: max-content;
+  max-width: min(18rem, 60vw);
+  margin: 0;
+  font: 400 12px/1.5 var(--sans);
+  letter-spacing: .04em;
+  color: var(--white);
+  text-align: right;
+}
+
+/* the drawing: January to December over about four seconds, once (only when motion is allowed) */
+.lp-trm .tr-chart .lane-gov i {
+  transform: scaleY(0);
+  transform-origin: center bottom;
+  transition: transform .5s var(--tr-ease) calc(var(--i, 0) * 80ms);
+}
+.lp-trm .tr-chart .lane-gov > span.off { opacity: 0; transition: opacity .5s var(--tr-ease) calc(var(--i, 0) * 80ms); }
+.lp-trm .tr-chart .lane-press b {
+  opacity: 0;
+  transform: translateY(-16px);
+  transition: opacity .5s var(--tr-ease), transform .5s var(--tr-ease);
+  transition-delay: calc(var(--i, 0) * 80ms + var(--j, 0) * 40ms);
+}
+.lp-trm .tr-chart .tr-stop { opacity: 0; transition: opacity .5s var(--tr-ease) calc(var(--i, 0) * 80ms); }
+.lp-trm .tr-chart.is-drawn .lane-gov i,
+.lp-trm .tr-chart.is-drawn .lane-press b { opacity: 1; transform: none; }
+.lp-trm .tr-chart.is-drawn .lane-gov > span.off,
+.lp-trm .tr-chart.is-drawn .tr-stop { opacity: 1; }
+
+/* 7. the counts, straight on the dark */
+.tr-count .two-counts {
+  width: 100%;
+  max-width: 64rem;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+  text-align: center;
+}
+.tr-count .two-counts p { font-size: 12px; letter-spacing: .06em; color: var(--quiet); }
+.tr-count .two-n { font: 800 clamp(3.5rem, 2rem + 5vw, 7rem)/.9 var(--cond); margin-bottom: 12px; }
+.tr-count .tr-body { color: var(--white); }
+
+@media (max-width: 599px) {
+  .tr-screen { padding: 88px var(--edge) 72px; }
+  .tr-year { padding: 96px 0 40px; }
+  .tr-year .lane-gov { height: 34vh; }
+  .tr-year .lane-press b { height: 12px; margin-bottom: 2px; }
 }

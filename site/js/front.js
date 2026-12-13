@@ -229,60 +229,131 @@
   }
 
   /* The year in two lanes: the government's bars on top (hatched where there is no report yet),
-     the press marks below, one per outbreak, coloured by what the government record holds. */
+     the press marks below, one per outbreak, coloured by what the government record holds.
+     Each week carries its place (--i) so the chart can draw from January to December. */
   function twoYear(t) {
     var gov = $('two-gov'), press = $('two-press'), months = $('two-months');
     var weeks = t.weeks || [];
-    if (!gov || !weeks.length) return;
+    if (!gov || !weeks.length) return -1;
     var top = Math.max.apply(null, weeks.map(function (w) { return w.government_record || 0; })) || 1;
-    var last = -1;
     var monthOf = function (w) { var m = /^\d{4}-(\d{2})/.exec((w && w.week_start) || ''); return m ? +m[1] : -1; };
+    var last = -1, stop = -1;
     // a lone first week from the month before (late December) gets no label, so it cannot crowd January's
     if (weeks.length > 1 && monthOf(weeks[0]) !== monthOf(weeks[1])) last = monthOf(weeks[0]);
-    weeks.forEach(function (w) {
+    weeks.forEach(function (w, i) {
       var g = el('span');
-      if (w.government_record == null) g.className = 'off';
-      else { var bar = el('i'); bar.style.height = (100 * w.government_record / top) + '%'; g.appendChild(bar); }
+      g.style.setProperty('--i', i);
+      if (w.government_record == null) {
+        g.className = 'off';
+        if (stop < 0) stop = i;
+      } else {
+        var bar = el('i');
+        bar.style.height = (100 * w.government_record / top) + '%';
+        g.appendChild(bar);
+      }
       gov.appendChild(g);
-      var p = el('span');
+      var p = el('span'), j = 0;
+      p.style.setProperty('--i', i);
       ORDER.forEach(function (v) {
-        for (var i = 0; i < ((w.press || {})[v] || 0); i++) p.appendChild(el('b', KIND[v]));
+        for (var k = 0; k < ((w.press || {})[v] || 0); k++) {
+          var b = el('b', KIND[v]);
+          b.style.setProperty('--j', j++);
+          p.appendChild(b);
+        }
       });
       press.appendChild(p);
-      var m = /^\d{4}-(\d{2})/.exec(w.week_start || ''), tick = el('span');
-      if (m && +m[1] !== last) { last = +m[1]; tick.textContent = SHORT[last - 1]; }
+      var tick = el('span');
+      if (monthOf(w) !== last) { last = monthOf(w); if (last > 0) tick.textContent = SHORT[last - 1]; }
       months.appendChild(tick);
     });
+    return stop < 0 ? -1 : stop / weeks.length;
+  }
+
+  /* Draw the year once, when it comes into view: about four seconds, January to December. */
+  function drawWhenSeen(chart) {
+    if (!chart || LP.reducedMotion() || !('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('lp-trm');
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries[entries.length - 1].isIntersecting) return;
+      io.disconnect();
+      requestAnimationFrame(function () { requestAnimationFrame(function () { chart.classList.add('is-drawn'); }); });
+    }, { threshold: 0.35 });
+    io.observe(chart);
+  }
+
+  function monthYear2(s) {
+    var m = /^(\d{4})-(\d{2})/.exec(String(s || ''));
+    return m ? MONTHS[+m[2] - 1] + ' ' + m[1] : LP.DASH;
   }
 
   function fillTwo(t) {
-    var panel = $('two');
-    if (!panel || !LP.isNum(t.press_record_outbreaks)) return;
-    var n = LP.num;
+    var box = $('two');
+    if (!box || !LP.isNum(t.press_record_outbreaks)) return;
+    var n = LP.num, set = function (id, text) { var e = $(id); if (e) e.textContent = text; };
     var langs = Object.keys(t.source_languages || {}).filter(function (l) { return l !== 'not stated'; });
-    var sub = $('two-sub');
-    sub.textContent = 'AI models read the news of ' + t.year + ' in ' + langs.length + ' languages and found ' +
-      n(t.press_record_outbreaks) + ' outbreaks. Code held each one against the government\'s weekly record.';
-    sub.hidden = false;
 
-    twoYear(t);
-    $('n-both').textContent = n(t.in_both);
-    $('n-other').textContent = n(t.under_another_name);
-    $('n-missing').textContent = n(t.not_in_the_record);
-    $('n-after').textContent = n(t.after_the_record_ends);
-    $('two-limits').textContent = t.limits || '';
+    // 1. the title's one line
+    set('two-sub', 'AI models read the news of ' + t.year + ' in ' + langs.length + ' languages and found ' +
+      n(t.press_record_outbreaks) + ' outbreaks. Code held each one against the government\'s weekly record.');
 
-    var f = t.who_had_it_first || {}, d = t.deaths || {};
-    $('two-held').textContent = 'Of ' + n(t.could_be_judged) + ' press outbreaks from weeks the government record already covers, ' +
-      n(t.in_the_record) + ' are in it and ' + n(t.not_in_the_record) + ' are not.';
-    $('two-ahead').textContent = 'For half of the outbreaks in both records, the news had reported it at least ' +
-      n(f.press_ahead_of_the_report_days_median) + ' days before the government\'s weekly report was even made.';
-    $('two-deaths').textContent = 'In ' + n(d.outbreaks_with_press_deaths) + ' outbreaks that are in both records, the news reported ' +
-      n(d.press) + ' deaths, or ' + n(d.press_counting_only_what_officials_confirmed) + ' counting only what officials confirmed. ' +
-      'The government\'s rows for the same outbreaks show ' + n(d.record) + '.';
-    $('two-ends').textContent = 'The government\'s public record ends on ' + longDate(t.record_ends) + '. The press record does not stop: ' +
-      n(t.after_the_record_ends) + ' outbreaks since then, ' + n(t.cases_reported_after_the_record_ends) + ' people reported ill.';
-    panel.hidden = false;
+    // 2. the year
+    var at = twoYear(t), stop = $('tr-stop');
+    if (stop && at >= 0) {
+      stop.style.setProperty('--at', at);
+      stop.style.setProperty('--i', Math.round(at * (t.weeks || []).length));
+      set('tr-stop-line', 'The government\'s public record ends on ' + longDate(t.record_ends) + '.');
+      stop.hidden = false;
+    }
+    drawWhenSeen($('tr-chart'));
+
+    // 3. one case: Indore
+    var o = (t.outbreaks || []).filter(function (x) {
+      return (x.record_rows || []).some(function (r) { return r.uid === 'MP/IND/2026/01/16'; });
+    })[0];
+    if (o) {
+      var r0 = o.record_rows[0];
+      set('case-head', o.district + ', ' + o.state + '. ' + monthYear2(o.first_press_date) + '.');
+      set('case-news', n(o.deaths_reported));
+      set('case-official', n(o.deaths_official));
+      set('case-record', n(o.record_deaths));
+      set('case-small', 'The record lists it as ' + (o.record_calls_it || []).join(', ') + ': ' + n(o.record_cases) +
+        ' cases, case file ' + r0.uid + '. The weekly report that holds it was made on ' + longDate(o.report_made_on) +
+        ', ' + n(o.press_ahead_of_the_report_days) + ' days after the news.');
+      var a = $('case-news-link'), g = $('case-gov-link');
+      if (safeUrl(o.first_press_url)) a.href = o.first_press_url; else a.remove();
+      if (safeUrl(r0.url)) g.href = r0.url; else g.remove();
+      $('tr-case').hidden = false;
+    }
+
+    // 4. one number
+    var f = t.who_had_it_first || {};
+    set('ahead-n', n(f.press_ahead_of_the_report_days_median) + ' days');
+    set('ahead-small', 'The districts usually told the programme as early as the press did: before the news in ' +
+      n(f.reported_to_the_programme_before_the_press) + ', the same day in ' + n(f.same_day) + ', after it in ' +
+      n(f.press_before_the_reporting_date) + '. What comes late is the public record.');
+
+    // 5. deaths
+    var d = t.deaths || {};
+    set('d-press', n(d.press));
+    set('d-record', n(d.record));
+    set('d-small', 'In ' + n(d.outbreaks_with_press_deaths) + ' outbreaks that are in both records. ' +
+      n(d.press_counting_only_what_officials_confirmed) + ' counting only what officials confirmed. ' +
+      'The record prints deaths as known in the week an outbreak was listed and is not updated afterwards; a press count can be wrong.');
+
+    // 6. after the record ends
+    set('after-n', n(t.after_the_record_ends));
+    set('after-line', 'outbreaks in the news since the government\'s public record stopped on ' + longDate(t.record_ends) + '. ' +
+      n(t.cases_reported_after_the_record_ends) + ' people reported ill.');
+
+    // 7. what could be compared
+    set('two-held', 'Of ' + n(t.could_be_judged) + ' press outbreaks from weeks the government record already covers, ' +
+      n(t.in_the_record) + ' are in it and ' + n(t.not_in_the_record) + ' are not.');
+    set('n-both', n(t.in_both));
+    set('n-other', n(t.under_another_name));
+    set('n-missing', n(t.not_in_the_record));
+    set('n-after', n(t.after_the_record_ends));
+    set('two-limits', t.limits || '');
+    box.removeAttribute('data-loading');
   }
 
   /* ---------- start ---------- */
