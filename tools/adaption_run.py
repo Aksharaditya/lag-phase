@@ -7,7 +7,7 @@ change a number, so this script then checks by code that every number in each or
 adapted answer, and writes that count beside Adaption's own score.
 
 Needs an Adaption account and its key in the environment (ADAPTION_API_KEY) or in ../cache/secrets.env. The key
-is never written to the repository. Calls follow Adaption's Python SDK (adaption 0.9 or later).
+is never written to the repository. Calls follow Adaption's Python SDK (written against adaption 0.21).
 
     pip install "adaption>=0.9.0"
     python3 tools/adaption_run.py            # asks Adaption what the job would cost; starts nothing
@@ -27,7 +27,10 @@ KEEP = ('Rephrase the questions the way a journalist, a health officer or a stud
         'number, date, place name, outbreak reference and the words "at least" exactly as they are. Do not add '
         'facts. Never use the words hidden, covered up, undetected, missed or first.')
 MAPPING = {'prompt': 'prompt', 'completion': 'answer'}
-SPEC = {'max_rows': 300, 'prompt_rephrase': True, 'hallucination_mitigation': False, 'brand_controls': {'blueprint': KEEP}}
+JOB = {'max_rows': 300}
+RECIPES = {'recipes': {'prompt_rephrase': True, 'deduplication': False, 'reasoning_traces': False}}
+BRAND = {'blueprint': KEEP, 'hallucination_mitigation': False}
+ASK = dict(column_mapping=MAPPING, job_specification=JOB, recipe_specification=RECIPES, brand_controls=BRAND)
 NUMBER = re.compile(r'\d[\d,]*(?:\.\d+)?')
 
 
@@ -69,13 +72,13 @@ def main():
     client = Adaption(api_key=key())
     upload = client.datasets.upload_file(SET)
     rows = wait_for_rows(client, upload.dataset_id)
-    estimate = client.datasets.adapt(upload.dataset_id, column_mapping=MAPPING, job_specification=SPEC, estimate=True)
+    estimate = client.datasets.adapt(upload.dataset_id, estimate=True, **ASK)
     print('Rows read by Adaption:', rows)
     print('Estimate:', estimate)
     if '--go' not in sys.argv:
         print('Nothing was started. Add --go to run the job.')
         return
-    client.datasets.adapt(upload.dataset_id, column_mapping=MAPPING, job_specification=SPEC)
+    client.datasets.adapt(upload.dataset_id, **ASK)
     client.datasets.wait_for_completion(upload.dataset_id, timeout=3600)
     os.makedirs(OUT, exist_ok=True)
     adapted = os.path.join(OUT, 'ask_set_adapted.csv')
@@ -88,7 +91,7 @@ def main():
                 quality = evaluation.quality.model_dump(exclude_none=True)
             break
         time.sleep(10)
-    receipt = {'dataset_id': upload.dataset_id, 'job': {k: v for k, v in SPEC.items() if k != 'brand_controls'},
+    receipt = {'dataset_id': upload.dataset_id, 'job': dict(JOB, **RECIPES['recipes']),
                'instruction_given': KEEP, 'adaption_quality': quality, 'our_check': numbers_kept(adapted)}
     json.dump(receipt, open(os.path.join(OUT, 'receipt.json'), 'w'), indent=1)
     print(json.dumps(receipt, indent=1))
