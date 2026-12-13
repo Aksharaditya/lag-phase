@@ -562,3 +562,64 @@ main.method { max-width: 44rem; margin: 0 auto; padding: 40px var(--edge) 32px; 
      so things still fade in instead of jumping. */
   *, *::before, *::after { animation: none !important; transition-property: opacity !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- the black look, for pages with <body class="lp-black"> (the tool and the table) ----------
+   The same language as the story's front: true black, the menu tiny in the corners, no cards,
+   a tiny label with a red icon, condensed capitals for the page's name and its one big figure. */
+@font-face {
+  font-family: 'Fira Sans Extra Condensed';
+  /* Fira Sans Compressed ExtraBold, the original font packed as WOFF2, SIL OFL (fonts/Fira-OFL.txt) */
+  src: url('../fonts/FiraSansCompressed-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+html:has(body.lp-black), body.lp-black { background: #000; }
+.lp-black {
+  --cond: 'Fira Sans Extra Condensed', 'Fira Sans Condensed', 'Arial Narrow', sans-serif;
+  --hair: rgba(236, 230, 220, .1);
+}
+.lp-black .site-head { padding: 16px var(--edge); font-size: 12px; letter-spacing: .04em; }
+.lp-black .site-head nav { gap: 4px 16px; }
+.lp-black .site-foot { border-top: 0; font-size: 12px; letter-spacing: .02em; }
+.lp-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font: 400 12px/1.4 var(--sans);
+  letter-spacing: .08em;
+  color: var(--quiet);
+}
+.lp-black .ic {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  background: var(--red-hot);
+  -webkit-mask: var(--ic) center / contain no-repeat;
+  mask: var(--ic) center / contain no-repeat;
+}
+.lp-black .ic[data-ic="search-magnifier"] { --ic: url('../icons/search-magnifier.svg'); }
+.lp-black .ic[data-ic="archive-drawer-1"] { --ic: url('../icons/archive-drawer-1.svg'); }
+.lp-claim {
+  margin: 0;
+  font: 800 clamp(3rem, 1rem + 7vw, 8rem)/.9 var(--cond);
+  text-transform: uppercase;
+  color: var(--white);
+  text-wrap: balance;
+}
+
+/* the table page */
+.lp-black .page h1 { margin: 16px 0 12px; font: 800 clamp(3rem, 1rem + 7vw, 8rem)/.9 var(--cond); text-transform: uppercase; }
+.lp-black .lede { font-size: 15px; }
+.lp-black .tabs { border-bottom-color: var(--hair); }
+.lp-black .tabs button { font: 800 clamp(1.125rem, 1rem + .8vw, 1.75rem)/1 var(--cond); text-transform: uppercase; letter-spacing: .02em; }
+.lp-black .search input { background: none; border: 0; border-bottom: 1px solid var(--quiet); border-radius: 0; }
+.lp-black .search input:focus-visible { outline: 0; border-bottom-color: var(--red-hot); }
+.lp-black .table-box { border: 0; }
+.lp-black table.data th { background: #000; }
+.lp-black table.data th, .lp-black table.data td { border-color: var(--hair); }
+.lp-black table.data td.num, .lp-black table.data th.num { font-family: var(--mono); }
+.lp-black table.data th[aria-sort] button { color: var(--white); text-decoration: underline; text-decoration-color: var(--red-hot); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.lp-black .files { border: 0; border-radius: 0; padding: 20px 0; border-top: 1px solid var(--hair); }
+.lp-black .files h2 { font: 800 clamp(1.75rem, 1.2rem + 2vw, 3rem)/.95 var(--cond); text-transform: uppercase; }
