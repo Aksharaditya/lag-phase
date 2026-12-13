@@ -178,6 +178,7 @@
   // then the label, the sentence and the cue (story-motion.css), over faint red points that
   // appear and ring out across the dark, like outbreaks being noticed. The points stop while
   // the screen is out of view.
+  var TITLE_AFTER = 1900;   // ms: the headline arrives once the tiles, letters and cards are in
   function openTitle() {
     var t = document.querySelector('.tr-title');
     if (!t) return;
@@ -202,29 +203,11 @@
       for (var i = 0; i < words.length; i++) {
         var y = words[i].offsetTop;
         if (top === null || Math.abs(y - top) > 4) { top = y; line++; inLine = 0; }
-        words[i].style.animationDelay = (120 + line * 170 + inLine * 22) + 'ms';
+        words[i].style.animationDelay = (TITLE_AFTER + line * 170 + inLine * 22) + 'ms';   // after the tiles (below)
         inLine++;
       }
     }
     t.classList.add('sm-open');
-    // the points
-    var box = document.createElement('div');
-    box.className = 'sm-pings';
-    box.setAttribute('aria-hidden', 'true');
-    function place(el) { el.style.left = (4 + Math.random() * 92) + '%'; el.style.top = (6 + Math.random() * 88) + '%'; }
-    for (var p = 0; p < 11; p++) {
-      var dot = document.createElement('i');
-      dot.className = 'sm-ping';
-      place(dot);
-      dot.style.animationDelay = (0.6 + p * 0.47 + Math.random() * 0.3).toFixed(2) + 's';
-      dot.addEventListener('animationiteration', function (e) { if (e.target === e.currentTarget) place(e.currentTarget); });
-      box.appendChild(dot);
-    }
-    t.insertBefore(box, t.firstChild);
-    var io = new IntersectionObserver(function (entries) {
-      box.classList.toggle('sm-paused', !entries[entries.length - 1].isIntersecting);
-    });
-    io.observe(t);
   }
 
   function ready() {
@@ -245,4 +228,176 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready);
   else ready();
+})();
+
+/*
+  The first screen as glass tiles (Animations chat, by Main Chat's brief from the builder's
+  reference): one black and white photograph seen through a grid of separate rounded panes with
+  thin dark gaps, LAG PHASE lettered one letter per pane across the top row, and three card panes
+  carrying lines already on the page (copied from the page, never typed). The photograph:
+  site/img/photos/bombay-plague-inoculation.jpg, its caption from data/photos.json.
+  Motion (not for reduced motion, which gets the finished grid, still): one pane first, where the
+  needle is, spreading pane by pane over the whole picture; the letters land; the cards turn in;
+  then the grid stays alive, a pane now and then dimming or edged red. Built over .tr-title, no
+  change to index.html.
+*/
+(function () {
+  'use strict';
+  var title = document.querySelector('.tr-title');
+  if (!title) return;
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var PHOTO = 'img/photos/bombay-plague-inoculation.jpg', IW = 2239, IH = 1756;
+  var ORIGIN = [0.37, 0.43];   // the needle, as a share of the photograph's width and height
+  var WORD = 'LAG PHASE';
+  var root = document.documentElement;
+
+  var grid = document.createElement('div');
+  grid.className = 'sm-tiles';
+  grid.setAttribute('aria-hidden', 'true');
+  var cap = document.createElement('p');
+  cap.className = 'sm-tiles-cap';
+  title.insertBefore(grid, title.firstChild);
+  title.appendChild(cap);
+  title.classList.add('sm-tiled');
+  if (!reduce) title.classList.add('sm-tiles-wait');
+
+  // The caption: the photograph's own title, and where it is from.
+  if (window.fetch) fetch('data/photos.json').then(function (r) { return r.json(); }).then(function (d) {
+    var list = (d && d.photos) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].file === PHOTO) { cap.textContent = list[i].title + ' Wellcome Collection, public domain.'; return; }
+  }).catch(function () {});
+
+  // The three cards: each copies a number and its words from a later screen, once it is filled.
+  var CARDS = [
+    { num: 'ahead-n', label: function () { var l = document.querySelector('.tr-one .tr-label'); return l && l.textContent.trim(); } },
+    { num: 'n-missing', red: true, label: function () { var n = document.getElementById('n-missing'), p = n && n.parentElement; return p ? p.textContent.replace(n.textContent, '').trim() : ''; } },
+    { num: 'after-n', light: true, label: function () { var l = document.querySelector('.tr-after .tr-label'); return l && l.textContent.trim(); } }
+  ];
+  var cardEls = CARDS.map(function (c) {
+    var e = document.createElement('div');
+    e.className = 'sm-tile sm-card' + (c.red ? ' sm-card-red' : '') + (c.light ? ' sm-card-light' : '');
+    var b = document.createElement('b'), s = document.createElement('span');
+    e.appendChild(b); e.appendChild(s);
+    function fill() {
+      var n = document.getElementById(c.num);
+      if (!n || !/\d/.test(n.textContent)) return false;
+      b.textContent = n.textContent.trim();
+      s.textContent = c.label() || '';
+      fit(e);
+      return true;
+    }
+    if (!fill()) {
+      var n0 = document.getElementById(c.num);
+      if (n0) { var mo = new MutationObserver(function () { if (fill()) mo.disconnect(); }); mo.observe(n0, { childList: true, characterData: true, subtree: true }); }
+    }
+    return e;
+  });
+
+  // A card's number shrinks to fit its pane ("44 days" on a small screen).
+  function fit(e) {
+    var b = e.firstChild;
+    if (!b || !e.clientWidth) return;
+    b.style.fontSize = '';
+    var room = e.clientWidth * 0.84, w = b.scrollWidth;
+    if (w > room) b.style.fontSize = (1.9 * room / w).toFixed(2) + 'em';
+  }
+  var tiles = [], built = '';
+  function layout() {
+    var W = title.clientWidth, H = title.clientHeight;
+    var phone = W < 640;
+    var head = document.querySelector('.site-head');
+    var top = (head && getComputedStyle(head).position === 'absolute' ? head.offsetHeight : 0) + (phone ? 4 : 0);
+    var pad = phone ? 8 : 12, gap = phone ? 4 : 6;
+    var gw = W - 2 * pad, gh = H - top - pad;
+    var cols = phone ? 5 : 9;
+    var cw = (gw - gap * (cols - 1)) / cols;
+    var rows = Math.max(3, Math.round((gh + gap) / (cw + gap)));
+    var rh = (gh - gap * (rows - 1)) / rows;
+    var key = [W, H, cols, rows].join('x');
+    if (key === built) return;
+    built = key;
+    grid.style.cssText = 'top:' + top + 'px;left:' + pad + 'px;right:' + pad + 'px;bottom:' + pad + 'px;gap:' + gap + 'px;' +
+      'grid-template-columns:repeat(' + cols + ',1fr);grid-template-rows:repeat(' + rows + ',1fr);';
+    // the photograph, cover-fitted to the whole grid, and each pane showing its own piece
+    var k = Math.max(gw / IW, gh / IH), dw = IW * k, dh = IH * k, ox = (gw - dw) / 2, oy = (gh - dh) * 0.4;
+    // where the cards go: clear of the two men and the sign
+    var cards = phone
+      ? [[rows - 2, 0, 2], [rows - 2, 2, 1], [rows - 2, 3, 2]]
+      : [[1, 0, 1], [Math.min(2, rows - 1), cols - 1, 1], [rows - 1, cols - 1, 1]];
+    var taken = {};
+    cards.forEach(function (c) { for (var j = 0; j < c[2]; j++) taken[c[0] + ',' + (c[1] + j)] = true; });
+    // the letters: one per pane across the top row (phones: LAG on one row, PHASE on the next)
+    var letters = {};
+    if (phone) { 'LAG'.split('').forEach(function (ch, i) { letters['0,' + i] = ch; }); 'PHASE'.split('').forEach(function (ch, i) { letters['1,' + i] = ch; }); }
+    else WORD.split('').forEach(function (ch, i) { if (ch !== ' ') letters['0,' + i] = ch; });
+
+    grid.textContent = '';
+    tiles = [];
+    var o = [ORIGIN[0] * dw + ox, ORIGIN[1] * dh + oy], step = cw + gap, maxD = 0, li = 0;
+    for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
+      if (taken[r + ',' + c]) continue;
+      var t = document.createElement('div');
+      t.className = 'sm-tile';
+      var x = c * (cw + gap), y = r * (rh + gap);
+      t.style.gridRow = (r + 1);
+      t.style.gridColumn = (c + 1);
+      t.style.backgroundImage = 'url(' + PHOTO + ')';
+      t.style.backgroundSize = dw.toFixed(1) + 'px ' + dh.toFixed(1) + 'px';
+      t.style.backgroundPosition = (ox - x).toFixed(1) + 'px ' + (oy - y).toFixed(1) + 'px';
+      // panes under the headline are darker, so it stays readable
+      var cx = (x + cw / 2) / gw, cy = (y + rh / 2) / gh;
+      var near = Math.max(0, 1 - Math.hypot((cx - 0.5) / 0.42, (cy - 0.52) / 0.34));
+      t.style.setProperty('--shade', (0.42 + 0.4 * near).toFixed(2));
+      var d = Math.hypot(x + cw / 2 - o[0], y + rh / 2 - o[1]) / step;
+      if (d > maxD) maxD = d;
+      t.style.setProperty('--d', d.toFixed(2));
+      var ch = letters[r + ',' + c];
+      if (ch) {
+        var L = document.createElement('span');
+        L.className = 'sm-letter';
+        L.textContent = ch;
+        L.style.fontSize = Math.round(Math.min(cw, rh) * 0.64) + 'px';
+        L.style.setProperty('--l', li++);
+        t.appendChild(L);
+        t.classList.add('sm-lettered');
+      }
+      grid.appendChild(t);
+      tiles.push(t);
+    }
+    cards.forEach(function (c, i) {
+      var e = cardEls[i];
+      e.style.gridRow = (c[0] + 1);
+      e.style.gridColumn = (c[1] + 1) + ' / span ' + c[2];
+      e.style.setProperty('--c', i);
+      e.style.fontSize = Math.round(phone ? rh * 0.2 : Math.min(rh * 0.3, (cw * c[2]) * 0.19)) + 'px';
+      grid.appendChild(e);
+    });
+    cardEls.forEach(fit);
+    // phones: the headline starts below the two rows of letters
+    title.style.setProperty('--sm-top', Math.round(top + 2 * (rh + gap) + 16) + 'px');
+    grid.style.setProperty('--spread', Math.round(maxD * 95 + 700) + 'ms');
+    grid.style.setProperty('--letters', li);
+  }
+  layout();
+  var rq = false;
+  window.addEventListener('resize', function () { if (rq) return; rq = true; requestAnimationFrame(function () { rq = false; layout(); }); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { cardEls.forEach(fit); });   // never rebuild the panes mid-spread
+
+  if (reduce) return;
+  // Go: two frames, so the waiting state is painted first.
+  requestAnimationFrame(function () { requestAnimationFrame(function () { title.classList.remove('sm-tiles-wait'); title.classList.add('sm-tiles-in'); }); });
+
+  // Alive: now and then one pane dims, or is edged in red, then settles back. Stops out of view.
+  var live = true, timer = 0;
+  function pulse() {
+    timer = setTimeout(pulse, 900 + Math.random() * 1300);
+    if (!live || !tiles.length || document.hidden) return;
+    var t = tiles[(Math.random() * tiles.length) | 0];
+    if (t.classList.contains('sm-lettered')) return;
+    var cls = Math.random() < 0.35 ? 'sm-flash' : 'sm-dim';
+    t.classList.add(cls);
+    setTimeout(function () { t.classList.remove(cls); }, 1400);
+  }
+  setTimeout(pulse, 4200);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { live = e[e.length - 1].isIntersecting; }).observe(title);
 })();

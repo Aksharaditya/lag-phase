@@ -98,12 +98,12 @@
   /* ---- the opening screen: in the moment the page loads (CSS from the first paint; story-motion.js
      splits the headline into words and keeps it hidden only until it does, 1.6 s at most) */
   .tr-title { isolation: isolate; }
-  .tr-title > :not(.sm-pings) { animation: sm-up 1000ms cubic-bezier(0.23, 1, 0.32, 1) both; }
-  .tr-title > .tr-claim { animation: sm-show 500ms ease-out 1.6s both; }
+  .tr-title > :not(.sm-tiles):not(.sm-tiles-cap) { animation: sm-up 1000ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .tr-title > .tr-claim { animation: sm-show 500ms ease-out 2.4s both; }
   .tr-title.sm-open > .tr-claim { animation: none; }
-  .tr-title > .tr-label { animation-delay: 950ms; }
-  .tr-title > .tr-body { animation-delay: 1200ms; }
-  .tr-title > .tr-cue { animation-delay: 1700ms; }
+  .tr-title > .tr-label { animation-delay: 2500ms; }
+  .tr-title > .tr-body { animation-delay: 2800ms; }
+  .tr-title > .tr-cue { animation-delay: 3300ms; }
   .tr-title .sm-w { display: inline-block; animation: sm-word 1100ms cubic-bezier(0.23, 1, 0.32, 1) both; }
 
   .sm-pings { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
@@ -147,3 +147,74 @@
 @keyframes sm-word { from { opacity: 0; transform: translateY(0.45em); filter: blur(6px); } }
 @keyframes sm-ping-dot { 0% { opacity: 0; transform: scale(0.5); } 6% { opacity: 0.6; transform: scale(1); } 55% { opacity: 0.22; } 100% { opacity: 0; } }
 @keyframes sm-ping-ring { 0% { opacity: 0.55; transform: scale(1); } 60% { opacity: 0; transform: scale(12); } 100% { opacity: 0; transform: scale(12); } }
+
+/* ---- The first screen as glass tiles (story-motion.js builds them over .tr-title).
+   One photograph through separate rounded panes with thin dark gaps; LAG PHASE one letter per
+   pane; three card panes. The headline, label and sentence stay on top, readable. */
+.tr-title.sm-tiled { isolation: isolate; overflow: hidden; }
+.sm-tiles { position: absolute; z-index: -1; display: grid; pointer-events: none; }
+.sm-tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  background-color: #0b0909;
+  background-repeat: no-repeat;
+  filter: grayscale(1) contrast(1.08);
+  box-shadow: inset 0 0 0 1px rgba(236, 230, 220, 0.08);
+}
+.sm-tile::after {   /* the dark glass: deeper under the headline (--shade from story-motion.js) */
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  background: rgba(0, 0, 0, var(--shade, 0.5));
+  box-shadow: inset 0 0 0 1px rgba(236, 230, 220, 0.06), inset 0 1px 0 rgba(236, 230, 220, 0.1);
+  transition: background-color 900ms ease, box-shadow 900ms ease;
+}
+.sm-tile.sm-dim::after { background: rgba(0, 0, 0, 0.88); }
+.sm-tile.sm-flash::after { box-shadow: inset 0 0 0 2px var(--red-hot, #c1272d), inset 0 0 24px rgba(193, 39, 45, 0.35); }
+.sm-letter {
+  position: absolute; inset: 0; z-index: 1;
+  display: grid; place-items: center;
+  font: 400 1em/1 'Anton', 'Fira Sans Extra Condensed', Impact, sans-serif;
+  color: var(--white, #ece6dc);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
+}
+.sm-card {
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 0.25em;
+  padding: 0.7em 0.8em;
+  background: #0d0b0b;
+  filter: none;
+  box-shadow: inset 0 0 0 1px rgba(236, 230, 220, 0.12);
+}
+.sm-card::after { display: none; }
+.sm-card b { font: 400 1.9em/0.92 'Anton', 'Fira Sans Extra Condensed', Impact, sans-serif; color: var(--white, #ece6dc); white-space: nowrap; }
+.sm-card.sm-card-red b { color: var(--red-hot, #c1272d); }
+.sm-card span { overflow: hidden; font: 400 max(10px, 0.42em)/1.3 var(--sans, 'Fira Sans', sans-serif); letter-spacing: 0.04em; color: var(--quiet, #857d78); }
+.sm-tiles-cap {
+  position: absolute; left: 20px; bottom: 18px; z-index: 1;
+  max-width: min(32rem, 60%);
+  margin: 0;
+  font: 400 10px/1.4 var(--sans, 'Fira Sans', sans-serif);
+  letter-spacing: 0.04em;
+  color: rgba(236, 230, 220, 0.62);
+  text-align: left;
+  text-shadow: 0 1px 6px #000;
+}
+@media (max-width: 640px) {
+  .sm-tile { border-radius: 6px; }
+  .sm-tiles-cap { left: 12px; right: 12px; bottom: 10px; max-width: none; font-size: 9px; }
+  .tr-title.sm-tiled { justify-content: flex-start; padding-top: var(--sm-top, 96px); }
+  .sm-card { padding: 0.5em; gap: 0.15em; }
+  .sm-card span { font-size: 9px; line-height: 1.2; letter-spacing: 0.02em; }
+}
+
+/* the motion: one pane, then the spread, the letters, the cards */
+@media (prefers-reduced-motion: no-preference) {
+  .sm-tile { transition: opacity 600ms cubic-bezier(0.23, 1, 0.32, 1), scale 700ms cubic-bezier(0.23, 1, 0.32, 1), filter 900ms ease; transition-delay: calc(var(--d, 0) * 95ms); }
+  .sm-tiles-wait .sm-tile { opacity: 0; scale: 0.88; filter: grayscale(1) brightness(2.2); }
+  .sm-letter { transition: opacity 400ms ease-out, translate 800ms cubic-bezier(0.34, 1.5, 0.64, 1); transition-delay: calc(var(--spread, 1400ms) * 0.7 + var(--l, 0) * 70ms); }
+  .sm-tiles-wait .sm-letter { opacity: 0; translate: 0 -40%; }
+  .sm-tiles > .sm-card { transform-origin: center; transition: opacity 500ms ease-out, transform 900ms cubic-bezier(0.23, 1, 0.32, 1); transition-delay: calc(var(--spread, 1400ms) + 300ms + var(--c, 0) * 180ms); }
+  .sm-tiles-wait .sm-tiles > .sm-card { opacity: 0; transform: perspective(700px) rotateY(80deg); }
+  .sm-tiles-cap { animation: sm-show 800ms ease-out 3.4s both; }
+}
