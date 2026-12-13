@@ -133,6 +133,17 @@ def names_the_place(place_words, note):
     return False
 
 
+SECOND_LOOK = os.path.join(DATA, 'two_records_second_look.json')
+LOOKED = {}     # what the search of the reports found for each outbreak not matched, kept in data/ (see have_reports)
+
+
+def have_reports():
+    """Are the weekly reports themselves here? They are 500 MB and not in the repository. With them, the second
+    look is run afresh and saved; without them (the check job, a fresh clone) the saved result is used, so the
+    numbers come out the same."""
+    return os.path.exists(os.path.join(pc.PDFS, '%d_01.pdf' % YEAR))
+
+
 def year_pages(cache={}):
     """The text of every page of the year's weekly reports, letters only, spelling differences taken out."""
     if not cache:
@@ -197,14 +208,16 @@ def compare(e, rows, places, spellings, made, everyday=frozenset()):
         if made.get(first['source']):   # the day the weekly report that lists it was made: nobody outside could read it sooner
             c['report_made_on'] = made[first['source']].isoformat()
             c['press_ahead_of_the_report_days'] = (made[first['source']] - press).days
+    elif not SEARCH_PAGES:
+        c['reports_searched_for_the_name'], c['reports_naming_the_district'] = pc.search_reports(names, press, began)
     else:
-        searched, hits = pc.search_reports(names, press, began)
-        c['reports_searched_for_the_name'] = searched
-        c['reports_naming_the_district'] = hits
-        if SEARCH_PAGES:
-            found = place_in_reports(place, names)
-            c['place_words_searched'] = sorted(w for w in place if len(w) >= 6)
-            c['pages_of_the_year_naming_the_place'] = found[:8]
+        key = '|'.join((e['state'], e['district'], e['first_press_url']))
+        if have_reports():
+            searched, hits = pc.search_reports(names, press, began)
+            LOOKED[key] = {'reports_searched_for_the_name': searched, 'reports_naming_the_district': hits,
+                           'place_words_searched': sorted(w for w in place if len(w) >= 6),
+                           'pages_of_the_year_naming_the_place': place_in_reports(place, names)[:8]}
+        c.update(LOOKED.get(key, {}))
     return c
 
 
@@ -224,7 +237,7 @@ def tidy(entry, region):
     when = pc.as_date(e.get('first_press_date'))
     if not when or len(str(e.get('first_press_date'))) < 10:
         return None, 'no dated report'
-    if when.year != YEAR or when > dt.date.today():
+    if when.year != YEAR:
         return None, 'report not dated in %d' % YEAR
     if not str(e.get('first_press_url') or '').startswith('http'):
         return None, 'no source page'
@@ -285,10 +298,12 @@ def merge_inbox(places):
                     e = best
                 when = pc.as_date(e['first_press_date'])
             kept[(pc.norm(e['state']), canon, e['disease_family'], when, len(kept) + sum(dropped.values()))] = e
+    compiled = (json.load(open(RECORD)).get('compiled_on') if os.path.exists(RECORD) else None) or dt.date.today().isoformat()
     record = {
+        'compiled_on': compiled,
         'about': 'A press record of disease outbreaks in India in %d. Compiled on %s by AI models (Claude Sonnet) reading the '
                  'news region by region, in English and in local languages, told not to open the weekly outbreak reports. '
-                 'Each entry names the page it came from. It is what the models found, not every story printed.' % (YEAR, dt.date.today().isoformat()),
+                 'Each entry names the page it came from. It is what the models found, not every story printed.' % (YEAR, compiled),
         'readers': 6,
         'entries_left_out': dict(dropped),
         'outbreaks': sorted(({k: v for k, v in e.items() if k != 'recovered_from'} for e in kept.values()), key=lambda e: e['first_press_date']),
@@ -300,6 +315,9 @@ def merge_inbox(places):
 def main():
     places = bd.Places()
     record = merge_inbox(places) or json.load(open(RECORD))
+    compiled_on = dt.date.fromisoformat(record['compiled_on'])
+    if os.path.exists(SECOND_LOOK):
+        LOOKED.update(json.load(open(SECOND_LOOK)))
     rows = pc.load_rows()
     record_ends = max(dt.date.fromisoformat(r['week_start']) for r in rows) + dt.timedelta(days=6)
     spellings = {}
@@ -326,6 +344,10 @@ def main():
             if c['verdict'] == 'not in the record' and press > record_ends - dt.timedelta(days=LATE_LISTING_ROOM):
                 c['verdict'] = 'too recent to judge'
         out.append(c)
+
+    if SEARCH_PAGES and have_reports():
+        keep = {'|'.join((c['state'], c['district'], c['first_press_url'])) for c in out}
+        json.dump({k: LOOKED[k] for k in sorted(LOOKED) if k in keep}, open(SECOND_LOOK, 'w'), indent=1, ensure_ascii=False)
 
     by_rows = collections.OrderedDict()
     for c in out:
@@ -373,7 +395,7 @@ def main():
     with_deaths = [c for c in sure if (c.get('deaths_reported') or 0) > 0]
     weeks = collections.OrderedDict()
     day = dt.date.fromisocalendar(YEAR, 1, 1)
-    while day <= dt.date.today():
+    while day <= compiled_on:
         weeks[day] = collections.Counter()
         day += dt.timedelta(days=7)
     for c in out:
@@ -393,7 +415,7 @@ def main():
                   'lacks an outbreak; it cannot show that the press caught everything. A press count can be wrong. '
                   '"Not in the record" means the public weekly outbreak record: a State\'s own files, or the national '
                   'programme for that disease, may hold it.',
-        'made_on': dt.date.today().isoformat(),
+        'made_on': compiled_on.isoformat(),
         'year': YEAR,
         'record_ends': record_ends.isoformat(),
         'press_record_outbreaks': len(out),
