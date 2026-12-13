@@ -10,6 +10,7 @@ The name: in biology, the lag phase is the quiet stretch before growth takes off
 
 ## What is in it
 
+- **Two records.** India's outbreaks of 2026 in two records side by side: the government's weekly reports, and a press record that six AI readers built from the news in English, Hindi, Odia, Marathi, Malayalam and other languages, without sight of the government's reports. Plain code holds each press outbreak against the government record: in both, in the record as another disease, not in the public record, or reported after the public record ends. For outbreaks in both, it shows who had it first and how the death counts differ. Every entry links to the news report and to the government page.
 - **The Dark Count.** A live estimate of how many outbreaks have begun in India that the public record does not show yet, built from seventeen years of measured delays and tested by hiding past reports and counting what later ones revealed.
 - **Who reported at all.** From the first page of every report: how many States sent in a weekly report. About thirty of 36 answered each week in 2019; about seventeen do now, and "nothing to report" returns have almost stopped.
 - **Press against record.** An AI model searched the news for outbreaks reported with deaths, without sight of the weekly reports; plain code then looked each one up in the record. Some are there, some are there under another name (cholera in Jajpur, Odisha, in June 2025 is filed as food poisoning with no deaths), and some are not there at all. Every entry links to the press page and to the government page.
@@ -55,6 +56,8 @@ tools/read_reporting_status.py   how many States sent a report each week, from p
 tools/read_full_notes.py  recover each outbreak's full note for 2016 onward from the words on the page
 tools/read_notes.py      the setting, the source and the lab result named in each outbreak's note, by fixed rules
 tools/press_check.py     look up press-reported outbreaks (data/press_outbreaks.json) in the record
+tools/two_records.py     hold the press record of 2026 (data/press_record_2026.json) against the government record
+tools/check_press_links.py   open every source page of the press record and write down which opened
 tools/update.py          the weekly job: read only the reports that are new on the government list, then rebuild
 tools/sample_for_check.py, tools/blind_check.py, tools/score_check.py   the check of the reading against the original pages
 tests/                   tests for dates, week numbers, disease names, district spellings and the sums
@@ -98,6 +101,7 @@ python3 tools/update.py ../cache/idsp_pdfs               # what the weekly job r
 - `data/blindspot.json`: the score for every district, state and disease group, with the full test.
 - `data/nowcast.json`: the Dark Count, week by week and state by state, with every test run.
 - `data/press_outbreaks.json`: the press-reported outbreaks, each with its source page; `data/press_check.json`: what the record holds for each.
+- `data/press_record_2026.json`: the press record of 2026, one entry per outbreak with its source page; `data/two_records.json`: each entry held against the government record; `data/two_records_checked.json`: the second look at the ones not found.
 - `data/readings/`: the two full readings of the reports that `data/outbreaks_raw.csv` was settled from.
 - `data/report_weeks.json`: the last day of the week printed at the top of each report.
 - `data/check_sample.csv`, `data/check_result.json`: the rows drawn for the check against the original pages, what the second reading saw, and the result.
@@ -113,11 +117,12 @@ The idea, the question, the story, the look and the video are the builder's. The
 
 No AI model runs inside the site, on purpose: every number is computed by the scripts in `tools/` from the government's own reports, and the check job fails if a number in the repository is not what the code produces. The blind-spot score and the Dark Count are plain arithmetic that anyone can read.
 
-AI did three jobs around that code, each labelled where it appears and each checked:
+AI did four jobs around that code, each labelled where it appears and each checked:
 
 1. **A second reader.** Claude Opus re-read sampled rows from pictures of the original pages without seeing what the reader had got ("How we checked the reading" on the site).
 2. **A news reader.** Claude Sonnet searched the web for press-reported deadly outbreaks, told not to open the weekly reports. Its list, with a source page for every entry, is `data/press_outbreaks.json`; the comparison with the record is code, and every "not found" was read by eye on the government pages.
-3. **Reviewers told to break the findings.** Each headline finding was handed to two AI reviewers with the instruction to refute it from the data. What they found, and what changed, is on the "How we read it" page.
+3. **Six readers of the news, for the second record.** Six Claude Sonnet models each took one part of the country and read the news of 2026, in English and in local languages, for local outbreaks, told not to open the weekly reports. Their list, with a source page for every entry, is `data/press_record_2026.json`. This is the one part of the project that only a language model can do: no script reads an Odia or Marathi news story and works out which outbreak it is about. The matching with the government record is plain code, and every outbreak the code did not find was looked for a second way and the pages read.
+4. **Reviewers told to break the findings.** Each headline finding was handed to two AI reviewers with the instruction to refute it from the data. What they found, and what changed, is on the "How we read it" page.
 
 ## Licence
 

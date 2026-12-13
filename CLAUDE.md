@@ -11,7 +11,10 @@ The name: in biology the lag phase is the quiet time before growth takes off. Th
 - First complete submission by **Sun 14:00**, then fixes until 17:00.
 - All code must be written inside the hackathon window (it is: first commit Sat 12 Dec 17:40).
 
-## The front (agreed 13 Dec, 01:20)
+## Two records (agreed 13 Dec, 11:15: this is now the front)
+India's outbreaks of 2026 in two records: the government's weekly reports, and a press record built by six AI readers from the news in 10 languages. `tools/two_records.py` holds each press outbreak against the government record and writes `site/data/two_records.json`. Page: `site/two-records.html` (Main Chat's). Words allowed: "not in the public weekly record". Never "hidden", "covered up", "undetected" or "first".
+
+## The front before that (agreed 13 Dec, 01:20; still on the site below Two records)
 "An AI auditor for India's outbreak record." The first screen is instruments, not an article: the Dark Count, Press against record (Jajpur 2025 first), and the district look-up. The story sits below.
 
 ## What the full read shows
