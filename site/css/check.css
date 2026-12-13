@@ -232,7 +232,7 @@
 .chk-find-label { font: 400 13px/1.4 var(--mono); letter-spacing: .04em; color: var(--quiet); }
 .lp-black .chk-find .combo-input { font: 400 16px/1.4 var(--sans); padding-top: 8px; padding-bottom: 8px; text-align: center; }
 .chk-find .combo-list { text-align: left; }
-.chk-said.is-wrong { color: var(--red-hot); }
+.chk-said.is-wrong { color: #de3b41; }   /* small text on black: 4.5:1 */
 @media (prefers-reduced-motion: no-preference) {
   .chk-desk.is-jolt { animation: chk-jolt 140ms ease-out 210ms 1; }
 }
@@ -257,7 +257,7 @@
 .chk-clock.is-red .chk-clock-n { color: var(--red-hot); }
 .chk-clock.is-grey { opacity: .5; }
 .chk-clock.is-grey .chk-clock-n { color: var(--quiet); }
-.chk-streak { margin: 0; padding: 2px 8px; border: 1px solid var(--red-hot); font: 400 13px/1.4 var(--mono); letter-spacing: .04em; color: var(--red-hot); font-variant-numeric: tabular-nums; }
+.chk-streak { margin: 0; padding: 2px 8px; border: 1px solid #de3b41; font: 400 13px/1.4 var(--mono); letter-spacing: .04em; color: #de3b41; font-variant-numeric: tabular-nums; }
 .chk-streak[hidden] { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .chk-clock.is-red .chk-clock-plus { animation: chk-blink 1.4s steps(1, end) infinite; }

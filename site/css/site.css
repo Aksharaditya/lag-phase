@@ -173,6 +173,10 @@ code { font-family: var(--mono); font-size: .9em; }
 }
 @media (hover: hover) { .site-head nav a:hover { color: var(--ink); } }
 .site-head nav a[aria-current="page"] { color: var(--white); border-bottom-color: var(--red-hot); }
+/* the game is the one item in red (small text: #de3b41 keeps 4.5:1 on black) */
+.site-head nav a.nav-play, .site-foot a.nav-play { color: #de3b41; }
+@media (hover: hover) { .site-head nav a.nav-play:hover, .site-foot a.nav-play:hover { color: #ff6b70; } }
+.site-head nav a.nav-play[aria-current="page"] { color: #de3b41; border-bottom-color: #de3b41; }
 .story .site-head { position: absolute; inset: 0 0 auto 0; z-index: 2; }
 
 .site-foot {
