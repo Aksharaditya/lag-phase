@@ -34,6 +34,7 @@ Printed from `site/data/` by `tools/readme_findings.py`. The press record is wha
 ## What is in it
 
 - **Two records.** India's outbreaks of 2026 in two records side by side: the government's weekly reports, and a press record that six AI readers built from the news in English, Hindi, Odia, Marathi, Malayalam and other languages, without sight of the government's reports. Plain code holds each press outbreak against the government record: in both, in the record as another disease, not in the public record, or reported after the public record ends. For outbreaks in both, it shows who had it first and how the death counts differ. Every entry links to the news report and to the government page.
+- **What to fix.** The audit turned into work: State by State, the outbreaks in the news to check and add to the public record, the rows where the news reported more deaths than the row prints, and the outbreaks reported since the record ends. Each State's list prints as one sheet, with the news page and the government page for every item.
 - **The Dark Count.** A live estimate of how many outbreaks have begun in India that the public record does not show yet, built from seventeen years of measured delays and tested by hiding past reports and counting what later ones revealed.
 - **Who reported at all.** From the first page of every report: how many States sent in a weekly report. About thirty of 36 answered each week in 2019; about seventeen do now, and "nothing to report" returns have almost stopped.
 - **Press against record.** An AI model searched the news for outbreaks reported with deaths, without sight of the weekly reports; plain code then looked each one up in the record. Some are there, some are there under another name (cholera in Jajpur, Odisha, in June 2025 is filed as food poisoning with no deaths), and some are not there at all. Every entry links to the press page and to the government page.
@@ -82,6 +83,7 @@ tools/press_check.py     look up press-reported outbreaks (data/press_outbreaks.
 tools/two_records.py     hold the press record of 2026 (data/press_record_2026.json) against the government record
 tools/check_press_links.py   open every source page of the press record and write down which opened
 tools/check_press_sources.py open every source page again, with no AI model, and look for the place and the count each entry gives
+tools/fix_list.py            the What to fix list, State by State, from the two records (site/data/fix_list.json and a CSV)
 tools/fetch_press_headlines.py   the headline each news page gives for itself, in its own script (no model writes them)
 tools/make_row_picture.py    cut one outbreak's row out of the government page it was printed on (the Indore row on the front page)
 tools/readme_findings.py     print the "What it found" block of this README from the data
