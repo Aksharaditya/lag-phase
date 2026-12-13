@@ -198,7 +198,7 @@ html:has(body.method-page), body.method-page { background: #000; }
 
 <div id="keeps-section" hidden><!-- shown only once the weekly job has run and written data/status.json -->
 <h2 id="it-keeps-reading">It keeps reading</h2>
-<p id="keeps">Every week an automatic job looks at the government list for reports it has not read, reads them with the same reader, runs the tests, works out every number again and publishes the site. On every change to the code, a second job rebuilds all the numbers from the raw rows and fails if any number in the repository is not exactly what the code produces. <span id="status"></span></p>
+<p id="keeps">One command (<code>tools/update.py</code>) looks at the government list for reports it has not read, reads them with the same reader, runs the tests and works out every number again. It is run by hand for now; it is written to run every week, and that schedule is not switched on yet. A second check rebuilds all the numbers from the raw rows and fails if any number in the repository is not exactly what the code produces. <span id="status"></span></p>
 </div>
 
 <h2 id="how-we-checked-the-reading">How we checked the reading</h2>

@@ -44,7 +44,7 @@ Printed from `site/data/` by `tools/readme_findings.py`. The press record is wha
 - **Three clocks.** Start to reporting (printed for outbreaks reported on time), a floor for outbreaks listed as "reported late" (the report prints no date for them), and how long after each week the report itself was made (from the date stored inside each PDF).
 - **A blind-spot score**, tested on years it never saw: which districts and diseases are most likely to be reported slowly next. Built from reports up to 2022 and checked once against 2023 onwards. The test table is on the site, including where the score falls short.
 - **An open dataset.** One row per outbreak, with the file and page it came from, a flag on every repair, and a reason on every row left out.
-- **It keeps reading.** A weekly job fetches each new report from the government list, reads it with the same reader, runs the tests and republishes. A second job rebuilds every number from the raw rows on each change and fails if any number in the repository is not what the code produces.
+- **It can keep reading.** One command (`tools/update.py`) fetches each new report from the government list, reads it with the same reader, runs the tests and rebuilds every number. It is run by hand for now; the weekly schedule is written and not switched on yet. A second check rebuilds every number from the raw rows and fails if any number in the repository is not what the code produces.
 
 ## What it measures, and what it does not
 
