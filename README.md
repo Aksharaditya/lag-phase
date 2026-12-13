@@ -2,7 +2,7 @@
 
 ![Lag Phase: India's outbreaks in two records, the government's and the news](slides/media/cover.png)
 
-**[Open the site](https://aksharaditya.github.io/lag-phase/)** · [Check a story](https://aksharaditya.github.io/lag-phase/check.html) · [What to fix, State by State](https://aksharaditya.github.io/lag-phase/fix.html) · [The two records](https://aksharaditya.github.io/lag-phase/two-records.html) · [The map](https://aksharaditya.github.io/lag-phase/map.html?view=two-records) · [Demo video](https://youtu.be/iMyX7dbadco) · [Slides](https://aksharaditya.github.io/lag-phase/lag-phase-deck.pdf)
+**[Open the site](https://lag-phase.onrender.com/)** · [Check a story](https://lag-phase.onrender.com/check.html) · [What to fix, State by State](https://lag-phase.onrender.com/fix.html) · [The two records](https://lag-phase.onrender.com/two-records.html) · [The map](https://lag-phase.onrender.com/map.html?view=two-records) · [Demo video](https://youtu.be/iMyX7dbadco) · [Slides](https://lag-phase.onrender.com/lag-phase-deck.pdf)
 
 ## See it in two minutes
 
@@ -12,12 +12,12 @@
 
 | Open this | What you see |
 |---|---|
-| [The site](https://aksharaditya.github.io/lag-phase/) | The story: India's outbreaks of 2026 in two records, the government's and the news |
-| [Check a story](https://aksharaditya.github.io/lag-phase/check.html) | A real news clipping, your guess, and a stamp with the government's row beside it |
-| [What to fix](https://aksharaditya.github.io/lag-phase/fix.html#Odisha) | A printable to-do list for each State's surveillance unit (88 items in 22 States) |
-| [The map](https://aksharaditya.github.io/lag-phase/map.html?view=two-records) | Government dots stop in October; the news rings keep coming |
-| [How we read it](https://aksharaditya.github.io/lag-phase/method.html) | Every check, every limit, and what the reviewers found |
-| [Slides](https://aksharaditya.github.io/lag-phase/lag-phase-deck.pdf) | The deck |
+| [The site](https://lag-phase.onrender.com/) | The story: India's outbreaks of 2026 in two records, the government's and the news |
+| [Check a story](https://lag-phase.onrender.com/check.html) | A real news clipping, your guess, and a stamp with the government's row beside it |
+| [What to fix](https://lag-phase.onrender.com/fix.html#Odisha) | A printable to-do list for each State's surveillance unit (88 items in 22 States) |
+| [The map](https://lag-phase.onrender.com/map.html?view=two-records) | Government dots stop in October; the news rings keep coming |
+| [How we read it](https://lag-phase.onrender.com/method.html) | Every check, every limit, and what the reviewers found |
+| [Slides](https://lag-phase.onrender.com/lag-phase-deck.pdf) | The deck |
 
 **An AI auditor for India's outbreak record.** India has two records of its outbreaks: the government's weekly report, and the news. Lag Phase makes AI read both and holds them side by side. It shows how long the government's record took to notice each outbreak, and which outbreaks in the news are not in it.
 

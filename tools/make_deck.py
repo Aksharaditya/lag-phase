@@ -140,7 +140,7 @@ def main():
               'Late rows print no reporting date, so their delay is always "at least".',
               'The code was written with an AI model (Claude) inside the hackathon window; the README says so.']
     text(sl, limits, 0.8, 1.3, 11.7, 3.2, 20, WHITE, SANS)
-    text(sl, ['Code and data:  github.com/Aksharaditya/lag-phase', 'The site:  aksharaditya.github.io/lag-phase'], 0.8, 5.0, 11.7, 1.4, 22, RED, MONO)
+    text(sl, ['Code and data:  github.com/Aksharaditya/lag-phase', 'The site:  lag-phase.onrender.com'], 0.8, 5.0, 11.7, 1.4, 22, RED, MONO)
     text(sl, 'It shows where the public record is late or thin, so it can be fixed.', 0.8, 6.4, 11.7, 0.6, 20, WHITE, SERIF, italic=True)
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
