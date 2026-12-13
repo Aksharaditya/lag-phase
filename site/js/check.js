@@ -24,7 +24,6 @@
   // the verdicts a guess can be held against, and what each one means for the guess
   var TRUTH = { 'in both': 'in', 'under another name': 'in', 'not in the record': 'out' };
   var FIRST_STATE = 'Odisha';   // first in "Deal from", after All India (the judges are in Odisha)
-  var EVERY = 5;                // a short card after every five guesses
 
   var $ = function (id) { return document.getElementById(id); };
   var num = function (v) { return LP.num(v); };
@@ -32,7 +31,7 @@
   function plural(n, one, many) { return num(n) + (Number(n) === 1 ? one : many); }
 
   var RAW = [], ALL = [], POOL = [], DECK = [], DISTRICTS = [], T = {}, at = 0, ENDS = '';
-  var cur = null, answered = false, right = 0, played = 0, rightAtCard = 0, cardDue = false;
+  var cur = null, answered = false, right = 0, played = 0;
 
   /* ---- The clipping ---- */
   function facts(o) {
@@ -56,7 +55,6 @@
   function show(o, judged) {
     cur = o;
     answered = false;
-    $('five').hidden = true;
     $('desk').hidden = false;
     $('c-paper').textContent = o.first_press_paper || '';
     $('c-date').textContent = o.first_press_date ? LP.fmtDate(o.first_press_date) : '';
@@ -124,9 +122,16 @@
     if (TRUTH[v] === 'in' && row) {
       $('gov-row').hidden = false;
       none.hidden = true;
-      $('g-uid').textContent = row.uid || '';
-      $('g-listed').textContent = 'listed as ' + (row.disease || '');
-      var c = isN(row.cases) ? Number(row.cases) : o.record_cases, d = isN(row.deaths) ? Number(row.deaths) : o.record_deaths;
+      var rows = o.record_rows, box = $('g-rows');
+      box.textContent = '';
+      rows.forEach(function (r) {
+        var u = document.createElement('p'); u.className = 'chk-uid'; u.textContent = r.uid || '';
+        var l = document.createElement('p'); l.className = 'chk-gov-line'; l.textContent = 'listed as ' + (r.disease || '');
+        box.appendChild(u); box.appendChild(l);
+      });
+      // one row: its own counts; several rows: the outbreak's sums (record_cases, record_deaths)
+      var c = rows.length === 1 && isN(row.cases) ? Number(row.cases) : o.record_cases;
+      var d = rows.length === 1 && isN(row.deaths) ? Number(row.deaths) : o.record_deaths;
       var cn = isN(c) ? Number(c) : null, dn = isN(d) ? Number(d) : null;
       $('g-counts').textContent = (cn == null ? '—' : num(cn)) + (cn === 1 ? ' case' : ' cases') + ' · '
         + (dn == null ? '—' : num(dn)) + (dn === 1 ? ' death' : ' deaths');
@@ -140,9 +145,10 @@
       if (o.matched_by === 'the place named' && isN(dr) && isN(rd) && Number(dr) > Number(rd)) {
         gd.textContent = 'The news reported ' + plural(Number(dr), ' death', ' deaths')
           + (isN(o.deaths_official) ? ' (' + num(Number(o.deaths_official)) + ' by officials’ count)' : '')
-          + '. This row prints ' + num(Number(rd)) + '.';
+          + (o.record_rows.length > 1 ? '. These rows print ' : '. This row prints ') + num(Number(rd)) + '.';
         gd.hidden = false;
       } else gd.hidden = true;
+      $('g-loose').hidden = o.matched_by !== 'district, kind and dates';
       var go = $('g-open');
       if (row.url && /^https?:\/\//.test(row.url)) { go.href = row.url; go.hidden = false; } else go.hidden = true;
     } else {
@@ -165,25 +171,17 @@
       $('t-right').textContent = right;
       $('t-played').textContent = played;
       $('tally').hidden = false;
-      cardDue = played % EVERY === 0;
+      tell('guess', o, { guess: guess, right: ok });
     }
     $('deal').focus({ preventScroll: true });
   }
 
-  /* ---- After every five guesses: a short card before the next deal ---- */
-  function card() {
-    cardDue = false;
-    $('five-score').textContent = 'You called ' + num(right - rightAtCard) + ' of ' + EVERY + '.';
-    rightAtCard = right;
-    $('five-line').textContent = 'Of ' + num(T.could_be_judged) + ' news outbreaks that can be judged, '
-      + num(T.not_in_the_record) + ' are not in the public weekly record.';
-    $('five-line').hidden = !(isN(T.could_be_judged) && isN(T.not_in_the_record));
-    $('desk').hidden = true;
-    $('since').hidden = true;
-    $('five').hidden = false;
-    answered = false;
-    replay($('five'), 'is-in');
-    $('five-on').focus({ preventScroll: true });
+  /* ---- The hook for the end of the game (js/check-end.js, its own module): an 'lp:check' event
+     after each guess on a dealt clipping and on each deal; window.LPCheck.deal deals the next. ---- */
+  function tell(type, o, more) {
+    var detail = { type: type, outbreak: o };
+    if (more) { detail.guess = more.guess; detail.right = more.right; }
+    try { document.dispatchEvent(new CustomEvent('lp:check', { detail: detail })); } catch (e) { /* old browser */ }
   }
 
   /* ---- Dealing: random order, no repeats until every clipping has been seen ---- */
@@ -191,14 +189,12 @@
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   }
-  function next() {
-    if (cardDue) { card(); return; }
-    deal();
-  }
   function deal() {
     if (!DECK.length) return;
     if (at >= DECK.length) { shuffle(DECK); at = 0; }
-    show(DECK[at++], true);
+    var o = DECK[at++];
+    show(o, true);
+    tell('deal', o);
     var b = document.querySelector('#guess .chk-btn');
     if (b) b.focus({ preventScroll: true });
   }
@@ -221,7 +217,7 @@
       op.textContent = s + ' (' + num(count[s]) + ')';
       sel.appendChild(op);
     });
-    sel.addEventListener('change', function () { buildDeck(sel.value); cardDue = false; deal(); });
+    sel.addEventListener('change', function () { buildDeck(sel.value); deal(); });
   }
 
   /* ---- #deal=<uid> or #deal=n<index>: deal that clipping first ---- */
@@ -239,8 +235,9 @@
     if (!o || !o.state) return false;
     // take it out of the deck so it does not come round again straight away
     var i = DECK.indexOf(o);
-    if (i !== -1) { DECK.splice(i, 1); DECK.unshift(o); at = 1; }
+    if (i !== -1) { DECK.splice(i, 1); if (i < at) at--; DECK.splice(at, 0, o); at++; }
     show(o, !!TRUTH[o.verdict]);
+    if (TRUTH[o.verdict]) tell('deal', o);
     if (TRUTH[o.verdict]) { var b = document.querySelector('#guess .chk-btn'); if (b) b.focus({ preventScroll: true }); }
     return true;
   }
@@ -253,7 +250,7 @@
     var q = LP.norm($('q').value), ul = $('q-list');
     ul.textContent = '';
     sel = -1;
-    if (!q) { close(); $('q-none').hidden = true; return; }
+    if (!q) { list = []; close(); $('q-none').hidden = true; return; }
     var words = q.split(' ');
     list = ALL.filter(function (o) { var h = o._h; return words.every(function (w) { return h.indexOf(w) !== -1; }); })
       .sort(function (a, b) { return (LP.norm(a.district).indexOf(q) === 0 ? 0 : 1) - (LP.norm(b.district).indexOf(q) === 0 ? 0 : 1); })
@@ -326,15 +323,14 @@
     Array.prototype.forEach.call(document.querySelectorAll('#guess .chk-btn'), function (b) {
       b.addEventListener('click', function () { if (!answered && cur) reveal(b.getAttribute('data-guess')); });
     });
-    $('deal').addEventListener('click', next);
-    $('five-on').addEventListener('click', deal);
+    $('deal').addEventListener('click', deal);
     var q = $('q');
     q.addEventListener('input', suggest);
     q.addEventListener('blur', function () { setTimeout(close, 120); });
     q.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowDown') { e.preventDefault(); if (list.length) mark(Math.min(sel + 1, list.length - 1)); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); if (list.length) mark(Math.max(sel - 1, 0)); }
-      else if (e.key === 'Enter') { e.preventDefault(); pick(sel >= 0 ? sel : 0); }
+      else if (e.key === 'Enter') { e.preventDefault(); if (list.length) pick(sel >= 0 ? sel : 0); }
       else if (e.key === 'Escape') { close(); }
     });
     document.addEventListener('keydown', function (e) {
@@ -350,7 +346,7 @@
       if (!answered || (e.key !== ' ' && e.key !== 'Enter')) return;
       if (tag === 'BUTTON' || tag === 'A') return;
       e.preventDefault();
-      next();
+      deal();
     });
     window.addEventListener('hashchange', openHash);
     swipe();
@@ -364,6 +360,7 @@
     ALL = RAW.filter(function (o) { return o && o.state && o.verdict; });
     ALL.forEach(function (o) { o._h = hay(o); });
     POOL = ALL.filter(function (o) { return TRUTH[o.verdict] && o.first_press_headline; });
+    window.LPCheck = { deal: deal };
     buildDeck('');
     fillFrom();
     wire();

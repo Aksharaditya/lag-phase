@@ -8,11 +8,14 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0808'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23c1272d'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/site.css?v=190000">
-<link rel="stylesheet" href="css/app.css?v=190000">
-<link rel="stylesheet" href="css/check.css?v=190000">
-<script src="js/site.js?v=190000" defer></script>
-<script src="js/check.js?v=190000" defer></script>
+<link rel="stylesheet" href="css/site.css?v=190500">
+<link rel="stylesheet" href="css/app.css?v=190500">
+<link rel="stylesheet" href="css/check.css?v=190500">
+<script src="js/site.js?v=190500" defer></script>
+<script src="js/check.js?v=190500" defer></script>
+<!-- the end of the game: its own module (another chat's files) -->
+<link rel="stylesheet" href="css/check-end.css?v=190500">
+<script src="js/check-end.js?v=190500" defer></script>
 </head>
 <body class="lp-black">
 <header class="site-head">
@@ -80,12 +83,12 @@
         <div class="chk-gov-paper">
           <p class="chk-gov-label">The government's weekly record</p>
           <div id="gov-row">
-            <p class="chk-uid" id="g-uid">…</p>
-            <p class="chk-gov-line" id="g-listed">…</p>
+            <div class="chk-rows" id="g-rows"></div>
             <p class="chk-gov-line chk-mono" id="g-counts">…</p>
             <p class="chk-gov-line" id="g-made">…</p>
             <p class="chk-gov-ahead" id="g-ahead" hidden>…</p>
             <p class="chk-gov-deaths" id="g-deaths" hidden>…</p>
+            <p class="chk-gov-loose" id="g-loose" hidden>Matched by district, kind of illness and dates. The row does not name the place.</p>
             <a class="chk-open" id="g-open" href="#" target="_blank" rel="noopener" hidden>Open the report page</a>
           </div>
           <p class="chk-gov-none" id="g-none" hidden>…</p>
@@ -99,16 +102,6 @@
     <p id="since-line">…</p>
     <a id="l-district" href="app.html">This district's whole history</a>
   </div>
-
-  <!-- After every five guesses, before the next deal -->
-  <section class="chk-five" id="five" hidden aria-live="polite">
-    <p class="chk-five-score" id="five-score">…</p>
-    <p class="chk-five-line" id="five-line">…</p>
-    <p class="chk-five-go">
-      <button type="button" class="chk-btn chk-deal" id="five-on">Keep going</button>
-      <a class="chk-btn" href="fix.html">What each State should fix</a>
-    </p>
-  </section>
 
   <footer class="chk-foot">
     <p>A press count can be wrong. 'Not in the record' means the public weekly record.</p>
