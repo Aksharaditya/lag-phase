@@ -1,5 +1,9 @@
 # Lag Phase
 
+![Lag Phase: India's outbreaks in two records, the government's and the news](slides/media/cover.png)
+
+**[Open the site](https://aksharaditya.github.io/lag-phase/)** · [Check a story](https://aksharaditya.github.io/lag-phase/check.html) · [What to fix, State by State](https://aksharaditya.github.io/lag-phase/fix.html) · [The two records](https://aksharaditya.github.io/lag-phase/two-records.html) · [The map](https://aksharaditya.github.io/lag-phase/map.html?view=two-records) · [Demo video](https://youtu.be/iMyX7dbadco) · [Slides](https://aksharaditya.github.io/lag-phase/lag-phase-deck.pdf)
+
 **An AI auditor for India's outbreak record.** India has two records of its outbreaks: the government's weekly report, and the news. Lag Phase makes AI read both and holds them side by side. It shows how long the government's record took to notice each outbreak, and which outbreaks in the news are not in it.
 
 India's Integrated Disease Surveillance Programme (IDSP) has published a weekly report of disease outbreaks since 2009. Each outbreak row carries the date the outbreak started and the date it was reported. Lag Phase reads every weekly report on the government's list (the few whose links are dead, from the Internet Archive's saved copy) and measures the gap between those two dates: by year, state, district and disease.
@@ -7,6 +11,11 @@ India's Integrated Disease Surveillance Programme (IDSP) has published a weekly 
 Built solo for HackOdisha 6.0 (12 and 13 December 2026).
 
 The name: in biology, the lag phase is the quiet stretch before growth takes off.
+
+| The first screen | Where the outbreaks start |
+|---|---|
+| ![The first screen](slides/media/first-screen.jpg) | ![Three framed photographs with counts](slides/media/where-they-start.jpg) |
+
 
 ## What it found
 
@@ -34,6 +43,7 @@ Printed from `site/data/` by `tools/readme_findings.py`. The press record is wha
 ## What is in it
 
 - **Two records.** India's outbreaks of 2026 in two records side by side: the government's weekly reports, and a press record that six AI readers built from the news in English, Hindi, Odia, Marathi, Malayalam and other languages, without sight of the government's reports. Plain code holds each press outbreak against the government record: in both, in the record as another disease, not in the public record, or reported after the public record ends. For outbreaks in both, it shows who had it first and how the death counts differ. Every entry links to the news report and to the government page.
+- **Check a story.** A reporter's check you can play: a real news clipping from 2026, your guess whether the government's public record lists it, and a stamp with the answer and the government's row beside it. Or type a district or place. (`site/check.html`)
 - **What to fix.** The audit turned into work: State by State, the outbreaks in the news to check and add to the public record, the rows where the news reported more deaths than the row prints, and the outbreaks reported since the record ends. Each State's list prints as one sheet, with the news page and the government page for every item.
 - **Ask the record.** A page where a journalist or an official asks a question in plain words and an AI assistant (a free model reached through OpenRouter; each answer names it) answers from one file, `site/data/brief.md`, which a script prints from the site's data. It is told to answer only from that file and to say so when the answer is not there. The key stays on the server (`tools/ask_server.py` locally, `api/ask.js` when hosted).
 - **The Dark Count.** A live estimate of how many outbreaks have begun in India that the public record does not show yet, built from seventeen years of measured delays and tested by hiding past reports and counting what later ones revealed.
