@@ -579,8 +579,14 @@
   .lp-two-row { flex-direction: column; align-items: center; gap: 6px; }
   .lp-two-num { min-width: 0; }
   .lp-two-label { letter-spacing: 0.04em; }
-  .lp-dark .lp-dark-big { margin-bottom: 8px; font-size: 34px; }
-  .lp-two .lp-dark-line { font-size: 19px; line-height: 23px; }
+  .lp-dark .lp-dark-big { margin-bottom: 8px; font-size: 30px; }
+  .lp-two .lp-dark-line { font-size: 17px; line-height: 20px; }
+  .lp-two .lp-dark-link { margin-top: 8px; font-size: 12px; }
+  /* No empty space held for the closing lines: the whole map fits under the counts; when the lines
+     arrive the legend steps aside for them and the map is fitted again (map.js). */
+  .lp-two .lp-dark { display: none; }
+  .lp-two.lp-in-dark .lp-dark { display: block; }
+  .lp-two.lp-in-dark .lp-legend { display: none; }
   .lp-two .lp-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; right: 16px; }
   .lp-two .lp-legend-row + .lp-legend-row { margin-top: 0; }
 }

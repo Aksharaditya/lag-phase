@@ -23,8 +23,6 @@
   .map-clean, .map-clean body { height: 100%; overflow: hidden; }
   .map-clean .site-head, .map-clean .site-foot { display: none; }
   .map-clean #map { position: fixed; inset: 0; height: auto; min-height: 0; }
-  /* Phones, two-records view: the counts and the closing lines take the top, so the map gets its own screen below them. */
-  @media (max-width: 640px) { html:not(.map-clean) .map-page #map.lp-two { min-height: 940px; } }
 </style>
 <script>
   // Decide before anything is drawn, so a recording never flashes the header.

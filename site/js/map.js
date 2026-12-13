@@ -932,7 +932,7 @@
       pad[2] = edge + barH;
       if (side) pad[3] = Math.max(edge, hud.offsetLeft + hud.offsetWidth + edge);
       else if (opt.hud && (!compact || tall)) pad[0] = Math.max(edge, hud.offsetTop + hud.offsetHeight + edge * 0.6);
-      if (opt.legend && tall) pad[2] = Math.max(pad[2], cssH - legend.offsetTop + 12);
+      if (opt.legend && tall && legend.offsetParent !== null) pad[2] = Math.max(pad[2], cssH - legend.offsetTop + 12);
       for (var i = 0; i < 4; i++) pad[i] *= dpr;
       proj = fitProjection(bounds, W, H, pad);
       if (focusPlace >= 0) {
@@ -1150,7 +1150,12 @@
       lastHudDay = D;
       hudDirty = false;
       var dark = D >= darkFrom;
-      if (dark !== inDark) { inDark = dark; root.classList.toggle('lp-in-dark', dark); }
+      if (dark !== inDark) {
+        inDark = dark;
+        root.classList.toggle('lp-in-dark', dark);
+        // Phones, two-records view: the closing lines take room above the map only once they arrive, so fit it again.
+        if (two && window.matchMedia && window.matchMedia('(max-width: 640px)').matches) queueResize();
+      }
       dateEl.textContent = formatDay(D, model.zero);
       var dark = darkOn(index, D), rep = reportedBy(index, D);
       if (isFinite(cap)) {
