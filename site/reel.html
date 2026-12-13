@@ -13,7 +13,7 @@
   #hint b { color: #ece6dc; font-weight: 600; }
   body.go #hint { display: none; }
 </style>
-<div id="hint"><div><b>Lag Phase, the tour.</b> About 80 seconds.</div><div>1. Press <b>F11</b> for full screen. 2. Start your screen recorder. 3. Press <b>Space</b>.</div><div>It ends on a black screen. Press <b>R</b> to run it again.</div></div>
+<div id="hint"><div><b>Lag Phase, the tour.</b> About 100 seconds.</div><div>1. Press <b>F11</b> for full screen. 2. Start your screen recorder. 3. Press <b>Space</b>.</div><div>It ends on a black screen. Press <b>R</b> to run it again.</div></div>
 <iframe id="f"></iframe>
 <script>
 const f = document.getElementById('f');
@@ -45,7 +45,11 @@ const steps = [
   // 3. "So we built an auditor. 904 reports. Six AI readers... village by village."   4. "Of 124... 35 are not... 44 days ahead."
   ['two-records.html', async w => { await sleep(6500); await by(w, 640, 2800); await sleep(6000); await by(w, 600, 2800); await sleep(7500); }],
   // the tool: one clipping dealt, one guess, the stamp
-  ['check.html#deal=MP/IND/2026/01/16', async w => { await sleep(4600); press(w, '[data-guess="in"]'); await sleep(7500); press(w, '#deal'); await sleep(3200); press(w, '[data-guess="out"]'); await sleep(5200); }],
+  ['check.html#deal=MP/IND/2026/01/16', async w => {
+    await sleep(4600); press(w, '[data-guess="in"]'); await sleep(7500);          // Indore: the row beside the clipping, and the deaths line
+    for (let i = 0; i < 6; i++) { w.LPCheck ? w.LPCheck.deal() : press(w, '#deal'); await sleep(1200); press(w, i % 3 === 0 ? '[data-guess="out"]' : '[data-guess="in"]'); await sleep(1500); }
+    await sleep(12500);                                                           // the ending rises two seconds after the seventh guess
+  }],
   // 5. "The districts mostly knew. What comes late is the public record."
   ['map.html?view=two-records&clean=1', async w => { await sleep(14000); }],
   // 6. "So every State gets a to-do list: 88 items in 22 States. Odisha's has 12."
