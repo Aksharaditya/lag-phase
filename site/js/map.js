@@ -485,9 +485,12 @@
       focusZoom: +options.focusZoom > 0 ? +options.focusZoom : 2.5,
       quality: options.quality === 'normal' || options.quality === 'ultra' ? options.quality : 'high',
       globalKeys: !!options.globalKeys,
-      film: !!options.film   // a set shot for the video: fast through the years, slowing into the record's end, then the dark
+      film: !!options.film,   // a set shot for the video: fast through the years, slowing into the record's end, then the dark
+      twoUrl: options.twoUrl || 'data/two_records.json',
+      two: options.view === 'two-records'   // 2026 in two records: the government's and the press record
     };
     if (opt.film) { opt.controls = false; opt.autoplay = true; opt.loop = false; }
+    if (opt.two) opt.loop = false;
     var look = {};
     for (var key in LOOK) look[key] = options.look && options.look[key] != null ? +options.look[key] : LOOK[key];
 
@@ -525,11 +528,13 @@
     var hazeAsh = makeGlow(rgbOf(pal.ink, FALLBACK.ink), HAZE);
     var camS = 1, camTx = 0, camTy = 0, playT = 0;
     var auraCanvas = document.createElement('canvas'), actx = auraCanvas.getContext('2d');
+    var two = null, speedPicked = false;   // the press record (two-records view), and whether a speed was chosen by hand
 
     // ---- DOM
     root.classList.add('lp-map');
     if (!opt.controls) root.classList.add('lp-clean');
     if (opt.film) root.classList.add('lp-film');
+    if (opt.two) root.classList.add('lp-two');
     if (compact) root.classList.add('lp-compact');
     while (root.firstChild) root.removeChild(root.firstChild);
 
@@ -560,6 +565,22 @@
     hud.appendChild(dateEl);
     hud.appendChild(darkNum);
     hud.appendChild(darkLbl);
+    // Two-records view: a title, and three counts that tick up as the press record arrives.
+    var twoNums = [];
+    if (opt.two) {
+      hud.insertBefore(el('div', 'lp-two-title', 'Two records, 2026'), dateEl);
+      var twoCounts = el('div', 'lp-two-counts');
+      var TWO_LABELS = ['in both records', 'not in the government record', 'after the public record ends'];
+      for (var tl = 0; tl < 3; tl++) {
+        var trow = el('div', 'lp-two-row');
+        trow.appendChild(el('span', 'lp-ring lp-ring-' + tl));
+        twoNums[tl] = el('span', 'lp-two-num', '0');
+        trow.appendChild(twoNums[tl]);
+        trow.appendChild(el('span', 'lp-two-label', TWO_LABELS[tl]));
+        twoCounts.appendChild(trow);
+      }
+      hud.appendChild(twoCounts);
+    }
     var whatNote = el('div', 'lp-whatif-note');
     whatNote.hidden = true;
     hud.appendChild(whatNote);
@@ -596,9 +617,16 @@
       legend.appendChild(row);
       return row;
     }
-    legendRow('lp-swatch-dark', 'Not yet reported');
-    legendRow('lp-swatch-ontime', 'Reported');
-    legendRow('lp-swatch-late', 'Reported late, minimum delay');
+    if (opt.two) {
+      // Government marks are all drawn filled in this view, so a hollow ring always means the press record.
+      legendRow('lp-swatch-dark', 'Government record, not yet reported');
+      legendRow('lp-swatch-ontime', 'Government record, reported');
+      legendRow('lp-ring lp-ring-3', 'Press record, too recent to judge');
+    } else {
+      legendRow('lp-swatch-dark', 'Not yet reported');
+      legendRow('lp-swatch-ontime', 'Reported');
+      legendRow('lp-swatch-late', 'Reported late, minimum delay');
+    }
     var blindRow = legendRow('lp-swatch-blind', 'Blind spots');
     blindRow.hidden = true;
     if (opt.legend) stage.appendChild(legend);
@@ -635,9 +663,14 @@
     var tipLink = el('a', 'lp-tip-link');
     tipLink.target = '_blank';
     tipLink.rel = 'noopener';
+    var tipLink2 = el('a', 'lp-tip-link');   // a press outbreak in both records: its government report
+    tipLink2.target = '_blank';
+    tipLink2.rel = 'noopener';
+    tipLink2.hidden = true;
     var tipHint = el('div', 'lp-tip-hint', 'Click to keep it open');
     tip.appendChild(tipText);
     tip.appendChild(tipLink);
+    tip.appendChild(tipLink2);
     tip.appendChild(tipHint);
     stage.appendChild(tip);
 
@@ -650,9 +683,9 @@
 
     // ---- loading
     getJSON(opt.reportsUrl).then(function (r) { reportsMap = r; }).catch(function () { reportsMap = null; });
-    getJSON(opt.nowcastUrl).then(function (n) { nowcast = n; if (ready) applyNowcast(); }).catch(function () { nowcast = null; });
+    if (!opt.two) getJSON(opt.nowcastUrl).then(function (n) { nowcast = n; if (ready) applyNowcast(); }).catch(function () { nowcast = null; });
 
-    Promise.all([getJSON(opt.dataUrl), getJSON(opt.outlineUrl)]).then(function (res) {
+    Promise.all([getJSON(opt.dataUrl), getJSON(opt.outlineUrl), opt.two ? getJSON(opt.twoUrl) : null]).then(function (res) {
       if (destroyed) return;
       var data = res[0];
       geo = res[1];
@@ -675,8 +708,9 @@
 
       rangeStart = model.firstStart;
       endDay = Math.max(model.lastReport, rangeStart) + 1;
+      if (opt.two) setupTwo(res[2]);
       var s = opt.start != null ? parseISO(opt.start) - model.zero : NaN;
-      if (opt.film && !isFinite(s)) s = model.lastReport - 1000;
+      if (opt.film && !two && !isFinite(s)) s = model.lastReport - 1000;
       loopStart = isFinite(s) ? Math.min(Math.max(s, rangeStart), endDay) : rangeStart;
       clock = loopStart;
       if (pendingSeek != null) { clock = clampDay(toDay(pendingSeek)); pendingSeek = null; }
@@ -744,9 +778,14 @@
 
       speedSel = el('select', 'lp-select');
       var speeds = SPEEDS.slice();
-      if (speeds.indexOf(speed) < 0) { speeds.push(speed); speeds.sort(function (a, b) { return a - b; }); }
+      if (!two && speeds.indexOf(speed) < 0) { speeds.push(speed); speeds.sort(function (a, b) { return a - b; }); }
+      if (two) option(speedSel, 'auto', 'Set pace');   // fast through the year, slow past the record's end
       for (var i = 0; i < speeds.length; i++) option(speedSel, speeds[i], fmtInt(speeds[i]) + (speeds[i] === 1 ? ' day' : ' days') + ' a second');
-      speedSel.addEventListener('change', function () { setSpeed(+speedSel.value); });
+      speedSel.addEventListener('change', function () {
+        if (speedSel.value === 'auto') { speedPicked = false; requestDraw(); return; }
+        speedPicked = true;
+        setSpeed(+speedSel.value);
+      });
 
       // Diseases and states that actually occur, alphabetical; "Not stated" last.
       var dCount = [], sCount = [];
@@ -788,8 +827,9 @@
       bar.appendChild(playBtn);
       bar.appendChild(scrubField);
       bar.appendChild(labelled(speedSel, 'Speed'));
-      bar.appendChild(labelled(diseaseSel, 'Disease'));
-      bar.appendChild(labelled(stateSel, 'State'));
+      var extra = two ? document.createElement('div') : bar;   // the two-records view keeps to play, the year and the speed
+      extra.appendChild(labelled(diseaseSel, 'Disease'));
+      extra.appendChild(labelled(stateSel, 'State'));
       compareBtn = button('Compare', function () { setCompare(!compareOn); });
       whatIf = el('input', 'lp-scrub lp-whatif');
       whatIf.type = 'range';
@@ -805,11 +845,11 @@
       whatField.appendChild(whatOut);
       var gameBtn = button('Beat the record', function () { showGameIntro(); });
       gameBtn.classList.add('lp-btn-game');
-      bar.appendChild(gameBtn);
-      bar.appendChild(compareBtn);
-      bar.appendChild(whatField);
-      bar.appendChild(blindBtn);
-      bar.appendChild(allBtn);
+      extra.appendChild(gameBtn);
+      extra.appendChild(compareBtn);
+      extra.appendChild(whatField);
+      extra.appendChild(blindBtn);
+      extra.appendChild(allBtn);
       root.appendChild(bar);
       root.addEventListener('pointermove', wake);
       root.addEventListener('pointerdown', wake);
@@ -841,7 +881,7 @@
       if (!bar) return;
       playBtn.textContent = playing ? 'Pause' : 'Play';
       playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
-      speedSel.value = String(speed);
+      speedSel.value = two && !speedPicked ? 'auto' : String(speed);
       diseaseSel.value = filter.disease >= 0 ? String(filter.disease) : 'all';
       stateSel.value = filter.state >= 0 ? String(filter.state) : 'all';
       blindBtn.setAttribute('aria-pressed', blindOn ? 'true' : 'false');
@@ -902,6 +942,7 @@
         py[j] = projectY(proj, model.lat[j]);
         rad[j] = base * Math.min(2.6, Math.max(0.75, 0.75 + Math.sqrt(model.cases[j]) / 10));
       }
+      if (two) placeTwo();
       drawOutline();
       placeFocusTag();
       drawTint();
@@ -1043,7 +1084,7 @@
     function frame(now) {
       rafId = 0;
       if (running()) {
-        var dt = lastNow ? Math.min(opt.film ? 0.5 : 0.1, (now - lastNow) / 1000) : 0;   // the film keeps its schedule on a slow machine (frames skip, time does not stretch)
+        var dt = lastNow ? Math.min(opt.film || two ? 0.5 : 0.1, (now - lastNow) / 1000) : 0;   // the film keeps its schedule on a slow machine (frames skip, time does not stretch)
         lastNow = now;
         playT += dt;   // real seconds of playing: drives the breathing and the camera, so neither jumps after a pause
         advance(dt);
@@ -1067,8 +1108,22 @@
       return FILM.near + (FILM.far - FILM.near) * e;
     }
 
+    // Two-records view: about 28 days a second through the year, easing to 7 as the
+    // public record's end arrives, then 6 while only the press record goes on.
+    // It holds still for a moment at the start, so a recording opens on a still map.
+    var TWO_PACE = { far: 28, near: 7, after: 6, easeDays: 60, holdSeconds: 1 };
+    function twoSpeed(d) {
+      if (d >= darkFrom) return TWO_PACE.after;
+      var r = Math.min(1, (darkFrom - d) / TWO_PACE.easeDays);
+      var e = r * r * (3 - 2 * r);   // smoothstep
+      return TWO_PACE.near + (TWO_PACE.far - TWO_PACE.near) * e;
+    }
+
     function advance(dt) {
-      if (opt.film && !game) speed = filmSpeed(clock);
+      if (two && !speedPicked) {
+        if (playT < TWO_PACE.holdSeconds && clock <= loopStart) return;
+        speed = twoSpeed(clock);
+      } else if (opt.film && !game) speed = filmSpeed(clock);
       clock += dt * speed;
       if (game && !game.done && clock >= game.end) { clock = game.end; endGame(); return; }
       if (clock >= endDay) {
@@ -1101,6 +1156,12 @@
       } else whatNote.hidden = true;
       if (dark !== lastDark) { lastDark = dark; darkNum.textContent = fmtInt(dark); }
       if (rep !== lastReported) { lastReported = rep; repNum.textContent = fmtInt(rep); }
+      if (two) {
+        for (var c = 0; c < 3; c++) {
+          var cn = upperBound(two.daysBy[c], two.daysBy[c].length, D);
+          if (cn !== two.shown[c]) { two.shown[c] = cn; twoNums[c].textContent = fmtInt(cn); }
+        }
+      }
       syncScrub();
     }
 
@@ -1321,8 +1382,210 @@
         ctx.globalAlpha = 1;
       }
       if (index.n) drawOutbreaks();
+      if (two) drawPress();
       drawFocus();
       ctx.globalAlpha = 1;
+    }
+
+    // ---- the press record (two-records view)
+    // Verdict -> kind: 0 in both records (or in the record as another disease), 1 not in the
+    // government record, 2 after the public record ends, 3 too recent to judge.
+    var KIND_OF = { 'in both': 0, 'under another name': 0, 'not in the record': 1, 'after the record ends': 2, 'too recent to judge': 3 };
+    var VERDICT_WORDS = {
+      'in both': 'in both records', 'under another name': 'in the record, as another disease',
+      'not in the record': 'not in the government record', 'too recent to judge': 'too recent to judge',
+      'after the record ends': 'after the public record ends'
+    };
+    var LONG_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    function longDay(day) {
+      civilFromDays(day + model.zero, ymd);
+      return ymd[2] + ' ' + LONG_MONTHS[ymd[1] - 1] + ' ' + ymd[0];
+    }
+
+    function setupTwo(t) {
+      if (!t || !t.outbreaks || !t.record_ends) throw new Error(opt.twoUrl + ' is missing the press record');
+      var y0 = daysFromCivil(+t.year || 2026, 1, 1) - model.zero;
+      var rs = parseISO(t.record_ends) - model.zero, mo = parseISO(t.made_on) - model.zero;
+      // The government row each matched press outbreak was held against, by its case-file code.
+      var byUid = {}, c = model.cols;
+      if (c.ref >= 0) for (var i = 0; i < model.n; i++) {
+        if (model.start[i] < y0 - 400) continue;
+        var u = model.points[model.raw[i]][c.ref];
+        if (u) byUid[u] = i;
+      }
+      var list = t.outbreaks.filter(function (o) { return o && o.first_press_date && isFinite(+o.lat) && isFinite(+o.lon) && o.verdict in KIND_OF; });
+      list.sort(function (a, b) { return a.first_press_date < b.first_press_date ? -1 : a.first_press_date > b.first_press_date ? 1 : 0; });
+      var n = list.length, last = rs;
+      two = {
+        list: list, n: n, y0: y0, rs: rs,
+        day: new Int32Array(n), kind: new Uint8Array(n), gov: new Int32Array(n),
+        x: new Float32Array(n), y: new Float32Array(n), r: new Float32Array(n),
+        daysBy: [[], [], []], shown: [-1, -1, -1]
+      };
+      for (var k = 0; k < n; k++) {
+        var o = list[k], d = parseISO(o.first_press_date) - model.zero, kd = KIND_OF[o.verdict];
+        two.day[k] = d;
+        two.kind[k] = kd;
+        var rr = o.record_rows && o.record_rows[0];
+        two.gov[k] = kd === 0 && rr && rr.uid in byUid ? byUid[rr.uid] : -1;
+        if (kd < 3) two.daysBy[kd].push(d);
+        if (d > last) last = d;
+      }
+      for (var b = 0; b < 3; b++) two.daysBy[b] = Int32Array.from(two.daysBy[b]);   // already in day order
+      // The counts must end where the data's own totals do.
+      var want = [(+t.in_both || 0) + (+t.under_another_name || 0), +t.not_in_the_record || 0, +t.after_the_record_ends || 0];
+      for (b = 0; b < 3; b++) if (two.daysBy[b].length !== want[b] && typeof console !== 'undefined') {
+        console.warn('Lag Phase map: press count ' + b + ' is ' + two.daysBy[b].length + ', two_records.json says ' + want[b]);
+      }
+      darkFrom = rs + 1;
+      rangeStart = y0;
+      endDay = Math.max(isFinite(mo) ? mo : last, last + 2);
+      applyFilter();   // the government's outbreaks of the same year only
+      darkL1.textContent = 'The government’s public record ends on ' + longDay(rs) + '.';
+      darkL2.textContent = 'The press record does not stop: ' + plural(+t.after_the_record_ends || 0, 'outbreak', 'outbreaks') +
+        ' since then, ' + fmtInt(+t.cases_reported_after_the_record_ends || 0) + ' people reported ill.';
+      darkL3.hidden = true;
+      darkTint.hidden = true;
+      darkLink.textContent = 'The two records, side by side';
+      darkLink.href = 'two-records.html';
+      marksCanvas.setAttribute('aria-label', 'Map of India in ' + (+t.year || 2026) + '. Government outbreaks appear as dots; outbreaks in the press record appear as rings on the day the news reported them.');
+    }
+
+    function placeTwo() {
+      for (var k = 0; k < two.n; k++) {
+        var o = two.list[k], g = two.gov[k];
+        var cases = +o.cases_reported > 0 ? +o.cases_reported : 0;
+        var r = base * (2.2 + Math.min(2, Math.sqrt(cases) / 8));
+        if (g >= 0) {   // ring the government dot it matches
+          two.x[k] = px[g];
+          two.y[k] = py[g];
+          r = Math.max(r, rad[g] + 3 * dpr);
+        } else {
+          two.x[k] = projectX(proj, +o.lon);
+          two.y[k] = projectY(proj, +o.lat);
+        }
+        two.r[k] = r;
+      }
+    }
+
+    var PRESS_IN = 0.7, PRESS_PING = 1.1;   // seconds: a ring settles onto its place; a ping runs out from it
+    function drawPress() {
+      var t = clock, n = upperBound(two.day, two.n, Math.floor(t)), sp = Math.max(1, speed);
+      var k, kd, x, y, r, age, e, any;
+      var live = playing && !reduced;   // arrivals animate only while playing: a paused or final frame shows every ring settled
+      var STROKE = [pal.ink, pal.redHot, pal.white, pal.ink];
+      var ALPHA = [0.5, 0.95, 0.9, 0.32];
+      var WIDTH = [1, 1.8, 1.6, 1];
+      // 1. The ping: a thin ring running outward as an outbreak that is not in the
+      //    government record (or comes after its end) arrives.
+      if (live) {
+        for (k = 0; k < n; k++) {
+          kd = two.kind[k];
+          if (kd !== 1 && kd !== 2) continue;
+          age = (t - two.day[k]) / sp;
+          if (age >= PRESS_PING) continue;
+          e = 1 - Math.pow(1 - age / PRESS_PING, 3);
+          ctx.globalAlpha = 0.6 * (1 - age / PRESS_PING);
+          ctx.strokeStyle = STROKE[kd];
+          ctx.lineWidth = dpr;
+          ctx.beginPath();
+          ctx.arc(two.x[k], two.y[k], two.r[k] * (1 + 2.5 * e), 0, TAU);
+          ctx.stroke();
+        }
+      }
+      // 2. In both records: the government's dot stays at the ring's centre, dull red.
+      ctx.fillStyle = pal.red;
+      ctx.globalAlpha = 0.8;
+      any = false;
+      ctx.beginPath();
+      for (k = 0; k < n; k++) {
+        if (two.kind[k] !== 0) continue;
+        var g = two.gov[k], pr = g >= 0 ? rad[g] : base;
+        ctx.moveTo(two.x[k] + pr, two.y[k]);
+        ctx.arc(two.x[k], two.y[k], pr, 0, TAU);
+        any = true;
+      }
+      if (any) ctx.fill();
+      // 3. The rings: settled ones in one path per kind; arriving ones close in from wider.
+      for (kd = 0; kd < 4; kd++) {
+        ctx.strokeStyle = STROKE[kd];
+        ctx.lineWidth = WIDTH[kd] * dpr;
+        ctx.globalAlpha = ALPHA[kd];
+        any = false;
+        ctx.beginPath();
+        for (k = 0; k < n; k++) {
+          if (two.kind[k] !== kd) continue;
+          age = (t - two.day[k]) / sp;
+          if (age < PRESS_IN && live) continue;
+          x = two.x[k]; y = two.y[k]; r = two.r[k];
+          ctx.moveTo(x + r, y);
+          ctx.arc(x, y, r, 0, TAU);
+          any = true;
+        }
+        if (any) ctx.stroke();
+        if (!live) continue;
+        for (k = 0; k < n; k++) {
+          if (two.kind[k] !== kd) continue;
+          age = (t - two.day[k]) / sp;
+          if (age >= PRESS_IN) continue;
+          e = 1 - Math.pow(1 - age / PRESS_IN, 3);
+          ctx.globalAlpha = ALPHA[kd] * Math.min(1, age / 0.2);
+          ctx.beginPath();
+          ctx.arc(two.x[k], two.y[k], two.r[k] * (1 + 1.4 * (1 - e)), 0, TAU);
+          ctx.stroke();
+        }
+      }
+      // 4. The ring under the pointer, or the pinned one.
+      var h = hoverId - model.n;
+      if (h >= 0 && h < two.n) {
+        ctx.globalAlpha = 0.9;
+        ctx.strokeStyle = pal.white;
+        ctx.lineWidth = dpr;
+        ctx.beginPath();
+        ctx.arc(two.x[h], two.y[h], two.r[h] + 4 * dpr, 0, TAU);
+        ctx.stroke();
+      }
+    }
+
+    // The press outbreak under (x, y), as model.n + its place in the list, or -1.
+    function hitPress(x, y) {
+      var n = upperBound(two.day, two.n, Math.floor(clock)), best = -1, bestD = Infinity;
+      var reach = (pointer.touch ? 12 : 5) * dpr;
+      for (var k = 0; k < n; k++) {
+        var dx = two.x[k] - x, dy = two.y[k] - y, d2 = dx * dx + dy * dy, lim = two.r[k] + reach;
+        if (d2 <= lim * lim && d2 < bestD) { bestD = d2; best = k; }
+      }
+      return best < 0 ? -1 : model.n + best;
+    }
+
+    // The card for one press outbreak: where, what, as reported, the verdict, and the links.
+    function showPressTip(k) {
+      var o = two.list[k], rr = o.record_rows && o.record_rows[0];
+      var lines = [
+        (o.district || 'District not stated') + ', ' + (o.state || 'State not stated'),
+        o.disease || 'Disease not stated'
+      ];
+      var counts = [];
+      if (o.cases_reported != null) counts.push(plural(+o.cases_reported, 'person ill', 'people ill'));
+      if (o.deaths_reported != null) counts.push(plural(+o.deaths_reported, 'death', 'deaths'));
+      if (counts.length) lines.push(counts.join(' · ') + ', as reported');
+      if (o.deaths_official != null && +o.deaths_official !== +o.deaths_reported) lines.push('Officials confirmed ' + plural(+o.deaths_official, 'death', 'deaths'));
+      lines.push('In the news on ' + formatDay(two.day[k], model.zero));
+      lines.push(VERDICT_WORDS[o.verdict]);
+      if (two.kind[k] === 0 && rr && rr.uid) lines.push(String(rr.uid));
+      tipText.textContent = lines.join('\n');
+      if (o.first_press_url) {
+        tipLink.href = o.first_press_url;
+        tipLink.textContent = 'Open the news report';
+        tipLink.hidden = false;
+      } else { tipLink.removeAttribute('href'); tipLink.hidden = true; }
+      if (two.kind[k] === 0 && rr && rr.url) {
+        tipLink2.href = rr.url;
+        tipLink2.textContent = 'Open the government report';
+        tipLink2.hidden = false;
+      } else { tipLink2.removeAttribute('href'); tipLink2.hidden = true; }
+      tipHint.hidden = pinned >= 0;
+      tip.classList.add('lp-tip-on');
     }
 
     function drawOutbreaks() {
@@ -1413,7 +1676,7 @@
           for (k = 0; k < nFade; k++) {
             if (fadeStep[k] !== step) continue;
             id = fadeList[k];
-            if ((model.late[id] === 1) !== wantLate) continue;
+            if ((!two && model.late[id] === 1) !== wantLate) continue;   // the two-records view draws them all filled
             x = px[id]; y = py[id]; r = rad[id];
             ctx.moveTo(x + r, y);
             ctx.arc(x, y, r, 0, TAU);
@@ -1518,7 +1781,7 @@
         ctx.beginPath();
         for (k = 0; k < nFlash; k++) {
           id = flashList[k];
-          if ((model.late[id] === 1) !== late2) continue;
+          if ((!two && model.late[id] === 1) !== late2) continue;
           var v2 = flashAfterSnap(id, t, snap);
           if (v2 < 0) continue;
           var size = rad[id] * (1 + 1.1 * (1 - v2) * (1 - v2));
@@ -1550,7 +1813,7 @@
       }
 
       // 5. The mark under the pointer, or the pinned one.
-      if (hoverId >= 0 && visibility(hoverId, t, tm.fade)) {
+      if (hoverId >= 0 && hoverId < model.n && visibility(hoverId, t, tm.fade)) {
         ctx.globalAlpha = 0.9;
         ctx.strokeStyle = pal.ink;
         ctx.lineWidth = dpr;
@@ -1578,6 +1841,7 @@
       var t = clock;
       timing(look, speed, tm);
       windowFor(index, t, index.maxDelay + Math.ceil(tm.fade) + 1, win);
+      if (two) { var pr = hitPress(x, y); if (pr >= 0) return pr; }   // a press ring wins over the dot under it
       var best = -1, bestD = Infinity, ids = index.ids;
       var reach = (pointer.touch ? 14 : 7) * dpr;
       for (var i = win[0]; i < win[1]; i++) {
@@ -1606,6 +1870,8 @@
     function showTip(id) {
       var D = Math.floor(clock);
       tipDay = D;
+      if (two && id >= model.n) { showPressTip(id - model.n); return; }
+      tipLink2.hidden = true;
       tipText.textContent = caseFile(id, D);
       var src = sourceUrl(model, id, reportsMap);
       if (src) {
@@ -1710,7 +1976,7 @@
     function onKey(e) {
       if (e.key === 'Escape' && pinned >= 0) { unpin(); return; }
       if (e.key === 'Escape' && game) { leaveGame(); return; }
-      if ((e.key === 'c' || e.key === 'C') && opt.globalKeys && ready && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      if ((e.key === 'c' || e.key === 'C') && opt.globalKeys && ready && !two && !e.ctrlKey && !e.metaKey && !e.altKey) {
         var tg0 = e.target && e.target.tagName;
         if (tg0 !== 'INPUT' && tg0 !== 'SELECT' && tg0 !== 'TEXTAREA') { setCompare(!compareOn); return; }
       }
@@ -1813,9 +2079,9 @@
     }
 
     function applyFilter() {
-      var fd = filter.disease, fs = filter.state;
-      var keep = fd < 0 && fs < 0 ? null : function (i) {
-        return (fd < 0 || model.disease[i] === fd) && (fs < 0 || model.state[i] === fs);
+      var fd = filter.disease, fs = filter.state, y0 = two ? two.y0 : -Infinity;
+      var keep = fd < 0 && fs < 0 && !two ? null : function (i) {
+        return model.start[i] >= y0 && (fd < 0 || model.disease[i] === fd) && (fs < 0 || model.state[i] === fs);
       };
       index = buildIndex(model, keep, model.eff);
       realIndex = isFinite(cap) ? buildIndex(model, keep, model.delay) : index;
@@ -2022,11 +2288,11 @@
 
       var base0 = stage.getBoundingClientRect();
       if (opt.hud) writeText(g, hud, base0);
-      if (opt.legend && !inDark) {
+      if (opt.legend && (!inDark || two)) {
         writeText(g, legend, base0);
         var sw = legend.querySelectorAll('.lp-swatch');
         for (var i = 0; i < sw.length; i++) {
-          if (sw[i].offsetParent === null) continue;   // hidden row
+          if (sw[i].offsetParent === null || sw[i].classList.contains('lp-ring')) continue;   // hidden row; rings below
           var r = sw[i].getBoundingClientRect(), cx = (r.left + r.width / 2 - base0.left) * dpr, cy = (r.top + r.height / 2 - base0.top) * dpr;
           var rr = r.width / 2 * dpr, cls = sw[i].className;
           g.beginPath();
@@ -2036,6 +2302,26 @@
           else { g.fillStyle = cls.indexOf('lp-swatch-dark') >= 0 ? pal.white : pal.red; g.fill(); }
           g.globalAlpha = 1;
         }
+      }
+      // The press-record ring keys beside the counts and in the legend, in their own colours.
+      var rings = stage.querySelectorAll('.lp-ring');
+      for (var q = 0; q < rings.length; q++) {
+        if (rings[q].offsetParent === null) continue;
+        var rc = rings[q].getBoundingClientRect(), rs2 = getComputedStyle(rings[q]);
+        var bw = parseFloat(rs2.borderTopWidth) || 1;
+        g.globalAlpha = +rs2.opacity || 1;
+        g.strokeStyle = rs2.borderTopColor;
+        g.lineWidth = bw * dpr;
+        g.beginPath();
+        g.arc((rc.left + rc.width / 2 - base0.left) * dpr, (rc.top + rc.height / 2 - base0.top) * dpr, (rc.width / 2 - bw / 2) * dpr, 0, TAU);
+        g.stroke();
+        if (rings[q].classList.contains('lp-ring-0')) {
+          g.fillStyle = pal.red;
+          g.beginPath();
+          g.arc((rc.left + rc.width / 2 - base0.left) * dpr, (rc.top + rc.height / 2 - base0.top) * dpr, rc.width / 6 * dpr, 0, TAU);
+          g.fill();
+        }
+        g.globalAlpha = 1;
       }
       if (!focusTag.hidden) writeText(g, focusTag, base0);
       if (compareOn) {

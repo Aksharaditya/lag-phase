@@ -34,6 +34,7 @@
     ?compact=1        the small embed look
     ?game=1           open with the Beat the record game
     ?film=1           the set shot for the video: about 27 seconds, ending on the dark count; no header or controls
+    ?view=two-records 2026 in two records: the government's dots and the press record's rings (add clean=1 to record it)
     ?quality=ultra    draw at three times screen detail (default high: two times; normal: one, for weak machines)
   Press S to save a still at full drawing resolution.
 -->
@@ -76,7 +77,9 @@
     fit();
     window.addEventListener('resize', fit);
 
-    var opts = { autoplay: clean || q.get('autoplay') === '1', globalKeys: true };
+    var view = q.get('view');
+    var opts = { autoplay: clean || q.get('autoplay') === '1' || view === 'two-records', globalKeys: true };
+    if (view) opts.view = view;
     if (clean) opts.controls = false;
     if (q.get('d')) opts.focus = q.get('d');
     else if (q.get('place')) opts.focus = q.get('place');

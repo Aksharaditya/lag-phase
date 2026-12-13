@@ -500,3 +500,34 @@
 }
 
 @keyframes lp-toast-fade { 0% { opacity: 0; } 15% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---- Two records, 2026 (map.html?view=two-records): the government's dots and the press record's rings */
+
+.lp-two-title { margin-bottom: 4px; font-size: 13px; line-height: 20px; color: var(--lp-text); }
+.lp-two .lp-count-num, .lp-two .lp-count-label { display: none; }
+.lp-two-counts { display: grid; gap: 16px; margin-top: 20px; text-align: left; }
+.lp-two-row { display: grid; grid-template-columns: 12px auto; column-gap: 12px; }
+.lp-two-row .lp-ring { grid-row: 1 / span 2; margin-top: 11px; }
+.lp-two-num {
+  font-family: var(--lp-mono);
+  font-size: clamp(30px, 3.2vw, 46px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--lp-white);
+  font-variant-numeric: tabular-nums;
+}
+.lp-two-label { grid-column: 2; margin-top: 4px; font-size: 14px; line-height: 18px; color: var(--lp-text); }
+
+/* The ring keys match the marks on the map. */
+.lp-ring { position: relative; flex: none; display: inline-block; width: 12px; height: 12px; box-sizing: border-box; border: 1.5px solid; border-radius: 50%; }
+.lp-ring-0 { border-width: 1px; border-color: rgba(168, 162, 158, 0.6); }
+.lp-ring-0::after { content: ''; position: absolute; inset: 2.5px; border-radius: 50%; background: var(--red, #8f1d1d); }
+.lp-ring-1 { border-width: 2px; border-color: var(--red-hot, #c1272d); }
+.lp-ring-2 { border-color: var(--lp-white); }
+.lp-ring-3 { border-width: 1px; border-color: rgba(168, 162, 158, 0.4); }
+
+/* The closing lines keep their space from the start, so the counts above never jump when they arrive. */
+.lp-two .lp-dark { display: block; visibility: hidden; }
+.lp-two.lp-in-dark .lp-dark { visibility: visible; }
+/* The rings still need their key after the record ends. */
+.lp-two.lp-in-dark .lp-legend { opacity: 1; }
