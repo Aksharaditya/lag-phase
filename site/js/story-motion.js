@@ -307,7 +307,24 @@
     var room = e.clientWidth * 0.84, w = b.scrollWidth;
     if (w > room) b.style.fontSize = (1.9 * room / w).toFixed(2) + 'em';
   }
-  var tiles = [], built = '';
+  var tiles = [], built = '', band = null;
+  // Shrink the headline a step at a time until label, headline and sentence fit their band;
+  // on a very short screen the small label goes. Measured from layout, not from moving parts.
+  function fitText() {
+    if (!band) return;
+    var h1 = title.querySelector('.tr-claim'), label = title.querySelector('.tr-label'), body = title.querySelector('.tr-body');
+    if (!h1) return;
+    h1.style.fontSize = '';
+    title.classList.remove('sm-nolabel');
+    var room = title.clientHeight - band.top - band.bottom;
+    function used() {
+      var first = label && label.offsetParent ? label : h1, last = body && body.offsetParent ? body : h1;
+      return last.offsetTop + last.offsetHeight - first.offsetTop;
+    }
+    var size = parseFloat(getComputedStyle(h1).fontSize), floor = size * 0.55;
+    while (used() > room && size > floor) { size *= 0.92; h1.style.fontSize = size.toFixed(1) + 'px'; }
+    if (used() > room) title.classList.add('sm-nolabel');
+  }
   function layout() {
     var W = title.clientWidth, H = title.clientHeight;
     var phone = W < 640;
@@ -380,15 +397,24 @@
       grid.appendChild(e);
     });
     cardEls.forEach(fit);
-    // phones: the headline starts below the two rows of letters
-    title.style.setProperty('--sm-top', Math.round(top + 2 * (rh + gap) + 16) + 'px');
+    // The text block gets its own band: below the letter row(s), above the cards (phones) or the cue
+    // and caption, and between the card columns. fitText() then shrinks the headline if it must.
+    band = {
+      top: phone ? top + 2 * (rh + gap) + 18 : top + rh + gap + Math.max(24, rh * 0.22),
+      bottom: phone ? pad + 2 * (rh + gap) + 14 : 96,
+      inner: phone ? W - 32 : gw - 2 * (cw + gap) - 48
+    };
+    title.style.setProperty('--sm-top', Math.round(band.top) + 'px');
+    title.style.setProperty('--sm-bottom', Math.round(band.bottom) + 'px');
+    title.style.setProperty('--sm-inner', Math.round(band.inner) + 'px');
+    fitText();
     grid.style.setProperty('--spread', Math.round(maxD * 95 + 700) + 'ms');
     grid.style.setProperty('--letters', li);
   }
   layout();
   var rq = false;
   window.addEventListener('resize', function () { if (rq) return; rq = true; requestAnimationFrame(function () { rq = false; layout(); }); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { cardEls.forEach(fit); });   // never rebuild the panes mid-spread
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { cardEls.forEach(fit); fitText(); });   // never rebuild the panes mid-spread
 
   if (reduce) return;
   // Go: two frames, so the waiting state is painted first.
