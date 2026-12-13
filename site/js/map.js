@@ -1439,7 +1439,7 @@
       }
       darkFrom = rs + 1;
       rangeStart = y0;
-      endDay = Math.max(isFinite(mo) ? mo : last, last + 2);
+      endDay = isFinite(mo) ? Math.max(mo, last) : last + 2;   // the clock stops on the day the press record was made
       applyFilter();   // the government's outbreaks of the same year only
       darkL1.textContent = 'The government’s public record ends on ' + longDay(rs) + '.';
       darkL2.textContent = 'The press record does not stop: ' + plural(+t.after_the_record_ends || 0, 'outbreak', 'outbreaks') +
