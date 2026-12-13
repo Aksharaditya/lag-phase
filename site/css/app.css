@@ -308,3 +308,58 @@
   .band-name, .band-end, .band-n { overflow-wrap: anywhere; }
   .receipt-list { gap: 16px 32px; }
 }
+
+/* ---------- the black look (body.lp-black): the look-up as the first screen, no cards ---------- */
+.lp-black .app { max-width: 64rem; }
+.lp-black .lookup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  max-width: none;
+  min-height: calc(100svh - 120px);
+  text-align: center;
+}
+.lp-black .lookup h1 { margin: 0; }
+.lp-black .lookup .lede { max-width: 32rem; margin: 0; font-size: 15px; color: var(--quiet); }
+.lp-black .combo { width: min(34rem, 100%); margin-top: 16px; text-align: left; }
+.lp-black .combo-input {
+  width: 100%;
+  height: auto;
+  min-height: 56px;
+  padding: 0 4px 8px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--quiet);
+  border-radius: 0;
+  color: var(--white);
+  font: 800 clamp(1.5rem, 1rem + 2vw, 2.5rem)/1 var(--cond);
+  text-transform: uppercase;
+  letter-spacing: .01em;
+  transition: border-color .5s cubic-bezier(.165, .84, .44, 1);
+}
+.lp-black .combo-input::placeholder { color: #5a534f; }
+.lp-black .combo-input:focus-visible { outline: 0; border-bottom-color: var(--red-hot); }
+.lp-black .combo-list, .lp-black .combo-none { background: #000; border-color: var(--hair); border-radius: 0; box-shadow: none; }
+.lp-black .lookup-hint { font-size: 12px; }
+
+.lp-black .card { border-top: 0; }
+.lp-black .card h2 { font: 800 clamp(2.5rem, 1rem + 5vw, 5.5rem)/.9 var(--cond); text-transform: uppercase; }
+.lp-black .card-state { font: 400 12px/1.4 var(--sans); letter-spacing: .08em; }
+/* the key figure, "at least N days", as the one enormous thing */
+.lp-black .stats-main { background: none; border: 0; border-radius: 0; }
+.lp-black .stats-main .stat { padding: 24px 0; }
+.lp-black .stats-main .stat + .stat { border-top: 1px solid var(--hair); }
+.lp-black .stat dt { font-size: 12px; letter-spacing: .06em; }
+.lp-black .stat-lead .v { font: 800 clamp(5rem, 2rem + 9vw, 10rem)/.86 var(--cond); }
+.lp-black .stat-lead .v .al, .lp-black .stat-lead .v .unit { font: 800 .32em/1 var(--cond); text-transform: uppercase; }
+/* the other figures: tiny label over a mono number, on the dark */
+.lp-black .stats-row { padding: 20px 0; border: 0; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); border-radius: 0; }
+.lp-black .stats-row .v { font-family: var(--mono); }
+.lp-black .card-map { border: 0; border-radius: 0; background: #000; }
+.lp-black .files-box { border: 0; border-radius: 0; border-top: 1px solid var(--hair); }
+.lp-black .files-box table.cases th { background: #000; }
+.lp-black .files-box table.cases td, .lp-black .files-box table.cases th { border-color: var(--hair); }
+.lp-black .receipts { border-color: var(--hair); }
+.lp-black .slot { border-left-color: var(--hair); }
