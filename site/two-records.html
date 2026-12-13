@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Two records | Lag Phase</title>
-<link rel="preload" href="fonts/FiraSansCompressed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
@@ -13,6 +14,9 @@
 /* Main Chat's page: the ledger of both records. Same language as the front page's Two records screens:
    true black, no boxes, a tiny label and one enormous thing, red only for what the record lacks.
    Every number and sentence is read from data/two_records.json. */
+@font-face { font-family: 'Anton'; src: url('fonts/Anton-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }   /* SIL OFL, fonts/Anton-OFL.txt */
+@font-face { font-family: 'Instrument Serif'; src: url('fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }   /* SIL OFL, fonts/InstrumentSerif-OFL.txt */
+@font-face { font-family: 'Instrument Serif'; src: url('fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face {
   font-family: 'Fira Sans Extra Condensed';
   src: url('fonts/FiraSansCompressed-ExtraBold.woff2') format('woff2');   /* SIL OFL, fonts/Fira-OFL.txt */
@@ -21,6 +25,7 @@
 html:has(body.two-page), body.two-page { background: #000; }
 .two-page {
   --cond: 'Fira Sans Extra Condensed', 'Fira Sans Condensed', 'Arial Narrow', sans-serif;
+  --display: 'Anton', 'Fira Sans Extra Condensed', Impact, 'Arial Narrow', sans-serif; --serif-display: 'Instrument Serif', Baskerville, 'Libre Baskerville', Georgia, serif;
   --ease: cubic-bezier(.165, .84, .44, 1);
   --edge: clamp(16px, 4vw, 56px);
   --quiet: #8a837d;
@@ -34,10 +39,10 @@ html:has(body.two-page), body.two-page { background: #000; }
 .scr.flow { min-height: 0; padding-top: 72px; padding-bottom: 72px; }
 .tw-label { display: inline-flex; align-items: center; gap: 12px; margin: 0; font: 400 12px/1.4 var(--sans); letter-spacing: .08em; color: var(--quiet); }
 .ic { flex: none; width: 28px; height: 28px; background: var(--red-hot); -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
-.claim { margin: 0; max-width: 18ch; font: 800 clamp(2.75rem, .9rem + 5.4vw, 7.25rem)/.9 var(--cond); text-transform: uppercase; color: var(--white); text-wrap: balance; }
+.claim { margin: 0; max-width: 16ch; font: italic 400 clamp(3.1rem, 1.1rem + 6.2vw, 8rem)/.96 var(--serif-display); letter-spacing: -.012em; color: var(--white); text-wrap: balance; }
 .body { margin: 0; max-width: 36rem; font: 400 clamp(1rem, .95rem + .3vw, 1.1875rem)/1.55 var(--sans); color: var(--ink); text-wrap: pretty; }
 .small { margin: 0; max-width: 40rem; font: 400 12px/1.65 var(--sans); letter-spacing: .02em; color: var(--quiet); text-wrap: pretty; }
-.mega { display: block; margin: 0; font: 800 clamp(7rem, 3rem + 17vw, 19rem)/.86 var(--cond); color: var(--white); font-variant-numeric: tabular-nums; }
+.mega { display: block; margin: 0; font: 400 clamp(7rem, 3rem + 17vw, 19rem)/.92 var(--display); color: var(--white); font-variant-numeric: tabular-nums; }
 .red { color: var(--red-hot); }
 .cue { position: absolute; bottom: 32px; left: 50%; translate: -50% 0; padding: 12px 16px; font: 400 12px/1.4 var(--sans); letter-spacing: .08em; color: var(--quiet); text-decoration: none; }
 .cue::after { content: '\2193'; margin-left: 8px; }
@@ -45,7 +50,7 @@ html:has(body.two-page), body.two-page { background: #000; }
 /* the question box: the one thing to play with */
 .ask { display: flex; align-items: center; gap: 12px; width: min(34rem, 100%); border-bottom: 1px solid var(--quiet); padding: 0 4px 8px; transition: border-color .5s var(--ease); }
 .ask:focus-within { border-bottom-color: var(--red-hot); }
-.ask input { flex: 1; min-width: 0; min-height: 48px; background: none; border: 0; outline: 0; color: var(--white); font: 800 clamp(1.5rem, 1rem + 2vw, 2.5rem)/1 var(--cond); text-transform: uppercase; letter-spacing: .01em; }
+.ask input { flex: 1; min-width: 0; min-height: 48px; background: none; border: 0; outline: 0; color: var(--white); font: italic 400 clamp(1.75rem, 1.1rem + 2.4vw, 2.9rem)/1.1 var(--serif-display); }
 .ask input::placeholder { color: #5a534f; }
 
 /* the year, edge to edge */
@@ -80,7 +85,7 @@ html:has(body.two-page), body.two-page { background: #000; }
 /* the counts, straight on the dark */
 .counts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(16px, 4vw, 64px); width: 100%; max-width: 68rem; margin: 8px 0 0; }
 .counts p { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0; font: 400 12px/1.4 var(--sans); letter-spacing: .06em; color: var(--quiet); }
-.counts span { font: 800 clamp(3.5rem, 2rem + 6vw, 8rem)/.86 var(--cond); color: var(--white); font-variant-numeric: tabular-nums; }
+.counts span { font: 400 clamp(3.5rem, 2rem + 6vw, 8rem)/.92 var(--display); color: var(--white); font-variant-numeric: tabular-nums; }
 .counts .red span { color: var(--red-hot); }
 .pair { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px clamp(48px, 10vw, 160px); }
 .pair p { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0; font: 400 12px/1.4 var(--sans); letter-spacing: .08em; color: var(--quiet); }
@@ -88,7 +93,7 @@ html:has(body.two-page), body.two-page { background: #000; }
 /* the ledger */
 .ledger { align-items: stretch; text-align: left; max-width: 76rem; margin: 0 auto; width: 100%; gap: 16px; }
 .ledger > .tw-label, .ledger > .claim { align-self: flex-start; }
-.ledger .claim { max-width: none; font-size: clamp(2.25rem, 1rem + 3.6vw, 4.5rem); }
+.ledger .claim { max-width: none; font-size: clamp(2.6rem, 1.2rem + 4vw, 5.2rem); }
 .filters { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 0 -12px; }
 .filters button { min-height: 44px; padding: 0 12px; background: none; border: 0; cursor: pointer; font: 400 12px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--quiet); transition: color .5s var(--ease); }
 .filters button b { font: 500 12px/1 var(--mono); margin-left: 6px; }
@@ -101,7 +106,7 @@ html:has(body.two-page), body.two-page { background: #000; }
 .rows summary::-webkit-details-marker { display: none; }
 .rows .mark { width: 10px; height: 10px; border-radius: 1px; align-self: center; box-sizing: border-box; }
 .rows .d { font: 400 12px/1 var(--mono); letter-spacing: .02em; color: var(--quiet); white-space: nowrap; }
-.rows .w { font: 800 clamp(1.25rem, 1rem + 1vw, 1.75rem)/1 var(--cond); text-transform: uppercase; letter-spacing: .01em; color: var(--white); transition: color .5s var(--ease); }
+.rows .w { font: italic 400 clamp(1.6rem, 1.2rem + 1.3vw, 2.3rem)/1.02 var(--serif-display); color: var(--white); transition: color .5s var(--ease); }
 .rows .w small { display: block; margin-top: 6px; font: 400 13px/1.4 var(--sans); text-transform: none; letter-spacing: 0; color: var(--ink); }
 .rows .v { font: 400 11px/1.3 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--quiet); text-align: right; max-width: 11rem; }
 .rows .v.missing { color: var(--red-hot); background: none; }
@@ -112,7 +117,7 @@ html:has(body.two-page), body.two-page { background: #000; }
 .tw-split > div { padding: 8px clamp(16px, 3vw, 48px) 8px 0; }
 .tw-split > div + div { padding-left: clamp(16px, 3vw, 48px); border-left: 1px solid #1c1717; }
 .tw-split .tw-label { margin-bottom: 16px; }
-.tw-split .fig { margin: 0 0 14px; font: 800 clamp(2rem, 1.2rem + 3vw, 4rem)/.9 var(--cond); text-transform: uppercase; color: var(--white); }
+.tw-split .fig { margin: 0 0 14px; font: 400 clamp(2rem, 1.2rem + 3vw, 4rem)/.98 var(--display); text-transform: uppercase; letter-spacing: .005em; color: var(--white); }
 .tw-split p.t { margin: 0 0 10px; max-width: 34rem; font: 400 13px/1.6 var(--sans); color: var(--ink); }
 .tw-split p.q { margin: 0 0 10px; max-width: 34rem; font: 400 12px/1.6 var(--sans); color: var(--quiet); }
 .tw-split code { font: 500 12px/1.6 var(--mono); color: var(--white); word-break: break-all; }

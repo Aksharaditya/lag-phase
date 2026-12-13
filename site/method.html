@@ -8,29 +8,32 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0808'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23c1272d'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/FiraSansCompressed-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/InstrumentSerif-Italic.ttf" as="font" type="font/ttf" crossorigin>
 <style>
 /* The same language as the front page and the Two records page: true black, no boxes, a tiny label,
    condensed capitals for what matters. The text is long on purpose; the look only makes it easier to walk through. */
+@font-face { font-family: 'Anton'; src: url('fonts/Anton-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }   /* SIL OFL, fonts/Anton-OFL.txt */
+@font-face { font-family: 'Instrument Serif'; src: url('fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }   /* SIL OFL, fonts/InstrumentSerif-OFL.txt */
+@font-face { font-family: 'Instrument Serif'; src: url('fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face {
   font-family: 'Fira Sans Extra Condensed';
   src: url('fonts/FiraSansCompressed-ExtraBold.woff2') format('woff2');   /* SIL OFL, fonts/Fira-OFL.txt */
   font-weight: 800; font-style: normal; font-display: swap;
 }
 html:has(body.method-page), body.method-page { background: #000; }
-.method-page { --cond: 'Fira Sans Extra Condensed', 'Fira Sans Condensed', 'Arial Narrow', sans-serif; --quiet: #8a837d; }
+.method-page { --display: 'Anton', 'Fira Sans Extra Condensed', Impact, 'Arial Narrow', sans-serif; --serif-display: 'Instrument Serif', Baskerville, 'Libre Baskerville', Georgia, serif; --quiet: #8a837d; }
 .method-page .site-head { border-bottom: 0; background: none; padding-top: 16px; padding-bottom: 16px; font-size: 12px; letter-spacing: .04em; }
 .method-page .site-head nav { gap: 4px 16px; }
 .method-page main.method { max-width: 46rem; padding-top: clamp(56px, 12vh, 128px); }
 .method-page .m-label { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 20px; font: 400 12px/1.4 var(--sans); letter-spacing: .08em; color: var(--quiet); }
 .method-page .ic { flex: none; width: 28px; height: 28px; background: var(--red-hot); -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
-.method-page .method h1 { margin: 0 0 24px; font: 800 clamp(3.25rem, 1.5rem + 7vw, 7rem)/.9 var(--cond); text-transform: uppercase; color: var(--white); }
+.method-page .method h1 { margin: 0 0 24px; font: italic 400 clamp(3.6rem, 1.6rem + 7.6vw, 8rem)/.95 var(--serif-display); letter-spacing: -.012em; color: var(--white); }
 .method-page .method .lede { margin-bottom: 32px; font-size: clamp(1.0625rem, 1rem + .3vw, 1.1875rem); color: var(--white); }
 .method-page .m-toc { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0 0 72px; padding: 0; list-style: none; font: 400 12px/1.5 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
 .method-page .m-toc a { display: inline-block; padding: 8px 0; color: var(--quiet); text-decoration: none; }
 .method-page .m-toc a:focus-visible { color: var(--white); }
 @media (hover: hover) { .method-page .m-toc a:hover { color: var(--white); } }
-.method-page .method h2 { margin: 96px 0 16px; padding-top: 20px; border-top: 1px solid #1c1717; font: 800 clamp(1.875rem, 1.3rem + 2.2vw, 3rem)/.95 var(--cond); text-transform: uppercase; color: var(--white); text-wrap: balance; scroll-margin-top: 24px; }
+.method-page .method h2 { margin: 96px 0 16px; padding-top: 20px; border-top: 1px solid #1c1717; font: 400 clamp(2.1rem, 1.4rem + 2.4vw, 3.4rem)/1 var(--serif-display); letter-spacing: -.008em; color: var(--white); text-wrap: balance; scroll-margin-top: 24px; }
 .method-page .method .n { color: var(--white); }
 .method-page .method span.n { white-space: normal; }  /* some of these hold a long list, which must wrap */
 .method-page .method th, .method-page .method td { border-color: #1c1717; }

@@ -14,6 +14,9 @@
 - PyMuPDF (reading the tables in the PDF reports), AGPL 3.0. Used as a tool at build time; not shipped in the site.
 - Python standard library for everything else.
 
+## Fonts
+- **Instrument Serif** (the Instrument Serif Project Authors), **Anton** (the Anton Project Authors) and **Fira Sans / Fira Mono / Fira Sans Compressed** (Mozilla, Carrois Apostrophe). All under the SIL Open Font Licence 1.1; the licence texts are in `site/fonts/`. Instrument Serif was taken unchanged from https://github.com/google/fonts.
+
 ## Icons
 - **Freehand free icons** by Streamline (https://www.streamlinehq.com), Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Sixteen icons, in `site/icons/`, taken unchanged from the open set at https://github.com/webalys-hq/streamline-vectors through the Iconify API, and shown in the site's red.
 
