@@ -10,17 +10,61 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0808'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23c1272d'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="fonts/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<!-- The loading cover (Animations chat): black from the first paint, lifted once the first screen's
+     photograph, fonts and data have arrived (at most 5 s), so the opening plays whole. Not shown without JavaScript. -->
+<link rel="preload" href="img/photos/gujarat-women-fetching-drinking-water-2013.jpg" as="image">
+<link rel="preload" href="data/two_records.json" as="fetch" crossorigin>
+<link rel="preload" href="data/summary.json" as="fetch" crossorigin>
+<link rel="preload" href="data/photos.json" as="fetch" crossorigin>
+<style>
+.lp-cover{display:none;position:fixed;inset:0;z-index:1000;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#000;transition:opacity 350ms ease}
+html.lp-js .lp-cover{display:flex}
+html.lp-covered,html.lp-covered body{overflow:hidden}
+.lp-cover.lp-off{opacity:0;pointer-events:none}
+.lp-cover .brand{display:inline-flex;align-items:center;gap:12px;color:#ece6dc;font:italic 400 34px/1 'Instrument Serif',Baskerville,Georgia,serif;letter-spacing:-.012em}
+.lp-cover p{margin:0;font:400 12px/1.4 'Fira Mono',ui-monospace,monospace;letter-spacing:.06em;color:#857d78}
+.lp-cover i{display:block;width:min(240px,60vw);height:1px;background:rgba(236,230,220,.12)}
+.lp-cover b{display:block;height:100%;background:#c1272d;transform:scaleX(0);transform-origin:left;transition:transform 450ms cubic-bezier(.23,1,.32,1)}
+@media (prefers-reduced-motion:reduce){.lp-cover,.lp-cover b{transition:none}}
+</style>
+<script>document.documentElement.classList.add('lp-js','lp-covered')</script>
 <link rel="stylesheet" href="css/site.css?v=161000">
 <link rel="stylesheet" href="css/map.css?v=161000">
 <link rel="stylesheet" href="css/story.css?v=161000">
-<link rel="stylesheet" href="css/story-motion.css?v=161000">
+<link rel="stylesheet" href="css/story-motion.css?v=191932">
 <script src="js/site.js?v=161000" defer></script>
 <script src="js/front.js?v=161000" defer></script>
 <script src="js/map.js?v=161000" defer></script>
 <script src="js/story.js?v=161000" defer></script>
-<script src="js/story-motion.js?v=161000" defer></script>
+<script src="js/story-motion.js?v=191932" defer></script>
 </head>
 <body class="story">
+<div class="lp-cover" id="lp-cover" aria-hidden="true"><span class="brand">Lag Phase</span><p>Opening the record</p><i><b></b></i></div>
+<script>
+(function () {
+  var c = document.getElementById('lp-cover'), bar = c.querySelector('b'), d = document.documentElement;
+  var n = 0, N = 5, t0 = Date.now(), done = 0, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function step() { if (done) return; n++; bar.style.transform = 'scaleX(' + n / N + ')'; if (n >= N) finish(); }
+  function finish() {
+    if (done) return; done = 1;
+    setTimeout(function () {
+      d.classList.remove('lp-covered');
+      window.LP_COVER_DONE = 1;
+      window.dispatchEvent(new Event('lp-cover-done'));   // js/story-motion.js starts the opening here
+      if (still) { c.remove(); return; }
+      c.classList.add('lp-off');
+      setTimeout(function () { c.remove(); }, 400);
+    }, Math.max(0, (still ? 0 : 450) - (Date.now() - t0)));
+  }
+  setTimeout(function () { n = N; bar.style.transform = 'scaleX(1)'; finish(); }, 5000);   // never trap the reader
+  ['two_records', 'summary', 'photos'].forEach(function (f) {
+    fetch('data/' + f + '.json').then(function (r) { return r.text(); }).then(step, step);
+  });
+  var im = new Image(); im.onload = im.onerror = step; im.src = 'img/photos/gujarat-women-fetching-drinking-water-2013.jpg';
+  var F = document.fonts;
+  (F ? Promise.all([F.load("italic 400 1em 'Instrument Serif'"), F.load('400 1em Anton'), F.load("400 1em 'Fira Sans'")]).then(function () { return F.ready; }) : Promise.resolve()).then(step, step);
+})();
+</script>
 
 <!--
   Drawing parts used by the title letters: the red of the lettering, and eight crack masks (one per letter).

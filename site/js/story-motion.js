@@ -449,8 +449,16 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { cardEls.forEach(fit); fitText(); });   // never rebuild the panes mid-spread
 
   if (reduce) return;
-  // Go: two frames, so the waiting state is painted first.
-  requestAnimationFrame(function () { requestAnimationFrame(function () { title.classList.remove('sm-tiles-wait'); title.classList.add('sm-tiles-in'); }); });
+  // Go once the loading cover (index.html) has lifted, so the opening plays whole and in view;
+  // two frames, so the waiting state is painted first.
+  function whenCover(fn) {
+    if (!document.getElementById('lp-cover') || window.LP_COVER_DONE) fn();
+    else window.addEventListener('lp-cover-done', fn, { once: true });
+  }
+  whenCover(function () {
+    requestAnimationFrame(function () { requestAnimationFrame(function () { title.classList.remove('sm-tiles-wait'); title.classList.add('sm-tiles-in'); }); });
+    setTimeout(pulse, 4200);
+  });
 
   // Alive: now and then one pane dims, or is edged in red, then settles back. Stops out of view.
   var live = true, timer = 0;
@@ -463,6 +471,5 @@
     t.classList.add(cls);
     setTimeout(function () { t.classList.remove(cls); }, 1400);
   }
-  setTimeout(pulse, 4200);
   if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { live = e[e.length - 1].isIntersecting; }).observe(title);
 })();
