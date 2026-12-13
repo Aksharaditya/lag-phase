@@ -18,8 +18,15 @@
   font-style: normal;
   font-display: swap;
 }
+/* The pairing the other pages use: Anton for the big numbers (one weight, 400), Instrument Serif
+   italic for the sentences that are headlines. Both SIL OFL (fonts/Anton-OFL.txt, fonts/InstrumentSerif-OFL.txt). */
+@font-face { font-family: 'Anton'; src: url('../fonts/Anton-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url('../fonts/InstrumentSerif-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url('../fonts/InstrumentSerif-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
 
 .lp-map {
+  --lp-display: 'Anton', 'Fira Sans Extra Condensed', Impact, 'Arial Narrow', sans-serif;
+  --lp-serif: 'Instrument Serif', Baskerville, Georgia, serif;
   --lp-cond: var(--cond, 'Fira Sans Extra Condensed', 'Fira Sans Condensed', 'Arial Narrow', sans-serif);
   --lp-white: var(--white, #ece6dc);
   --lp-text: var(--ink, #a8a29e);
@@ -97,11 +104,11 @@
 
 .lp-count-num {
   margin-top: 8px;
-  font-family: var(--lp-cond);
-  font-weight: 800;
-  font-size: clamp(72px, 9vw, 136px);
-  line-height: 0.86;
-  letter-spacing: 0.01em;
+  font-family: var(--lp-display);
+  font-weight: 400;
+  font-size: clamp(64px, 8vw, 120px);
+  line-height: 0.92;
+  letter-spacing: 0;
   color: var(--lp-white);
   font-variant-numeric: tabular-nums;
 }
@@ -137,7 +144,7 @@
 @keyframes lp-dark-in { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
 
 .lp-dark p { margin: 0; }
-.lp-dark-line { font-size: 17px; line-height: 24px; color: var(--lp-white); text-wrap: balance; }
+.lp-dark-line { font-family: var(--lp-serif); font-style: italic; font-weight: 400; font-size: 23px; line-height: 27px; letter-spacing: -0.012em; color: var(--lp-white); text-wrap: balance; }
 .lp-dark .lp-dark-line + .lp-dark-line { margin-top: 8px; }
 .lp-dark .lp-dark-range { margin-top: 8px; font-size: 15px; line-height: 20px; color: var(--lp-text); }
 .lp-dark .lp-dark-tint { margin-top: 16px; font-size: 12px; line-height: 16px; color: var(--lp-muted); }
@@ -151,7 +158,7 @@
   text-underline-offset: 4px;
 }
 @media (hover: hover) and (pointer: fine) { .lp-dark-link:hover { color: var(--lp-white); text-decoration-color: var(--lp-white); } }
-.lp-compact .lp-dark-line { font-size: 13px; line-height: 18px; }
+.lp-compact .lp-dark-line { font-size: 16px; line-height: 20px; }
 .lp-compact .lp-dark-range, .lp-compact .lp-dark-tint { font-size: 12px; }
 
 /* ---- drag to compare: what was happening | what the public record showed */
@@ -246,13 +253,14 @@
 }
 .lp-game-pre { margin: 12px 0 -8px; font-size: 13px; line-height: 16px; color: var(--lp-muted); }
 .lp-game-hud .lp-game-pre { margin: 0 0 4px; }
-.lp-game-title { margin: 0; font-size: 20px; line-height: 28px; font-weight: 500; color: var(--lp-white); }
+.lp-game-title { margin: 0; font-family: var(--lp-serif); font-style: italic; font-size: 30px; line-height: 34px; font-weight: 400; letter-spacing: -0.012em; color: var(--lp-white); }
 .lp-game-big {
   margin: 12px 0 0;
-  font-family: var(--lp-mono);
-  font-size: 56px;
-  line-height: 1;
-  letter-spacing: -0.03em;
+  font-family: var(--lp-display);
+  font-weight: 400;
+  font-size: 64px;
+  line-height: 0.92;
+  letter-spacing: 0;
   color: var(--lp-white);
   font-variant-numeric: tabular-nums;
 }
@@ -525,26 +533,26 @@
 .lp-two-row { display: flex; align-items: baseline; gap: 12px; }
 .lp-two-row .lp-ring { align-self: center; }
 .lp-two-num {
-  min-width: 1.5em;
-  font-family: var(--lp-cond);
-  font-weight: 800;
-  font-size: clamp(36px, 3.4vw, 52px);
-  line-height: 0.9;
-  letter-spacing: 0.01em;
+  min-width: 1.4em;
+  font-family: var(--lp-display);
+  font-weight: 400;
+  font-size: clamp(32px, 3vw, 46px);
+  line-height: 0.92;
+  letter-spacing: 0;
   color: var(--lp-white);
   font-variant-numeric: tabular-nums;
 }
 .lp-two-row:nth-child(2) .lp-two-num { color: var(--red-hot, #c1272d); }   /* not in the government record */
 .lp-two-label { font-size: 12px; line-height: 16px; letter-spacing: 0.08em; color: var(--lp-muted); }
 .lp-side.lp-two .lp-hud { width: min(22rem, 30%); }
-/* When the public record ends: its last day, large, in the condensed capitals, the sentences under it. */
+/* When the public record ends: its last day, large, in Anton capitals, the sentences under it. */
 .lp-dark .lp-dark-big {
-  margin-bottom: 12px;
-  font-family: var(--lp-cond);
-  font-weight: 800;
-  font-size: clamp(44px, 4.4vw, 72px);
-  line-height: 0.9;
-  letter-spacing: 0.01em;
+  margin-bottom: 14px;
+  font-family: var(--lp-display);
+  font-weight: 400;
+  font-size: clamp(40px, 3.6vw, 60px);
+  line-height: 0.92;
+  letter-spacing: 0;
   text-transform: uppercase;
   color: var(--lp-white);
   text-wrap: balance;
@@ -572,7 +580,7 @@
   .lp-two-num { min-width: 0; }
   .lp-two-label { letter-spacing: 0.04em; }
   .lp-dark .lp-dark-big { margin-bottom: 8px; font-size: 34px; }
-  .lp-two .lp-dark-line { font-size: 14px; line-height: 20px; }
+  .lp-two .lp-dark-line { font-size: 19px; line-height: 23px; }
   .lp-two .lp-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; right: 16px; }
   .lp-two .lp-legend-row + .lp-legend-row { margin-top: 0; }
 }
