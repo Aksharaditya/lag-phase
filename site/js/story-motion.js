@@ -72,7 +72,7 @@
   // holds, or lacks) climbs last, after the others have landed, so the gap is seen opening.
   // Each number ends on front.js's own text, character for character.
   // Also the year screen, the three instruments, the old story's title and its map screen.
-  var SCREENS = '.tr-year, .tr-case, .tr-one, .tr-deaths, .tr-after, .tr-count, #front .tr-screen, section#title, section.map-screen';
+  var SCREENS = '.tr-year, #tr-photos, #tr-fix, .tr-case, .tr-one, .tr-deaths, .tr-after, .tr-count, #front .tr-screen, section#title, section.map-screen';
   var NUMS = '.tr-huge, .two-n';
   var RISE_GAPS = [0, 130, 240, 330, 400, 460, 510];   // ms: each part a little after the last, gaps closing
   var PAPER_GAP = 450;     // ms between the two pieces of paper on the Indore screen

@@ -218,3 +218,17 @@
   .sm-tiles-wait .sm-tiles > .sm-card { opacity: 0; transform: perspective(700px) rotateY(80deg); }
   .sm-tiles-cap { animation: sm-show 800ms ease-out 3.4s both; }
 }
+
+/* ---- The framed photographs (#tr-photos .frame): each drops in and settles, swinging a little
+   before it comes to rest on its own tilt (Better UI's rotate property stays as it is). */
+@media (prefers-reduced-motion: no-preference) {
+  .lp-sm .sm-screen .frame {
+    transition: opacity 500ms ease-out, translate 900ms cubic-bezier(0.34, 1.35, 0.64, 1), transform 1100ms cubic-bezier(0.34, 1.6, 0.64, 1), scale 900ms cubic-bezier(0.23, 1, 0.32, 1);
+    transition-delay: calc(250ms + var(--i, 0) * 140ms);
+  }
+  .lp-sm .sm-screen:not(.sm-in) .frame { opacity: 0; translate: 0 -70px; scale: 1.05; transform: rotate(calc(-7deg + var(--i, 0) * 3deg)); }
+
+  /* the picture behind the cracked LAG PHASE title: a slow drift, never still, never fast */
+  .title-photo { animation: sm-drift 38s ease-in-out infinite alternate; transform-origin: 55% 45%; }
+}
+@keyframes sm-drift { from { transform: scale(1.04) translate(-1%, 0.5%); } to { transform: scale(1.12) translate(1.5%, -1%); } }
