@@ -10,6 +10,10 @@
 
 **▶ [Watch the demo video](https://youtu.be/iMyX7dbadco)** (also on the [channel](https://www.youtube.com/@aksharaditabaghel6065/videos))
 
+Project page: [Lag Phase on Devfolio](https://devfolio.co/projects/lag-phase-21a7)
+
+**Please check the [channel](https://www.youtube.com/@aksharaditabaghel6065/videos) for the full video.** A second, fuller video (the tour of the site, the game and the fix list) took a minute or two longer to record, so it is posted there.
+
 | Open this | What you see |
 |---|---|
 | [The site](https://lag-phase.onrender.com/) | The story: India's outbreaks of 2026 in two records, the government's and the news |
