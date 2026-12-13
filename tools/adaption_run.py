@@ -72,6 +72,7 @@ def main():
     client = Adaption(api_key=key())
     upload = client.datasets.upload_file(SET)
     rows = wait_for_rows(client, upload.dataset_id)
+    ASK['job_specification'] = {'max_rows': rows}
     estimate = client.datasets.adapt(upload.dataset_id, estimate=True, **ASK)
     print('Rows read by Adaption:', rows)
     print('Estimate:', estimate)
@@ -91,7 +92,7 @@ def main():
                 quality = evaluation.quality.model_dump(exclude_none=True)
             break
         time.sleep(10)
-    receipt = {'dataset_id': upload.dataset_id, 'job': dict(JOB, **RECIPES['recipes']),
+    receipt = {'dataset_id': upload.dataset_id, 'job': dict(ASK['job_specification'], **RECIPES['recipes']),
                'instruction_given': KEEP, 'adaption_quality': quality, 'our_check': numbers_kept(adapted)}
     json.dump(receipt, open(os.path.join(OUT, 'receipt.json'), 'w'), indent=1)
     print(json.dumps(receipt, indent=1))

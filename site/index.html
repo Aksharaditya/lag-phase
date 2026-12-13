@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lag Phase</title>
+<link rel="canonical" href="https://lag-phase.onrender.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lag Phase">
+<meta property="og:title" content="Lag Phase">
+<meta property="og:description" content="Every outbreak map shows where the disease is. This one shows how long it took anyone to notice.">
+<meta property="og:url" content="https://lag-phase.onrender.com/">
+<meta property="og:image" content="https://lag-phase.onrender.com/img/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Every outbreak map shows where the disease is. This one shows how long it took anyone to notice.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a0808">
@@ -47,7 +55,7 @@ html.lp-covered,html.lp-covered body{overflow:hidden}
 <script src="js/site.js?v=161000" defer></script>
 <script src="js/front.js?v=161000" defer></script>
 <script src="js/map.js?v=161000" defer></script>
-<script src="js/story.js?v=161000" defer></script>
+<script src="js/story.js?v=194600" defer></script>
 <script src="js/story-motion.js?v=191932" defer></script>
 </head>
 <body class="story">
@@ -65,12 +73,14 @@ html.lp-covered,html.lp-covered body{overflow:hidden}
   var tear = !still && !seen, top, bot, strip, fill, tab, Z = [];
   if (tear) {
     c.className = 'lp-cover lp-tear';
+    c.removeAttribute('aria-hidden');   // it now holds a button, so it must not be hidden from assistive tech
     c.innerHTML = '<div class="lp-half"><div class="lp-print"><span class="brand">Lag Phase</span><p>India’s outbreaks of 2026, in two records</p></div></div><div class="lp-half"></div>' +
       '<div class="lp-strip"><span class="lp-fill"></span><span class="lp-pull">Pull to open the record</span><button class="lp-tab" type="button" aria-label="Pull to open the record">›</button></div>';
     top = c.children[0]; bot = c.children[1]; strip = c.children[2]; fill = strip.firstChild; tab = strip.lastChild; bar = fill;
     for (var i = 0; i <= 28; i++) Z.push((i % 2 ? 1 : -1) * (4 + ((i * 37) % 7)));
     cut(0);
   } else if (still) {
+    c.removeAttribute('aria-hidden');
     var btn = document.createElement('button'); btn.className = 'lp-open'; btn.type = 'button'; btn.textContent = 'Open the record';
     btn.onclick = function () { open(); }; c.appendChild(btn);
   }

@@ -380,7 +380,7 @@
     }
     out.push('</svg>');
 
-    var t = ['<table class="vh"><tr><th></th><th>' + esc(label) + '</th></tr>'];
+    var t = ['<table class="vh"><tr><th scope="col">Name</th><th scope="col">' + esc(label) + '</th></tr>'];
     rows.forEach(function (r) {
       t.push('<tr><td>' + esc(r.name) + '</td><td>' + esc(LP.isNum(r[key]) ? LP.num(r[key]) + '%' : LP.DASH) + '</td></tr>');
     });
