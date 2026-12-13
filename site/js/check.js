@@ -1,7 +1,11 @@
 /* Check a story (check.html). A real news clipping from 2026 is dealt; you guess whether the
    government's public weekly record lists it; a stamp comes down with the answer and the
-   government's row appears beside it. Or type a district or place and see its stamp at once.
-   Every number, date, place and disease comes from data/two_records.json (outbreaks). */
+   government's row appears beside it, with the district's record in the reports since 2009.
+   Or type a district or place and see its stamp at once.
+   Every number, date, place and disease comes from data/two_records.json (outbreaks) and
+   data/summary.json (by_district).
+   Links: check.html#deal=<uid of the outbreak's government row> (or #deal=n<index in outbreaks>)
+   deals that clipping first, unstamped. */
 (function () {
   'use strict';
 
@@ -19,13 +23,16 @@
   function ahead(n) { return 'The news was at least ' + n + ' days ahead of this report.'; }
   // the verdicts a guess can be held against, and what each one means for the guess
   var TRUTH = { 'in both': 'in', 'under another name': 'in', 'not in the record': 'out' };
+  var FIRST_STATE = 'Odisha';   // first in "Deal from", after All India (the judges are in Odisha)
+  var EVERY = 5;                // a short card after every five guesses
 
   var $ = function (id) { return document.getElementById(id); };
   var num = function (v) { return LP.num(v); };
   function isN(v) { return v !== null && v !== '' && v !== undefined && isFinite(Number(v)); }
-  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  function plural(n, one, many) { return num(n) + (Number(n) === 1 ? one : many); }
 
-  var ALL = [], DECK = [], at = 0, ENDS = '', cur = null, answered = false, right = 0, played = 0;
+  var RAW = [], ALL = [], POOL = [], DECK = [], DISTRICTS = [], T = {}, at = 0, ENDS = '';
+  var cur = null, answered = false, right = 0, played = 0, rightAtCard = 0, cardDue = false;
 
   /* ---- The clipping ---- */
   function facts(o) {
@@ -33,7 +40,7 @@
     if (o.disease) bits.push(o.disease);
     if (isN(o.cases_reported)) bits.push(num(Number(o.cases_reported)) + ' ill');
     if (isN(o.deaths_reported)) {
-      var d = Number(o.deaths_reported), s = num(d) + (d === 1 ? ' death' : ' deaths') + ' in the news';
+      var s = plural(Number(o.deaths_reported), ' death', ' deaths') + ' in the news';
       if (isN(o.deaths_official)) s += ' (' + num(Number(o.deaths_official)) + ' by officials’ count)';
       bits.push(s);
     }
@@ -49,6 +56,7 @@
   function show(o, judged) {
     cur = o;
     answered = false;
+    $('five').hidden = true;
     $('desk').hidden = false;
     $('c-paper').textContent = o.first_press_paper || '';
     $('c-date').textContent = o.first_press_date ? LP.fmtDate(o.first_press_date) : '';
@@ -60,18 +68,45 @@
     $('stamp').hidden = true;
     $('gov').hidden = true;
     $('slot').hidden = false;
+    $('since').hidden = true;
     $('guess').hidden = !judged;
     $('after').hidden = true;
     $('said').textContent = '';
-    replay($('clip'), 'is-dealt');
+    var clip = $('clip');
+    clip.style.translate = '';
+    clip.style.rotate = '';
+    replay(clip, 'is-dealt');
 
-    // the links at the foot follow the outbreak on the desk
-    var dist = o.district_in_the_record_as || o.district;
-    $('l-district').href = 'app.html' + LP.placeHash(o.state, dist);
+    // the links follow the outbreak on the desk
+    $('l-district').href = 'app.html' + LP.placeHash(o.state, o.district_in_the_record_as || o.district);
     $('l-fix').href = 'fix.html#' + encodeURIComponent(o.state);
     $('l-state').textContent = o.state;
 
     if (!judged) reveal(null);
+  }
+
+  /* ---- The district in the government's reports since 2009 ---- */
+  function district(o) {
+    var want = o.district_in_the_record_as || o.district;
+    var hit = DISTRICTS.filter(function (d) { return d.state === o.state && d.name === want; })[0];
+    if (!hit) {
+      var n = LP.norm(want), s = LP.norm(o.state);
+      hit = DISTRICTS.filter(function (d) { return LP.norm(d.state) === s && LP.norm(d.name) === n; })[0];
+    }
+    return hit || null;
+  }
+  function since(o) {
+    var d = district(o), box = $('since');
+    if (!d || !isN(d.outbreaks) || !d.first_year) { box.hidden = true; return; }
+    var line = d.name + ' in the government’s reports since ' + d.first_year + ': '
+      + plural(d.outbreaks, ' outbreak', ' outbreaks');
+    if (isN(d.late_share_pct)) line += ' · ' + d.late_share_pct + '% listed as reported late';
+    if (isN(d.late_median_at_least_days) && Number(d.late_median_at_least_days) > 0) {
+      line += ' · half of those took at least ' + plural(d.late_median_at_least_days, ' day', ' days');
+    }
+    $('since-line').textContent = line + '.';
+    box.hidden = false;
+    replay(box, 'is-in');
   }
 
   /* ---- The stamp and the government's paper ---- */
@@ -100,6 +135,14 @@
       var a = o.press_ahead_of_the_report_days;
       $('g-ahead').hidden = !(isN(a) && Number(a) > 0);
       if (!$('g-ahead').hidden) $('g-ahead').textContent = ahead(num(Number(a)));
+      // deaths: only where the row was matched by the place named (a looser match is not compared)
+      var gd = $('g-deaths'), dr = o.deaths_reported, rd = o.record_deaths;
+      if (o.matched_by === 'the place named' && isN(dr) && isN(rd) && Number(dr) > Number(rd)) {
+        gd.textContent = 'The news reported ' + plural(Number(dr), ' death', ' deaths')
+          + (isN(o.deaths_official) ? ' (' + num(Number(o.deaths_official)) + ' by officials’ count)' : '')
+          + '. This row prints ' + num(Number(rd)) + '.';
+        gd.hidden = false;
+      } else gd.hidden = true;
       var go = $('g-open');
       if (row.url && /^https?:\/\//.test(row.url)) { go.href = row.url; go.hidden = false; } else go.hidden = true;
     } else {
@@ -110,6 +153,7 @@
     $('slot').hidden = true;
     $('gov').hidden = false;
     replay($('gov'), 'is-in');
+    since(o);
 
     $('guess').hidden = true;
     $('after').hidden = false;
@@ -121,8 +165,25 @@
       $('t-right').textContent = right;
       $('t-played').textContent = played;
       $('tally').hidden = false;
+      cardDue = played % EVERY === 0;
     }
     $('deal').focus({ preventScroll: true });
+  }
+
+  /* ---- After every five guesses: a short card before the next deal ---- */
+  function card() {
+    cardDue = false;
+    $('five-score').textContent = 'You called ' + num(right - rightAtCard) + ' of ' + EVERY + '.';
+    rightAtCard = right;
+    $('five-line').textContent = 'Of ' + num(T.could_be_judged) + ' news outbreaks that can be judged, '
+      + num(T.not_in_the_record) + ' are not in the public weekly record.';
+    $('five-line').hidden = !(isN(T.could_be_judged) && isN(T.not_in_the_record));
+    $('desk').hidden = true;
+    $('since').hidden = true;
+    $('five').hidden = false;
+    answered = false;
+    replay($('five'), 'is-in');
+    $('five-on').focus({ preventScroll: true });
   }
 
   /* ---- Dealing: random order, no repeats until every clipping has been seen ---- */
@@ -130,12 +191,58 @@
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   }
+  function next() {
+    if (cardDue) { card(); return; }
+    deal();
+  }
   function deal() {
     if (!DECK.length) return;
     if (at >= DECK.length) { shuffle(DECK); at = 0; }
     show(DECK[at++], true);
     var b = document.querySelector('#guess .chk-btn');
     if (b) b.focus({ preventScroll: true });
+  }
+  function buildDeck(state) {
+    DECK = shuffle(POOL.filter(function (o) { return !state || o.state === state; }));
+    at = 0;
+  }
+
+  /* ---- "Deal from": All India, then Odisha, then every other State A to Z ---- */
+  function fillFrom() {
+    var count = {};
+    POOL.forEach(function (o) { count[o.state] = (count[o.state] || 0) + 1; });
+    var states = Object.keys(count).sort(function (a, b) {
+      return (a === FIRST_STATE ? -1 : b === FIRST_STATE ? 1 : a.localeCompare(b));
+    });
+    var sel = $('from');
+    states.forEach(function (s) {
+      var op = document.createElement('option');
+      op.value = s;
+      op.textContent = s + ' (' + num(count[s]) + ')';
+      sel.appendChild(op);
+    });
+    sel.addEventListener('change', function () { buildDeck(sel.value); cardDue = false; deal(); });
+  }
+
+  /* ---- #deal=<uid> or #deal=n<index>: deal that clipping first ---- */
+  function fromHash() {
+    var m = /^#deal=(.+)$/.exec(location.hash || '');
+    if (!m) return null;
+    var want;
+    try { want = decodeURIComponent(m[1]); } catch (e) { want = m[1]; }
+    var k = /^n(\d+)$/.exec(want);
+    if (k) return RAW[+k[1]] || null;
+    return RAW.filter(function (o) { return o && o.record_rows && o.record_rows[0] && o.record_rows[0].uid === want; })[0] || null;
+  }
+  function openHash() {
+    var o = fromHash();
+    if (!o || !o.state) return false;
+    // take it out of the deck so it does not come round again straight away
+    var i = DECK.indexOf(o);
+    if (i !== -1) { DECK.splice(i, 1); DECK.unshift(o); at = 1; }
+    show(o, !!TRUTH[o.verdict]);
+    if (TRUTH[o.verdict]) { var b = document.querySelector('#guess .chk-btn'); if (b) b.focus({ preventScroll: true }); }
+    return true;
   }
 
   /* ---- The search over all the outbreaks in the news ---- */
@@ -181,11 +288,46 @@
     show(o, false);
   }
 
+  /* ---- Swipe on touch: the clipping follows the finger; past 80 px it is a guess ---- */
+  function swipe() {
+    var clip = $('clip'), x0 = 0, y0 = 0, dx = 0, on = false, id = null;
+    clip.addEventListener('animationend', function () { clip.classList.remove('is-dealt'); });
+    clip.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' || answered || $('guess').hidden) return;
+      x0 = e.clientX; y0 = e.clientY; dx = 0; on = false; id = e.pointerId;
+    });
+    clip.addEventListener('pointermove', function (e) {
+      if (id !== e.pointerId) return;
+      dx = e.clientX - x0;
+      if (!on) {
+        if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - y0)) return;
+        on = true;
+        clip.classList.remove('is-back');
+        try { clip.setPointerCapture(id); } catch (er) { /* fine without */ }
+      }
+      clip.style.translate = dx + 'px 0';
+      clip.style.rotate = Math.max(-12, Math.min(12, -1.2 + dx / 18)) + 'deg';
+    });
+    function end(e) {
+      if (id !== e.pointerId) return;
+      id = null;
+      if (!on) return;
+      on = false;
+      clip.classList.add('is-back');
+      clip.style.translate = '';
+      clip.style.rotate = '';
+      if (Math.abs(dx) > 80 && !answered && cur) reveal(dx > 0 ? 'in' : 'out');
+    }
+    clip.addEventListener('pointerup', end);
+    clip.addEventListener('pointercancel', end);
+  }
+
   function wire() {
     Array.prototype.forEach.call(document.querySelectorAll('#guess .chk-btn'), function (b) {
       b.addEventListener('click', function () { if (!answered && cur) reveal(b.getAttribute('data-guess')); });
     });
-    $('deal').addEventListener('click', deal);
+    $('deal').addEventListener('click', next);
+    $('five-on').addEventListener('click', deal);
     var q = $('q');
     q.addEventListener('input', suggest);
     q.addEventListener('blur', function () { setTimeout(close, 120); });
@@ -195,23 +337,36 @@
       else if (e.key === 'Enter') { e.preventDefault(); pick(sel >= 0 ? sel : 0); }
       else if (e.key === 'Escape') { close(); }
     });
-    // Space or Enter deals another once the stamp is down (buttons and links keep their own keys)
     document.addEventListener('keydown', function (e) {
-      if (!answered || (e.key !== ' ' && e.key !== 'Enter')) return;
       var t = e.target, tag = t && t.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'BUTTON' || tag === 'A' || tag === 'SELECT') return;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.altKey || e.ctrlKey || e.metaKey) return;
+      // arrows guess while a clipping waits: right = in the record, left = not in the record
+      if (!answered && cur && !$('guess').hidden && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+        e.preventDefault();
+        reveal(e.key === 'ArrowRight' ? 'in' : 'out');
+        return;
+      }
+      // Space or Enter deals another once the stamp is down (buttons and links keep their own keys)
+      if (!answered || (e.key !== ' ' && e.key !== 'Enter')) return;
+      if (tag === 'BUTTON' || tag === 'A') return;
       e.preventDefault();
-      deal();
+      next();
     });
+    window.addEventListener('hashchange', openHash);
+    swipe();
   }
 
-  LP.load('two_records.json').then(function (T) {
-    ENDS = T && T.record_ends ? LP.fmtDate(T.record_ends) : '';
-    ALL = ((T && T.outbreaks) || []).filter(function (o) { return o && o.state && o.verdict; });
+  Promise.all([LP.load('two_records.json'), LP.load('summary.json').catch(function () { return null; })]).then(function (res) {
+    T = res[0] || {};
+    DISTRICTS = (res[1] && res[1].by_district) || [];
+    ENDS = T.record_ends ? LP.fmtDate(T.record_ends) : '';
+    RAW = T.outbreaks || [];
+    ALL = RAW.filter(function (o) { return o && o.state && o.verdict; });
     ALL.forEach(function (o) { o._h = hay(o); });
-    DECK = shuffle(ALL.filter(function (o) { return TRUTH[o.verdict] && o.first_press_headline; }));
+    POOL = ALL.filter(function (o) { return TRUTH[o.verdict] && o.first_press_headline; });
+    buildDeck('');
+    fillFrom();
     wire();
-    if (reduce) document.documentElement.classList.add('chk-still');
-    deal();
+    if (!openHash()) deal();
   }).catch(function (e) { if (window.console) console.warn(e); });
 })();

@@ -8,11 +8,11 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0808'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23c1272d'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/site.css?v=184500">
-<link rel="stylesheet" href="css/app.css?v=184500">
-<link rel="stylesheet" href="css/check.css?v=184500">
-<script src="js/site.js?v=184500" defer></script>
-<script src="js/check.js?v=184500" defer></script>
+<link rel="stylesheet" href="css/site.css?v=190000">
+<link rel="stylesheet" href="css/app.css?v=190000">
+<link rel="stylesheet" href="css/check.css?v=190000">
+<script src="js/site.js?v=190000" defer></script>
+<script src="js/check.js?v=190000" defer></script>
 </head>
 <body class="lp-black">
 <header class="site-head">
@@ -59,14 +59,18 @@
       </article>
 
       <div class="chk-guess" id="guess" role="group" aria-label="Your guess">
-        <button type="button" class="chk-btn" data-guess="in">In the record</button>
         <button type="button" class="chk-btn" data-guess="out">Not in the record</button>
+        <button type="button" class="chk-btn" data-guess="in">In the record</button>
+        <p class="chk-hint" aria-hidden="true">&larr; not in the record &middot; in the record &rarr;</p>
       </div>
       <div class="chk-after" id="after" hidden>
         <p class="chk-said" id="said" role="status"></p>
         <button type="button" class="chk-btn chk-deal" id="deal">Deal another</button>
       </div>
-      <p class="chk-tally" id="tally" hidden>You <span id="t-right">0</span> of <span id="t-played">0</span></p>
+      <div class="chk-row">
+        <p class="chk-tally" id="tally" hidden>You <span id="t-right">0</span> of <span id="t-played">0</span></p>
+        <label class="chk-from">Deal from: <select id="from"><option value="">All India</option></select></label>
+      </div>
     </div>
 
     <!-- RIGHT: the government's paper, shown once the stamp is down -->
@@ -81,6 +85,7 @@
             <p class="chk-gov-line chk-mono" id="g-counts">…</p>
             <p class="chk-gov-line" id="g-made">…</p>
             <p class="chk-gov-ahead" id="g-ahead" hidden>…</p>
+            <p class="chk-gov-deaths" id="g-deaths" hidden>…</p>
             <a class="chk-open" id="g-open" href="#" target="_blank" rel="noopener" hidden>Open the report page</a>
           </div>
           <p class="chk-gov-none" id="g-none" hidden>…</p>
@@ -89,10 +94,25 @@
     </div>
   </div>
 
+  <!-- After the stamp: the district in the government's reports since 2009 (data/summary.json by_district) -->
+  <div class="chk-since" id="since" hidden>
+    <p id="since-line">…</p>
+    <a id="l-district" href="app.html">This district's whole history</a>
+  </div>
+
+  <!-- After every five guesses, before the next deal -->
+  <section class="chk-five" id="five" hidden aria-live="polite">
+    <p class="chk-five-score" id="five-score">…</p>
+    <p class="chk-five-line" id="five-line">…</p>
+    <p class="chk-five-go">
+      <button type="button" class="chk-btn chk-deal" id="five-on">Keep going</button>
+      <a class="chk-btn" href="fix.html">What each State should fix</a>
+    </p>
+  </section>
+
   <footer class="chk-foot">
     <p>A press count can be wrong. 'Not in the record' means the public weekly record.</p>
     <p class="chk-links">
-      <a id="l-district" href="app.html">This district's whole history</a>
       <a id="l-fix" href="fix.html">What to fix in <span id="l-state">…</span></a>
       <a href="app.html">Look up a district</a>
     </p>
