@@ -474,6 +474,12 @@ def main():
         'not_in_the_record': count('not in the record'),
         'too_recent_to_judge': count('too recent to judge'),
         'after_the_record_ends': count('after the record ends'),
+        # what the press outbreaks were, by kind of illness: the front page's "where they start" row reads this
+        'by_kind': [{'kind': k,
+                     'outbreaks': n,
+                     'people_reported_ill': sum(c.get('cases_reported') or 0 for c in out if c['disease_family'] == k),
+                     'not_in_the_record': sum(c['verdict'] == 'not in the record' for c in out if c['disease_family'] == k)}
+                    for k, n in collections.Counter(c['disease_family'] for c in out).most_common()],
         'who_had_it_first': {
             'about': 'For outbreaks in both records where the government row names the place the press named. "Report made" is the creation date inside the weekly report that lists the '
                      'outbreak: nobody outside could read the record sooner. "Reporting date" is the day the row says the district '
