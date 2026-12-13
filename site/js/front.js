@@ -422,5 +422,6 @@
     wall.appendChild(frag);
   }
   LP.load('summary.json').then(fillTitleWall).catch(function () {});
+
   LP.load('summary.json').then(fillLook).catch(function (e) { if (window.console) console.warn(e); });
 })();

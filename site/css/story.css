@@ -1295,3 +1295,32 @@ html:has(body.story), body.story { background: #000; }
 .tr-year .lane-gov { height: 27vh; }
 .tr-year .lane-press b { height: clamp(9px, 1.8vh, 18px); }
 @media (max-width: 599px) { .tr-year .lane-gov { height: 26vh; } .tr-year .lane-press b { height: 11px; } }
+
+/* ---------- the photograph behind the LAG PHASE title (his poster references: red cracked lettering on a
+   rich, textured picture). His pick: three wall telephones (Pavan Trikutam, 2014, CC0), in black and
+   white. Kept sharp at its own size; darkened by a gradient laid over it, not by blurring. The 904 report
+   tiles sit over it as glass panes. Animations may move .title-photo: transform and opacity are left free. */
+.title-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 45%, rgba(0, 0, 0, .35), rgba(0, 0, 0, .9) 85%),
+    linear-gradient(rgba(0, 0, 0, .45), rgba(0, 0, 0, .45)),
+    url('../img/photos/wall-telephones.jpg') center 45% / cover no-repeat;
+  filter: grayscale(1) contrast(1.15);
+}
+.title-wall i { background: rgba(10, 8, 8, .42); box-shadow: inset 0 0 0 1px rgba(236, 230, 220, .07); }
+.title-wall i:nth-child(7n + 3) { background: rgba(20, 14, 13, .5); }
+.title-wall i:nth-child(11n + 5) { background: rgba(60, 14, 16, .4); }
+.title-photo-cap {
+  position: absolute;
+  left: var(--edge);
+  right: var(--edge);
+  bottom: 16px;
+  margin: 0;
+  font: 400 11px/1.5 var(--sans);
+  letter-spacing: .03em;
+  color: var(--quiet);
+  text-align: center;
+}

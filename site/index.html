@@ -10,15 +10,15 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0808'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23c1272d'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="fonts/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=145300">
-<link rel="stylesheet" href="css/map.css?v=145300">
-<link rel="stylesheet" href="css/story.css?v=145300">
-<link rel="stylesheet" href="css/story-motion.css?v=144200">
-<script src="js/site.js?v=145300" defer></script>
-<script src="js/front.js?v=145300" defer></script>
-<script src="js/map.js?v=144200" defer></script>
-<script src="js/story.js?v=145300" defer></script>
-<script src="js/story-motion.js?v=144200" defer></script>
+<link rel="stylesheet" href="css/site.css?v=150500">
+<link rel="stylesheet" href="css/map.css?v=150500">
+<link rel="stylesheet" href="css/story.css?v=150500">
+<link rel="stylesheet" href="css/story-motion.css?v=150500">
+<script src="js/site.js?v=150500" defer></script>
+<script src="js/front.js?v=150500" defer></script>
+<script src="js/map.js?v=150500" defer></script>
+<script src="js/story.js?v=150500" defer></script>
+<script src="js/story-motion.js?v=150500" defer></script>
 </head>
 <body class="story">
 
@@ -295,7 +295,10 @@
      Anton font, so the strokes match); the first number in viewBox and x place it; y is its baseline;
      the "w" in style is the width of the drawing (the third number in viewBox). -->
 <section class="screen title" id="title" data-no-reveal>
-  <!-- Behind the title: one tile for every weekly report read (summary.reports_read, js/front.js). -->
+  <!-- Behind the title: the builder's pick (13 Dec), three wall telephones, Pavan Trikutam, 2014, Wikimedia
+       Commons, CC0 (credited in CREDITS.md), seen through one glass tile for every weekly report read
+       (summary.reports_read, js/front.js). Not a photograph of an outbreak: the caption says what it is. -->
+  <div class="title-photo" aria-hidden="true"></div>
   <div class="title-wall" id="title-wall" aria-hidden="true"></div>
   <p class="title-kicker">Here begins the whole record: every weekly report, <span data-n="first_week.0" data-f="raw">…</span> to <span data-n="last_week.0" data-f="raw">…</span></p>
   <div class="title-word" role="heading" aria-level="2" aria-label="Lag Phase">
@@ -317,6 +320,7 @@
     <p class="stat"><span class="stat-n" data-n="all.late" data-count>…</span><span class="stat-l">Listed as reported late</span></p>
   </div>
   <a class="cue" href="#one-case">Scroll</a>
+  <p class="title-photo-cap" id="title-photo-cap">Behind the title: three wall telephones. Photograph by Pavan Trikutam, 2014, Wikimedia Commons, public domain (CC0).</p>
 </section>
 
 <!-- 2. One case, told slowly: the first of the hand-checked examples (featured_cases[0] in summary.json).
