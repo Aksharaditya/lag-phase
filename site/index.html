@@ -65,7 +65,7 @@ html.lp-covered,html.lp-covered body{overflow:hidden}
   var tear = !still && !seen, top, bot, strip, fill, tab, Z = [];
   if (tear) {
     c.className = 'lp-cover lp-tear';
-    c.innerHTML = '<div class="lp-half"><div class="lp-print"><span class="brand">Lag Phase</span><p>Sealed: the public record of India’s outbreaks</p></div></div><div class="lp-half"></div>' +
+    c.innerHTML = '<div class="lp-half"><div class="lp-print"><span class="brand">Lag Phase</span><p>India’s outbreaks of 2026, in two records</p></div></div><div class="lp-half"></div>' +
       '<div class="lp-strip"><span class="lp-fill"></span><span class="lp-pull">Pull to open the record</span><button class="lp-tab" type="button" aria-label="Pull to open the record">›</button></div>';
     top = c.children[0]; bot = c.children[1]; strip = c.children[2]; fill = strip.firstChild; tab = strip.lastChild; bar = fill;
     for (var i = 0; i <= 28; i++) Z.push((i % 2 ? 1 : -1) * (4 + ((i * 37) % 7)));
