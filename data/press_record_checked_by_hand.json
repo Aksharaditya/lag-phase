@@ -1,0 +1,27 @@
+{
+ "about": "Press outbreaks whose sources were opened and read again by hand (by Claude, the AI model that wrote the code) on 13 December 2026, with what the pages say. These notes are shown beside the entry; they change no count.",
+ "entries": {
+  "Madhya Pradesh|Indore|https://www.freepressjournal.in/indore/mp-news-bhagirathpura-turns-into-a-death-zone": {
+   "what_the_sources_say": "On 1 January residents counted 10 deaths and officials between 3 and 7. By mid-January 440 people had been hospitalised and a status report listed 7 deaths. On 27 January the State government put an audit of 23 deaths before the High Court and said 16 may be linked to the contaminated water. In August a judicial commission of inquiry was reported to have counted 24 deaths.",
+   "sources": [
+    "https://www.freepressjournal.in/indore/mp-news-bhagirathpura-turns-into-a-death-zone",
+    "https://medicaldialogues.in/news/health/indore-water-contamination-mp-govt-reports-7-deaths-cause-unknown-162755",
+    "https://www.rediff.com/news/report/indore-deaths-possibly-linked-to-water-contamination-mp-govt-tells-hc/20260128.htm",
+    "https://www.hindustantimes.com/india-news/24-people-in-indore-died-drinking-sewage-tainted-water-via-municipal-lines-probe-101788080695757.html"
+   ]
+  },
+  "Rajasthan|Salumbar|https://www.freepressjournal.in/india/rajasthan-mysterious-illness-in-salumbar-claims-five-young-children-in-five-days-triggering-panic-and-emergency-medical-response": {
+   "what_the_sources_say": "A report of 13 April puts the toll at 13, seven of them from Lasadiya tehsil of Salumbar district and the rest from the neighbouring Dhariyawad block. No row of the government's 2026 reports names Salumbar, Lasadiya or Dhariyawad.",
+   "sources": [
+    "https://udaipurtimes.com/news/rajasthan-mysterious-illness-death/cid18506582.htm"
+   ]
+  },
+  "Haryana|Palwal|https://www.businesstoday.in/india/story/12-deaths-in-just-two-weeks-in-haryana-village-raise-fears-of-contaminated-drinking-water-outbreak-516242-2026-02-16": {
+   "what_the_sources_say": "A report of 16 February counts 12 deaths in two weeks in Chhainsa village. A report of 1 March says officials confirmed between seven and 15 deaths and attributed seven directly to illness, four of them in patients who tested positive for hepatitis B.",
+   "sources": [
+    "https://www.businesstoday.in/india/story/12-deaths-in-just-two-weeks-in-haryana-village-raise-fears-of-contaminated-drinking-water-outbreak-516242-2026-02-16",
+    "https://indiatomorrow.net/2026/03/01/fresh-death-in-haryanas-chhaynsa-village-raises-questions-over-official-claims-as-hepatitis-cases-mount/"
+   ]
+  }
+ }
+}

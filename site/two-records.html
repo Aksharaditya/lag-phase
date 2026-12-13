@@ -338,6 +338,11 @@ fetch('data/two_records.json').then(r => r.json()).then(t => {
     const link = el('a', null, 'Open the news report'); link.href = o.first_press_url; link.rel = 'noopener'; src.append(link);
     a.append(la, el('p', 'fig', ill(o.cases_reported) + '. ' + dead(o.deaths_reported) + '.'), src);
     if (o.note) a.append(el('p', 'q', o.note));
+    if (o.sources_read_again) {
+      const again = el('p', 'q', 'Sources read again by hand: ' + o.sources_read_again.what_the_sources_say + ' ');
+      o.sources_read_again.sources.forEach((u, i) => { const l = el('a', null, 'source ' + (i + 1)); l.href = u; l.rel = 'noopener'; again.append(l, ' '); });
+      a.append(again);
+    }
     const lb = el('p', 'tw-label'); lb.append(icon('office-stamp-document'), "The government's weekly record");
     b.append(lb);
     if (o.record_rows && o.record_rows.length) {

@@ -377,6 +377,14 @@ def main():
                 c['lat'], c['lon'] = spot[1], spot[2]
                 break
 
+    by_hand = os.path.join(DATA, 'press_record_checked_by_hand.json')
+    if os.path.exists(by_hand):          # sources opened and read again by hand: a note beside the entry, no count changed
+        notes = json.load(open(by_hand))['entries']
+        for c in out:
+            note = notes.get('|'.join((c['state'], c['district'], c['first_press_url'])))
+            if note:
+                c['sources_read_again'] = note
+
     urls = {e['file']: e['url'] for e in json.load(open(os.path.join(DATA, 'reports.json'))) if e.get('file')}
     for c in out:
         for r in c.get('record_rows', []):
