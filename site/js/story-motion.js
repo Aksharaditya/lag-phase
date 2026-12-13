@@ -308,7 +308,25 @@
     var room = e.clientWidth * 0.84, w = b.scrollWidth;
     if (w > room) b.style.fontSize = (1.9 * room / w).toFixed(2) + 'em';
   }
-  var tiles = [], built = '', band = null;
+  var tiles = [], built = '', band = null, gridAt = [0, 0];
+  // The glass behind the words: much darker behind the small label and the sentence (they must
+  // read over a bright photograph), a little darker behind the headline, clear elsewhere.
+  function shadeTiles() {
+    function box(e, m) {
+      if (!e || !e.offsetParent || getComputedStyle(e).display === 'none') return null;
+      var x = e.offsetLeft - gridAt[0], y = e.offsetTop - gridAt[1];
+      return [x - m, y - m, x + e.offsetWidth + m, y + e.offsetHeight + m];
+    }
+    var small = [box(title.querySelector('.tr-label'), 14), box(title.querySelector('.tr-body'), 14)].filter(Boolean);
+    var big = box(title.querySelector('.tr-claim'), 10);
+    function hit(t, b) { return b && t.offsetLeft < b[2] && b[0] < t.offsetLeft + t.offsetWidth && t.offsetTop < b[3] && b[1] < t.offsetTop + t.offsetHeight; }
+    tiles.forEach(function (t) {
+      var sh = 0.32;
+      if (big && hit(t, big)) sh = 0.58;
+      for (var i = 0; i < small.length; i++) if (hit(t, small[i])) sh = 0.9;
+      t.style.setProperty('--shade', sh.toFixed(2));
+    });
+  }
   // Shrink the headline a step at a time until label, headline and sentence fit their band;
   // on a very short screen the small label goes. Measured from layout, not from moving parts.
   function fitText() {
@@ -325,6 +343,7 @@
     var size = parseFloat(getComputedStyle(h1).fontSize), floor = size * 0.55;
     while (used() > room && size > floor) { size *= 0.92; h1.style.fontSize = size.toFixed(1) + 'px'; }
     if (used() > room) title.classList.add('sm-nolabel');
+    shadeTiles();
   }
   function layout() {
     var W = title.clientWidth, H = title.clientHeight;
@@ -348,6 +367,7 @@
     var key = [W, H, cols, rows, Math.round(h0)].join('x');
     if (key === built) return;
     built = key;
+    gridAt = [pad, top];
     grid.style.cssText = 'top:' + top + 'px;left:' + pad + 'px;right:' + pad + 'px;bottom:' + pad + 'px;gap:' + gap + 'px;' +
       'grid-template-columns:repeat(' + cols + ',1fr);grid-template-rows:' + (phone ? h0 + 'px ' : '') + h0 + 'px repeat(' + restRows + ',1fr);';
     // where the cards go: the outer columns, clear of the woman, her pots and the child
@@ -376,8 +396,7 @@
       t.style.backgroundPosition = (ox - x).toFixed(1) + 'px ' + (oy - y).toFixed(1) + 'px';
       // panes under the headline are darker, so it stays readable
       var cx = (x + cw / 2) / gw, cy = (y + th / 2) / gh;
-      var near = Math.max(0, 1 - Math.hypot((cx - 0.5) / 0.42, (cy - 0.52) / 0.34));
-      t.style.setProperty('--shade', (0.34 + 0.36 * near).toFixed(2));
+      t.style.setProperty('--shade', '0.32');   // set properly by shadeTiles() once the words are placed
       var d = Math.hypot(x + cw / 2 - o[0], y + th / 2 - o[1]) / step;
       if (d > maxD) maxD = d;
       t.style.setProperty('--d', d.toFixed(2));
@@ -418,6 +437,13 @@
     grid.style.setProperty('--letters', li);
   }
   layout();
+  // The sentence is filled in when the data arrives (js/front.js): fit and shade again then.
+  if (window.MutationObserver) {
+    var words = new MutationObserver(function () { fitText(); });
+    [title.querySelector('.tr-body'), title.querySelector('.tr-label')].forEach(function (e) {
+      if (e) words.observe(e, { childList: true, characterData: true, subtree: true });
+    });
+  }
   var rq = false;
   window.addEventListener('resize', function () { if (rq) return; rq = true; requestAnimationFrame(function () { rq = false; layout(); }); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { cardEls.forEach(fit); fitText(); });   // never rebuild the panes mid-spread
