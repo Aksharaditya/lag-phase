@@ -1,0 +1,8 @@
+{
+ "about": "A hand record of the second look at press outbreaks the code did not find in the government record. The tool counts the pages; this file says who read them and what they showed.",
+ "read_on": "2026-12-13",
+ "read_by": "Claude, the AI model that wrote the code, from the text of each page",
+ "pages_that_list_the_outbreak": 0,
+ "what_the_pages_were": "Other outbreaks: another village of the same name in another district, another disease in the same block, or a hospital or school that shares a common word (Ambedkar, Balika, Society).",
+ "a_miss_this_look_caught": "Sabarkantha, Gujarat: the press called it encephalitis and the record lists it as Chandipura Virus (GJ/SAB/2026/29/1154). The code first reported it as not in the record. The rule was changed so that a disease both records name counts as the same kind, and a test was added."
+}

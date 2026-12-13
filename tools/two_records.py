@@ -33,13 +33,14 @@ import press_check as pc
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, '..', 'data')
 SITE = os.path.join(HERE, '..', 'site', 'data')
-INBOX = os.path.join(HERE, '..', '..', 'cache', 'press_2026')
+INBOX = os.path.join(HERE, '..', '..', 'cache', 'press_2026_recovered')    # every entry the readers wrote: see the method page
 RECORD = os.path.join(DATA, 'press_record_2026.json')
 YEAR = 2026
 LATE_LISTING_ROOM = 56          # days: an outbreak reported this close to the record's end may yet be listed late
 FAMILIES = set(pc.FAMILY) | {'other'}
 # An outbreak that starts and is noticed within days (a feast, a water pipe) must be matched closely in time, or one
 # school's food poisoning in March is paired with another's in February. A slow one (jaundice, measles) gets more room.
+SEARCH_PAGES = True      # tests turn this off: they have no reports to search
 QUICK = {'food_poisoning', 'cholera_diarrhoea', 'nipah'}
 ROOM = {True: (7, 5), False: (30, 14)}        # days before the start the press gives, days after its first report
 LISTED = (45, 150)                           # a row that names the same place counts if listed in this span, whatever its start date
@@ -74,6 +75,19 @@ def kinds(e):
         if re.search(pattern, e['disease'], re.I):
             return groups, LOOSE
     return LOOSE, []
+
+
+# A disease both records call by its own name is the same kind whatever group the cleaning put it in:
+# the record lists "Chandipura Virus" among other diseases, the press calls it encephalitis.
+NAMED = ['chandipur', 'nipah', 'anthrax', 'rabies', 'kyasanur|kfd|monkeyfever', 'scrubtyphus', 'leptospir', 'diphtheria', 'measles',
+         'mumps', 'chickenpox|varicella', 'typhoid', 'cholera', 'hepatitis|jaundice', 'dengue', 'malaria', 'chikungunya', 'zika',
+         'mening', 'guillain|gbs', 'pertussis|whoopingcough', 'influenza|h1n1|h3n2', 'handfoot|hfmd', 'melioidosis', 'brucell',
+         'amoebic|naegleria', 'crimean|cchf', 'encephalitis|aes']
+
+
+def named_alike(press_name, record_name):
+    a, b = re.sub(r'[^a-z0-9]', '', press_name.lower()), re.sub(r'[^a-z0-9]', '', record_name.lower())
+    return any(re.search(n, a) and re.search(n, b) for n in NAMED)
 
 
 SOUNDS = [('ee', 'i'), ('oo', 'u'), ('ou', 'u'), ('aa', 'a'), ('y', 'i'), ('w', 'v'), ('z', 'j'), ('ph', 'f'), ('th', 't'),
@@ -115,6 +129,24 @@ def names_the_place(place_words, note):
     return False
 
 
+def year_pages(cache={}):
+    """The text of every page of the year's weekly reports, letters only, spelling differences taken out."""
+    if not cache:
+        import pymupdf
+        for entry in json.load(open(os.path.join(DATA, 'reports.json'))):
+            path = os.path.join(pc.PDFS, entry.get('file') or '-')
+            if int(entry['year']) == YEAR and os.path.exists(path):
+                cache[entry['file']] = [sound(pc.norm(page.get_text())) for page in pymupdf.open(path)]
+    return cache
+
+
+def place_in_reports(place_words, district_names):
+    """Pages of the year's reports that name both the district and one of the places, whatever row they sit in."""
+    names, districts = [w for w in place_words if len(w) >= 6], [sound(n) for n in district_names]
+    return [{'report': f, 'page': i + 1, 'word': w} for f, pages in sorted(year_pages().items())
+            for i, text in enumerate(pages) if any(d in text for d in districts) for w in names if w in text]
+
+
 def compare(e, rows, places, spellings, made, everyday=frozenset()):
     """Hold one press outbreak against the government record.
 
@@ -133,10 +165,11 @@ def compare(e, rows, places, spellings, made, everyday=frozenset()):
     here = [r for r in rows if pc.norm(r['state']) == state
             and ((canon and r['district_matched'] == canon) or pc.norm(r['district']) in names)]
     same_kind, related_kind = kinds(e)
-    by_place = [r for r in here if r['disease_group'] in same_kind + related_kind
+    alike = lambda r: r['disease_group'] in same_kind or named_alike(e['disease'], r['disease'])
+    by_place = [r for r in here if (alike(r) or r['disease_group'] in related_kind)
                 and listed_lo <= dt.date.fromisoformat(r['week_start']) <= listed_hi
                 and dt.date.fromisoformat(r['start_date']) <= press + dt.timedelta(days=21) and names_the_place(place, r['comment'])]
-    by_date = [r for r in here if r['disease_group'] in same_kind      # another disease in another village is another outbreak
+    by_date = [r for r in here if alike(r)      # another disease in another village is another outbreak
                and lo <= dt.date.fromisoformat(r['start_date']) <= hi]
     if len(by_date) > 1:        # no row names the place: take the one row that began nearest, not every row in the span
         day = began if len(str(e.get('began') or '')) >= 10 else press
@@ -144,7 +177,7 @@ def compare(e, rows, places, spellings, made, everyday=frozenset()):
     got = by_place or by_date
     c = dict(e, district_in_the_record_as=canon, looked_for_a_start_between=[lo.isoformat(), hi.isoformat()])
     c['verdict'] = ('not in the record' if not got else
-                    'in both' if any(r['disease_group'] in same_kind for r in got) else 'under another name')
+                    'in both' if any(alike(r) for r in got) else 'under another name')
     c['record_rows'] = [dict(pc.brief(r), note=r['comment'][:400]) for r in sorted(got, key=lambda r: r['start_date'])]
     if got:
         c['matched_by'] = 'the place named' if by_place else 'district, kind and dates'
@@ -164,7 +197,16 @@ def compare(e, rows, places, spellings, made, everyday=frozenset()):
         searched, hits = pc.search_reports(names, press, began)
         c['reports_searched_for_the_name'] = searched
         c['reports_naming_the_district'] = hits
+        if SEARCH_PAGES:
+            found = place_in_reports(place, names)
+            c['place_words_searched'] = sorted(w for w in place if len(w) >= 6)
+            c['pages_of_the_year_naming_the_place'] = found[:8]
     return c
+
+
+def same_place(a, b):
+    mine, theirs = words(a.get('place')), words(b.get('place'))
+    return not mine or not theirs or any(difflib.SequenceMatcher(None, w, t).ratio() >= 0.85 for w in mine for t in theirs)
 
 
 def tidy(entry, region):
@@ -188,6 +230,7 @@ def tidy(entry, region):
         except (TypeError, ValueError):
             e[k] = None
     e['region_read'] = region
+    e.pop('recovered_from', None) if e.get('recovered_from') not in ('log', 'copy') else None
     return e, ''
 
 
@@ -210,26 +253,35 @@ def merge_inbox(places):
                 continue
             canon = pc.canonical(places, e['state'], e) or pc.norm(e['district'])
             when = pc.as_date(e['first_press_date'])
-            # the same outbreak found by two readers: same district, same kind, reports within three weeks
+            # the same outbreak found by two readers: same district and kind, reports within three weeks, and a
+            # place name in common. Two schools in one district in one week are two outbreaks.
             same = [k for k in kept if k[:3] == (pc.norm(e['state']), canon, e['disease_family'])
-                    and abs((k[3] - when).days) <= 21]
+                    and abs((k[3] - when).days) <= 21 and same_place(kept[k], e)]
             if same:
                 old = kept.pop(same[0])
-                first, other = (old, e) if pc.as_date(old['first_press_date']) <= when else (e, old)
-                best = dict(first)
-                for k in ('cases_reported', 'deaths_reported'):
-                    if (other.get(k) or 0) > (first.get(k) or 0):
-                        best[k], best['peak_url'], best['peak_date'] = other[k], other.get('peak_url') or other['first_press_url'], other.get('peak_date') or other['first_press_date']
-                best['region_read'] = first['region_read'] if first['region_read'] == other['region_read'] else first['region_read'] + ' + ' + other['region_read']
                 dropped['same outbreak found twice (kept once)'] += 1
-                e, when = best, pc.as_date(best['first_press_date'])
-            kept[(pc.norm(e['state']), canon, e['disease_family'], when)] = e
+                final = [x for x in (old, e) if x.get('recovered_from') not in ('log', 'copy')]
+                if len(final) == 1:      # one is an earlier draft the reader later replaced: the reader's last word stands
+                    e = final[0]
+                else:
+                    first, other = (old, e) if pc.as_date(old['first_press_date']) <= when else (e, old)
+                    best = dict(first)
+                    for k in ('cases_reported', 'deaths_reported'):
+                        if (other.get(k) or 0) > (first.get(k) or 0):
+                            best[k], best['peak_url'], best['peak_date'] = other[k], other.get('peak_url') or other['first_press_url'], other.get('peak_date') or other['first_press_date']
+                    if best.get('deaths_official') is None:
+                        best['deaths_official'] = other.get('deaths_official')
+                    best['region_read'] = first['region_read'] if first['region_read'] == other['region_read'] else first['region_read'] + ' + ' + other['region_read']
+                    e = best
+                when = pc.as_date(e['first_press_date'])
+            kept[(pc.norm(e['state']), canon, e['disease_family'], when, len(kept) + sum(dropped.values()))] = e
     record = {
         'about': 'A press record of disease outbreaks in India in %d. Compiled on %s by AI models (Claude Sonnet) reading the '
                  'news region by region, in English and in local languages, told not to open the weekly outbreak reports. '
                  'Each entry names the page it came from. It is what the models found, not every story printed.' % (YEAR, dt.date.today().isoformat()),
+        'readers': 6,
         'entries_left_out': dict(dropped),
-        'outbreaks': sorted(kept.values(), key=lambda e: e['first_press_date']),
+        'outbreaks': sorted(({k: v for k, v in e.items() if k != 'recovered_from'} for e in kept.values()), key=lambda e: e['first_press_date']),
     }
     json.dump(record, open(RECORD, 'w'), indent=1, ensure_ascii=False)
     return record
@@ -264,6 +316,27 @@ def main():
             if c['verdict'] == 'not in the record' and press > record_ends - dt.timedelta(days=LATE_LISTING_ROOM):
                 c['verdict'] = 'too recent to judge'
         out.append(c)
+
+    by_rows = collections.OrderedDict()
+    for c in out:
+        key = tuple(sorted(r['uid'] for r in c.get('record_rows', []))) if c.get('matched_by') == 'the place named' else id(c)
+        by_rows.setdefault(key, []).append(c)
+    out, folded = [], 0
+    for group in by_rows.values():
+        group.sort(key=lambda c: c['first_press_date'])
+        first = group[0]
+        for later in group[1:]:          # the government rows are the same: keep the first report, and the highest counts
+            folded += 1
+            first.setdefault('later_press_reports', []).append({'date': later['first_press_date'], 'url': later['first_press_url']})
+            for k in ('cases_reported', 'deaths_reported'):
+                if (later.get(k) or 0) > (first.get(k) or 0):
+                    first[k], first['peak_url'], first['peak_date'] = later[k], later.get('peak_url') or later['first_press_url'], later.get('peak_date') or later['first_press_date']
+            if later.get('deaths_official') is not None:
+                first['deaths_official'] = max(first.get('deaths_official') or 0, later['deaths_official'])
+        out.append(first)
+    record.setdefault('entries_left_out', {})
+    if folded:
+        record['entries_left_out']['a later report of an outbreak already listed (kept once)'] = folded
 
     urls = {e['file']: e['url'] for e in json.load(open(os.path.join(DATA, 'reports.json'))) if e.get('file')}
     for c in out:
@@ -334,15 +407,33 @@ def main():
         },
         'deaths': {
             'about': 'The record prints deaths as known when the outbreak was listed; the press count is the highest a named '
-                     'source gave, and it can be wrong. Outbreaks in both records, matched by the place named, '
+                     'source gave (residents, local officials or the reporter), with the count officials confirmed beside it where the press gave one, and it can be wrong. Outbreaks in both records, matched by the place named, '
                      'where the press reported at least one death.',
             'outbreaks_with_press_deaths': len(with_deaths),
             'press': deaths(with_deaths),
+            'press_counting_only_what_officials_confirmed': sum(c['deaths_reported'] if c.get('deaths_official') is None else c['deaths_official'] for c in with_deaths),
+            'outbreaks_where_the_press_gives_an_official_count': sum(c.get('deaths_official') is not None for c in with_deaths),
             'record': sum(c['record_deaths'] for c in with_deaths),
             'record_shows_none': sum(c['record_deaths'] == 0 for c in with_deaths),
             'press_deaths_not_in_the_record': deaths([c for c in out if c['verdict'] == 'not in the record']),
             'press_deaths_after_the_record_ends': deaths([c for c in out if c['verdict'] == 'after the record ends']),
         },
+        'not_in_the_record_checked_again': {
+            'about': 'For each press outbreak the code did not find, every page of the year\'s weekly reports was searched for a page '
+                     'that names both the district and the village, block or ward the press named, with spelling differences allowed.',
+            'searched': sum('pages_of_the_year_naming_the_place' in c for c in out if c['verdict'] == 'not in the record'),
+            'pages_naming_district_and_place': len({(h['report'], h['page']) for c in out if c['verdict'] == 'not in the record'
+                                                    for h in c.get('pages_of_the_year_naming_the_place', [])}),
+            'read_by_eye': json.load(open(os.path.join(DATA, 'two_records_checked.json'))) if os.path.exists(os.path.join(DATA, 'two_records_checked.json')) else None,
+            'place_named_on_no_page': sum(c.get('pages_of_the_year_naming_the_place') == [] and bool(c.get('place_words_searched'))
+                                          for c in out if c['verdict'] == 'not in the record'),
+            'with_deaths_and_named_on_no_page': [
+                {'district': c['district'], 'state': c['state'], 'deaths_reported': c['deaths_reported'], 'deaths_official': c.get('deaths_official')}
+                for c in out if c['verdict'] == 'not in the record' and (c.get('deaths_reported') or 0) > 0
+                and c.get('pages_of_the_year_naming_the_place') == [] and c.get('place_words_searched')],
+        },
+        'source_links': ({k: v for k, v in json.load(open(os.path.join(DATA, 'press_links.json'))).items() if k != 'did_not_open'}
+                         if os.path.exists(os.path.join(DATA, 'press_links.json')) else None),
         'cases_reported_after_the_record_ends': sum(c.get('cases_reported') or 0 for c in out if c['verdict'] == 'after the record ends'),
         'entries_left_out_of_the_press_record': record.get('entries_left_out', {}),
         'weeks': [{'week_start': w.isoformat(), 'government_record': gov_weeks.get(w, 0) if w <= record_ends else None,

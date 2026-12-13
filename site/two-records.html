@@ -73,7 +73,7 @@
 .rows .more .versus { margin: .2rem 0 0; max-width: none; }
 .rows .more .fig { font-size: 1.05rem; }
 .rows code { font-family: var(--mono); font-size: .8rem; word-break: break-all; }
-@media (max-width: 640px) { .rows summary { grid-template-columns: 1fr auto; } .rows .d { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .rows summary { grid-template-columns: 1fr; gap: .2rem; } .rows .v { white-space: normal; } }
 </style>
 </head>
 <body>
@@ -192,6 +192,7 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const KIND = { 'in both': 'both', 'under another name': 'both', 'not in the record': 'missing', 'too recent to judge': 'open', 'after the record ends': 'after' };
 const SAY = { 'in both': 'in both records', 'under another name': 'in the record, as another disease', 'not in the record': 'not in the government record',
               'too recent to judge': 'too recent to judge', 'after the record ends': 'after the public record ends' };
+const official = o => o.deaths_official != null && o.deaths_official !== o.deaths_reported ? ` Officials confirmed ${num(o.deaths_official)}.` : '';
 const people = (cases, deaths) => (cases != null ? num(cases) + ' ill' : 'number ill not given') + ', ' + (deaths ? num(deaths) + (deaths === 1 ? ' death' : ' deaths') : 'no deaths');
 
 fetch('data/two_records.json').then(r => r.json()).then(t => {
@@ -240,21 +241,21 @@ fetch('data/two_records.json').then(r => r.json()).then(t => {
 
   // deaths
   const d = t.deaths;
-  set('deaths-lead', `In ${num(d.outbreaks_with_press_deaths)} outbreaks that are in both records, the news reported ${num(d.press)} deaths. The government's rows for the same outbreaks show ${num(d.record)}.`);
+  set('deaths-lead', `In ${num(d.outbreaks_with_press_deaths)} outbreaks that are in both records, the news reported ${num(d.press)} deaths, or ${num(d.press_counting_only_what_officials_confirmed)} counting only what officials confirmed. The government's rows for the same outbreaks show ${num(d.record)}.`);
   const sure = t.outbreaks.filter(o => o.matched_by === 'the place named' && o.deaths_reported);
   const worst = sure.sort((a, b) => (b.deaths_reported - b.record_deaths) - (a.deaths_reported - a.record_deaths))[0];
   if (worst) {
     document.getElementById('case').hidden = false;
     set('case-press-h', `The press: ${worst.district}, ${worst.state}`);
     set('case-press', people(worst.cases_reported, worst.deaths_reported));
-    set('case-press-note', `${worst.disease}. ${worst.place}. First reported ${day(worst.first_press_date)}.`);
+    set('case-press-note', `${worst.disease}. ${worst.place}. First reported ${day(worst.first_press_date)}.` + official(worst));
     set('case-record', people(worst.record_cases, worst.record_deaths));
     const r = worst.record_rows[0];
     set('case-record-note', `${worst.record_calls_it.join(', ')}. Case file ${worst.record_rows.map(x => x.uid).join(', ')}. Report made ${day(worst.report_made_on)}.`);
     if (r.url) { const a = el('a', null, ' Open the government page'); a.href = r.url; document.getElementById('case-record-note').append(a); }
   }
   set('deaths-note', `${num(d.record_shows_none)} of the ${num(d.outbreaks_with_press_deaths)} show no deaths at all in the record. The record prints deaths as known in the week the outbreak was listed and is not updated afterwards; ` +
-    `the press count is the highest a named source gave, and it can be wrong. Outbreaks not in the government record carry ${num(d.press_deaths_not_in_the_record)} more press-reported deaths.`);
+    `the press count is the highest a named source gave (residents, local officials or the reporter), and it can be wrong. Outbreaks not in the government record carry ${num(d.press_deaths_not_in_the_record)} more press-reported deaths.`);
 
   // the list
   const rows = document.getElementById('rows');
@@ -273,7 +274,7 @@ fetch('data/two_records.json').then(r => r.json()).then(t => {
         if (!det.open || det.querySelector('.more')) return;
         const more = el('div', 'more'), vs = el('div', 'versus'), a = el('div'), b = el('div');
         a.append(el('h3', null, 'The press'), el('p', 'fig', people(o.cases_reported, o.deaths_reported)));
-        const src = el('p', 'small', `${o.place || ''}. First reported ${day(o.first_press_date)}` + (o.source_language ? `, in ${o.source_language}. ` : '. '));
+        const src = el('p', 'small', `${o.place || ''}. First reported ${day(o.first_press_date)}` + (o.source_language ? `, in ${o.source_language}.` : '.') + official(o) + ' ');
         const link = el('a', null, 'Open the news report'); link.href = o.first_press_url; link.rel = 'noopener'; src.append(link);
         a.append(src);
         if (o.note) a.append(el('p', 'small', o.note));

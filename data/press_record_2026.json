@@ -1,7 +1,8 @@
 {
  "about": "A press record of disease outbreaks in India in 2026. Compiled on 2026-12-13 by AI models (Claude Sonnet) reading the news region by region, in English and in local languages, told not to open the weekly outbreak reports. Each entry names the page it came from. It is what the models found, not every story printed.",
+ "readers": 6,
  "entries_left_out": {
-  "same outbreak found twice (kept once)": 9
+  "same outbreak found twice (kept once)": 14
  },
  "outbreaks": [
   {
@@ -24,7 +25,7 @@
    "deaths_official": 7,
    "source_language": "English",
    "note": "Sewage leaked into a Narmada drinking-water line in one neighbourhood; 440 were hospitalised and death counts ranged from 7 officially to 23 by residents.",
-   "region_read": "Madhya Pradesh, Chhattisgarh, Gujarat, Maharashtra, Goa, Dadra and Nagar Haveli and Daman and Diu"
+   "region_read": "Centre and west"
   },
   {
    "state": "Gujarat",
@@ -47,7 +48,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "More than 100 people were admitted with suspected typhoid on 3 January and press counts passed 200 by 7 January, against an official 144, after pipeline leaks.",
-   "region_read": "West Bengal, Bihar, Jharkhand, Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura, Sikkim"
+   "region_read": "Centre and west"
   },
   {
    "state": "Odisha",
@@ -92,7 +93,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "More than 33 pupils had vomiting and severe stomach pain after a school lunch and were admitted to private hospitals; police opened an inquiry.",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
+   "region_read": "South"
   },
   {
    "state": "Kerala",
@@ -107,14 +108,14 @@
    "began": "2026-01",
    "first_press_date": "2026-01-23",
    "first_press_url": "https://keralakaumudi.com/lifestyle/health/health-alerts-in-kollam-1686673",
-   "peak_date": "2026-05-01",
-   "peak_url": "https://keralakaumudi.com/local/kollam/local-news-1740276",
-   "cases_reported": 49,
-   "deaths_reported": 0,
+   "peak_date": "2026-06-04",
+   "peak_url": "https://keralakaumudi.com/local/kollam/local-news-1758371",
+   "cases_reported": 82,
+   "deaths_reported": 3,
    "deaths_official": null,
    "source_language": "Malayalam",
-   "note": "Jaundice was reported at 30 government-hospital cases in two weeks in January and 49 cases in one month by the end of April, blamed on contaminated water and ice.",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
+   "note": "Hepatitis A kept rising in Kollam: 30 government-hospital cases in two weeks in January, 49 in a month by May, then 82 in a month with three deaths by early June.",
+   "region_read": "South"
   },
   {
    "state": "Madhya Pradesh",
@@ -136,7 +137,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Officials counted at least 12 and other reports 22 to 24 people ill in Mhow after the Bhagirathpura crisis; nine went to hospital.",
-   "region_read": "Madhya Pradesh, Chhattisgarh, Gujarat, Maharashtra, Goa, Dadra and Nagar Haveli and Daman and Diu"
+   "region_read": "Centre and west"
   },
   {
    "state": "Karnataka",
@@ -159,7 +160,50 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "A 29-year-old man developed fever on 21 January, tested positive for the tick-borne virus the next day and died at Manipal on 28 January, the first KFD death of the season.",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
+   "region_read": "South"
+  },
+  {
+   "state": "West Bengal",
+   "district": "North 24 Parganas",
+   "district_other_names": [
+    "Barasat"
+   ],
+   "place": "private hospital, Barasat",
+   "disease": "Nipah virus infection",
+   "disease_family": "nipah",
+   "began": "2025-12",
+   "first_press_date": "2026-01-29",
+   "first_press_url": "https://www.dvm360.com/view/two-nipah-virus-infections-confirmed-in-west-bengal-who-urges-one-health-surveillance",
+   "peak_date": "2026-02-12",
+   "peak_url": "https://www.indiatoday.in/india/story/25-year-old-nurse-dies-nipah-virus-infection-west-bengal-first-fatality-recent-years-2867334-2026-02-12",
+   "cases_reported": 2,
+   "deaths_reported": 1,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "Two nurses at the same Barasat hospital were confirmed with Nipah in January; the female nurse died on 12 February, and 196 contacts tested negative.",
+   "region_read": "East and north-east"
+  },
+  {
+   "state": "Assam",
+   "district": "Kamrup",
+   "district_other_names": [
+    "Kamrup Rural",
+    "Boko"
+   ],
+   "place": "Jobepara, Rongsepara, Bhogdabari villages near Boko",
+   "disease": "suspected food poisoning",
+   "disease_family": "food_poisoning",
+   "began": "2026-01-28",
+   "first_press_date": "2026-01-29",
+   "first_press_url": "https://www.indiatodayne.in/assam/video/assam-suspected-food-poisoning-triggers-health-scare-in-boko-over-150-fall-ill-across-three-villages-1338226-2026-01-29",
+   "peak_date": "2026-01-30",
+   "peak_url": "https://www.sentinelassam.com/topheadlines/assam-food-poisoning-100-ill-34-admitted-to-boko-phc-5-referred-to-gmch",
+   "cases_reported": 127,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "Illness spread across three villages after wedding feasts and puja gatherings; about 37 were in Boko PHC and five were sent to GMCH, and officials sealed a bottled-water plant pending tests.",
+   "region_read": "East and north-east"
   },
   {
    "state": "Andhra Pradesh",
@@ -184,7 +228,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Between about 92 and 105 tribal hostel boys fell ill after an idli breakfast; all were stable and the chief minister ordered action against staff.",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
+   "region_read": "South"
   },
   {
    "state": "Gujarat",
@@ -206,7 +250,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Fifteen cholera cases were confirmed and over 48 suspected cases appeared in two days in one Jamnagar locality; 31 were hospitalised.",
-   "region_read": "West Bengal, Bihar, Jharkhand, Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura, Sikkim"
+   "region_read": "Centre and west"
   },
   {
    "state": "Telangana",
@@ -225,7 +269,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Thirty-two children vomited after dinner and were taken to hospital, four being admitted; whether food or water caused it was unclear.",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
+   "region_read": "South"
   },
   {
    "state": "Gujarat",
@@ -247,7 +291,7 @@
    "deaths_official": null,
    "source_language": "Gujarati",
    "note": "About 155 wedding guests including the groom fell ill after the feast, and 60 were still being treated in hospital.",
-   "region_read": "West Bengal, Bihar, Jharkhand, Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura, Sikkim"
+   "region_read": "Centre and west"
   },
   {
    "state": "Haryana",
@@ -270,7 +314,7 @@
    "deaths_official": 7,
    "source_language": "English",
    "note": "Residents claimed 20 to 22 deaths from a liver illness since 27 January while officials confirmed seven; 12 deaths were reported on 16 February and 17 hepatitis cases were counted by the administration.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
   },
   {
    "state": "Himachal Pradesh",
@@ -292,7 +336,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Jaundice cases passed 137 in the Gohar area from late January, with one death and 40 still ill by mid-February.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
   },
   {
    "state": "Haryana",
@@ -314,7 +358,7 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "More than 16 children in one neighbourhood developed jaundice within a week, one in intensive care, and villagers blamed water contaminated during digging.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
   },
   {
    "state": "Andhra Pradesh",
@@ -339,7 +383,7 @@
    "deaths_official": 1,
    "source_language": "English",
    "note": "Within days 76 town residents had diarrhoea, two deaths were reported though the official count was one, and the municipal commissioner was suspended.",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
+   "region_read": "South"
   },
   {
    "state": "Odisha",
@@ -403,7 +447,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "An MLA said over 35 children in Ajanawar had earlier shown red rashes and about 17 more in five villages had similar symptoms; a survey was requested.",
-   "region_read": "West Bengal, Bihar, Jharkhand, Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura, Sikkim"
+   "region_read": "Centre and west"
   },
   {
    "state": "Telangana",
@@ -425,7 +469,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Fifteen girls fell ill after eating spoiled food at a residential school whose staff first treated them inside and kept the media out.",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
+   "region_read": "South"
   },
   {
    "state": "Tamil Nadu",
@@ -446,7 +490,31 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "43 pupils in classes 4 to 6 fell ill after the school lunch, in which a dead lizard was reportedly found; all were stable.",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
+   "region_read": "South"
+  },
+  {
+   "state": "Jharkhand",
+   "district": "Palamu",
+   "district_other_names": [
+    "Palamau",
+    "Satbarwa",
+    "Bohita",
+    "Medininagar"
+   ],
+   "place": "Bohita village, Satbarwa block",
+   "disease": "suspected food poisoning after pre-wedding feast",
+   "disease_family": "food_poisoning",
+   "began": "2026-03-11",
+   "first_press_date": "2026-03-13",
+   "first_press_url": "https://avenuemail.in/palamu-food-poisoning-bohita-village-wedding-feast/",
+   "peak_date": "2026-03-13",
+   "peak_url": "https://avenuemail.in/palamu-food-poisoning-bohita-village-wedding-feast/",
+   "cases_reported": 100,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "More than 100 villagers fell ill after a pre-wedding feast on a Wednesday night; ten critical patients were referred to Medininagar and Lesliganj, the rest treated at a camp.",
+   "region_read": "East and north-east"
   },
   {
    "state": "Himachal Pradesh",
@@ -467,7 +535,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Thirty-nine people, including school students, were ill with jaundice in villages around Hamirpur and water samples were collected.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
   },
   {
    "state": "Goa",
@@ -490,7 +558,30 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "A faulty sewage plant mixed untreated water into the borewell supply of one housing complex, causing 156 diarrhoea cases from 12 March.",
-   "region_read": "West Bengal, Bihar, Jharkhand, Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura, Sikkim"
+   "region_read": "Centre and west"
+  },
+  {
+   "state": "Assam",
+   "district": "Karbi Anglong",
+   "district_other_names": [
+    "Bokoliaghat",
+    "Bakaliaghat",
+    "Pator Timung"
+   ],
+   "place": "Pator Timung / Bahoni Adarsha Timung village near Bokoliaghat",
+   "disease": "suspected food poisoning after wedding feast",
+   "disease_family": "food_poisoning",
+   "began": "2026-03-23",
+   "first_press_date": "2026-03-23",
+   "first_press_url": "https://english.hindusthansamachar.in/Encyc/2026/3/23/Wedding-Feast-Mishap-Leaves-35.php",
+   "peak_date": "2026-03-24",
+   "peak_url": "https://www.headline8.news/h8-local/500-fall-ill-after-food-poisoning-at-wedding-in-karbi-anglong-30725/",
+   "cases_reported": 500,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "A wedding lunch left 35 ill in first reports and more than 500 by the next day, with two critical patients sent to Diphu Medical College.",
+   "region_read": "East and north-east"
   },
   {
    "state": "Jammu and Kashmir",
@@ -511,7 +602,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Nearly 30 suspected jaundice cases, mostly children, were reported over a few weeks in a South Kashmir area.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
   },
   {
    "state": "Uttar Pradesh",
@@ -532,7 +623,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "More than 30 wedding guests, children and elderly among them, were hospitalised after eating non-vegetarian dishes on Saturday evening; samples were sent for testing.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
   },
   {
    "state": "Odisha",
@@ -547,13 +638,13 @@
    "began": "2026-03-30",
    "first_press_date": "2026-03-30",
    "first_press_url": "https://ommcomnews.com/odisha-news/over-a-dozen-schoolgirls-fall-sick-after-eating-hostel-food-in-mayurbhanj/",
-   "cases_reported": 146,
-   "deaths_reported": 1,
+   "cases_reported": 14,
+   "deaths_reported": 0,
    "note": "At least 14 hostel girls were hospitalised with stomach pain, vomiting and fever; the doctor blamed contaminated food and the warden denied it.",
    "deaths_official": null,
    "source_language": "English",
-   "peak_date": "2026-04-14",
-   "peak_url": "https://www.etvbharat.com/en/state/class-5-student-dies-over-140-hospitalised-after-suspected-food-poisoning-at-ashram-school-in-odisha-enn26041405150",
+   "peak_date": "2026-03-30",
+   "peak_url": "https://ommcomnews.com/odisha-news/over-a-dozen-schoolgirls-fall-sick-after-eating-hostel-food-in-mayurbhanj/",
    "region_read": "Odisha"
   },
   {
@@ -575,7 +666,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Hundreds of residents fell ill in a week after road work was said to have let sewage into the water pipes; the local dispensary alone treated over 150 patients in three days.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
   },
   {
    "state": "Gujarat",
@@ -596,7 +687,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "About 60 girl students from one hostel were taken to private hospitals after a meal and 18 were still admitted.",
-   "region_read": "West Bengal, Bihar, Jharkhand, Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura, Sikkim"
+   "region_read": "Centre and west"
   },
   {
    "state": "Rajasthan",
@@ -620,7 +711,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Young children died in several tribal villages of the Lasadiya area from an unexplained febrile illness, five dead by 7 April and 13 by 13 April, with 275 symptomatic people found in surveys.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
   },
   {
    "state": "Maharashtra",
@@ -643,7 +734,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Fifteen dengue cases were counted in one Uran village, prompting fogging and house surveys.",
-   "region_read": "West Bengal, Bihar, Jharkhand, Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura, Sikkim"
+   "region_read": "Centre and west"
   },
   {
    "state": "Maharashtra",
@@ -665,7 +756,50 @@
    "deaths_official": null,
    "source_language": "Marathi",
    "note": "About 250 villagers were affected after a community feast and about 10 were sent on to Nanded for treatment.",
-   "region_read": "West Bengal, Bihar, Jharkhand, Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura, Sikkim"
+   "region_read": "Centre and west"
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Burhanpur",
+   "district_other_names": [
+    "Burhanpur district hospital"
+   ],
+   "place": "Burhanpur district hospital catchment",
+   "disease": "Vomiting and diarrhoea linked to heat and dehydration",
+   "disease_family": "cholera_diarrhoea",
+   "began": "2026-04",
+   "first_press_date": "2026-04-09",
+   "first_press_url": "https://www.etvbharat.com/hi/state/burhanpur-heat-intensifies-outbreak-vomiting-diarrhea-additional-beds-district-hospital-madhya-pradesh-news-mps26040904311",
+   "peak_date": "2026-04-09",
+   "peak_url": "https://www.etvbharat.com/hi/state/burhanpur-heat-intensifies-outbreak-vomiting-diarrhea-additional-beds-district-hospital-madhya-pradesh-news-mps26040904311",
+   "cases_reported": 70,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "Hindi",
+   "note": "More than 70 people were treated for vomiting and diarrhoea in two days at the district hospital, which added extra beds.",
+   "region_read": "Centre and west"
+  },
+  {
+   "state": "Odisha",
+   "district": "Mayurbhanj",
+   "district_other_names": [
+    "Baripada",
+    "Rasgovindpur"
+   ],
+   "place": "Kakabandh Ashram school, Rasgovindpur block",
+   "disease": "Suspected food poisoning (stale pakhala)",
+   "disease_family": "food_poisoning",
+   "began": "2026-04-12",
+   "first_press_date": "2026-04-13",
+   "first_press_url": "https://www.orissapost.com/suspected-food-poisoning-leaves-128-students-sick/",
+   "peak_date": "2026-04-14",
+   "peak_url": "https://www.etvbharat.com/en/state/class-5-student-dies-over-140-hospitalised-after-suspected-food-poisoning-at-ashram-school-in-odisha-enn26041405150",
+   "cases_reported": 146,
+   "deaths_reported": 1,
+   "note": "Over 140 ashram school pupils fell ill after a meal, a 12-year-old girl died in the district hospital and the headmaster was suspended.",
+   "deaths_official": null,
+   "source_language": "English",
+   "region_read": "Odisha"
   },
   {
    "state": "Telangana",
@@ -689,7 +823,30 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Over 65 residents of one Secunderabad locality had diarrhoea and vomiting, blamed on sewage seeping into water pipes during a heatwave.",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
+   "region_read": "South"
+  },
+  {
+   "state": "Telangana",
+   "district": "Hyderabad",
+   "district_other_names": [
+    "Gandhi Medical College",
+    "Musheerabad",
+    "Secunderabad"
+   ],
+   "place": "Gandhi Medical College undergraduate boys' hostel",
+   "disease": "Diarrhoea and vomiting from contaminated drinking water, one hepatitis case",
+   "disease_family": "cholera_diarrhoea",
+   "began": "2026-04",
+   "first_press_date": "2026-04-16",
+   "first_press_url": "https://medicaldialogues.in/amp/news/education/medical-colleges/over-30-gandhi-medical-college-hyderabad-students-fall-ill-after-water-contamination-1-contracts-hepatitis-report-168759",
+   "peak_date": "2026-04-16",
+   "peak_url": "https://medicaldialogues.in/amp/news/education/medical-colleges/over-30-gandhi-medical-college-hyderabad-students-fall-ill-after-water-contamination-1-contracts-hepatitis-report-168759",
+   "cases_reported": 30,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "More than 30 medical students had diarrhoea and vomiting after drinking from a hostel tank where worms were found, and one reportedly caught hepatitis.",
+   "region_read": "South"
   },
   {
    "state": "Odisha",
@@ -714,6 +871,27 @@
    "region_read": "Odisha"
   },
   {
+   "state": "Jharkhand",
+   "district": "Giridih",
+   "district_other_names": [
+    "Giridih Sadar"
+   ],
+   "place": "Bajto and Palmo panchayats",
+   "disease": "diarrhoea after eating pani puri (suspected food poisoning)",
+   "disease_family": "food_poisoning",
+   "began": "2026-04-26",
+   "first_press_date": "2026-04-27",
+   "first_press_url": "https://khabargaon.com/state/jharkhand-giridih-food-poisoning-bajto-panchayat-child-dies/25884",
+   "peak_date": "2026-04-27",
+   "peak_url": "https://khabargaon.com/state/jharkhand-giridih-food-poisoning-bajto-panchayat-child-dies/25884",
+   "cases_reported": 60,
+   "deaths_reported": 1,
+   "deaths_official": null,
+   "source_language": "Hindi",
+   "note": "More than 60 villagers in two panchayats had diarrhoea after eating pani puri, and a 6-year-old child died on the way to hospital.",
+   "region_read": "East and north-east"
+  },
+  {
    "state": "Jammu and Kashmir",
    "district": "Srinagar",
    "district_other_names": [
@@ -732,7 +910,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Eighteen mostly school-age children in one locality had suspected waterborne viral hepatitis, with contaminated spring water suspected.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
   },
   {
    "state": "Odisha",
@@ -820,7 +998,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "A 15-year-old boy died and three other children were hospitalised after eating cut watermelon; officials suspected food poisoning pending lab reports.",
-   "region_read": "West Bengal, Bihar, Jharkhand, Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura, Sikkim"
+   "region_read": "Centre and west"
   },
   {
    "state": "Chhattisgarh",
@@ -830,19 +1008,40 @@
     "Gadadih"
    ],
    "place": "Belaudi village, Patan block",
-   "disease": "Vomiting and diarrhoea, cause unconfirmed (water or market snacks)",
+   "disease": "Vomiting and diarrhoea after eating gupchup (panipuri) from a market stall",
    "disease_family": "cholera_diarrhoea",
    "began": "2026-05",
    "first_press_date": "2026-05-13",
    "first_press_url": "https://www.patrika.com/bhilai-news/vomiting-and-diarrhea-spread-in-former-cm-bhupesh-baghel-s-home-village-20575160",
    "peak_date": "2026-05-13",
-   "peak_url": "https://www.patrika.com/bhilai-news/vomiting-and-diarrhea-spread-in-former-cm-bhupesh-baghel-s-home-village-20575160",
+   "peak_url": "https://www.etvbharat.com/hi/state/woman-died-after-eating-panipuri-in-durg-more-many-people-fell-ill-treatment-of-patients-continues-cts26051304545",
    "cases_reported": 51,
-   "deaths_reported": 0,
+   "deaths_reported": 1,
    "deaths_official": null,
    "source_language": "Hindi",
-   "note": "Fifty-one villagers had vomiting and diarrhoea and 21 were hospitalised; officials were checking the pipeline and an earlier report blamed weekly-market chaat.",
-   "region_read": "West Bengal, Bihar, Jharkhand, Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura, Sikkim"
+   "note": "Fifty-one villagers had vomiting and diarrhoea after the Sunday market, 21 were hospitalised and a 45-year-old woman died; officials were testing the vendor borewell water.",
+   "region_read": "Centre and west"
+  },
+  {
+   "state": "Mizoram",
+   "district": "Lawngtlai",
+   "district_other_names": [
+    "Darnamtlang"
+   ],
+   "place": "Darnamtlang village, about 6 km west of Lawngtlai town",
+   "disease": "suspected gastroenteritis (cholera suspected first, then ruled out)",
+   "disease_family": "cholera_diarrhoea",
+   "began": "2026-05",
+   "first_press_date": "2026-05-14",
+   "first_press_url": "https://article.wn.com/view/2026/05/14/Suspected_gastroenteritis_kills_53yearold_in_Mizoram_s_Lawng/",
+   "peak_date": "2026-05-14",
+   "peak_url": "https://article.wn.com/view/2026/05/14/Suspected_gastroenteritis_kills_53yearold_in_Mizoram_s_Lawng/",
+   "cases_reported": 8,
+   "deaths_reported": 1,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "A 53-year-old man died and seven others fell ill in a small gastroenteritis outbreak near Lawngtlai; a medical team went in and officials said cholera was ruled out.",
+   "region_read": "East and north-east"
   },
   {
    "state": "Rajasthan",
@@ -864,7 +1063,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Forty-eight students of a private school fell ill after snacks and lassi bought at a roadside stop during a trip.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
   },
   {
    "state": "Uttar Pradesh",
@@ -885,7 +1084,7 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "About 30 people from 10 families in one settlement were ill with chickenpox and a health team examined all patients.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
   },
   {
    "state": "Odisha",
@@ -910,6 +1109,29 @@
    "region_read": "Odisha"
   },
   {
+   "state": "Assam",
+   "district": "Tamulpur",
+   "district_other_names": [
+    "Goreswar",
+    "Baksa",
+    "Uttar Betna"
+   ],
+   "place": "Gandhichok Dighalipar, Goreswar",
+   "disease": "suspected food poisoning after prasad",
+   "disease_family": "food_poisoning",
+   "began": "2026-05-14",
+   "first_press_date": "2026-05-17",
+   "first_press_url": "https://www.headline8.news/assam/mass-food-poisoning-in-goreswar-leaves-over-100-people-ill-34642/",
+   "peak_date": "2026-05-17",
+   "peak_url": "https://www.headline8.news/assam/mass-food-poisoning-in-goreswar-leaves-over-100-people-ill-34642/",
+   "cases_reported": 100,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "Nearly 100 residents of one locality fell ill after prasad at a Bathou puja ceremony; 65 were admitted to Uttar Betna hospital.",
+   "region_read": "East and north-east"
+  },
+  {
    "state": "Himachal Pradesh",
    "district": "Mandi",
    "district_other_names": [
@@ -928,7 +1150,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "At least 17 jaundice cases were found in one municipal ward over a few days and the water department had been sampling since 11 May.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
   },
   {
    "state": "Odisha",
@@ -970,7 +1192,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Eleven children were admitted with viral hepatitis in May, seven confirmed Hepatitis A, and the health department stepped up surveillance.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
   },
   {
    "state": "Punjab",
@@ -992,7 +1214,7 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "Seventy-two wedding guests, mostly women and children, were admitted to hospitals after the reception meal and food samples were sent for testing.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
   },
   {
    "state": "Kerala",
@@ -1014,7 +1236,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Nearly 150 pupils of one aided school had fever, vomiting and diarrhoea over several days, 38 were admitted, and the cause (food, water or a virus) was still unconfirmed.",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
+   "region_read": "South"
   },
   {
    "state": "Madhya Pradesh",
@@ -1035,7 +1257,7 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "About 18 children from one ward were admitted with vomiting, diarrhoea and jaundice signs, and contaminated municipal water is suspected.",
-   "region_read": "Madhya Pradesh, Chhattisgarh, Gujarat, Maharashtra, Goa, Dadra and Nagar Haveli and Daman and Diu"
+   "region_read": "Centre and west"
   },
   {
    "state": "Kerala",
@@ -1057,7 +1279,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "A single confirmed Nipah case, a 43-year-old man on a ventilator, with over 100 contacts traced and no further cases by late June.",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
+   "region_read": "South"
   },
   {
    "state": "Chhattisgarh",
@@ -1078,7 +1300,7 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "Twenty-one children had vomiting and loose motions after eating the street snack gupchup at a weekly market; all recovered.",
-   "region_read": "West Bengal, Bihar, Jharkhand, Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura, Sikkim"
+   "region_read": "Centre and west"
   },
   {
    "state": "Uttarakhand",
@@ -1099,7 +1321,7 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "More than ten children aged 7 to 10 had jaundice that officials linked to contaminated drinking water; a health team treated them.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
   },
   {
    "state": "Madhya Pradesh",
@@ -1121,7 +1343,48 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "Over a dozen residents of one lane fell ill with vomiting and loose motions after drain water entered a public borewell serving about 150 homes.",
-   "region_read": "Madhya Pradesh, Chhattisgarh, Gujarat, Maharashtra, Goa, Dadra and Nagar Haveli and Daman and Diu"
+   "region_read": "Centre and west"
+  },
+  {
+   "state": "Assam",
+   "district": "Barpeta",
+   "district_other_names": [],
+   "place": "",
+   "disease": "Japanese encephalitis",
+   "disease_family": "encephalitis",
+   "began": "",
+   "first_press_date": "2026-06-19",
+   "first_press_url": "https://www.indiatodayne.in/assam/video/two-die-of-japanese-encephalitis-in-assams-barpeta-four-cases-confirmed-1410928-2026-06-19",
+   "peak_date": "2026-06-19",
+   "peak_url": "https://www.indiatodayne.in/assam/video/two-die-of-japanese-encephalitis-in-assams-barpeta-four-cases-confirmed-1410928-2026-06-19",
+   "cases_reported": 4,
+   "deaths_reported": 2,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "Barpeta health officials confirmed four JE cases with two deaths, and 18 more patients had JE-like illness.",
+   "region_read": "East and north-east"
+  },
+  {
+   "state": "Assam",
+   "district": "Kamrup",
+   "district_other_names": [
+    "Rangia",
+    "Kamrup Rural"
+   ],
+   "place": "Rangia",
+   "disease": "Japanese encephalitis",
+   "disease_family": "encephalitis",
+   "began": "",
+   "first_press_date": "2026-06-22",
+   "first_press_url": "https://www.indiatodayne.in/assam/story/rangia-reports-rise-in-japanese-encephalitis-cases-two-dead-health-department-intensifies-response-1412023-2026-06-22",
+   "peak_date": "2026-06-22",
+   "peak_url": "https://www.indiatodayne.in/assam/story/rangia-reports-rise-in-japanese-encephalitis-cases-two-dead-health-department-intensifies-response-1412023-2026-06-22",
+   "cases_reported": null,
+   "deaths_reported": 2,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "Rangia saw a rise in JE cases with two deaths and five more patients under treatment; the report gives no overall case total.",
+   "region_read": "East and north-east"
   },
   {
    "state": "Odisha",
@@ -1164,7 +1427,29 @@
    "deaths_official": null,
    "source_language": "Malayalam",
    "note": "A young man died and five companions were treated, one in intensive care, after eating fish head curry at a toddy shop; the cause was not confirmed and police opened an unnatural-death case.",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
+   "region_read": "South"
+  },
+  {
+   "state": "Jharkhand",
+   "district": "Garhwa",
+   "district_other_names": [
+    "Kharaundhi",
+    "Bhawanathpur"
+   ],
+   "place": "Kasturba Gandhi Balika Awasiya Vidyalaya, Kharaundhi",
+   "disease": "suspected food poisoning and contaminated hot tank water",
+   "disease_family": "food_poisoning",
+   "began": "2026-06-26",
+   "first_press_date": "2026-06-26",
+   "first_press_url": "https://www.prabhatkhabar.com/state/jharkhand/garhwa/kasturba-school-garhwa-food-poisoning-100-girls-hospitalized",
+   "peak_date": "2026-06-26",
+   "peak_url": "https://www.prabhatkhabar.com/state/jharkhand/garhwa/kasturba-school-garhwa-food-poisoning-100-girls-hospitalized",
+   "cases_reported": 100,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "Hindi",
+   "note": "More than 100 hostel girls got stomach pain and vomiting after lunch and boiling tank water in a power cut; they were taken to Bhawanathpur PHC and two were serious.",
+   "region_read": "East and north-east"
   },
   {
    "state": "Uttar Pradesh",
@@ -1183,7 +1468,54 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "A heat spell was blamed as 31 children were admitted with diarrhoea over three days; doctors named rotavirus, E. coli and contaminated food or water.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
+  },
+  {
+   "state": "Kerala",
+   "district": "Ernakulam",
+   "district_other_names": [
+    "Kochi",
+    "Cochin",
+    "Kalamassery",
+    "Aluva",
+    "Kakkanad",
+    "Thrikkakara"
+   ],
+   "place": "Kochi and surrounding Ernakulam localities",
+   "disease": "Dengue surge with leptospirosis, malaria and chikungunya during monsoon",
+   "disease_family": "dengue",
+   "began": "2026-06-20",
+   "first_press_date": "2026-06-30",
+   "first_press_url": "https://keralakaumudi.com/local/ernakulam/local-news-ernakulam-1772931",
+   "peak_date": "2026-07-19",
+   "peak_url": "https://keralakaumudi.com/local/ernakulam/local-news-ernakulam-1780678",
+   "cases_reported": 280,
+   "deaths_reported": 5,
+   "deaths_official": null,
+   "source_language": "Malayalam",
+   "note": "Dengue counts were 131 in ten days in late June and 280 in the first 17 days of July, with about five confirmed leptospirosis deaths in July and over 10,000 fever patients at government hospitals.",
+   "region_read": "South"
+  },
+  {
+   "state": "Assam",
+   "district": "Dhemaji",
+   "district_other_names": [
+    "Jonai"
+   ],
+   "place": "Jonai (Nam-Kirtan event prasad); patients treated at Assam Medical College, Dibrugarh",
+   "disease": "suspected food poisoning",
+   "disease_family": "food_poisoning",
+   "began": "2026-07-01",
+   "first_press_date": "2026-07-04",
+   "first_press_url": "https://www.sentinelassam.com/north-east-india-news/assam-news/assam-58-people-hospitalised-after-suspected-food-poisoning-at-jonai-nam-kirtan",
+   "peak_date": "2026-07-04",
+   "peak_url": "https://www.sentinelassam.com/north-east-india-news/assam-news/assam-58-people-hospitalised-after-suspected-food-poisoning-at-jonai-nam-kirtan",
+   "cases_reported": 58,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "At least 58 people from Jonai were admitted to Dibrugarh after eating prasad at a Nam-Kirtan on 30 June; most were stable.",
+   "region_read": "East and north-east"
   },
   {
    "state": "Karnataka",
@@ -1206,7 +1538,28 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Villagers had vomiting and diarrhoea blamed on E. coli in 20-litre water cans from an unlicensed plant, which was sealed; the opened pages give no head count (a Deccan Herald headline listed in search said 20 ill but could not be opened).",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
+   "region_read": "South"
+  },
+  {
+   "state": "Jharkhand",
+   "district": "Dumka",
+   "district_other_names": [
+    "Masalia"
+   ],
+   "place": "Deendayal Kaushal Kendra, Masalia",
+   "disease": "suspected food poisoning",
+   "disease_family": "food_poisoning",
+   "began": "2026-07-05",
+   "first_press_date": "2026-07-06",
+   "first_press_url": "https://www.amarujala.com/jharkhand/ranchi/21-students-fall-ill-after-consuming-contaminated-food-in-dumkas-masalia-inquiry-demanded-ranchi-news-c-1-1-noi1475-4472142-2026-07-06",
+   "peak_date": "2026-07-06",
+   "peak_url": "https://www.amarujala.com/jharkhand/ranchi/21-students-fall-ill-after-consuming-contaminated-food-in-dumkas-masalia-inquiry-demanded-ranchi-news-c-1-1-noi1475-4472142-2026-07-06",
+   "cases_reported": 21,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "Hindi",
+   "note": "21 trainees at a skill centre fell ill the morning after a night meal and an inquiry was demanded.",
+   "region_read": "East and north-east"
   },
   {
    "state": "Telangana",
@@ -1228,7 +1581,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "About 12 residential-school students had vomiting, diarrhoea and stomach pain after meals and were treated at Banswada hospital.",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
+   "region_read": "South"
   },
   {
    "state": "Gujarat",
@@ -1249,7 +1602,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Seven children with suspected Chandipura virus were admitted to Himmatnagar Civil Hospital from 26 June and three died, some of them referred from neighbouring districts and Rajasthan.",
-   "region_read": "West Bengal, Bihar, Jharkhand, Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura, Sikkim"
+   "region_read": "Centre and west"
   },
   {
    "state": "Telangana",
@@ -1273,7 +1626,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "More than 40 tribal hostel boys had vomiting and abdominal pain after khichdi; 27 were admitted to Achampet hospital and food samples were sent for testing.",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
+   "region_read": "South"
   },
   {
    "state": "Karnataka",
@@ -1296,7 +1649,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "More than 45 students in classes 6 to 10 vomited after a rice-and-sambar dinner, with a water tanker or the food suspected; all were stable.",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
+   "region_read": "South"
   },
   {
    "state": "Karnataka",
@@ -1319,7 +1672,28 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Eleven residential-school pupils were taken to Ramanagara district hospital with stomach pain after a rice and leafy-curry dinner and were stable.",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
+   "region_read": "South"
+  },
+  {
+   "state": "Maharashtra",
+   "district": "Nandurbar",
+   "district_other_names": [
+    "Shahada"
+   ],
+   "place": "Government social welfare hostel, Shahada",
+   "disease": "Food poisoning and gastritis among hostel students",
+   "disease_family": "food_poisoning",
+   "began": "2026-07",
+   "first_press_date": "2026-07-12",
+   "first_press_url": "https://www.freepressjournal.in/mumbai/maharashtra-40-hostel-students-fall-ill-after-consuming-suspected-poisonous-meal-in-nandurbar-food-samples-taken-for-further-investigation",
+   "peak_date": "2026-07-12",
+   "peak_url": "https://www.freepressjournal.in/mumbai/maharashtra-40-hostel-students-fall-ill-after-consuming-suspected-poisonous-meal-in-nandurbar-food-samples-taken-for-further-investigation",
+   "cases_reported": 40,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "Nearly 40 hostel students were diagnosed with food poisoning and gastritis and 25 were admitted; all stable.",
+   "region_read": "Centre and west"
   },
   {
    "state": "Madhya Pradesh",
@@ -1340,7 +1714,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "More than 80 villagers fell sick after drinking from a contaminated well and 21 were hospitalised; none died.",
-   "region_read": "Madhya Pradesh, Chhattisgarh, Gujarat, Maharashtra, Goa, Dadra and Nagar Haveli and Daman and Diu"
+   "region_read": "Centre and west"
   },
   {
    "state": "Himachal Pradesh",
@@ -1363,7 +1737,7 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "Jaundice spread through Kullu town after heavy July rain, with about 28 admitted on 21 July and at least 38 patients by 26 July, many of them children.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
   },
   {
    "state": "Odisha",
@@ -1408,7 +1782,31 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "Around 70 to 80 tribal students fell ill at a Melghat ashram school after being served allegedly stale food from a central kitchen.",
-   "region_read": "Madhya Pradesh, Chhattisgarh, Gujarat, Maharashtra, Goa, Dadra and Nagar Haveli and Daman and Diu"
+   "region_read": "Centre and west"
+  },
+  {
+   "state": "Chhattisgarh",
+   "district": "Kanker",
+   "district_other_names": [
+    "Uttar Bastar Kanker",
+    "Mardapoti",
+    "Irada",
+    "Domahrra"
+   ],
+   "place": "Mardapoti and Irada hostels, Domahrra village",
+   "disease": "Falciparum malaria, two child deaths from cerebral malaria",
+   "disease_family": "malaria",
+   "began": "2026-07",
+   "first_press_date": "2026-07-26",
+   "first_press_url": "https://www.etvbharat.com/hi/state/kanker-malaria-outbreak-2-students-death-11-hostel-children-test-positive-cts26072603674",
+   "peak_date": "2026-07-28",
+   "peak_url": "https://www.etvbharat.com/hi/state/malaria-turns-deadly-in-mardapoti-hostel-health-department-on-alert-health-minister-review-in-kanker-cts26072802810",
+   "cases_reported": 14,
+   "deaths_reported": 2,
+   "deaths_official": 2,
+   "source_language": "Hindi",
+   "note": "Two nine-year-old students died and 11 hostel children tested positive for malaria; the health department later counted 14 positives in two days.",
+   "region_read": "Centre and west"
   },
   {
    "state": "Odisha",
@@ -1452,7 +1850,31 @@
    "deaths_official": 0,
    "source_language": "Hindi",
    "note": "Over 50 of 1,300 villagers tested positive for malaria after three suspected deaths in Mudwahi; villagers claimed six deaths while the health officer confirmed no malaria death.",
-   "region_read": "West Bengal, Bihar, Jharkhand, Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura, Sikkim"
+   "region_read": "Centre and west"
+  },
+  {
+   "state": "Kerala",
+   "district": "Kannur",
+   "district_other_names": [
+    "Cannanore",
+    "Aralam",
+    "Iritty",
+    "Keezhpally"
+   ],
+   "place": "Aralam panchayat (18 of 19 wards)",
+   "disease": "Jaundice (suspected hepatitis A)",
+   "disease_family": "hepatitis",
+   "began": "2026-07",
+   "first_press_date": "2026-08-01",
+   "first_press_url": "https://keralakaumudi.com/local/kannur/local-news-kannur-1786096",
+   "peak_date": "2026-08-01",
+   "peak_url": "https://keralakaumudi.com/local/kannur/local-news-kannur-1786096",
+   "cases_reported": 44,
+   "deaths_reported": 1,
+   "deaths_official": null,
+   "source_language": "Malayalam",
+   "note": "Forty-four people, all young, had jaundice in almost every ward of one panchayat and a 45-year-old man died; contaminated drinking water was suspected and every house was ordered chlorinated.",
+   "region_read": "South"
   },
   {
    "state": "Gujarat",
@@ -1475,7 +1897,7 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "Patan district reached four confirmed Chandipura cases, with two children already dead, when a 7-year-old girl from Sankhari tested positive.",
-   "region_read": "West Bengal, Bihar, Jharkhand, Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura, Sikkim"
+   "region_read": "Centre and west"
   },
   {
    "state": "Telangana",
@@ -1496,7 +1918,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Twenty-seven girls had severe stomach pain and diarrhoea from Sunday night, and a probe found unhygienic conditions at the hostel.",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
+   "region_read": "South"
   },
   {
    "state": "Telangana",
@@ -1517,7 +1939,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Twenty-two private-school hostel students vomited after lunch that they said smelled of plastic, and were treated at a private hospital in Nakrekal.",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
+   "region_read": "South"
   },
   {
    "state": "Madhya Pradesh",
@@ -1538,7 +1960,7 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "Fifty-six villagers fell ill with vomiting and diarrhoea after eating leftover kheer from a temple feast; one woman was referred to Gwalior.",
-   "region_read": "Madhya Pradesh, Chhattisgarh, Gujarat, Maharashtra, Goa, Dadra and Nagar Haveli and Daman and Diu"
+   "region_read": "Centre and west"
   },
   {
    "state": "Uttarakhand",
@@ -1560,7 +1982,7 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "Over 255 of 2,000 villagers in a road-less hill village were ill with viral fever and diarrhoea and a health team was flown in by helicopter.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
   },
   {
    "state": "Haryana",
@@ -1579,7 +2001,7 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "Over 100 villagers had hepatitis A and 216 of 540 sampled showed suspected symptoms after a pipeline leak was blamed; 45 were admitted to hospitals.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
   },
   {
    "state": "Uttar Pradesh",
@@ -1602,7 +2024,7 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "Twenty-five residents of a housing society had vomiting and diarrhoea, and water tests showed coliform and E. coli bacteria.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
   },
   {
    "state": "Odisha",
@@ -1627,6 +2049,51 @@
    "region_read": "Odisha"
   },
   {
+   "state": "Nagaland",
+   "district": "Wokha",
+   "district_other_names": [
+    "Wokha town"
+   ],
+   "place": "Wokha town, birthday gathering",
+   "disease": "suspected food-borne illness",
+   "disease_family": "food_poisoning",
+   "began": "2026-08-03",
+   "first_press_date": "2026-08-07",
+   "first_press_url": "https://nagalandtribune.in/suspected-food-poisoning-leaves-28-ill-after-wokha-birthday-gathering/",
+   "peak_date": "2026-08-07",
+   "peak_url": "https://nagalandtribune.in/suspected-food-poisoning-leaves-28-ill-after-wokha-birthday-gathering/",
+   "cases_reported": 28,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "28 people fell ill hours after a birthday gathering on 3 August; 19 were admitted to the district hospital and a pickle sample went for testing.",
+   "region_read": "East and north-east"
+  },
+  {
+   "state": "Kerala",
+   "district": "Malappuram",
+   "district_other_names": [
+    "Kalikavu",
+    "Tuvvur",
+    "Karuvarakundu",
+    "Chokad"
+   ],
+   "place": "Kalikavu hill region; feast at Nariyakkam Poyil, Tuvvur",
+   "disease": "Jaundice",
+   "disease_family": "hepatitis",
+   "began": "2026-07",
+   "first_press_date": "2026-08-07",
+   "first_press_url": "https://keralakaumudi.com/local/malappuram/local-news--malappuram-1788803",
+   "peak_date": "2026-08-07",
+   "peak_url": "https://keralakaumudi.com/local/malappuram/local-news--malappuram-1788803",
+   "cases_reported": 150,
+   "deaths_reported": 1,
+   "deaths_official": null,
+   "source_language": "Malayalam",
+   "note": "About 150 jaundice cases were counted in July across four panchayats, including 14 people infected after one feast, one of whom died; officials called it under control.",
+   "region_read": "South"
+  },
+  {
    "state": "Chhattisgarh",
    "district": "Surguja",
    "district_other_names": [
@@ -1646,7 +2113,72 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "Thirty-nine people in seven hill villages tested positive for falciparum malaria, up from 31 reported on 26 July.",
-   "region_read": "West Bengal, Bihar, Jharkhand, Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura, Sikkim"
+   "region_read": "Centre and west"
+  },
+  {
+   "state": "Bihar",
+   "district": "Khagaria",
+   "district_other_names": [
+    "Mansi",
+    "Hiyadatpur"
+   ],
+   "place": "Hiyadatpur village, Amni panchayat, Mansi police station area",
+   "disease": "suspected food poisoning after prasad",
+   "disease_family": "food_poisoning",
+   "began": "2026-08-10",
+   "first_press_date": "2026-08-11",
+   "first_press_url": "https://bilkulonline.com/2026/08/11/over-165-fall-ill-after-consuming-prasad-in-bihars-khagaria/",
+   "peak_date": "2026-08-11",
+   "peak_url": "https://bilkulonline.com/2026/08/11/over-165-fall-ill-after-consuming-prasad-in-bihars-khagaria/",
+   "cases_reported": 165,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "More than 165 people fell ill after eating prasad at a Satyanarayan puja in the evening; the report mentions no deaths.",
+   "region_read": "East and north-east"
+  },
+  {
+   "state": "Maharashtra",
+   "district": "Nashik",
+   "district_other_names": [
+    "Nashik city"
+   ],
+   "place": "Nashik city",
+   "disease": "Dengue surge after monsoon rain",
+   "disease_family": "dengue",
+   "began": "2026-08",
+   "first_press_date": "2026-08-12",
+   "first_press_url": "https://www.freepressjournal.in/pune/nashik-dengue-cases-rise-after-rains-19-new-cases-670-suspected-cases-reported-in-a-week",
+   "peak_date": "2026-10-13",
+   "peak_url": "https://www.freepressjournal.in/pune/nashik-81-dengue-cases-reported-in-september-mosquito-menace-persists",
+   "cases_reported": 182,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "Nashik city logged 19 dengue cases and 670 suspected cases in one August week, then 81 in September, 182 for the first nine months.",
+   "region_read": "Centre and west"
+  },
+  {
+   "state": "Assam",
+   "district": "Dima Hasao",
+   "district_other_names": [
+    "Haflong",
+    "Mahur"
+   ],
+   "place": "Lasang village near Mahur",
+   "disease": "suspected food poisoning after community feast with pork",
+   "disease_family": "food_poisoning",
+   "began": "2026-08",
+   "first_press_date": "2026-08-12",
+   "first_press_url": "https://www.headline8.news/assam/suspected-food-poisoning-in-dima-hasao-leaves-60-hospitalised-after-community-event-40537/",
+   "peak_date": "2026-08-12",
+   "peak_url": "https://www.headline8.news/assam/suspected-food-poisoning-in-dima-hasao-leaves-60-hospitalised-after-community-event-40537/",
+   "cases_reported": 60,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "At least 60 villagers were admitted to Mahur PHC and Haflong hospital after a community programme where pork was served.",
+   "region_read": "East and north-east"
   },
   {
    "state": "Telangana",
@@ -1668,7 +2200,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Twenty-five girls had vomiting and diarrhoea after Sunday dinner at a residential school and were treated at Cheriyal hospital; students protested over food quality.",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
+   "region_read": "South"
   },
   {
    "state": "Himachal Pradesh",
@@ -1690,7 +2222,29 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Thirty to forty pupils fell ill after the school kheer and several were hospitalised; the cause was under investigation.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
+  },
+  {
+   "state": "Manipur",
+   "district": "Churachandpur",
+   "district_other_names": [
+    "Lamka",
+    "New Lamka"
+   ],
+   "place": "district-wide",
+   "disease": "dengue",
+   "disease_family": "dengue",
+   "began": "2026-04",
+   "first_press_date": "2026-08-23",
+   "first_press_url": "https://ukhrultimes.com/13-yr-old-dies-dengue-churachandpur-cases-752/",
+   "peak_date": "2026-10-22",
+   "peak_url": "https://nenow.in/north-east-news/manipur/manipur-churachandpur-records-3713-dengue-cases-nine-deaths-since-april.html",
+   "cases_reported": 3713,
+   "deaths_reported": 9,
+   "deaths_official": 4,
+   "source_language": "English",
+   "note": "Dengue climbed from 752 cases in late August to 3,713 by 20 October with nine reported deaths, of which only four were lab-confirmed.",
+   "region_read": "East and north-east"
   },
   {
    "state": "Madhya Pradesh",
@@ -1712,7 +2266,29 @@
    "deaths_official": 25,
    "source_language": "English",
    "note": "A cluster of fever-with-rash deaths among Baiga and Gond children; 431 were admitted, local officials counted 29 deaths while government records seen by Scroll had 25 (the district first linked only 8).",
-   "region_read": "Madhya Pradesh, Chhattisgarh, Gujarat, Maharashtra, Goa, Dadra and Nagar Haveli and Daman and Diu"
+   "region_read": "Centre and west"
+  },
+  {
+   "state": "Maharashtra",
+   "district": "Palghar",
+   "district_other_names": [
+    "Masvan",
+    "Vikramgad"
+   ],
+   "place": "Government tribal ashram school, Masvan",
+   "disease": "Fever outbreak among ashram school pupils after student deaths",
+   "disease_family": "fever_unknown",
+   "began": "2026-08",
+   "first_press_date": "2026-08-24",
+   "first_press_url": "https://saamtv.esakal.com/maharashtra/palghar-tribal-ashram-school-incident-1st-class-student-dies-under-suspicious-circumstances-in-masvan-ashram-bbj88",
+   "peak_date": "2026-08-24",
+   "peak_url": "https://saamtv.esakal.com/maharashtra/palghar-tribal-ashram-school-incident-1st-class-student-dies-under-suspicious-circumstances-in-masvan-ashram-bbj88",
+   "cases_reported": 26,
+   "deaths_reported": 2,
+   "deaths_official": null,
+   "source_language": "Marathi",
+   "note": "Twenty-six students had fever at a Masvan ashram school, after a first-grader's suspicious death and a second pupil's death within about a month; no diagnosis was named.",
+   "region_read": "Centre and west"
   },
   {
    "state": "Odisha",
@@ -1755,7 +2331,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Twenty-seven pupils fell ill after the school lunch on a Monday; cause not confirmed and samples were sent for testing.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
   },
   {
    "state": "Uttar Pradesh",
@@ -1774,7 +2350,7 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "Sitapur had 563 malaria cases up to 24 August this year, the highest in the Lucknow division, with no deaths reported.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
   },
   {
    "state": "Uttar Pradesh",
@@ -1793,7 +2369,7 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "Lucknow district recorded 98 dengue cases and 212 malaria cases up to 24 August, with no deaths and an alert issued.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
   },
   {
    "state": "Maharashtra",
@@ -1815,7 +2391,29 @@
    "deaths_official": null,
    "source_language": "Marathi",
    "note": "About 30 ashram school students fell ill after eating a meal in which pieces of a lizard were found; their condition was stable.",
-   "region_read": "West Bengal, Bihar, Jharkhand, Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura, Sikkim"
+   "region_read": "Centre and west"
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Shivpuri",
+   "district_other_names": [
+    "Shivpuri city",
+    "Physical police station area"
+   ],
+   "place": "One family near Physical police station, Shivpuri",
+   "disease": "Unconfirmed infection with fever, vomiting, diarrhoea and low platelets",
+   "disease_family": "fever_unknown",
+   "began": "2026-08",
+   "first_press_date": "2026-09-02",
+   "first_press_url": "https://www.amarujala.com/madhya-pradesh/shivpuri/four-children-from-the-same-family-died-in-shivpuri-within-10-days-their-condition-deteriorated-following-fever-vomiting-and-diarrhea-shivpuri-news-c-1-1-noi1227-4677471-2026-09-02",
+   "peak_date": "2026-09-02",
+   "peak_url": "https://www.amarujala.com/madhya-pradesh/shivpuri/four-children-from-the-same-family-died-in-shivpuri-within-10-days-their-condition-deteriorated-following-fever-vomiting-and-diarrhea-shivpuri-news-c-1-1-noi1227-4677471-2026-09-02",
+   "cases_reported": 4,
+   "deaths_reported": 4,
+   "deaths_official": null,
+   "source_language": "Hindi",
+   "note": "Four children and relatives from one family died within about ten days after fever, vomiting and diarrhoea; the cause was unconfirmed and a waterfall visit on 16 August was noted.",
+   "region_read": "Centre and west"
   },
   {
    "state": "Odisha",
@@ -1858,7 +2456,29 @@
    "deaths_official": null,
    "source_language": "Marathi",
    "note": "After a Visapur ashram school girl died, 34 students from five schools were admitted with fever, cold and vomiting; the cause was not stated.",
-   "region_read": "West Bengal, Bihar, Jharkhand, Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura, Sikkim"
+   "region_read": "Centre and west"
+  },
+  {
+   "state": "Assam",
+   "district": "Dhemaji",
+   "district_other_names": [
+    "Jonai",
+    "Ratkher Farm Basti"
+   ],
+   "place": "Ratkher Farm Basti, Jonai",
+   "disease": "suspected food poisoning after Naam-kirtan prasad",
+   "disease_family": "food_poisoning",
+   "began": "2026-09",
+   "first_press_date": "2026-09-07",
+   "first_press_url": "https://www.headline8.news/as/assam/10-seriously-ill-due-to-food-poisoning-in-jonai-14903/",
+   "peak_date": "2026-09-07",
+   "peak_url": "https://www.headline8.news/as/assam/10-seriously-ill-due-to-food-poisoning-in-jonai-14903/",
+   "cases_reported": 10,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "Assamese",
+   "note": "Ten members of a visiting performing group developed fever, vomiting and stomach pain after prasad at a Naam-kirtan and went to Jonai Civil Hospital; two were critical.",
+   "region_read": "East and north-east"
   },
   {
    "state": "Uttarakhand",
@@ -1881,7 +2501,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Jaundice and diarrhoea spread through villages around Jeolikote after contaminated water, with two deaths; one Hindi report counted over 250 ill and villagers said it began about three months earlier.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
   },
   {
    "state": "Odisha",
@@ -1903,6 +2523,70 @@
    "source_language": "English",
    "peak_date": "2026-09-07",
    "region_read": "Odisha"
+  },
+  {
+   "state": "Bihar",
+   "district": "West Champaran",
+   "district_other_names": [
+    "Paschim Champaran",
+    "Bagaha",
+    "Ramnagar"
+   ],
+   "place": "Bhawal village, Ramnagar police station area",
+   "disease": "suspected food poisoning after golgappa",
+   "disease_family": "food_poisoning",
+   "began": "2026-09",
+   "first_press_date": "2026-09-12",
+   "first_press_url": "https://www.aajtak.in/bihar/story/bagaha-golgappa-food-poisoning-bhawal-village-lclcn-strc-2641536-2026-09-12",
+   "peak_date": "2026-09-12",
+   "peak_url": "https://www.aajtak.in/bihar/story/bagaha-golgappa-food-poisoning-bhawal-village-lclcn-strc-2641536-2026-09-12",
+   "cases_reported": 12,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "Hindi",
+   "note": "More than a dozen villagers fell ill after eating street-cart golgappa; eight were in the Ramnagar CHC and others in private hospitals.",
+   "region_read": "East and north-east"
+  },
+  {
+   "state": "West Bengal",
+   "district": "Murshidabad",
+   "district_other_names": [],
+   "place": "district-wide; most dengue hotspot panchayats in the state are here",
+   "disease": "dengue",
+   "disease_family": "dengue",
+   "began": "2026-08",
+   "first_press_date": "2026-09-14",
+   "first_press_url": "https://urbanacres.in/bengal-dengue-cases-double-past-5000-as-murshidabad-leads-surge/",
+   "peak_date": "2026-09-14",
+   "peak_url": "https://urbanacres.in/bengal-dengue-cases-double-past-5000-as-murshidabad-leads-surge/",
+   "cases_reported": 1072,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "A state bulletin up to 11 September put Murshidabad first among districts with 1,072 dengue cases; the report gives no district death count.",
+   "region_read": "East and north-east"
+  },
+  {
+   "state": "Bihar",
+   "district": "Patna",
+   "district_other_names": [
+    "Bihta",
+    "Kanchanpur Khadakpur"
+   ],
+   "place": "Kanchanpur village, Bihta block",
+   "disease": "suspected food poisoning after shraddh feast",
+   "disease_family": "food_poisoning",
+   "began": "2026-09",
+   "first_press_date": "2026-09-16",
+   "first_press_url": "https://www.aajtak.in/bihar/story/patna-bihta-shraddh-feast-food-poisoning-20-people-hospitalized-lcla-strc-2643547-2026-09-16",
+   "peak_date": "2026-09-16",
+   "peak_url": "https://www.aajtak.in/bihar/story/patna-bihta-shraddh-feast-food-poisoning-20-people-hospitalized-lcla-strc-2643547-2026-09-16",
+   "cases_reported": 20,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "Hindi",
+   "note": "About 20 villagers were taken to the Bihta referral hospital by ambulance after a memorial feast and were reported stable.",
+   "region_read": "East and north-east"
   },
   {
    "state": "Odisha",
@@ -1969,7 +2653,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Twenty-four chickenpox cases, 22 of them at one boys' higher secondary school, led the collector to give plus-one and plus-two students a holiday with online classes.",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
+   "region_read": "South"
   },
   {
    "state": "Tamil Nadu",
@@ -1990,7 +2674,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Chennai was named the worst-hit district in a monsoon dengue rise, with 87 of 156 fever admissions in one day testing positive; the district death count was not given.",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
+   "region_read": "South"
   },
   {
    "state": "Odisha",
@@ -2034,7 +2718,72 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "About 40 of roughly 50 pupils had vomiting and stomach trouble after a government breakfast in which a dead lizard was allegedly found; 38 were hospitalised and discharged.",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
+   "region_read": "South"
+  },
+  {
+   "state": "Maharashtra",
+   "district": "Satara",
+   "district_other_names": [
+    "Koregaon",
+    "Taliye"
+   ],
+   "place": "Taliye village, Koregaon taluka",
+   "disease": "Gastro-like infection from contaminated well water",
+   "disease_family": "cholera_diarrhoea",
+   "began": "2026-09",
+   "first_press_date": "2026-09-27",
+   "first_press_url": "https://pudhari.news/maharashtra/satara/satara-taliye-contaminated-water-gastro-like-infection-250-affected-sk95",
+   "peak_date": "2026-09-27",
+   "peak_url": "https://pudhari.news/maharashtra/satara/satara-taliye-contaminated-water-gastro-like-infection-250-affected-sk95",
+   "cases_reported": 250,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "Marathi",
+   "note": "Villagers said 200 to 250 people caught a gastro-like illness from a contaminated supply well, and a health team came to examine them.",
+   "region_read": "Centre and west"
+  },
+  {
+   "state": "Assam",
+   "district": "Kokrajhar",
+   "district_other_names": [
+    "Balagaon",
+    "CIT Kokrajhar"
+   ],
+   "place": "Gambari Sikhla Girls' Hostel, Central Institute of Technology",
+   "disease": "suspected food poisoning",
+   "disease_family": "food_poisoning",
+   "began": "2026-09-26",
+   "first_press_date": "2026-09-28",
+   "first_press_url": "https://www.indiatodayne.in/assam/video/assam-cit-kokrajhar-students-protest-after-over-60-fall-ill-in-suspected-food-poisoning-case-1456262-2026-09-28",
+   "peak_date": "2026-09-28",
+   "peak_url": "https://www.indiatodayne.in/assam/video/assam-cit-kokrajhar-students-protest-after-over-60-fall-ill-in-suspected-food-poisoning-case-1456262-2026-09-28",
+   "cases_reported": 60,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "More than 60 girl students fell ill during the night of 26 September and then protested about hostel food quality.",
+   "region_read": "East and north-east"
+  },
+  {
+   "state": "Gujarat",
+   "district": "Gandhinagar",
+   "district_other_names": [
+    "GNLU"
+   ],
+   "place": "Gujarat National Law University hostels, Gandhinagar",
+   "disease": "Dengue among university students",
+   "disease_family": "dengue",
+   "began": "2026-09",
+   "first_press_date": "2026-09-29",
+   "first_press_url": "https://english.gujaratsamachar.com/news/ahmedabad/gnlu-students-at-health-risk-177-students-fall-sick-that-includes-93-dengue-cases-amid-severe-outbreak-and-sanitation-crisis-80146667251",
+   "peak_date": "2026-09-29",
+   "peak_url": "https://english.gujaratsamachar.com/news/ahmedabad/gnlu-students-at-health-risk-177-students-fall-sick-that-includes-93-dengue-cases-amid-severe-outbreak-and-sanitation-crisis-80146667251",
+   "cases_reported": 93,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "Of 177 students who fell sick at one law university, 93 had dengue; the article blamed sanitation lapses.",
+   "region_read": "Centre and west"
   },
   {
    "state": "Odisha",
@@ -2059,6 +2808,29 @@
    "region_read": "Odisha"
   },
   {
+   "state": "Jharkhand",
+   "district": "Koderma",
+   "district_other_names": [
+    "Kodarma",
+    "Markacho",
+    "Marakchho"
+   ],
+   "place": "Utkramit Prathmik Vidyalaya, Harijan Tola, Jamu village, Markacho block",
+   "disease": "suspected food poisoning after mid-day meal",
+   "disease_family": "food_poisoning",
+   "began": "2026-09-30",
+   "first_press_date": "2026-09-30",
+   "first_press_url": "https://palpalindia.com/2026/09/30/Jharkhand-48-children-fall-ill-after-eating-mid-day-meal-in-Koderma-hospitalised-with-stomach-pain-and-food-poisoning.html",
+   "peak_date": "2026-09-30",
+   "peak_url": "https://palpalindia.com/2026/09/30/Jharkhand-48-children-fall-ill-after-eating-mid-day-meal-in-Koderma-hospitalised-with-stomach-pain-and-food-poisoning.html",
+   "cases_reported": 48,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "Hindi",
+   "note": "48 of 62 pupils had stomach pain after the school meal and were treated at Markacho PHC; they were stable within about an hour.",
+   "region_read": "East and north-east"
+  },
+  {
    "state": "Maharashtra",
    "district": "Satara",
    "district_other_names": [
@@ -2078,7 +2850,7 @@
    "deaths_official": null,
    "source_language": "Marathi",
    "note": "About 250 suspected dengue cases were counted across eight villages in the Bhuinj health centre area.",
-   "region_read": "West Bengal, Bihar, Jharkhand, Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura, Sikkim"
+   "region_read": "Centre and west"
   },
   {
    "state": "Gujarat",
@@ -2101,7 +2873,29 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Municipal figures showed 756 dengue cases in September alone and 2,105 for the year to 6 December, about 32 percent above 2025; no deaths were mentioned.",
-   "region_read": "West Bengal, Bihar, Jharkhand, Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura, Sikkim"
+   "region_read": "Centre and west"
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Morena",
+   "district_other_names": [
+    "Kailaras",
+    "Madhogarh"
+   ],
+   "place": "Madhogarh village, near Kailaras",
+   "disease": "Dengue and viral fever",
+   "disease_family": "dengue",
+   "began": "2026-10",
+   "first_press_date": "2026-10-07",
+   "first_press_url": "https://www.amarujala.com/madhya-pradesh/morena/outbreak-of-dengue-and-viral-fever-panic-following-the-deaths-of-two-women-morena-news-c-1-1-noi1227-4806812-2026-10-07",
+   "peak_date": "2026-10-07",
+   "peak_url": "https://www.amarujala.com/madhya-pradesh/morena/outbreak-of-dengue-and-viral-fever-panic-following-the-deaths-of-two-women-morena-news-c-1-1-noi1227-4806812-2026-10-07",
+   "cases_reported": 150,
+   "deaths_reported": 2,
+   "deaths_official": null,
+   "source_language": "Hindi",
+   "note": "Villagers said 150 to 200 were sick and two women died of high fever; about 70 samples were taken and dengue was confirmed in four.",
+   "region_read": "Centre and west"
   },
   {
    "state": "Uttar Pradesh",
@@ -2123,7 +2917,7 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "Six villagers, among them children and teenagers, died in about 20 days with one or two sick in every house, and the report names dengue without a test confirmation.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
   },
   {
    "state": "Odisha",
@@ -2139,13 +2933,35 @@
    "first_press_date": "2026-10-08",
    "first_press_url": "https://www.orissapost.com/46-girls-fall-ill-at-manatri-ssd-hostel/",
    "cases_reported": 46,
-   "deaths_reported": 2,
+   "deaths_reported": 0,
    "note": "Forty-six hostel girls had vomiting, diarrhoea and stomach pain after dinner; condition stable and the collector ordered an inquiry.",
    "deaths_official": null,
    "source_language": "English",
-   "peak_date": "2026-10-11",
-   "peak_url": "https://ommcomnews.com/odisha-news/couple-dies-of-suspected-food-poisoning-in-mayurbhanj/",
+   "peak_date": "2026-10-08",
+   "peak_url": "https://www.orissapost.com/46-girls-fall-ill-at-manatri-ssd-hostel/",
    "region_read": "Odisha"
+  },
+  {
+   "state": "Assam",
+   "district": "Kokrajhar",
+   "district_other_names": [
+    "Fakiragram",
+    "Kashibari"
+   ],
+   "place": "Kashibari village, Fakiragram police station area",
+   "disease": "suspected food poisoning (rice and dry fish curry)",
+   "disease_family": "food_poisoning",
+   "began": "2026-10-09",
+   "first_press_date": "2026-10-10",
+   "first_press_url": "https://www.headline8.news/assam/four-family-members-fall-ill-after-suspected-food-poisoning-in-fakiragram-13-year-old-girl-dies-44053/",
+   "peak_date": "2026-10-10",
+   "peak_url": "https://www.headline8.news/assam/four-family-members-fall-ill-after-suspected-food-poisoning-in-fakiragram-13-year-old-girl-dies-44053/",
+   "cases_reported": 4,
+   "deaths_reported": 1,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "Four members of one family fell ill after a lunch of rice and dry fish curry and a 13-year-old girl died during treatment; the cause was not confirmed.",
+   "region_read": "East and north-east"
   },
   {
    "state": "Rajasthan",
@@ -2166,7 +2982,74 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "About 250 people fell ill after a community feast in Pali city and 53 were admitted to two hospitals.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Bhopal",
+   "district_other_names": [
+    "Neelbad",
+    "Mugaliya Chhap"
+   ],
+   "place": "Government Shramodaya residential school, Mugaliya Chhap-Neelbad",
+   "disease": "Suspected food poisoning, lizard reportedly found in dinner",
+   "disease_family": "food_poisoning",
+   "began": "2026-10",
+   "first_press_date": "2026-10-11",
+   "first_press_url": "https://www.freepressjournal.in/bhopal/13-students-hospitalised-after-suspected-food-poisoning-at-government-residential-school-in-bhopal-lizard-allegedly-found-in-meal",
+   "peak_date": "2026-10-11",
+   "peak_url": "https://www.freepressjournal.in/bhopal/13-students-hospitalised-after-suspected-food-poisoning-at-government-residential-school-in-bhopal-lizard-allegedly-found-in-meal",
+   "cases_reported": 13,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "Thirteen residential school students were admitted after a dinner in which a lizard was allegedly found; all were stable.",
+   "region_read": "Centre and west"
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Bhopal",
+   "district_other_names": [
+    "MANIT"
+   ],
+   "place": "MANIT hostel mess, Bhopal",
+   "disease": "Suspected food poisoning in a hostel mess",
+   "disease_family": "food_poisoning",
+   "began": "2026-10",
+   "first_press_date": "2026-10-11",
+   "first_press_url": "https://www.freepressjournal.in/bhopal/40-students-hospitalised-after-eating-manit-hostel-mess-food-in-bhopal-seven-samples-sent-for-testing",
+   "peak_date": "2026-10-11",
+   "peak_url": "https://www.freepressjournal.in/bhopal/40-students-hospitalised-after-eating-manit-hostel-mess-food-in-bhopal-seven-samples-sent-for-testing",
+   "cases_reported": 40,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "About 40 students fell ill after dinner at a MANIT hostel mess and seven food samples went for testing.",
+   "region_read": "Centre and west"
+  },
+  {
+   "state": "Odisha",
+   "district": "Mayurbhanj",
+   "district_other_names": [
+    "Baripada",
+    "Rairangpur",
+    "Bishoi",
+    "Manada"
+   ],
+   "place": "Chaturisahi village, Bishoi police limits",
+   "disease": "Suspected food poisoning after a funeral feast",
+   "disease_family": "food_poisoning",
+   "began": "2026-10-10",
+   "first_press_date": "2026-10-11",
+   "first_press_url": "https://ommcomnews.com/odisha-news/couple-dies-of-suspected-food-poisoning-in-mayurbhanj/",
+   "cases_reported": 2,
+   "deaths_reported": 2,
+   "note": "A married couple died within hours of each other after a funeral feast and police suspected contaminated food pending post-mortem.",
+   "deaths_official": null,
+   "source_language": "English",
+   "peak_date": "2026-10-11",
+   "peak_url": "https://ommcomnews.com/odisha-news/couple-dies-of-suspected-food-poisoning-in-mayurbhanj/",
+   "region_read": "Odisha"
   },
   {
    "state": "Uttar Pradesh",
@@ -2188,7 +3071,7 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "25 people from different neighbourhoods, seven of them one family, reached the district hospital with vomiting and diarrhoea hours after eating snacks made from loose buckwheat flour.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
+   "region_read": "North"
   },
   {
    "state": "Uttar Pradesh",
@@ -2209,7 +3092,7 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "Sixteen people from three families were admitted to the district hospital with pain and vomiting after eating pakoras and puris made with buckwheat flour on the first fasting day.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
+   "region_read": "North"
   },
   {
    "state": "Jammu and Kashmir",
@@ -2230,7 +3113,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Nearly 200 lab-confirmed dengue cases appeared in a hill district that had last seen dengue in 2022; ICMR-NIV scientists visited to map hotspots.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
+   "region_read": "North"
   },
   {
    "state": "Kerala",
@@ -2254,7 +3137,51 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "A restaurant with coliform-contaminated well water was linked to jaundice in 114 people (97 diners and 17 staff); one diner who ate on 14 September died in December and a trader died in October, which the two reports describe separately.",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
+   "region_read": "South"
+  },
+  {
+   "state": "Manipur",
+   "district": "Imphal West",
+   "district_other_names": [
+    "Lamshang",
+    "Imphal"
+   ],
+   "place": "BSF temporary camp / construction site at Lamshang; patients at RIMS Imphal",
+   "disease": "suspected food poisoning",
+   "disease_family": "food_poisoning",
+   "began": "2026-10-15",
+   "first_press_date": "2026-10-15",
+   "first_press_url": "https://www.rediff.com/news/commentary/2026/oct/15/manipur-84-bsf-jawans-hospitalised-for-food-poisoning/255c25e1ba9938c7522ac0598860cd7d",
+   "peak_date": "2026-10-15",
+   "peak_url": "https://www.rediff.com/news/commentary/2026/oct/15/manipur-84-bsf-jawans-hospitalised-for-food-poisoning/255c25e1ba9938c7522ac0598860cd7d",
+   "cases_reported": 84,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "84 BSF personnel vomited after a morning meal of puri and potato curry and were admitted to RIMS; all were stable.",
+   "region_read": "East and north-east"
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Mandsaur",
+   "district_other_names": [
+    "Bhanpura",
+    "Chhoti Kotdi"
+   ],
+   "place": "Chhoti Kotdi village, Bhanpura tehsil",
+   "disease": "Malaria, with two child deaths",
+   "disease_family": "malaria",
+   "began": "2026-10",
+   "first_press_date": "2026-10-18",
+   "first_press_url": "https://www.etvbharat.com/hi/state/mandsaur-malaria-outbreaks-two-children-death-100-villagers-ill-jabalpur-road-accident-3-death-mps26101801278",
+   "peak_date": "2026-10-18",
+   "peak_url": "https://www.etvbharat.com/hi/state/mandsaur-malaria-outbreaks-two-children-death-100-villagers-ill-jabalpur-road-accident-3-death-mps26101801278",
+   "cases_reported": 100,
+   "deaths_reported": 2,
+   "deaths_official": null,
+   "source_language": "Hindi",
+   "note": "About 100 of 1,800 villagers had fever, most tested had malaria, and two children died; the article called the deaths suspected malaria.",
+   "region_read": "Centre and west"
   },
   {
    "state": "Maharashtra",
@@ -2275,7 +3202,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "About 300 people reportedly fell ill with vomiting and diarrhoea after a Navratri feast, 82 of them admitted to hospitals in three places.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
+   "region_read": "Centre and west"
   },
   {
    "state": "Uttar Pradesh",
@@ -2296,7 +3223,7 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "Families said four villagers died in a month of high fever and joint pain, the health department found about 10 sick people and did not confirm a cause.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
   },
   {
    "state": "Uttar Pradesh",
@@ -2315,7 +3242,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "About 102 people, 39 of them children, fell ill after eating khasta at a local fair and 17 were sent to a medical college hospital.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
   },
   {
    "state": "Maharashtra",
@@ -2337,7 +3264,29 @@
    "deaths_official": null,
    "source_language": "Marathi",
    "note": "The headline gave 70 to 100 people ill after a Bhandup wedding feast, including the couple; the visible text gave no exact count.",
-   "region_read": "West Bengal, Bihar, Jharkhand, Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura, Sikkim"
+   "region_read": "Centre and west"
+  },
+  {
+   "state": "Bihar",
+   "district": "Patna",
+   "district_other_names": [
+    "Patna city",
+    "Kamla Nehru Nagar"
+   ],
+   "place": "Patna district",
+   "disease": "dengue",
+   "disease_family": "dengue",
+   "began": "2026-08",
+   "first_press_date": "2026-11-02",
+   "first_press_url": "https://www.etvbharat.com/hi/state/third-death-due-to-dengue-in-patna-number-of-infected-cases-crosses-537-this-year-brs26110202652",
+   "peak_date": "2026-11-02",
+   "peak_url": "https://www.etvbharat.com/hi/state/third-death-due-to-dengue-in-patna-number-of-infected-cases-crosses-537-this-year-brs26110202652",
+   "cases_reported": 537,
+   "deaths_reported": 3,
+   "deaths_official": null,
+   "source_language": "Hindi",
+   "note": "The district dengue-malaria officer put Patna at more than 537 cases this year, with three deaths, the latest a 23-year-old who died at PMCH; the first death was on 10 September.",
+   "region_read": "East and north-east"
   },
   {
    "state": "Maharashtra",
@@ -2358,7 +3307,29 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "The city's October dengue count of 843 was its highest month of the year, rising from 366 in July; no deaths were mentioned in the report.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
+   "region_read": "Centre and west"
+  },
+  {
+   "state": "Assam",
+   "district": "Kamrup Metropolitan",
+   "district_other_names": [
+    "Guwahati",
+    "Jalukbari"
+   ],
+   "place": "Hostel No. 7, Assam Engineering College, Jalukbari",
+   "disease": "illness after drinking contaminated hostel tank water (dead monkey found in tank)",
+   "disease_family": "other",
+   "began": "2026-11",
+   "first_press_date": "2026-11-03",
+   "first_press_url": "https://www.sentinelassam.com/breakingnews/assam-engineering-college-students-fall-ill-after-dead-monkey-found-in-hostel-water-tank",
+   "peak_date": "2026-11-04",
+   "peak_url": "https://www.sentinelassam.com/cities/guwahati-city/sanitation-lapse-at-aec-monkey-carcass-in-water-tank-leaves-over-50-students-sick",
+   "cases_reported": 50,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "Over 50 hostel students were reported ill after using tank water that held a dead monkey, and many were treated at a hospital in Jalukbari; one student put the count nearer 40.",
+   "region_read": "East and north-east"
   },
   {
    "state": "Odisha",
@@ -2383,6 +3354,30 @@
    "region_read": "Odisha"
   },
   {
+   "state": "Odisha",
+   "district": "Khordha",
+   "district_other_names": [
+    "Bhubaneswar",
+    "Khurda",
+    "Utkal University",
+    "Vani Vihar"
+   ],
+   "place": "Utkal University hostels 6 and 7, Bhubaneswar",
+   "disease": "Hepatitis A / jaundice (faecal contamination of campus water)",
+   "disease_family": "hepatitis",
+   "began": "2026-10",
+   "first_press_date": "2026-11-03",
+   "first_press_url": "https://argusenglish.in/odisha/jaundice-scare-at-utkal-university-two-students-infected-hostels-under-health-surveillance",
+   "peak_date": "2026-11-06",
+   "peak_url": "https://www.newindianexpress.com/cities/bhubaneswar/2026/Nov/06/jaundice-case-faecal-matter-found-in-2-water-samples-at-utkal-university",
+   "cases_reported": 12,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "Jaundice among hostel girls was first reported with 2 cases on 3 Nov and reached at least 12 (hepatitis A) by 4-6 Nov; two of 19 campus water samples showed faecal contamination.",
+   "region_read": "Odisha"
+  },
+  {
    "state": "Kerala",
    "district": "Wayanad",
    "district_other_names": [
@@ -2401,17 +3396,58 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Around 100 students had fever and vomiting, health officials shut the school for a week and found its water tank and well had not been disinfected.",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
+   "region_read": "South"
+  },
+  {
+   "state": "Odisha",
+   "district": "Sambalpur",
+   "district_other_names": [],
+   "place": "Vedic College and International School hostels, Sambalpur",
+   "disease": "Jaundice (suspected contaminated drinking water)",
+   "disease_family": "hepatitis",
+   "began": "2026-10",
+   "first_press_date": "2026-11-04",
+   "first_press_url": "https://www.newindianexpress.com/states/odisha/2026/Nov/04/over-300-students-of-vedic-college-in-jaundice-grip-biju-janata-dal",
+   "peak_date": "2026-11-04",
+   "peak_url": "https://www.newindianexpress.com/states/odisha/2026/Nov/04/over-300-students-of-vedic-college-in-jaundice-grip-biju-janata-dal",
+   "cases_reported": 300,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "An opposition party claimed over 300 students got jaundice (not independently verified); the hostels were vacated from 29 Oct, a district health team visited on 30 Oct and some students were moved to Cuttack.",
+   "region_read": "Odisha"
+  },
+  {
+   "state": "Maharashtra",
+   "district": "Raigad",
+   "district_other_names": [
+    "Alibag",
+    "Borlipanchatan",
+    "Shrivardhan"
+   ],
+   "place": "Borlipanchatan primary health centre area",
+   "disease": "Diarrhoea, water samples sent for testing",
+   "disease_family": "cholera_diarrhoea",
+   "began": "2026-11",
+   "first_press_date": "2026-11-06",
+   "first_press_url": "https://pudhari.news/maharashtra/raigad/alibag-borlipanchatan-308-diarrhea-cases-health-department-survey-ab96",
+   "peak_date": "2026-11-06",
+   "peak_url": "https://pudhari.news/maharashtra/raigad/alibag-borlipanchatan-308-diarrhea-cases-health-department-survey-ab96",
+   "cases_reported": 308,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "Marathi",
+   "note": "A health team found 308 people with diarrhoea symptoms (81 at the centre, 227 in house surveys); nobody was admitted or died.",
+   "region_read": "Centre and west"
   },
   {
    "state": "Uttar Pradesh",
    "district": "Siddharthnagar",
    "district_other_names": [
-    "Siddharth Nagar",
     "Khesraha"
    ],
-   "place": "Kalanakhor Pedari village and nearby villages, Khesraha police station area",
-   "disease": "Suspected food poisoning from golgappa",
+   "place": "Kalanakhor Pedari and nearby villages",
+   "disease": "suspected food poisoning (golgappa)",
    "disease_family": "food_poisoning",
    "began": "2026-11",
    "first_press_date": "2026-11-08",
@@ -2422,8 +3458,8 @@
    "deaths_reported": 0,
    "deaths_official": null,
    "source_language": "English",
-   "note": "Over 150 people in several villages had vomiting and diarrhoea after eating golgappa from a local vendor during Diwali; 30-plus admitted, 18 children in intensive care.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026 + Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "note": "More than 150 people in a village and neighbouring ones fell ill with vomiting and diarrhoea two days after eating golgappa from one vendor; over 30 were admitted, none died.",
+   "region_read": "North"
   },
   {
    "state": "Uttar Pradesh",
@@ -2446,7 +3482,29 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "Three children of one family died between 9 and 12 Nov after mild fever; officials suspected pneumonia or food poisoning but had found no cause by 17 Nov.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
+   "region_read": "North"
+  },
+  {
+   "state": "Maharashtra",
+   "district": "Wardha",
+   "district_other_names": [
+    "Hinganghat",
+    "Kutki"
+   ],
+   "place": "Kutki village, Hinganghat taluka",
+   "disease": "Dengue",
+   "disease_family": "dengue",
+   "began": "2026-10",
+   "first_press_date": "2026-11-15",
+   "first_press_url": "https://www.esakal.com/vidarbha/dengue-outbreak-kutki-village-hinganghat-wardha-health-alert-vss03",
+   "peak_date": "2026-11-15",
+   "peak_url": "https://www.esakal.com/vidarbha/dengue-outbreak-kutki-village-hinganghat-wardha-health-alert-vss03",
+   "cases_reported": 15,
+   "deaths_reported": 1,
+   "deaths_official": null,
+   "source_language": "Marathi",
+   "note": "Fifteen people in a village of about 300 were infected with dengue, and an 11-year-old girl had died about a month earlier.",
+   "region_read": "Centre and west"
   },
   {
    "state": "Rajasthan",
@@ -2469,29 +3527,7 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "A boy of 10 and a girl of about 4.5 died of an unknown illness after local faith healing delayed hospital care; a team checked 108 people in 13 houses and treated one more sick child.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
-  },
-  {
-   "state": "Maharashtra",
-   "district": "Wardha",
-   "district_other_names": [
-    "Hinganghat",
-    "Kutki"
-   ],
-   "place": "Kutki village, Hinganghat taluka",
-   "disease": "Dengue",
-   "disease_family": "dengue",
-   "began": "2026-10",
-   "first_press_date": "2026-11-15",
-   "first_press_url": "https://www.esakal.com/vidarbha/dengue-outbreak-kutki-village-hinganghat-wardha-health-alert-vss03",
-   "peak_date": "2026-11-15",
-   "peak_url": "https://www.esakal.com/vidarbha/dengue-outbreak-kutki-village-hinganghat-wardha-health-alert-vss03",
-   "cases_reported": 15,
-   "deaths_reported": 1,
-   "deaths_official": null,
-   "source_language": "Marathi",
-   "note": "Fifteen people in a village of about 300 were infected with dengue, and an 11-year-old girl had died about a month earlier.",
-   "region_read": "West Bengal, Bihar, Jharkhand, Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura, Sikkim"
+   "region_read": "North"
   },
   {
    "state": "Kerala",
@@ -2513,7 +3549,29 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Thirteen students and staff were confirmed with dengue in a week, mostly in the women's hostel, and the campus was closed for three days.",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
+   "region_read": "South"
+  },
+  {
+   "state": "Andhra Pradesh",
+   "district": "Anantapur",
+   "district_other_names": [
+    "Anantapuramu",
+    "Gummagatta"
+   ],
+   "place": "Kasturba Gandhi Balika Vidyalaya, Gummagatta",
+   "disease": "Suspected food poisoning after dinner",
+   "disease_family": "food_poisoning",
+   "began": "2026-11-17",
+   "first_press_date": "2026-11-17",
+   "first_press_url": "https://www.thehindu.com/news/national/andhra-pradesh/nearly-40-students-of-kgbv-at-gummagatta-in-andhras-anantapur-district-fall-ill-after-dinner/article71710864.ece",
+   "peak_date": "2026-11-17",
+   "peak_url": "https://www.thehindu.com/news/national/andhra-pradesh/nearly-40-students-of-kgbv-at-gummagatta-in-andhras-anantapur-district-fall-ill-after-dinner/article71710864.ece",
+   "cases_reported": 40,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "Nearly 40 of 263 girls present at a residential school had stomach pain and vomiting around 5 am after dinner; an inquiry was ordered.",
+   "region_read": "South"
   },
   {
    "state": "Maharashtra",
@@ -2535,7 +3593,7 @@
    "deaths_official": null,
    "source_language": "Marathi",
    "note": "About 40 people in one Karad village were reported with a dengue-like illness, not lab-confirmed in the article.",
-   "region_read": "West Bengal, Bihar, Jharkhand, Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura, Sikkim"
+   "region_read": "Centre and west"
   },
   {
    "state": "Telangana",
@@ -2557,7 +3615,7 @@
    "deaths_official": null,
    "source_language": "Telugu",
    "note": "Around 45 students in two boys' hostels needed treatment at the campus health centre after a dinner; students blamed food cooked in one kitchen and carried to the other.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
+   "region_read": "South"
   },
   {
    "state": "Uttar Pradesh",
@@ -2578,7 +3636,7 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "A pre-wedding feast dessert sickened at least 40 and, by the next day's Hindi report, over 100 villagers; samples were sent to a lab.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
+   "region_read": "North"
   },
   {
    "state": "Madhya Pradesh",
@@ -2587,19 +3645,42 @@
     "Kirnapur"
    ],
    "place": "Hiri village fair, Kirnapur police station area",
-   "disease": "Suspected food poisoning from chowmein at a village fair",
+   "disease": "Suspected food poisoning after eating chowmein at a fair",
    "disease_family": "food_poisoning",
-   "began": "2026-11",
+   "began": "2026-11-21",
    "first_press_date": "2026-11-22",
-   "first_press_url": "https://www.outlookindia.com/national/over-100-children-12-adults-hospitalised-after-eating-chowmein-at-village-fair-in-mp",
+   "first_press_url": "https://www.thehindu.com/news/national/madhya-pradesh/over-100-children-12-adults-hospitalised-after-eating-chowmein-at-village-fair-in-madhya-pradesh/article71730680.ece",
    "peak_date": "2026-11-22",
-   "peak_url": "https://www.outlookindia.com/national/over-100-children-12-adults-hospitalised-after-eating-chowmein-at-village-fair-in-mp",
+   "peak_url": "https://www.thehindu.com/news/national/madhya-pradesh/over-100-children-12-adults-hospitalised-after-eating-chowmein-at-village-fair-in-madhya-pradesh/article71730680.ece",
    "cases_reported": 130,
    "deaths_reported": 0,
    "deaths_official": null,
    "source_language": "English",
-   "note": "Over 100 children and 12 adults were hospitalised after eating street chowmein at a village fair; all were reported stable.",
-   "region_read": "Madhya Pradesh, Chhattisgarh, Gujarat, Maharashtra, Goa, Dadra and Nagar Haveli and Daman and Diu + All India, press reports published 12 Oct to 13 Dec 2026"
+   "note": "118 children and 12 adults needed hospital care after eating noodles at a village fair; the collector said all were stable.",
+   "region_read": "Centre and west"
+  },
+  {
+   "state": "Jharkhand",
+   "district": "Palamu",
+   "district_other_names": [
+    "Palamau",
+    "Chhatarpur",
+    "Naudiha Bazar"
+   ],
+   "place": "Jamua Khardiha village, Naudiha Bazar block, Chhatarpur sub-division",
+   "disease": "food poisoning after housewarming feast",
+   "disease_family": "food_poisoning",
+   "began": "2026-11-20",
+   "first_press_date": "2026-11-22",
+   "first_press_url": "https://lagatar.in/jharkhand-over-200-people-fall-ill-after-housewarming-feast-in-palamu-dc-ordered-to-treatment-and-an-investigation",
+   "peak_date": "2026-11-23",
+   "peak_url": "https://www.prabhatkhabar.com/state/jharkhand/palamu/palamu-food-poisoning-patients-hospitalized",
+   "cases_reported": 400,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "Hindi",
+   "note": "About 400 of roughly 600 guests fell ill about seven hours after a housewarming meal; over 40 were admitted at Chhatarpur and food samples went for testing (Lagatar first said 200).",
+   "region_read": "East and north-east"
   },
   {
    "state": "Rajasthan",
@@ -2621,7 +3702,7 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "Jaundice cases rose from 70 suspected (10 confirmed hepatitis A) to 97 as drain water leaked into pipes fed by illegal boosters; a 63-year-old died on 26 Nov but the health department had not yet named jaundice as the cause.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
+   "region_read": "North"
   },
   {
    "state": "Odisha",
@@ -2643,30 +3724,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "More than 20 villagers had diarrhoea and vomiting the day after eating biryani they cooked themselves; 15 were admitted, four of them children, two moved to Pallahara hospital.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026 + Odisha"
-  },
-  {
-   "state": "Jharkhand",
-   "district": "Palamu",
-   "district_other_names": [
-    "Palamau",
-    "Chhatarpur",
-    "Naudiha Bazar"
-   ],
-   "place": "Jamua Khardiha village, Naudiha Bazar block",
-   "disease": "Suspected food poisoning after housewarming feast",
-   "disease_family": "food_poisoning",
-   "began": "2026-11-20",
-   "first_press_date": "2026-11-23",
-   "first_press_url": "https://www.jagran.com/jharkhand/palamu-palamu-food-poisoning-samples-collected-after-400-fall-ill-40446009.html",
-   "peak_date": "2026-11-23",
-   "peak_url": "https://www.jagran.com/jharkhand/palamu-palamu-food-poisoning-samples-collected-after-400-fall-ill-40446009.html",
-   "cases_reported": 400,
-   "deaths_reported": 0,
-   "deaths_official": null,
-   "source_language": "Hindi",
-   "note": "About 400 of roughly 600 guests at a Friday housewarming feast had vomiting, fever and body pain; over 40 were admitted at Chhatarpur hospital.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
+   "region_read": "Odisha"
   },
   {
    "state": "Maharashtra",
@@ -2681,13 +3739,35 @@
    "first_press_date": "2026-11-24",
    "first_press_url": "https://www.jaimaharashtranews.com/maharashtra-marathi-news/bhiwandi-food-poisoning-incident-after-shawarma-consumption-leaves-seventeen-people-including-children-hospitalized/992291",
    "peak_date": "2026-11-26",
-   "peak_url": "https://www.newsdanka.com/crime/number-of-people-who-suffered-food-poisoning-after-eating-shawarma-in-bhiwandi-rises-to-116/213830/",
-   "cases_reported": 116,
+   "peak_url": "https://www.deccanherald.com/india/maharashtra/food-poisoning-in-bhiwandi-120-still-in-hospital-action-against-54-food-stalls-4232591",
+   "cases_reported": 120,
    "deaths_reported": 0,
    "deaths_official": null,
    "source_language": "Marathi",
-   "note": "Count grew from 17 on 24 Nov to 53 in English reports and 116 in a Marathi report of 26 Nov, all after eating shawarma at one roadside stall; no deaths mentioned.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
+   "note": "Count grew from 17 on 24 Nov (Marathi report) to 53 in official radio news and 120 in a PTI report of 26 Nov, all after shawarma from one roadside stall; the civic body acted against 54 stalls.",
+   "region_read": "Centre and west"
+  },
+  {
+   "state": "Telangana",
+   "district": "Sangareddy",
+   "district_other_names": [
+    "Jogipet",
+    "Andole"
+   ],
+   "place": "Girls' hostel, Jogipet",
+   "disease": "Suspected food poisoning in hostel",
+   "disease_family": "food_poisoning",
+   "began": "2026-11-25",
+   "first_press_date": "2026-11-25",
+   "first_press_url": "https://www.hmtvlive.com/telugu-news/medak-sangareddy/jogipet-hostel-food-poisoning-15-girls-ill-probe-demanded-217090",
+   "peak_date": "2026-11-25",
+   "peak_url": "https://www.hmtvlive.com/telugu-news/medak-sangareddy/jogipet-hostel-food-poisoning-15-girls-ill-probe-demanded-217090",
+   "cases_reported": 15,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "Telugu",
+   "note": "Fifteen hostel girls fell ill after a meal and a local leader demanded an inquiry into food quality.",
+   "region_read": "South"
   },
   {
    "state": "Rajasthan",
@@ -2708,7 +3788,49 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "More than 60 people fell ill after a community meal at a religious ceremony and food samples were sent for testing.",
-   "region_read": "Uttar Pradesh, Uttarakhand, Delhi, Haryana, Punjab, Himachal Pradesh, Chandigarh, Jammu and Kashmir, Ladakh, Rajasthan"
+   "region_read": "North"
+  },
+  {
+   "state": "Uttar Pradesh",
+   "district": "Etawah",
+   "district_other_names": [
+    "Itawah",
+    "Takha",
+    "Sarsai Nawar"
+   ],
+   "place": "Mohri village, Takha",
+   "disease": "Viral fever (dengue and malaria tests negative)",
+   "disease_family": "fever_unknown",
+   "began": "2026-11",
+   "first_press_date": "2026-11-27",
+   "first_press_url": "https://www.bhaskar.com/local/uttar-pradesh/etawah/takha/news/etawah-mohri-village-viral-fever-health-checkup-dengue-malaria-test-139816459.html",
+   "peak_date": "2026-11-27",
+   "peak_url": "https://www.bhaskar.com/local/uttar-pradesh/etawah/takha/news/etawah-mohri-village-viral-fever-health-checkup-dengue-malaria-test-139816459.html",
+   "cases_reported": 45,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "Hindi",
+   "note": "Many villagers had fever and the health team took blood samples from about 45 patients at a camp; dengue and malaria tests came back negative.",
+   "region_read": "North"
+  },
+  {
+   "state": "Bihar",
+   "district": "Muzaffarpur",
+   "district_other_names": [],
+   "place": "Muzaffarpur district, SKMCH dengue ward",
+   "disease": "Dengue",
+   "disease_family": "dengue",
+   "began": "2026-11",
+   "first_press_date": "2026-11-29",
+   "first_press_url": "https://www.prabhatkhabar.com/state/bihar/muzaffarpur/skmch-dengue-ward-11-year-old-admitted-56-patients",
+   "peak_date": "2026-11-29",
+   "peak_url": "https://www.prabhatkhabar.com/state/bihar/muzaffarpur/skmch-dengue-ward-11-year-old-admitted-56-patients",
+   "cases_reported": 56,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "Hindi",
+   "note": "The district's confirmed dengue count this season reached 56, with an 11-year-old girl admitted to the medical college dengue ward.",
+   "region_read": "East and north-east"
   },
   {
    "state": "Uttar Pradesh",
@@ -2731,26 +3853,7 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "More than 50 people from two villages fell ill with vomiting and diarrhoea after a pre-wedding feast on Friday; patients kept arriving at hospitals through the night.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
-  },
-  {
-   "state": "Bihar",
-   "district": "Muzaffarpur",
-   "district_other_names": [],
-   "place": "Muzaffarpur district, SKMCH dengue ward",
-   "disease": "Dengue",
-   "disease_family": "dengue",
-   "began": "2026-11",
-   "first_press_date": "2026-11-29",
-   "first_press_url": "https://www.prabhatkhabar.com/state/bihar/muzaffarpur/skmch-dengue-ward-11-year-old-admitted-56-patients",
-   "peak_date": "2026-11-29",
-   "peak_url": "https://www.prabhatkhabar.com/state/bihar/muzaffarpur/skmch-dengue-ward-11-year-old-admitted-56-patients",
-   "cases_reported": 56,
-   "deaths_reported": 0,
-   "deaths_official": null,
-   "source_language": "Hindi",
-   "note": "The district's confirmed dengue count this season reached 56, with an 11-year-old girl admitted to the medical college dengue ward.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
+   "region_read": "North"
   },
   {
    "state": "Uttar Pradesh",
@@ -2773,51 +3876,29 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "Two sisters aged 7 and 4 died within 24 hours and three siblings fell ill; a neighbour tested positive for leptospirosis, but the dead girls' family tested negative.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
+   "region_read": "North"
   },
   {
    "state": "Kerala",
    "district": "Thiruvananthapuram",
    "district_other_names": [
     "Trivandrum",
-    "Kattakkada",
-    "Chemboor"
+    "Neyyattinkara"
    ],
-   "place": "Government-aided school near Kattakkada, fundraising 'biryani challenge'",
-   "disease": "Suspected food poisoning after chicken biryani",
+   "place": "Chemboor, private school fundraising biryani challenge (Aryancode police area)",
+   "disease": "Suspected food poisoning",
    "disease_family": "food_poisoning",
    "began": "2026-12-01",
    "first_press_date": "2026-12-02",
-   "first_press_url": "https://www.tamilwire.in/news/india/50-students-hospitalised-after-eating-chicken-biryani/",
+   "first_press_url": "https://www.onmanorama.com/kerala/top-news/2026/12/02/125-students-hospitalised-after-food-poisoning-during-biriyani-challenge-at-tvm-school.html",
    "peak_date": "2026-12-03",
    "peak_url": "https://www.nationalheraldindia.com/national/thiruvananthapuram-266-people-hospitalised-due-to-food-poisoning",
    "cases_reported": 266,
    "deaths_reported": 0,
    "deaths_official": null,
-   "source_language": "Tamil",
-   "note": "266 pupils, teachers and parents were hospitalised after chicken biryani from a school fundraiser of about 1,500 packets; the health minister gave the count and the chicken supplier had no food licence.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026 + South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands"
-  },
-  {
-   "state": "Bihar",
-   "district": "Bhagalpur",
-   "district_other_names": [
-    "Kharik"
-   ],
-   "place": "Bahatra village, Kharik block",
-   "disease": "Vomiting and diarrhoea deaths (father and daughter)",
-   "disease_family": "cholera_diarrhoea",
-   "began": "2026-11",
-   "first_press_date": "2026-12-03",
-   "first_press_url": "https://www.bhaskar.com/local/bihar/bhagalpur/kharik/news/a-health-team-arrived-to-investigate-the-deaths-of-a-father-and-daughter-due-to-vomiting-and-diarrhea-within-17-days-dbp-139869324.html",
-   "peak_date": "2026-12-03",
-   "peak_url": "https://www.bhaskar.com/local/bihar/bhagalpur/kharik/news/a-health-team-arrived-to-investigate-the-deaths-of-a-father-and-daughter-due-to-vomiting-and-diarrhea-within-17-days-dbp-139869324.html",
-   "cases_reported": null,
-   "deaths_reported": 2,
-   "deaths_official": null,
-   "source_language": "Hindi",
-   "note": "A father and daughter in one village died of vomiting and diarrhoea within 17 days, and a block medical team went to the house to investigate.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
+   "source_language": "English",
+   "note": "Around 125 students and some others fell ill with stomach pain and diarrhoea after eating biryani sold at a school fundraiser; none were seriously ill.",
+   "region_read": "South"
   },
   {
    "state": "Chhattisgarh",
@@ -2836,7 +3917,28 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "Jaundice cases at a residential school grew from 14 children on 3 Dec to 20 students plus two cooks by 8 Dec; six pupils were sent to AIIMS Raipur and the hostel warden was suspended.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
+   "region_read": "Centre and west"
+  },
+  {
+   "state": "Bihar",
+   "district": "Bhagalpur",
+   "district_other_names": [
+    "Kharik"
+   ],
+   "place": "Bahatra village, Kharik block",
+   "disease": "Vomiting and diarrhoea deaths (father and daughter)",
+   "disease_family": "cholera_diarrhoea",
+   "began": "2026-11",
+   "first_press_date": "2026-12-03",
+   "first_press_url": "https://www.bhaskar.com/local/bihar/bhagalpur/kharik/news/a-health-team-arrived-to-investigate-the-deaths-of-a-father-and-daughter-due-to-vomiting-and-diarrhea-within-17-days-dbp-139869324.html",
+   "peak_date": "2026-12-03",
+   "peak_url": "https://www.livehindustan.com/bihar/bhagalpur/story-diarrhea-deaths-in-bahattara-health-team-investigates-suspected-contamination-201796239625445.html",
+   "cases_reported": 2,
+   "deaths_reported": 2,
+   "deaths_official": null,
+   "source_language": "Hindi",
+   "note": "A father and daughter in one village died of vomiting and diarrhoea within 17 days, and a block medical team went to the house to investigate.",
+   "region_read": "East and north-east"
   },
   {
    "state": "Uttar Pradesh",
@@ -2859,7 +3961,7 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "A 10-year-old girl died on 1 Dec and house surveys then found more children with measles, 10 by 12 Dec per one Hindi paper (another paper reported eight further cases on 10 Dec).",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
+   "region_read": "North"
   },
   {
    "state": "Kerala",
@@ -2881,7 +3983,34 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "More than 100 people who ate at one hotel got jaundice, starting with 17 staff, and a 38-year-old man died after weeks on a ventilator; the hotel water had high coliform counts.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
+   "region_read": "South"
+  },
+  {
+   "state": "Kerala",
+   "district": "Kottayam",
+   "district_other_names": [
+    "Vaikom",
+    "Thalayolaparambu",
+    "Vellur",
+    "Udayanapuram",
+    "Maravanthuruth",
+    "Chempu",
+    "Mulakkulam"
+   ],
+   "place": "Six panchayats around Vaikom, mainly Vellur and Thalayolaparambu",
+   "disease": "Jaundice (hepatitis A)",
+   "disease_family": "hepatitis",
+   "began": "2026-11-16",
+   "first_press_date": "2026-12-04",
+   "first_press_url": "https://www.keralakaumudi.com/local/kottayam/local-news-kottayam-1832773",
+   "peak_date": "2026-12-07",
+   "peak_url": "https://www.keralakaumudi.com/local/kottayam/local-news-kottayam-1834153",
+   "cases_reported": 133,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "Malayalam",
+   "note": "Jaundice spread from mid-November, reaching 133 cases in the district by 7 December, with E. coli found in water at eateries in Thalayolaparambu and 13 outlets fined.",
+   "region_read": "South"
   },
   {
    "state": "Karnataka",
@@ -2903,7 +4032,7 @@
    "deaths_official": null,
    "source_language": "Kannada",
    "note": "Fifteen farm workers had vomiting and diarrhoea after pulao, curd bajji and vada brought from a town canteen, and were treated in a private hospital.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
+   "region_read": "South"
   },
   {
    "state": "Andhra Pradesh",
@@ -2926,7 +4055,7 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Twenty students had stomach pain and diarrhoea, an exam was cancelled and a medical camp set up; other outlets reported far higher counts but could not be opened.",
-   "region_read": "South India: Kerala, Tamil Nadu, Karnataka, Andhra Pradesh, Telangana, Puducherry, Lakshadweep, Andaman and Nicobar Islands + All India, press reports published 12 Oct to 13 Dec 2026"
+   "region_read": "South"
   },
   {
    "state": "Telangana",
@@ -2949,7 +4078,71 @@
    "deaths_official": 5,
    "source_language": "English",
    "note": "A cluster tied to palm toddy had 7 confirmed Nipah infections and 5 deaths by 12 Dec (Jagtial and Karimnagar, including a nurse); first of the early deaths was 25 Nov and about 700 contacts were put under watch.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
+   "region_read": "South"
+  },
+  {
+   "state": "Madhya Pradesh",
+   "district": "Bhopal",
+   "district_other_names": [],
+   "place": "Bhopal city",
+   "disease": "Dengue",
+   "disease_family": "dengue",
+   "began": "2026-11",
+   "first_press_date": "2026-12-08",
+   "first_press_url": "https://hindi.news18.com/news/madhya-pradesh/bhopal-dengue-cases-rises-health-dept-and-municipal-corporation-starts-campaign-local18-11041266.html",
+   "peak_date": "2026-12-08",
+   "peak_url": "https://hindi.news18.com/news/madhya-pradesh/bhopal-dengue-cases-rises-health-dept-and-municipal-corporation-starts-campaign-local18-11041266.html",
+   "cases_reported": 49,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "Hindi",
+   "note": "November tests found 49 dengue positives against 5 a year earlier despite fewer tests, about ten times more.",
+   "region_read": "Centre and west"
+  },
+  {
+   "state": "Meghalaya",
+   "district": "West Garo Hills",
+   "district_other_names": [
+    "Tura",
+    "Rongram",
+    "Asanang"
+   ],
+   "place": "Kamagre village, Anogre sub-centre",
+   "disease": "measles",
+   "disease_family": "measles",
+   "began": "",
+   "first_press_date": "2026-12-08",
+   "first_press_url": "https://themeghalayanexpress.com/27-children-down-with-measles-in-a-garo-hills-village-but-only-11-of-45-have-taken-the-vaccine/",
+   "peak_date": "2026-12-09",
+   "peak_url": "https://highlandpost.com/27-children-infected-after-measles-outbreak-in-wgh/",
+   "cases_reported": 27,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "27 children aged one to eight caught measles in one village (seven lab-confirmed) and vaccine reluctance slowed the response.",
+   "region_read": "East and north-east"
+  },
+  {
+   "state": "Rajasthan",
+   "district": "Jaipur",
+   "district_other_names": [
+    "Sitapura",
+    "Tonk Road"
+   ],
+   "place": "Five-star hotel, Sitapura, during a destination wedding",
+   "disease": "Suspected food poisoning at a wedding",
+   "disease_family": "food_poisoning",
+   "began": "2026-12-06",
+   "first_press_date": "2026-12-08",
+   "first_press_url": "https://www.etvbharat.com/hi/state/more-than-30-people-who-attended-wedding-at-hotel-have-fallen-ill-due-to-food-poisoning-in-jaipur-rjs26120804206",
+   "peak_date": "2026-12-10",
+   "peak_url": "https://hindi.news18.com/news/rajasthan/jaipur-sitapura-5-star-intercontinental-hotel-destination-wedding-food-poisoning-150-guests-fall-ill-investigation-11046175.html",
+   "cases_reported": 150,
+   "deaths_reported": 0,
+   "deaths_official": null,
+   "source_language": "Hindi",
+   "note": "Guests at a two-day hotel wedding had vomiting, diarrhoea and stomach pain; first reports said over 30, a later report said over 150, and health officials took food samples.",
+   "region_read": "North"
   },
   {
    "state": "Odisha",
@@ -2972,29 +4165,7 @@
    "deaths_official": 2,
    "source_language": "English",
    "note": "Three townspeople reportedly died of suspected scrub typhus between late November and early December; the district medical officer confirmed two and had not heard of the third.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
-  },
-  {
-   "state": "Rajasthan",
-   "district": "Jaipur",
-   "district_other_names": [
-    "Sitapura",
-    "Tonk Road"
-   ],
-   "place": "Five-star hotel, Sitapura, during a destination wedding",
-   "disease": "Suspected food poisoning at a wedding",
-   "disease_family": "food_poisoning",
-   "began": "2026-12-06",
-   "first_press_date": "2026-12-08",
-   "first_press_url": "https://www.etvbharat.com/hi/state/more-than-30-people-who-attended-wedding-at-hotel-have-fallen-ill-due-to-food-poisoning-in-jaipur-rjs26120804206",
-   "peak_date": "2026-12-10",
-   "peak_url": "https://hindi.news18.com/news/rajasthan/jaipur-sitapura-5-star-intercontinental-hotel-destination-wedding-food-poisoning-150-guests-fall-ill-investigation-11046175.html",
-   "cases_reported": 150,
-   "deaths_reported": 0,
-   "deaths_official": null,
-   "source_language": "Hindi",
-   "note": "Guests at a two-day hotel wedding had vomiting, diarrhoea and stomach pain; first reports said over 30, a later report said over 150, and health officials took food samples.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
+   "region_read": "Odisha"
   },
   {
    "state": "Tamil Nadu",
@@ -3017,49 +4188,7 @@
    "deaths_official": null,
    "source_language": "Tamil",
    "note": "Fifteen factory workers had vomiting and dizziness after a meal in which a lizard was said to have fallen; they were treated and sent home.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
-  },
-  {
-   "state": "Madhya Pradesh",
-   "district": "Bhopal",
-   "district_other_names": [],
-   "place": "Bhopal city",
-   "disease": "Dengue",
-   "disease_family": "dengue",
-   "began": "2026-11",
-   "first_press_date": "2026-12-08",
-   "first_press_url": "https://hindi.news18.com/news/madhya-pradesh/bhopal-dengue-cases-rises-health-dept-and-municipal-corporation-starts-campaign-local18-11041266.html",
-   "peak_date": "2026-12-08",
-   "peak_url": "https://hindi.news18.com/news/madhya-pradesh/bhopal-dengue-cases-rises-health-dept-and-municipal-corporation-starts-campaign-local18-11041266.html",
-   "cases_reported": 49,
-   "deaths_reported": 0,
-   "deaths_official": null,
-   "source_language": "Hindi",
-   "note": "November tests found 49 dengue positives against 5 a year earlier despite fewer tests, about ten times more.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
-  },
-  {
-   "state": "Meghalaya",
-   "district": "West Garo Hills",
-   "district_other_names": [
-    "Tura",
-    "Rongram",
-    "Kamagre"
-   ],
-   "place": "Kamagre village, Rongram block",
-   "disease": "Measles",
-   "disease_family": "measles",
-   "began": "2026-11",
-   "first_press_date": "2026-12-09",
-   "first_press_url": "https://highlandpost.com/27-children-infected-after-measles-outbreak-in-wgh/",
-   "peak_date": "2026-12-09",
-   "peak_url": "https://highlandpost.com/27-children-infected-after-measles-outbreak-in-wgh/",
-   "cases_reported": 27,
-   "deaths_reported": 0,
-   "deaths_official": null,
-   "source_language": "English",
-   "note": "27 children aged 1 to 8 had measles (7 lab-confirmed); the outbreak was flagged on 20 Nov, confirmed 1 Dec, and no one was hospitalised.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
+   "region_read": "South"
   },
   {
    "state": "Madhya Pradesh",
@@ -3078,7 +4207,7 @@
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "More than 200 dengue patients had been found in the district by 10 Dec, about three times last year, and three areas were marked sensitive for fogging.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
+   "region_read": "Centre and west"
   },
   {
    "state": "Madhya Pradesh",
@@ -3099,7 +4228,7 @@
    "deaths_official": 37,
    "source_language": "English",
    "note": "The health department's first full tally lists 37 child deaths between 18 May and 16 Nov, mostly at home; malaria 10, pneumonia 8, measles 4. The first death was learned of on 23 July and a Central response team went on 12 Aug, so earlier press coverage exists outside the window.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
+   "region_read": "Centre and west"
   },
   {
    "state": "Assam",
@@ -3120,7 +4249,29 @@
    "deaths_official": null,
    "source_language": "English",
    "note": "Two school students from one village died within a week after severe fever and rashes, and a health and ICMR team went to survey the school.",
-   "region_read": "All India, press reports published 12 Oct to 13 Dec 2026"
+   "region_read": "East and north-east"
+  },
+  {
+   "state": "Assam",
+   "district": "Lakhimpur",
+   "district_other_names": [
+    "North Lakhimpur",
+    "Sukulibhariya"
+   ],
+   "place": "Sukulibhariya ME School, North Lakhimpur",
+   "disease": "unidentified infectious illness with fever, boils and sores (family called it pox)",
+   "disease_family": "fever_unknown",
+   "began": "2026-11",
+   "first_press_date": "2026-12-11",
+   "first_press_url": "https://nenow.in/north-east-news/assam/assam-two-schoolchildren-die-within-eight-days-amid-suspected-disease-outbreak-in-lakhimpur.html",
+   "peak_date": "2026-12-11",
+   "peak_url": "https://nenow.in/north-east-news/assam/assam-two-schoolchildren-die-within-eight-days-amid-suspected-disease-outbreak-in-lakhimpur.html",
+   "cases_reported": 7,
+   "deaths_reported": 2,
+   "deaths_official": null,
+   "source_language": "English",
+   "note": "Two pupils died on 1 and 9 December and at least five others, including a mother and 27-day-old baby on ventilators, had similar symptoms; the school was shut for two days.",
+   "region_read": "East and north-east"
   },
   {
    "state": "Gujarat",
@@ -3142,7 +4293,7 @@
    "deaths_official": null,
    "source_language": "Gujarati",
    "note": "About 30 people in one ward had mild diarrhoea and vomiting after sewage mixed with the pipeline water; none needed admission.",
-   "region_read": "West Bengal, Bihar, Jharkhand, Assam, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland, Tripura, Sikkim"
+   "region_read": "Centre and west"
   }
  ]
 }

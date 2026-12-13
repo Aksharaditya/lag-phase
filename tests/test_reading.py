@@ -475,5 +475,76 @@ class FullNotes(unittest.TestCase):
         self.assertEqual([' '.join(w[4] for w in ws) for _, ws in rf.lines_of(words)], ['Cases from', 'Village X.'])
 
 
+class TwoRecords(unittest.TestCase):
+    """A press outbreak held against the government record: the same place, or the same kind in the same days."""
+    def setUp(self):
+        import two_records
+        self.t = two_records
+        two_records.SEARCH_PAGES = False
+        self.places = bd.Places()
+        self.item = {'state': 'Rajasthan', 'district': 'Kota', 'district_other_names': [], 'place': 'Poonia Devli village government upper primary school',
+                     'disease': 'suspected food poisoning', 'disease_family': 'food_poisoning', 'began': '2026-08-24',
+                     'first_press_date': '2026-08-25', 'cases_reported': 27, 'deaths_reported': 0}
+
+    def row(self, **kw):
+        r = {'uid': 'RJ/KOT/2026/35/1', 'year': '2026', 'week': '35', 'state': 'Rajasthan', 'district': 'Kota', 'match': 'exact',
+             'disease': 'Suspected Food Poisoning', 'disease_group': 'Food poisoning', 'cases': '35', 'deaths': '0',
+             'start_date': '2026-08-24', 'report_date': '2026-08-25', 'week_start': '2026-08-24', 'kind': 'on_time',
+             'delay_days': '1', 'delay_min_days': '', 'source': '2026_35.pdf', 'page': '9', 'left_out_because': '',
+             'comment': 'Cases of vomiting were reported from Government Primary School, Puniya Devari, Ranpur, District Kota. '
+                        'District RRT investigated the outbreak. Samples sent to Medical College Jaipur.'}
+        r.update(kw)
+        r['district_matched'] = self.places.find(r['state'], r['district'])[0]
+        return r
+
+    def compare(self, rows, item=None, made=None):
+        return self.t.compare(item or self.item, rows, self.places, {}, made or {}, frozenset({'school', 'cases', 'from'}))
+
+    def test_two_spellings_of_one_village_are_one_place(self):
+        c = self.compare([self.row()])
+        self.assertEqual((c['verdict'], c['matched_by'], c['record_cases']), ('in both', 'the place named', 35))
+
+    def test_the_place_wins_over_a_start_date_typed_wrong(self):
+        c = self.compare([self.row(start_date='2026-03-24', report_date='', kind='late')])
+        self.assertEqual((c['verdict'], c['matched_by']), ('in both', 'the place named'))
+
+    def test_another_village_weeks_earlier_is_another_outbreak(self):
+        other = 'Cases were reported from Village Sangod, District Kota. District RRT investigated the outbreak.'
+        self.assertEqual(self.compare([self.row(start_date='2026-07-02', comment=other)])['verdict'], 'not in the record')
+        c = self.compare([self.row(comment=other)])          # the same days, no place in common: a weaker match, and said so
+        self.assertEqual((c['verdict'], c['matched_by']), ('in both', 'district, kind and dates'))
+
+    def test_a_laboratory_town_in_the_note_is_not_the_place(self):
+        item = dict(self.item, place='Jaipur road hostel', began='2026-06-01', first_press_date='2026-06-02')
+        self.assertEqual(self.compare([self.row()], item)['verdict'], 'not in the record')
+
+    def test_gastroenteritis_is_the_same_kind_as_food_poisoning_but_cholera_is_not(self):
+        gut = self.row(disease='Acute Gastroenteritis', disease_group='Acute diarrhoeal disease')
+        self.assertEqual(self.compare([gut])['verdict'], 'in both')
+        cholera = dict(self.item, disease='Cholera', disease_family='cholera_diarrhoea')
+        self.assertEqual(self.compare([gut], cholera)['verdict'], 'under another name')
+
+    def test_a_disease_named_in_both_records_is_the_same_kind(self):
+        item = dict(self.item, disease='Suspected Chandipura virus encephalitis', disease_family='encephalitis', place='Civil Hospital',
+                    began='2026-07-01', first_press_date='2026-07-09')
+        row = self.row(disease='Chandipur a Virus', disease_group='Other', start_date='2026-07-13', week_start='2026-07-13')
+        self.assertEqual(self.compare([row], item)['verdict'], 'in both')
+        self.assertFalse(self.t.named_alike('Dengue', 'Chandipura Virus'))
+
+    def test_who_had_it_first(self):
+        c = self.compare([self.row(report_date='2026-08-24')], made={'2026_35.pdf': D(2026, 10, 20)})
+        self.assertEqual((c['press_minus_reporting_date_days'], c['press_ahead_of_the_report_days']), (1, 56))
+
+    def test_two_schools_in_one_district_are_not_merged(self):
+        a, b = dict(self.item), dict(self.item, place='Kasturba hostel, Ramganj Mandi')
+        self.assertFalse(self.t.same_place(a, b))
+        self.assertTrue(self.t.same_place(a, dict(self.item, place='Puniya Devari school')))
+
+    def test_an_entry_without_a_dated_source_is_left_out(self):
+        self.assertIsNone(self.t.tidy(dict(self.item, first_press_url='', first_press_date='2026-08-25'), 'north')[0])
+        self.assertIsNone(self.t.tidy(dict(self.item, first_press_url='https://example.org/a', first_press_date='2026-08'), 'north')[0])
+        self.assertIsNotNone(self.t.tidy(dict(self.item, first_press_url='https://example.org/a'), 'north')[0])
+
+
 if __name__ == '__main__':
     unittest.main()
