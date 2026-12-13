@@ -1,8 +1,9 @@
 // The hosted twin of tools/ask_server.py: POST /api/ask on Vercel.
 // The key is an environment variable on the host (OPENROUTER_API_KEY); it is never in the page or the repository.
 // The model answers only from site/data/brief.md, which tools/make_brief.py prints from the site's data.
-const MODEL = process.env.ASK_MODEL || 'anthropic/claude-haiku-5.5';
-const FALLBACK = ['nvidia/nemotron-3-ultra-550b-a55b:free', 'google/gemma-4-31b-it:free'];
+const MODEL = process.env.ASK_MODEL || 'nvidia/nemotron-3-ultra-550b-a55b:free';
+const FALLBACK = ['meta/muse-ember-1.1:free', 'google/gemma-4-31b-it:free'];
+const MUST_REASON = ['meta/muse-ember'];   // models that refuse a request with reasoning switched off
 const RULES = `You are the assistant on Lag Phase, a site that audits India's public outbreak record. Journalists, health officials and students ask you about it.
 
 Answer ONLY from the brief below. It holds every number the site holds.
@@ -38,7 +39,7 @@ module.exports = async (req, res) => {
       const r = await fetch('https://openrouter.ai/api/v1/chat/completions', {
         method: 'POST',
         headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json', 'X-Title': 'Lag Phase' },
-        body: JSON.stringify({ model, messages, max_tokens: 1200, temperature: 0.2, reasoning: { enabled: false } }),
+        body: JSON.stringify(MUST_REASON.some(m => model.startsWith(m)) ? { model, messages, max_tokens: 3000, temperature: 0.2 } : { model, messages, max_tokens: 1200, temperature: 0.2, reasoning: { enabled: false } }),
       });
       if (!r.ok) continue;
       const got = await r.json();

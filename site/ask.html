@@ -34,6 +34,7 @@ body.ask-page { background: #000; color: var(--ink, #cfc8bd); }
 .ak-a ul { margin: 0 0 .7em; padding-left: 1.1em; } .ak-a li { margin: .2em 0; }
 .ak-a b { color: var(--white, #ece6dc); font-weight: 600; }
 .ak-a a { color: var(--white, #ece6dc); }
+.ak-a .ak-by { margin-top: 1em; font: 400 11px/1.4 var(--mono); letter-spacing: .04em; color: var(--quiet, #8a837d); }
 .ak-a.wait { color: var(--quiet, #8a837d); font-family: var(--mono); font-size: 13px; letter-spacing: .04em; }
 .ak-a.wait::after { content: ''; display: inline-block; width: .6em; height: 1em; margin-left: 4px; background: var(--red-hot, #c1272d); vertical-align: text-bottom; animation: ak-blink 1s steps(2) infinite; }
 @keyframes ak-in { from { opacity: 0; transform: translateY(10px); } }
@@ -75,7 +76,7 @@ body.ask-page { background: #000; color: var(--ink, #cfc8bd); }
     <button type="button">What can this not tell me?</button>
   </div>
   <div class="ak-talk" id="ak-talk" aria-live="polite"></div>
-  <p class="ak-note" id="ak-note">The assistant is an AI model (Claude, through OpenRouter). It is given one file, <a href="data/brief.md">the brief</a>, printed from this site's data, and told to answer only from it and to say so when the answer is not there. It can still be wrong: check anything that matters on <a href="two-records.html">Two records</a>, where every entry links to its news page and its government page. Your question is sent to the model to be answered; do not type personal details.</p>
+  <p class="ak-note" id="ak-note">The assistant is an AI model, a free one reached through OpenRouter; each answer names the model that wrote it. It is given one file, <a href="data/brief.md">the brief</a>, printed from this site's data, and told to answer only from it and to say so when the answer is not there. It can still be wrong: check anything that matters on <a href="two-records.html">Two records</a>, where every entry links to its news page and its government page. Your question is sent to the model to be answered; do not type personal details.</p>
 </main>
 <script>
 const $ = id => document.getElementById(id);
@@ -104,7 +105,7 @@ async function ask(question) {
     const r = await fetch('api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question, history: history_ }) });
     const d = await r.json();
     a.classList.remove('wait');
-    if (r.ok && d.answer) { a.innerHTML = render(d.answer); history_.push({ role: 'user', content: question }, { role: 'assistant', content: d.answer }); }
+    if (r.ok && d.answer) { a.innerHTML = render(d.answer) + (d.model ? '<p class="ak-by">Answered by ' + esc(String(d.model).replace(/:free$/, '')) + ', from the brief.</p>' : ''); history_.push({ role: 'user', content: question }, { role: 'assistant', content: d.answer }); }
     else a.textContent = d.error || 'The assistant could not answer just now.';
   } catch (e) {
     a.classList.remove('wait');

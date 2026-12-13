@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Serve the site, plus the one thing a plain file server cannot do: POST /api/ask.
 
-The "Ask" page sends a question here. This sends it to a language model (through OpenRouter) together
+The "Ask" page sends a question here. This sends it to a language model (a free one, through OpenRouter) together
 with site/data/brief.md, the one file the model is allowed to answer from, and returns the answer.
 The key never reaches the browser or the repository: it is read from the environment
 (OPENROUTER_API_KEY) or from a private file outside the repository (../cache/secrets.env).
@@ -22,9 +22,10 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, '..', 'site')
-# Claude Haiku 5.5: quick, and a question costs about a tenth of a US cent. Set ASK_MODEL to use another.
-MODEL = os.environ.get('ASK_MODEL', 'anthropic/claude-haiku-5.5')
-FALLBACK = ['nvidia/nemotron-3-ultra-550b-a55b:free', 'google/gemma-4-31b-it:free']
+# Free models on OpenRouter, tried in this order (the builder's choice: no paid model). Set ASK_MODEL to put another first.
+MODEL = os.environ.get('ASK_MODEL', 'nvidia/nemotron-3-ultra-550b-a55b:free')
+FALLBACK = ['meta/muse-ember-1.1:free', 'google/gemma-4-31b-it:free']
+MUST_REASON = ('meta/muse-ember',)          # models that refuse a request with reasoning switched off
 RULES = """You are the assistant on Lag Phase, a site that audits India's public outbreak record. Journalists, health officials and students ask you about it.
 
 Answer ONLY from the brief below. It holds every number the site holds.
@@ -61,8 +62,12 @@ def ask(question, history):
     messages.append({'role': 'user', 'content': question})
     last = None
     for model in [MODEL] + FALLBACK:          # if the paid model is out of credit, a free one answers instead
-        body = json.dumps({'model': model, 'messages': messages, 'max_tokens': 1200, 'temperature': 0.2,
-                           'reasoning': {'enabled': False}}).encode()
+        ask_for = {'model': model, 'messages': messages, 'max_tokens': 1200, 'temperature': 0.2}
+        if model.startswith(MUST_REASON):
+            ask_for['max_tokens'] = 3000
+        else:
+            ask_for['reasoning'] = {'enabled': False}
+        body = json.dumps(ask_for).encode()
         req = urllib.request.Request('https://openrouter.ai/api/v1/chat/completions', data=body, headers={
             'Authorization': 'Bearer ' + key(), 'Content-Type': 'application/json', 'X-Title': 'Lag Phase'})
         try:
