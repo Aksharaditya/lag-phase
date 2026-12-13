@@ -406,6 +406,14 @@ def main():
             note = notes.get('|'.join((c['state'], c['district'], c['first_press_url'])))
             if note:
                 c['sources_read_again'] = note
+    heads = os.path.join(DATA, 'press_headlines.json')
+    if os.path.exists(heads):            # the headline each news page gives for itself (tools/fetch_press_headlines.py)
+        heads = json.load(open(heads))['headlines']
+        for c in out:
+            got = heads.get(c['first_press_url'])
+            if got:
+                c['first_press_headline'] = ' '.join(got['headline'].split())
+                c['first_press_paper'] = got['paper'].lstrip('@').split(' - ')[0].strip()
     eye = read_by_eye()
     for c in out:                        # pages the code check could not confirm, opened and read
         seen = eye['entries'].get('|'.join((c['state'], c['district'], c['first_press_url'])))

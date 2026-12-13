@@ -366,6 +366,32 @@
     set('after-n', n(t.after_the_record_ends));
     set('after-line', 'outbreaks in the news since the government\'s public record stopped on ' + longDate(t.record_ends) + '. ' +
       n(t.cases_reported_after_the_record_ends) + ' people reported ill.');
+    // the wall: the real headline of each of those reports, in two rows that drift past
+    var wall = $('after-wall'), LANG = { Hindi: 'hi', Odia: 'or', Marathi: 'mr', Malayalam: 'ml', Gujarati: 'gu', Telugu: 'te', Assamese: 'as', Kannada: 'kn', Tamil: 'ta', English: 'en' };
+    var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var late = (t.outbreaks || []).filter(function (x) {
+      return x.verdict === 'after the record ends' && x.first_press_headline && safeUrl(x.first_press_url);
+    }).sort(function (a, b) { return a.first_press_date < b.first_press_date ? -1 : 1; });
+    if (wall && late.length) {
+      [0, 1].forEach(function (half) {
+        var row = el('div', 'wall-row'), track = el('div', 'wall-track');
+        var mine = late.filter(function (_, i) { return i % 2 === half; });
+        [0, 1].forEach(function (copy) {            // each row twice over, so the drift loops without a seam
+          mine.forEach(function (x) {
+            var a = el('a', 'wall-clip'), d = new Date(x.first_press_date + 'T00:00:00Z');
+            a.href = x.first_press_url; a.target = '_blank'; a.rel = 'noopener';
+            if (copy) { a.setAttribute('aria-hidden', 'true'); a.tabIndex = -1; }
+            var head = el('span', 'wall-head', x.first_press_headline);
+            if (LANG[x.source_language]) head.lang = LANG[x.source_language];
+            a.append(el('span', 'wall-paper', x.first_press_paper + ' · ' + d.getUTCDate() + ' ' + MON[d.getUTCMonth()]), head);
+            track.append(a);
+          });
+        });
+        track.style.setProperty('--n', mine.length);
+        row.append(track); wall.append(row);
+      });
+      wall.hidden = false;
+    }
 
     // 7. what could be compared
     set('two-held', 'Of ' + n(t.could_be_judged) + ' press outbreaks from weeks the government record already covers, ' +

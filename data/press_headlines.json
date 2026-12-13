@@ -1,0 +1,893 @@
+{
+ "about": "Opens the first source page of every entry and reads the headline the page gives for itself (its og:title, else its <title>) and the name of the paper (og:site_name, else the host). Nothing is written by a model. A page that refuses automatic readers, or gives an error page, gets no headline.",
+ "read_on": "2026-12-13",
+ "entries": 183,
+ "with_a_headline": 177,
+ "headlines": {
+  "https://www.freepressjournal.in/indore/mp-news-bhagirathpura-turns-into-a-death-zone": {
+   "headline": "MP News: Bhagirathpura Turns Into A Death Zone",
+   "paper": "Free Press Journal",
+   "host": "freepressjournal.in"
+  },
+  "https://www.tribuneindia.com/news/india/gandhinagar-typhoid-surge-over-100-persons-hospitalised-amit-shah-reviews-situation/": {
+   "headline": "Gandhinagar typhoid surge: Over 100 persons hospitalised, Amit Shah reviews situation",
+   "paper": "The Tribune",
+   "host": "tribuneindia.com"
+  },
+  "https://odishatv.in/odisha/35-navodaya-vidyalaya-students-in-odisha-affected-by-jaundice-10971217": {
+   "headline": "35 Navodaya Vidyalaya students in Odisha affected by jaundice",
+   "paper": "OdishaTv",
+   "host": "odishatv.in"
+  },
+  "https://www.freepressjournal.in/education/tamil-nadu-over-33-students-fall-ill-after-mid-day-meal-at-coimbatore-school-investigation-underway": {
+   "headline": "Tamil Nadu: Over 33 Students Fall Ill After Mid-Day Meal At Coimbatore School; Investigation Underway",
+   "paper": "Free Press Journal",
+   "host": "freepressjournal.in"
+  },
+  "https://keralakaumudi.com/lifestyle/health/health-alerts-in-kollam-1686673": {
+   "headline": "പച്ചവെള്ളം  കുടിക്കുന്നത് പതിവാണോ? കരളിന്റെ ആരോഗ്യംവരെ തകരാറിലായേക്കാം, മുൻകരുതലെടുത്തോളൂ",
+   "paper": "Keralakaumudi Daily",
+   "host": "keralakaumudi.com"
+  },
+  "https://m.thewire.in/article/government/madhya-pradesh-at-least-12-fall-ill-due-to-contaminated-water-temporary-hospitals-set-up-in-mhow": {
+   "headline": "Madhya Pradesh: At Least 12 Fall Ill Due to Contaminated Water, Temporary Hospitals Set up in Mhow",
+   "paper": "The Wire",
+   "host": "m.thewire.in"
+  },
+  "https://www.etvbharat.com/en/state/man-dies-of-kyasanur-forest-disease-in-karnatakas-manipal-enn26012804323": {
+   "headline": "Man Dies Of Kyasanur Forest Disease In Karnataka's Manipal",
+   "paper": "ETV Bharat News",
+   "host": "etvbharat.com"
+  },
+  "https://www.dvm360.com/view/two-nipah-virus-infections-confirmed-in-west-bengal-who-urges-one-health-surveillance": {
+   "headline": "Two Nipah virus infections confirmed in West Bengal, WHO urges One Health surveillance",
+   "paper": "dvm360.com",
+   "host": "dvm360.com"
+  },
+  "https://www.indiatodayne.in/assam/video/assam-suspected-food-poisoning-triggers-health-scare-in-boko-over-150-fall-ill-across-three-villages-1338226-2026-01-29": {
+   "headline": "Assam: Suspected food poisoning triggers health scare in Boko, over 150 fall ill across three villages",
+   "paper": "India Today NE",
+   "host": "indiatodayne.in"
+  },
+  "https://thesouthfirst.com/andhrapradesh/andhra-cm-directs-criminal-proceedings-as-suspected-food-poisoning-affect-92-students-in-government-hostel": {
+   "headline": "Andhra CM directs criminal proceedings as suspected food poisoning affect 92 students in government hostel",
+   "paper": "The South First | News, Politics, Sports, Entertainment & Live Updates",
+   "host": "thesouthfirst.com"
+  },
+  "https://english.gujaratsamachar.com/news/gujarat/15-cholera-cases-confirmed-in-jamnagar-31-hospitalised-25664837259.html": {
+   "headline": "15 cholera cases confirmed in Jamnagar, 31 hospitalised",
+   "paper": "Gujarat Samachar",
+   "host": "english.gujaratsamachar.com"
+  },
+  "https://telanganatoday.com/peddapalli-over-30-balasadan-students-fall-ill-four-hospitalised": {
+   "headline": "Peddapalli: Over 30 Balasadan students fall ill, four hospitalised",
+   "paper": "Telangana Today",
+   "host": "telanganatoday.com"
+  },
+  "https://www.gujaratsamachar.com/news/gujarat/amalsad-wedding-feast-triggers-food-poisoning-groom-and-150-guests-hospitalised-in-navsari-70093675344": {
+   "headline": "નવસારી: અમલસાડમાં વરરાજા સહિત 150થી વધુને ફૂડ પોઈઝનિંગ, લગ્…",
+   "paper": "Gujarat Samachar",
+   "host": "gujaratsamachar.com"
+  },
+  "https://www.businesstoday.in/india/story/12-deaths-in-just-two-weeks-in-haryana-village-raise-fears-of-contaminated-drinking-water-outbreak-516242-2026-02-16": {
+   "headline": "12 deaths in just two weeks in Haryana village raise fears of contaminated drinking water outbreak",
+   "paper": "Business Today",
+   "host": "businesstoday.in"
+  },
+  "https://www.gktoday.in/jaundice-cases-in-gohar-exceed-137/": {
+   "headline": "Jaundice Cases in Gohar Exceed 137",
+   "paper": "gktoday.in",
+   "host": "gktoday.in"
+  },
+  "https://www.amarujala.com/haryana/ambala/more-than-16-children-are-affected-by-jaundice-in-ugala-one-is-in-critical-condition-ambala-news-c-36-1-amb1002-158722-2026-02-23": {
+   "headline": "Ambala News: उगाला में पीलिया की चपेट में आए 16 से अधिक बच्चे, एक की हालत गंभीर",
+   "paper": "Amar Ujala",
+   "host": "amarujala.com"
+  },
+  "https://deccanchronicle.com/amp/southern-states/andhra-pradesh/19-fall-ill-in-suspected-diarrhoea-outbreak-in-srikakulam-1939457": {
+   "headline": "Diarrhoea Cases In Srikakulam Rise To 76, Two Deaths Reported",
+   "paper": "Deccan Chronicle",
+   "host": "deccanchronicle.com"
+  },
+  "https://www.dharitri.com/more-than-200-fall-ill-after-eating-wedding-feast/": {
+   "headline": "ବିବାହ ଭୋଜି ଖାଇ ୨ ଶହରୁ ଅଧିକ ଅସୁସ୍ଥ",
+   "paper": "Dharitri Odia News",
+   "host": "dharitri.com"
+  },
+  "https://www.freepressjournal.in/indore/mp-news-measles-outbreak-in-sailana-villages-mla-seeks-survey": {
+   "headline": "MP News: Measles Outbreak In Sailana Villages? MLA Seeks Survey",
+   "paper": "Free Press Journal",
+   "host": "freepressjournal.in"
+  },
+  "https://telanganatoday.com/15-students-fell-ill-due-to-food-poison-at-manuguru-bc-gurukul-in-kothagudem": {
+   "headline": "15 students fell ill due to food poison at Manuguru BC Gurukul in Kothagudem",
+   "paper": "Telangana Today",
+   "host": "telanganatoday.com"
+  },
+  "https://thelogicalindian.com/tamil-nadu-43-coimbatore-students-fall-ill-after-lizard-contaminates-midday-meal-officials-investigate/": {
+   "headline": "Tamil Nadu: 43 Coimbatore Students Fall Ill After Lizard Contaminates Midday Meal, Officials Investigate",
+   "paper": "The Logical Indian",
+   "host": "thelogicalindian.com"
+  },
+  "https://avenuemail.in/palamu-food-poisoning-bohita-village-wedding-feast/": {
+   "headline": "Palamu Food Poisoning: Over 100 Fall Sick After Wedding Feast",
+   "paper": "The Avenue Mail",
+   "host": "avenuemail.in"
+  },
+  "https://newsarenaindia.com/states/jaundice-outbreak-in-hamirpur-39-fall-ill/72139": {
+   "headline": "Jaundice outbreak in Hamirpur, 39 taken ill",
+   "paper": "News Arena India",
+   "host": "newsarenaindia.com"
+  },
+  "https://www.thegoan.net/goa-news/%EF%BB%BFdiarrhoeal-disease-situation-linked-to-contamination-of-stp-water-situation-under-control-south-goa-collector/145289.html": {
+   "headline": "Diarrhoeal disease situation linked to contamination of STP water; situation under control: South Goa collector",
+   "paper": "The Goan",
+   "host": "thegoan.net"
+  },
+  "https://english.hindusthansamachar.in/Encyc/2026/3/23/Wedding-Feast-Mishap-Leaves-35.php": {
+   "headline": "Wedding Feast Mishap Leaves 35 Ill in Karbi Anglong Village",
+   "paper": "english.hindusthansamachar.in",
+   "host": "english.hindusthansamachar.in"
+  },
+  "https://kashmirlife.net/jaundice-outbreak-in-south-kashmir-village-nearly-30-cases-reported-429669/": {
+   "headline": "Jaundice Outbreak in South Kashmir Village, Nearly 30 Cases Reported",
+   "paper": "Kashmir Life - Latest News & Breaking News from Kashmir",
+   "host": "kashmirlife.net"
+  },
+  "https://www.siasat.com/over-30-people-hospitalised-after-consuming-food-at-wedding-in-up-3442642/": {
+   "headline": "Over 30 people hospitalised after consuming food at wedding in UP",
+   "paper": "The Siasat Daily",
+   "host": "siasat.com"
+  },
+  "https://ommcomnews.com/odisha-news/over-a-dozen-schoolgirls-fall-sick-after-eating-hostel-food-in-mayurbhanj/": {
+   "headline": "Over A Dozen Schoolgirls Fall Sick After Eating Hostel Food In Mayurbhanj",
+   "paper": "Odisha News, Odisha Breaking News, Odisha Latest News || Ommcom News",
+   "host": "ommcomnews.com"
+  },
+  "https://www.business-standard.com/india-news/hundreds-fall-ill-after-suspected-water-contamination-in-jaipur-locality-126040400197_1.html": {
+   "headline": "Hundreds fall ill after suspected water contamination in Jaipur locality",
+   "paper": "business-standard.com",
+   "host": "business-standard.com"
+  },
+  "https://english.gujaratsamachar.com/news/gujarat/60-girl-students-from-sp-hostel-in-memnagar-fall-ill-after-meal-food-poisoning-suspected-86129674154": {
+   "headline": "60 girl students from SP Hostel in Memnagar fall ill after…",
+   "paper": "Gujarat Samachar",
+   "host": "english.gujaratsamachar.com"
+  },
+  "https://www.freepressjournal.in/india/rajasthan-mysterious-illness-in-salumbar-claims-five-young-children-in-five-days-triggering-panic-and-emergency-medical-response": {
+   "headline": "Rajasthan: Mysterious Illness In Salumbar Claims Five Young Children In Five Days, Triggering Panic And Emergency Medical Response",
+   "paper": "Free Press Journal",
+   "host": "freepressjournal.in"
+  },
+  "https://www.freepressjournal.in/mumbai/maharashtra-news-15-dengue-cases-reported-in-urans-koprolipandive-village-health-teams-intensify-fogging-and-surveillance-measures": {
+   "headline": "Maharashtra News: 15 Dengue Cases Reported In Uran’s Koproli–Pandive Village, Health Teams Intensify Fogging And Surveillance Measures",
+   "paper": "Free Press Journal",
+   "host": "freepressjournal.in"
+  },
+  "https://pudhari.news/maharashtra/marathwada/nanded/nanded-news-umri-kawalguda-bhandara-food-poisoning-250-people-hospitalized-mk94": {
+   "headline": "उमरी तालुक्यातील कावलगुडा (बु) येथे भंडाऱ्यातून 250 जणांना विषबाधा",
+   "paper": "Pudhari News",
+   "host": "pudhari.news"
+  },
+  "https://www.etvbharat.com/hi/state/burhanpur-heat-intensifies-outbreak-vomiting-diarrhea-additional-beds-district-hospital-madhya-pradesh-news-mps26040904311": {
+   "headline": "धूप व गर्मी बढ़ते ही बुरहानपुर में उल्टी-दस्त का प्रकोप, अस्पताल में अतिरिक्त बेड लगाए",
+   "paper": "ETV Bharat News",
+   "host": "etvbharat.com"
+  },
+  "https://www.orissapost.com/suspected-food-poisoning-leaves-128-students-sick/": {
+   "headline": "Suspected food poisoning leaves 128 students sick",
+   "paper": "Odisha News, Odisha Latest news, Odisha Daily - OrissaPOST",
+   "host": "orissapost.com"
+  },
+  "https://telanganatoday.com/heatwave-triggers-surge-in-gastroenteritis-cases-in-hyderabad": {
+   "headline": "Heatwave triggers surge in gastroenteritis cases in Hyderabad",
+   "paper": "Telangana Today",
+   "host": "telanganatoday.com"
+  },
+  "https://medicaldialogues.in/amp/news/education/medical-colleges/over-30-gandhi-medical-college-hyderabad-students-fall-ill-after-water-contamination-1-contracts-hepatitis-report-168759": {
+   "headline": "Over 30 Gandhi Medical College Hyderabad students fall ill after water Contamination, 1 contracts hepatitis: Report",
+   "paper": "Medical Dialogues",
+   "host": "medicaldialogues.in"
+  },
+  "https://odishatv.in/odisha/over-60-fall-sick-after-eating-funeral-meal-in-odishas-banki-11757199": {
+   "headline": "Over 60 fall sick after eating funeral meal in Odisha's Banki",
+   "paper": "OdishaTv",
+   "host": "odishatv.in"
+  },
+  "https://khabargaon.com/state/jharkhand-giridih-food-poisoning-bajto-panchayat-child-dies/25884": {
+   "headline": "गिरिडीह में पानी पूरी खाने से बच्चे की मौत, 60 से ज्यादा लोग बीमार, केस दर्ज",
+   "paper": "KhabarGaon",
+   "host": "khabargaon.com"
+  },
+  "https://kashmirobserver.net/2026/05/02/hepatitis-outbreak-among-children-in-srinagar-locality/": {
+   "headline": "Hepatitis Outbreak Among Children in Srinagar Locality",
+   "paper": "Kashmir Observer",
+   "host": "kashmirobserver.net"
+  },
+  "https://odishaconnect.com/jajpur-dahi-bara-food-poisoning-40-ill/": {
+   "headline": "Over 40 Fall Ill After Consuming Dahi Bara in Jajpur Village",
+   "paper": "Odisha Connect",
+   "host": "odishaconnect.com"
+  },
+  "https://odishatv.in/odisha/jaundice-outbreak-infects-13-in-kalahandi-village-16-more-under-suspicion-11812900": {
+   "headline": "Jaundice outbreak infects 13 in Kalahandi village, 16 more under suspicion",
+   "paper": "OdishaTv",
+   "host": "odishatv.in"
+  },
+  "https://www.dharitri.com/over-80-people-infected-after-eating-at-wedding-feast-in-balangir/": {
+   "headline": "ଭୋଜି ଖାଇ ବର୍ତ୍ତିଆ ଗାଁରେ ଝାଡାବାନ୍ତି; ୮୦ରୁ ଅଧିକ ଆକ୍ରାନ୍ତ, ଗାଁରେ ଡାକ୍ତରୀ ଦଳ",
+   "paper": "Dharitri Odia News",
+   "host": "dharitri.com"
+  },
+  "https://www.patrika.com/bhilai-news/vomiting-and-diarrhea-spread-in-former-cm-bhupesh-baghel-s-home-village-20575160": {
+   "headline": "Chhattisgarh News: पूर्व सीएम भूपेश बघेल के गृह ग्राम में फैला उल्टी-दस्त, 51 लोग बीमार, 21 अस्पताल में भर्ती",
+   "paper": "Patrika News",
+   "host": "patrika.com"
+  },
+  "https://article.wn.com/view/2026/05/14/Suspected_gastroenteritis_kills_53yearold_in_Mizoram_s_Lawng/": {
+   "headline": "502 Bad Gateway",
+   "paper": "article.wn.com",
+   "host": "article.wn.com"
+  },
+  "https://newswav.com/article/48-students-from-private-school-in-sri-ganganagar-suffer-food-poisoning-aft-A2605_fzPeYG": {
+   "headline": "48 students from private school in Sri Ganganagar suffer food poisoning after consuming lassi, chips",
+   "paper": "Newswav",
+   "host": "newswav.com"
+  },
+  "https://www.amarujala.com/uttar-pradesh/jaunpur/smallpox-outbreak-30-people-in-the-same-settlement-fall-ill-jaunpur-news-c-193-1-svns1025-155127-2026-05-14": {
+   "headline": "Jaunpur News: चेचक का प्रकोप, एक ही बस्ती के 30 लोग बीमार",
+   "paper": "Amar Ujala",
+   "host": "amarujala.com"
+  },
+  "https://www.headline8.news/assam/mass-food-poisoning-in-goreswar-leaves-over-100-people-ill-34642/": {
+   "headline": "Mass Food Poisoning in Goreswar Leaves Over 100 People Ill",
+   "paper": "Headline8",
+   "host": "headline8.news"
+  },
+  "https://newsarenaindia.com/states/17-jaundice-cases-reported-in-sundernagar/77981": {
+   "headline": "At least 17 cases of jaundice have surfaced in Ward No. 2 of Sundernagar Municipal Council in Mandi district, Himachal Pradesh, over the last few days, officials said on Friday.",
+   "paper": "News Arena India",
+   "host": "newsarenaindia.com"
+  },
+  "https://medicaldialogues.in/state-news/himachal-pradesh/viral-hepatitis-cases-rise-among-children-shimla-health-dept-intensifies-surveillance-171278": {
+   "headline": "Viral Hepatitis cases rise among children, Shimla Health Dept intensifies surveillance",
+   "paper": "medicaldialogues.in",
+   "host": "medicaldialogues.in"
+  },
+  "https://hindi.oneindia.com/news/punjab/punjab-sangrur-wedding-ceremony-70-people-fall-ill-after-having-food-news-hindi-1573215.html": {
+   "headline": "पंजाब के शादी समारोह में फूड पॉइजनिंग का कहर! संगरूर के 70 से ज्यादा लोग अस्पताल में भर्ती",
+   "paper": "https://hindi.oneindia.com",
+   "host": "hindi.oneindia.com"
+  },
+  "https://www.onmanorama.com/news/kerala/2026/06/06/over-40-students-under-treatment-for-suspected-food-poisoning-in-wayanad.html": {
+   "headline": "Over 40 students hospitalised in Wayanad; food poisoning suspected",
+   "paper": "@onmanorama",
+   "host": "onmanorama.com"
+  },
+  "https://www.aajtak.in/madhya-pradesh/story/mp-guna-municipal-negligence-ward-9-kids-suffer-jaundice-hepatitis-a-ntc-dhrj-rpti-2573070-2026-06-08": {
+   "headline": "इंदौर के बाद गुना में दूषित पानी का कहर! उल्टी-दस्त से डेढ़ दर्जन बीमार बच्चे अस्पताल में एडमिट",
+   "paper": "AajTak",
+   "host": "aajtak.in"
+  },
+  "https://www.onmanorama.com/news/kerala/2026/06/11/77-people-on-nipah-contact-list-in-kozhikode-two-in-highest-risk-category.amp.html": {
+   "headline": "77 people on Nipah contact list in Kozhikode, two in highest-risk category",
+   "paper": "@onmanorama",
+   "host": "onmanorama.com"
+  },
+  "https://www.patrika.com/bemetara-news/21-children-fall-ill-after-eating-gupchup-in-chhattisgarh-20662417": {
+   "headline": "Gupchup Eating: छत्तीसगढ़ में गुपचुप खाने से बिगड़ी 21 बच्चों की तबीयत, परिजनों में मचा हड़कंप",
+   "paper": "Patrika News",
+   "host": "patrika.com"
+  },
+  "https://www.amarujala.com/uttarakhand/chamoli/many-children-in-kimoli-village-are-suffering-from-jaundice-karnpryag-news-c-48-1-kpg1001-124524-2026-06-13": {
+   "headline": "Chamoli News: किमोली गांव में कई बच्चे पीलिया से पीड़ित",
+   "paper": "Amar Ujala",
+   "host": "amarujala.com"
+  },
+  "https://www.amarujala.com/madhya-pradesh/indore/indore-after-bhagirathpura-a-borehole-in-the-bangarda-area-has-now-spewed-contaminated-water-leaving-more-t-2026-06-16": {
+   "headline": "Indore News: भागीरथपुरा कांड के 6 माह बाद अब बांगड़दा क्षेत्र में दूषित पानी का कहर, दस से ज्यादा लोग बीमार",
+   "paper": "Amar Ujala",
+   "host": "amarujala.com"
+  },
+  "https://www.indiatodayne.in/assam/video/two-die-of-japanese-encephalitis-in-assams-barpeta-four-cases-confirmed-1410928-2026-06-19": {
+   "headline": "Two die of Japanese Encephalitis in Assam's Barpeta; four cases confirmed",
+   "paper": "India Today NE",
+   "host": "indiatodayne.in"
+  },
+  "https://www.indiatodayne.in/assam/story/rangia-reports-rise-in-japanese-encephalitis-cases-two-dead-health-department-intensifies-response-1412023-2026-06-22": {
+   "headline": "Rangia reports rise in Japanese Encephalitis cases, two dead, health department intensifies response",
+   "paper": "India Today NE",
+   "host": "indiatodayne.in"
+  },
+  "https://ommcomnews.com/odisha-news/over-50-fall-ill-in-suspected-diarrhoea-outbreak-in-jajpur-village/": {
+   "headline": "Over 50 Fall Ill In Suspected Diarrhoea Outbreak In Jajpur Village",
+   "paper": "Odisha News, Odisha Breaking News, Odisha Latest News || Ommcom News",
+   "host": "ommcomnews.com"
+  },
+  "https://keralakaumudi.com/kerala/general/a-young-man-died-of-food-poisoning-after-eating-food-from-a-toddy-shop-1769379": {
+   "headline": "ഷാപ്പിലെ മീൻതലക്കറിയും കള്ളും കഴിച്ചതോടെ അസ്വസ്ഥത, ഒരാൾ മരിച്ചു; അഞ്ച് പേർ ആശുപത്രിയിൽ",
+   "paper": "Keralakaumudi Daily",
+   "host": "keralakaumudi.com"
+  },
+  "https://www.amarujala.com/uttar-pradesh/mau/31-children-suffering-from-diarrhea-admitted-in-three-days-mau-news-c-295-1-svns1028-147689-2026-06-27": {
+   "headline": "Mau News: तीन दिन में डायरिया पीड़ित 31 बच्चे भर्ती",
+   "paper": "Amar Ujala",
+   "host": "amarujala.com"
+  },
+  "https://www.sentinelassam.com/north-east-india-news/assam-news/assam-58-people-hospitalised-after-suspected-food-poisoning-at-jonai-nam-kirtan": {
+   "headline": "Assam: 58 people hospitalised after suspected food poisoning at Jonai Nam-Kirtan",
+   "paper": "The Sentinel - of this Land, for its People",
+   "host": "sentinelassam.com"
+  },
+  "https://news.webindia123.com/news/articles/India/20260705/4471530.html": {
+   "headline": "E coli found in illegally sold drinking water causes vomiting, diarrhoea outbreak in Karnataka's Chikkaballapur village",
+   "paper": "news.webindia123.com",
+   "host": "news.webindia123.com"
+  },
+  "https://www.amarujala.com/jharkhand/ranchi/21-students-fall-ill-after-consuming-contaminated-food-in-dumkas-masalia-inquiry-demanded-ranchi-news-c-1-1-noi1475-4472142-2026-07-06": {
+   "headline": "Jharkhand News: दुमका के मसलिया में विषाक्त भोजन खाने से 21 छात्र-छात्राएं बीमार, जांच की मांग",
+   "paper": "Amar Ujala",
+   "host": "amarujala.com"
+  },
+  "https://www.deccanchronicle.com/amp/southern-states/telangana/12-gurukulam-students-fall-ill-after-meals-1968851": {
+   "headline": "12 Gurukulam Students Fall Ill After Meals",
+   "paper": "Deccan Chronicle",
+   "host": "deccanchronicle.com"
+  },
+  "https://www.etvbharat.com/en/state/three-children-die-of-chandipura-virus-in-gujarats-sabarkantha-enn26070903718": {
+   "headline": "Three Children Die Of Chandipura Virus In Gujarat's Sabarkantha",
+   "paper": "ETV Bharat News",
+   "host": "etvbharat.com"
+  },
+  "https://www.deccanchronicle.com/amp/southern-states/telangana/over-40-pvtg-gurukul-students-fall-ill-after-eating-khichdi-in-nagarkurnool-food-samples-sent-for-testing-1969723": {
+   "headline": "Over 40 PVTG Gurukul Students Fall Ill After Eating Khichdi in Nagarkurnool; Food Samples Sent for Testing",
+   "paper": "Deccan Chronicle",
+   "host": "deccanchronicle.com"
+  },
+  "https://www.nationalheraldindia.com/national/over-45-students-fall-ill-after-hostel-meal-in-karnatakas-kalaburagi": {
+   "headline": "Over 45 students fall ill after hostel meal in Karnataka’s Kalaburagi",
+   "paper": "National Herald",
+   "host": "nationalheraldindia.com"
+  },
+  "https://www.republicworld.com/india/11-students-hospitalised-after-suspected-food-poisoning-at-residential-school-in-karnataka-2026-07-10-131890": {
+   "headline": "11 Students Hospitalised After Suspected Food Poisoning At Residential School In Karnataka",
+   "paper": "Republic World",
+   "host": "republicworld.com"
+  },
+  "https://www.freepressjournal.in/mumbai/maharashtra-40-hostel-students-fall-ill-after-consuming-suspected-poisonous-meal-in-nandurbar-food-samples-taken-for-further-investigation": {
+   "headline": "Maharashtra: 40 Hostel Students Fall Ill After Consuming Suspected Poisonous Meal In Nandurbar; Food Samples Taken For Further Investigation",
+   "paper": "Free Press Journal",
+   "host": "freepressjournal.in"
+  },
+  "https://freepressjournal.in/indore/contaminated-well-water-sickens-more-than-80-villagers-in-mps-ratlam-21-hospitalised-discharged": {
+   "headline": "Contaminated Well Water Sickens More Than 80 Villagers In MP",
+   "paper": "Free Press Journal",
+   "host": "freepressjournal.in"
+  },
+  "https://www.amarujala.com/himachal-pradesh/kullu/jaundice-outbreak-in-the-city-28-people-including-15-children-hospitalized-kullu-news-c-89-1-ssml1012-182066-2026-07-21": {
+   "headline": "Kullu News: शहर में फैला पीलिया, 15 बच्चों समेत 28 लोग अस्पताल में भर्ती",
+   "paper": "Amar Ujala",
+   "host": "amarujala.com"
+  },
+  "https://www.orissapost.com/?p=885950": {
+   "headline": "Over 50 residential school girls fall ill after consuming chhatua in Mayurbhanj",
+   "paper": "Odisha News, Odisha Latest news, Odisha Daily - OrissaPOST",
+   "host": "orissapost.com"
+  },
+  "https://navbharatlive.com/maharashtra/amravati/melghat-70-80-tribal-students-suffer-food-poisoning-at-government-ashram-school-dharni-1889083.html": {
+   "headline": "छात्रों की सेहत से खिलवाड़! धारणी के आदिवासी आश्रम स्कूल में फूड पॉइजनिंग, मची अफरा-तफरी",
+   "paper": "Navbharat Live",
+   "host": "navbharatlive.com"
+  },
+  "https://www.etvbharat.com/hi/state/kanker-malaria-outbreak-2-students-death-11-hostel-children-test-positive-cts26072603674": {
+   "headline": "कांकेर में मलेरिया से 2 छात्रों की मौत, 2 छात्रावासों से 11 बच्चे मिले पॉजिटिव, स्वास्थ्य विभाग का अलर्ट",
+   "paper": "ETV Bharat News",
+   "host": "etvbharat.com"
+  },
+  "https://www.etvbharat.com/en/state/33-students-ill-after-eating-midday-meal-containing-dead-lizard-in-puri-school-enn26072806727": {
+   "headline": "33 Students Ill After Eating Midday Meal Containing Dead Lizard In Puri School",
+   "paper": "ETV Bharat News",
+   "host": "etvbharat.com"
+  },
+  "https://www.patrika.com/kawardha-news/3-dead-and-50-malaria-positive-20789222": {
+   "headline": "मलेरिया से सहमा छत्तीसगढ़! कवर्धा-कांकेर में मौतें, 50 नए संक्रमित, बस्तर सबसे ज्यादा प्रभावित",
+   "paper": "Patrika News",
+   "host": "patrika.com"
+  },
+  "https://keralakaumudi.com/local/kannur/local-news-kannur-1786096": {
+   "headline": "ആറളം പഞ്ചായത്തിൽ മഞ്ഞപ്പിത്തം പടരുന്നു,   44 പേർക്ക് രോഗബാധ, ഒരു മരണം",
+   "paper": "Keralakaumudi Daily",
+   "host": "keralakaumudi.com"
+  },
+  "https://www.patrika.com/ahmedabad-news/chandipura-virus-case-detected-in-patan-7-year-old-girl-tests-positive-20802338": {
+   "headline": "Chandipura virus: 2 बच्चों की मौत के बाद पाटण में चांदीपुरा वायरस का एक और मामला, 7 साल की मासूम ICU में भर्ती",
+   "paper": "Patrika News",
+   "host": "patrika.com"
+  },
+  "https://telanganatoday.com/students-taken-ill-after-food-poisoning-at-girls-ashram-school-in-warangals-wardhannapet": {
+   "headline": "Students taken ill after food poisoning at Girls’ Ashram School in Warangal’s Wardhannapet",
+   "paper": "Telangana Today",
+   "host": "telanganatoday.com"
+  },
+  "https://www.deccanchronicle.com/amp/southern-states/telangana/22-students-fall-ill-food-poisoning-at-private-school-hostel-1976383": {
+   "headline": "22 Students Fall Ill; ‘Food Poisoning’ At Private School Hostel",
+   "paper": "Deccan Chronicle",
+   "host": "deccanchronicle.com"
+  },
+  "https://www.amarujala.com/madhya-pradesh/shivpuri-news-56-suffer-food-poisoning-after-consuming-stale-kheer-at-religious-feast-one-critical-2026-08-04": {
+   "headline": "Shivpuri: भंडारे की बासी खीर खाने से 56 लोग फूड पॉइजनिंग का शिकार, एक की हालत गंभीर, अलर्ट पर स्वास्थ्य विभाग",
+   "paper": "Amar Ujala",
+   "host": "amarujala.com"
+  },
+  "https://www.amarujala.com/uttarakhand/pithoragarh/viral-and-diarrhea-outbreak-in-kanar-village-pithoragarh-2026-08-05": {
+   "headline": "Pithoragarh: कनार गांव में फैला वायरल और डायरिया, हेलीकॉप्टर से पहुंची मदद; बीमार ग्रामीणों का किया इलाज",
+   "paper": "Amar Ujala",
+   "host": "amarujala.com"
+  },
+  "https://www.etvbharat.com/hi/state/more-than-30-people-infected-by-contaminated-drinking-water-in-sirsa-more-than-30-people-infected-due-to-contaminated-drinking-water-in-sirsa-health-department-surveyed-423-households-and-sent-samples-for-testing-hrs26080503509": {
+   "headline": "सिरसा में दूषित पानी से बच्चे समेत 30 से ज्यादा लोग संक्रमित, 423 घरों का स्वास्थ विभाग ने किया सर्वे, जांच के लिए भेजा सैंपल",
+   "paper": "ETV Bharat News",
+   "host": "etvbharat.com"
+  },
+  "https://www.amarujala.com/delhi-ncr/noida/25-people-fall-ill-after-drinking-contaminated-water-at-saviour-greenarch-noida-news-c-23-1-lko1064-102494-2026-08-06": {
+   "headline": "Noida News: सेवियर ग्रीन आर्क में दूषित पानी पीने से 25 लोग बीमार",
+   "paper": "Amar Ujala",
+   "host": "amarujala.com"
+  },
+  "https://knewsodisha.com/state/over-70-people-hospitalized-with-diarrhea-and-vomiting-after-a-feast-784327": {
+   "headline": "People Hospitalized: ଭୋଜି ଖାଇ ଝାଡ଼ାବାନ୍ତିରେ ଆକ୍ରାନ୍ତ, ୭୦ରୁ ଅଧିକ ଲୋକ ହସ୍ପିଟାଲରେ ଭର୍ତ୍ତି",
+   "paper": "KNews Odisha",
+   "host": "knewsodisha.com"
+  },
+  "https://nagalandtribune.in/suspected-food-poisoning-leaves-28-ill-after-wokha-birthday-gathering/": {
+   "headline": "Suspected food poisoning leaves 28 ill after Wokha birthday gathering",
+   "paper": "Nagaland Tribune",
+   "host": "nagalandtribune.in"
+  },
+  "https://keralakaumudi.com/local/malappuram/local-news--malappuram-1788803": {
+   "headline": "മലയോര മേഖലയിൽ പനിയും മഞ്ഞപ്പിത്തവും  പടരുന്നു\r\nഅതീവ ജാഗ്രതയിൽ ആരോഗ്യ വകുപ്പ്",
+   "paper": "Keralakaumudi Daily",
+   "host": "keralakaumudi.com"
+  },
+  "https://www.amarujala.com/chhattisgarh/ambikapur/malaria-wreaks-havoc-in-udaipur-region-39-patients-from-pahari-korwa-and-pando-communities-test-positive-ambikapur-news-c-1-1-noi1488-4589182-2026-08-08": {
+   "headline": "CG News: सरगुजा के पहाड़ी गांवों में मलेरिया की दस्तक, 39 मरीज मिले; स्वास्थ्य विभाग का सघन जांच अभियान जारी",
+   "paper": "Amar Ujala",
+   "host": "amarujala.com"
+  },
+  "https://bilkulonline.com/2026/08/11/over-165-fall-ill-after-consuming-prasad-in-bihars-khagaria/": {
+   "headline": "Over 165 fall ill after consuming 'prasad' in Bihar's Khagaria",
+   "paper": "Bilkul Online",
+   "host": "bilkulonline.com"
+  },
+  "https://www.headline8.news/assam/suspected-food-poisoning-in-dima-hasao-leaves-60-hospitalised-after-community-event-40537/": {
+   "headline": "Suspected Food Poisoning in Dima Hasao Leaves 60 Hospitalised After Community Event",
+   "paper": "Headline8",
+   "host": "headline8.news"
+  },
+  "https://telanganatoday.com/twenty-five-students-taken-ill-after-having-sunday-dinner-at-kgbv-maddur": {
+   "headline": "Twenty five students taken ill after having Sunday dinner at KGBV Maddur",
+   "paper": "Telangana Today",
+   "host": "telanganatoday.com"
+  },
+  "https://www.etvbharat.com/en/state/nearly-40-children-fall-ill-several-hospitalised-after-eating-kheer-mid-day-meal-in-himachal-pradesh-kullu-school-enn26081900743": {
+   "headline": "Nearly 40 Children Fall Ill, Several Hospitalised After Having Mid-day Meal Kheer At Himachal School",
+   "paper": "ETV Bharat News",
+   "host": "etvbharat.com"
+  },
+  "https://dailypioneer.com/india/24-tribal-children-die-in-mps-balaghat": {
+   "headline": "24 tribal children die in MP’s Balaghat",
+   "paper": "The Pioneer",
+   "host": "dailypioneer.com"
+  },
+  "https://saamtv.esakal.com/maharashtra/palghar-tribal-ashram-school-incident-1st-class-student-dies-under-suspicious-circumstances-in-masvan-ashram-bbj88": {
+   "headline": "Palghar Tribal Ashram School : आदिवासी आश्रमशाळेत धक्कादायक घटना! पहिलीत शिकणाऱ्या विद्यार्थ्याचा संशयास्पद मृत्यू",
+   "paper": "Marathi News | Saam TV",
+   "host": "saamtv.esakal.com"
+  },
+  "https://odishatv.in/odisha/fever-outbreak-in-odishas-rayagada-2-children-die-quack-treatment-under-scanner-12425193": {
+   "headline": "Fever outbreak in Odisha’s Rayagada: 2 children die, ‘quack’ treatment under scanner",
+   "paper": "OdishaTv",
+   "host": "odishatv.in"
+  },
+  "https://openthemagazine.com/india/when-school-lunch-becomes-a-health-scare-why-the-kota-incident-is-putting-indias-mid-day-meal-system-back-in-focus": {
+   "headline": "When school lunch becomes a health scare: Why the Kota incident is putting India’s mid-day meal system back in focus",
+   "paper": "Open Magazine",
+   "host": "openthemagazine.com"
+  },
+  "https://pudhari.news/maharashtra/vidarbha/chandrapur/chandrapur-jivati-ashram-school-food-poisoning-lizard-found-in-meal-30-students-ill-ng81": {
+   "headline": "Chandrapur Breaking  : डाळ-भाजीत पडली जिवंत पाल; जिवतीच्या आश्रमशाळेत ३० विद्यार्थ्यांना विषबाधा",
+   "paper": "Pudhari News",
+   "host": "pudhari.news"
+  },
+  "https://www.amarujala.com/madhya-pradesh/shivpuri/four-children-from-the-same-family-died-in-shivpuri-within-10-days-their-condition-deteriorated-following-fever-vomiting-and-diarrhea-shivpuri-news-c-1-1-noi1227-4677471-2026-09-02": {
+   "headline": "शिवपुरी: 10 दिन के भीतर एक ही परिवार के चार बच्चों की मौत, बुखार-उल्टी-दस्त के बाद बिगड़ी तबीयत",
+   "paper": "Amar Ujala",
+   "host": "amarujala.com"
+  },
+  "https://www.esakal.com/uttar-maharashtra/nashik/todays-latest-marathi-news-klw26b04662-txt-khamain3-20260905043336": {
+   "headline": "विसापूरसह 5 आश्रमशाळांमधील 34 विद्यार्थी उपजिल्हा रुग्णालयात दाखल",
+   "paper": "Marathi News Esakal",
+   "host": "esakal.com"
+  },
+  "https://www.headline8.news/as/assam/10-seriously-ill-due-to-food-poisoning-in-jonai-14903/": {
+   "headline": "জোনাইত খাদ্যত বিষক্ৰিয়া হৈ গুৰুতৰভাৱে অসুস্থ ১০",
+   "paper": "Headline8",
+   "host": "headline8.news"
+  },
+  "https://news24online.com/india/jaundice-outbreak-in-nainital-over-100-fall-sick-2-dead-as-suspected-water-contamination-sparks-fear/917184/": {
+   "headline": "Jaundice outbreak in Nainital: Over 100 fall sick, 2 dead as suspected water contamination sparks fear",
+   "paper": "news24online.com",
+   "host": "news24online.com"
+  },
+  "https://sambadenglish.com/latest-news/bhadrak-sevashram-school-students-fall-ill-after-lizard-found-in-mid-day-meal-all-stable-12504139": {
+   "headline": "Bhadrak sevashram school students fall ill after lizard found in mid-day meal; all stable",
+   "paper": "Sambad English",
+   "host": "sambadenglish.com"
+  },
+  "https://www.aajtak.in/bihar/story/bagaha-golgappa-food-poisoning-bhawal-village-lclcn-strc-2641536-2026-09-12": {
+   "headline": "ठेले पर गोलगप्पे खाने के बाद बीमार पड़े दर्जनों लोग, 8 लोग अस्पताल में भर्ती",
+   "paper": "AajTak",
+   "host": "aajtak.in"
+  },
+  "https://www.aajtak.in/bihar/story/patna-bihta-shraddh-feast-food-poisoning-20-people-hospitalized-lcla-strc-2643547-2026-09-16": {
+   "headline": "श्राद्ध का भोज खाया, फिर एक-एक कर बिगड़ने लगी तबीयत... पटना के गांव में 20 से ज्यादा लोग अस्पताल पहुंचे",
+   "paper": "AajTak",
+   "host": "aajtak.in"
+  },
+  "https://knewsodisha.com/state/diarrhoea-outbreak-in-nabarangpur-over-20-affected-790929": {
+   "headline": "Diarrhoea Outbreak : ଉମରକୋଟରେ ଝାଡ଼ାବାନ୍ତି ଆତଙ୍କ , ଜଣେ ଶିଶୁ ମୃତ ୨୫ରୁ ଅଧିକ ଅସୁସ୍ଥ",
+   "paper": "KNews Odisha",
+   "host": "knewsodisha.com"
+  },
+  "https://odishabytes.com/jaundice-outbreak-at-govt-residential-school-in-odishas-rayagada-70-girls-test-positive/": {
+   "headline": "Jaundice Outbreak At Govt Residential School In Odisha’s Rayagada; 70 Girls Test Positive",
+   "paper": "OdishaBytes",
+   "host": "odishabytes.com"
+  },
+  "https://www.onmanorama.com/news/kerala/2026/09/18/chickenpox-outbreak-kayamkulam.amp.html": {
+   "headline": "Chickenpox outbreak in Kayamkulam schools prompts high alert",
+   "paper": "@onmanorama",
+   "host": "onmanorama.com"
+  },
+  "https://ddindia.co.in/2026/09/dengue-cases-rise-across-tamil-nadu-amid-monsoon-chennai-worst-affected/": {
+   "headline": "Dengue cases rise across Tamil Nadu amid monsoon; Chennai worst-affected",
+   "paper": "DD India",
+   "host": "ddindia.co.in"
+  },
+  "https://www.businesstoday.in/india/story/dead-lizard-in-sambhar-40-students-fall-ill-after-consuming-school-breakfast-authorities-clean-school-kitchen-557839-2026-09-25": {
+   "headline": "Dead lizard in sambhar: 40 students fall ill after consuming school breakfast, authorities clean school kitchen",
+   "paper": "Business Today",
+   "host": "businesstoday.in"
+  },
+  "https://pudhari.news/maharashtra/satara/satara-taliye-contaminated-water-gastro-like-infection-250-affected-sk95": {
+   "headline": "Satara News : दूषित पाण्यामुळे तळीये येथे गॅस्ट्रो सदृश्य लागण; २५० रुग्ण बाधित",
+   "paper": "Pudhari News",
+   "host": "pudhari.news"
+  },
+  "https://www.indiatodayne.in/assam/video/assam-cit-kokrajhar-students-protest-after-over-60-fall-ill-in-suspected-food-poisoning-case-1456262-2026-09-28": {
+   "headline": "Assam: CIT Kokrajhar students protest after over 60 fall ill in suspected food poisoning case",
+   "paper": "India Today NE",
+   "host": "indiatodayne.in"
+  },
+  "https://english.gujaratsamachar.com/news/ahmedabad/gnlu-students-at-health-risk-177-students-fall-sick-that-includes-93-dengue-cases-amid-severe-outbreak-and-sanitation-crisis-80146667251": {
+   "headline": "GNLU Students At Health RIsk: 177 Students Fall Sick that i…",
+   "paper": "Gujarat Samachar",
+   "host": "english.gujaratsamachar.com"
+  },
+  "https://www.prameyanews7.com/diarrhea-outbreak-in-the-village": {
+   "headline": "ଗାଁରେ ବ୍ୟାପିଛି ଝାଡ଼ାବାନ୍ତି ! ‎ଜଣକର ଗଲାଣି ଜୀବନ, ୭ ଆକ୍ରାନ୍ତ ଚିକିତ୍ସାଧୀନ",
+   "paper": "prameyanews7.com",
+   "host": "prameyanews7.com"
+  },
+  "https://palpalindia.com/2026/09/30/Jharkhand-48-children-fall-ill-after-eating-mid-day-meal-in-Koderma-hospitalised-with-stomach-pain-and-food-poisoning.html": {
+   "headline": "झारखंड: मध्यान्ह भोजन खाने से 48 बच्चे बीमार, पेट दर्द के बाद अस्पताल में भर्ती, फूड पॉइजनिंग की आशंका",
+   "paper": "palpalindia",
+   "host": "palpalindia.com"
+  },
+  "https://pudhari.news/maharashtra/satara/satara-bhuinj-region-dengue-outbreak-250-patients-sk95": {
+   "headline": "Satara Dengue Outbreak : भुईंज पंचक्रोशीत डेंग्यूची साथ; २५० रुग्ण",
+   "paper": "Pudhari News",
+   "host": "pudhari.news"
+  },
+  "https://www.amarujala.com/madhya-pradesh/morena/outbreak-of-dengue-and-viral-fever-panic-following-the-deaths-of-two-women-morena-news-c-1-1-noi1227-4806812-2026-10-07": {
+   "headline": "मुरैना: माधोगढ़ गांव में डेंगू-वायरल फीवर का कहर, 150 से 200 लोग बीमार; दो महिलाओं की मौत से मचा हड़कंप",
+   "paper": "Amar Ujala",
+   "host": "amarujala.com"
+  },
+  "https://www.amarujala.com/uttar-pradesh/budaun/fever-outbreak-wreaks-havoc-in-naithu-village-six-dead-including-a-boy-and-two-teenage-girls-in-20-days-badaun-news-c-123-1-sbly1001-174899-2026-10-08": {
+   "headline": "Budaun News: नैथू गांव में बुखार से हाहाकार, 20 दिन में बालक व दो किशोरियों सहित छह की मौत",
+   "paper": "Amar Ujala",
+   "host": "amarujala.com"
+  },
+  "https://www.orissapost.com/46-girls-fall-ill-at-manatri-ssd-hostel/": {
+   "headline": "46 girls fall ill at Manatri SSD hostel",
+   "paper": "Odisha News, Odisha Latest news, Odisha Daily - OrissaPOST",
+   "host": "orissapost.com"
+  },
+  "https://www.headline8.news/assam/four-family-members-fall-ill-after-suspected-food-poisoning-in-fakiragram-13-year-old-girl-dies-44053/": {
+   "headline": "Four Family Members Fall Ill After Suspected Food Poisoning in Fakiragram; 13-Year-Old Girl Dies",
+   "paper": "Headline8",
+   "host": "headline8.news"
+  },
+  "https://www.patrika.com/en/pali-news/rajasthan-pali-people-fall-sick-after-feast-children-admitted-bangar-hospital-20973221": {
+   "headline": "Around 250 Fall Ill After Feast in Rajasthan’s Pali, Several Children in Serious Condition",
+   "paper": "Patrika News",
+   "host": "patrika.com"
+  },
+  "https://www.freepressjournal.in/bhopal/13-students-hospitalised-after-suspected-food-poisoning-at-government-residential-school-in-bhopal-lizard-allegedly-found-in-meal": {
+   "headline": "13 Students Hospitalised After Suspected Food Poisoning At Government Residential School In Bhopal, Lizard Allegedly Found In Meal",
+   "paper": "Free Press Journal",
+   "host": "freepressjournal.in"
+  },
+  "https://www.freepressjournal.in/bhopal/40-students-hospitalised-after-eating-manit-hostel-mess-food-in-bhopal-seven-samples-sent-for-testing": {
+   "headline": "40 Students Hospitalised After Eating MANIT Hostel Mess Food In Bhopal, Seven Samples Sent For Testing",
+   "paper": "Free Press Journal",
+   "host": "freepressjournal.in"
+  },
+  "https://ommcomnews.com/odisha-news/couple-dies-of-suspected-food-poisoning-in-mayurbhanj/": {
+   "headline": "Couple Dies Of Suspected Food Poisoning In Mayurbhanj",
+   "paper": "Odisha News, Odisha Breaking News, Odisha Latest News || Ommcom News",
+   "host": "ommcomnews.com"
+  },
+  "https://www.prabhatkhabar.com/state/uttar-pradesh/rampur-news-navratri-kuttu-atta-food-poisoning-25-people-sick-seven-family-members-hospitalized": {
+   "headline": "नवरात्र के व्रत में कुट्टू के आटे से बनी पकौड़ी-पूरी खाते ही मचा हड़कंप, एक ही परिवार के 7 समेत 25 बीमार, जानें पूरा मामला",
+   "paper": "Prabhat Khabar",
+   "host": "prabhatkhabar.com"
+  },
+  "https://www.jagran.com/uttar-pradesh/noida-16-ill-in-ghaziabad-after-eating-kuttu-atta-during-navratri-40402078.html": {
+   "headline": "नवरात्र व्रत में कुट्टू का आटा पड़ा भारी, गाजियाबाद में 16 लोग बीमार",
+   "paper": "Jagran",
+   "host": "jagran.com"
+  },
+  "https://indianexpress.com/article/india/dengue-cases-surge-jammu-district-10921232/": {
+   "headline": "Dengue surge in a Jammu district puts authorities on their toes",
+   "paper": "The Indian Express",
+   "host": "indianexpress.com"
+  },
+  "https://www.uniindia.com/south-india/health-kerala-jaundice/213238": {
+   "headline": "Jaundice outbreak in Malappuram affects six pan…",
+   "paper": "UNI India",
+   "host": "uniindia.com"
+  },
+  "https://www.rediff.com/news/commentary/2026/oct/15/manipur-84-bsf-jawans-hospitalised-for-food-poisoning/255c25e1ba9938c7522ac0598860cd7d": {
+   "headline": "Manipur: 84 BSF jawans hospitalised for 'food poisoning'",
+   "paper": "rediff.com",
+   "host": "rediff.com"
+  },
+  "https://www.etvbharat.com/hi/state/mandsaur-malaria-outbreaks-two-children-death-100-villagers-ill-jabalpur-road-accident-3-death-mps26101801278": {
+   "headline": "मंदसौर में मलेरिया का कहर! 2 बच्चों की मौत, 100 ग्रामीणों को बुखार, मलेरिया की पुष्टि से दहशत",
+   "paper": "ETV Bharat News",
+   "host": "etvbharat.com"
+  },
+  "https://www.uniindia.com/west-india/health-navratri-feast-illness/221246": {
+   "headline": "Maha: Around 300 fall ill after Navratri feast…",
+   "paper": "UNI India",
+   "host": "uniindia.com"
+  },
+  "https://www.amarujala.com/uttar-pradesh/varanasi/four-deaths-in-one-month-in-mangalpur-village-people-suffering-from-fever-and-joint-pain-in-varanasi-2026-10-24": {
+   "headline": "एक महीने में चार मौतों से दहशत: वाराणसी के मंगलपुर गांव में हुई घटना; तेज बुखार, जोड़ों में दर्द से परेशान लोग",
+   "paper": "Amar Ujala",
+   "host": "amarujala.com"
+  },
+  "https://health.medicaldialogues.in/latest-news/17-hospitalised-in-amethi-after-consuming-food-at-fair-182347": {
+   "headline": "17 hospitalised in Amethi after consuming food at fair",
+   "paper": "health.medicaldialogues.in",
+   "host": "health.medicaldialogues.in"
+  },
+  "https://www.esakal.com/mumbai/bhandup-news-70-to-100-people-suffer-food-poisoning-at-wedding-feast-bride-groom-and-wedding-guests-admitted-hospital-mvk02": {
+   "headline": "Mumbai Food Poisoning: लग्नाच्या जेवणातून ७०-१०० जणांना विषबाधा, वधू-वरासह वऱ्हाडी रुग्णालयात दाखल; मुंबईत खळबळ",
+   "paper": "Marathi News Esakal",
+   "host": "esakal.com"
+  },
+  "https://www.hindustantimes.com/cities/pune-news/pune-logs-843-dengue-cases-in-october-highest-monthly-tally-this-year-101793646257502.html": {
+   "headline": "Pune logs 843 dengue cases in October, highest monthly tally this year",
+   "paper": "Hindustan Times",
+   "host": "hindustantimes.com"
+  },
+  "https://www.sentinelassam.com/breakingnews/assam-engineering-college-students-fall-ill-after-dead-monkey-found-in-hostel-water-tank": {
+   "headline": "Assam Engineering College:  Students Fall Ill After Dead Monkey Found in Hostel Water Tank",
+   "paper": "The Sentinel - of this Land, for its People",
+   "host": "sentinelassam.com"
+  },
+  "https://knewsodisha.com/state/diarrhoea-outbreak-at-vani-vihar-womens-hostel-798086": {
+   "headline": "Utkal University: ବାଣୀବିହାର ମହିଳା ହଷ୍ଟେଲରେ ଜଣ୍ଡିସ ଆତଙ୍କ ସହ ବ୍ୟାପୁଛି ଝାଡ଼ାବାନ୍ତି, ସ୍ପଷ୍ଟୀକରଣ ରଖିଲେ ବିଶ୍ୱବିଦ୍ୟାଳୟ କତୃପକ୍ଷ",
+   "paper": "KNews Odisha",
+   "host": "knewsodisha.com"
+  },
+  "https://news.careers360.com/kerala-wayanad-school-shut-for-week-after-around-100-students-fell-ill/amp": {
+   "headline": "Kerala: Wayanad school shut for a week after around 100 students fell ill",
+   "paper": "Careers360",
+   "host": "news.careers360.com"
+  },
+  "https://www.newindianexpress.com/states/odisha/2026/Nov/04/over-300-students-of-vedic-college-in-jaundice-grip-biju-janata-dal": {
+   "headline": "Over 300 students of Vedic college in jaundice grip: Biju Janata Dal",
+   "paper": "The New Indian Express",
+   "host": "newindianexpress.com"
+  },
+  "https://pudhari.news/maharashtra/raigad/alibag-borlipanchatan-308-diarrhea-cases-health-department-survey-ab96": {
+   "headline": "Alibag Diarrhea Outbreak : बोर्लीपंचतन परिसरात अतिसाराचे ३०८ रुग्ण",
+   "paper": "Pudhari News",
+   "host": "pudhari.news"
+  },
+  "https://telanganatoday.com/suspected-food-poisoning-leaves-30-hospitalised-in-ups-siddharthnagar": {
+   "headline": "Suspected food poisoning leaves 30 hospitalised in UP’s Siddharthnagar",
+   "paper": "Telangana Today",
+   "host": "telanganatoday.com"
+  },
+  "https://www.amarujala.com/lucknow/malihabad-three-children-from-one-household-die-within-four-days-panic-ensues-in-the-village-2026-11-12": {
+   "headline": "लखनऊ: चार दिनों में एक घर के तीन बच्चों की मौत, गांव में हड़कंप, पिता बोले- तीनों को हल्का बुखार था",
+   "paper": "Amar Ujala",
+   "host": "amarujala.com"
+  },
+  "https://www.esakal.com/vidarbha/dengue-outbreak-kutki-village-hinganghat-wardha-health-alert-vss03": {
+   "headline": "Wardha News:  कुटकीत डेंग्यूचा कहर; बालिकेचा मृत्यू ;१५ जणांना लागण, ३०० लोकसंख्येच्या गावात आरोग्याचा प्रश्न ऐरणीवर",
+   "paper": "Marathi News Esakal",
+   "host": "esakal.com"
+  },
+  "https://www.etvbharat.com/hi/state/sirohi-pindwara-bhula-unknown-disease-two-children-death-health-department-alert-rjs26111503561": {
+   "headline": "सिरोही के पिंडवाड़ा-भूला में अज्ञात बीमारी से दो बच्चों की मौत, स्वास्थ्य विभाग अलर्ट",
+   "paper": "ETV Bharat News",
+   "host": "etvbharat.com"
+  },
+  "https://www.keralakaumudi.com/en/kerala/general/kariavattom-campus-closed-following-dengue-outbreak-1827281": {
+   "headline": "Kariavattom campus, hostels closed following dengue fever outbreak",
+   "paper": "Keralakaumudi Daily",
+   "host": "keralakaumudi.com"
+  },
+  "https://www.thehindu.com/news/national/andhra-pradesh/nearly-40-students-of-kgbv-at-gummagatta-in-andhras-anantapur-district-fall-ill-after-dinner/article71710864.ece": {
+   "headline": "Nearly 40 KGBV students fall ill after dinner in Anantapur district",
+   "paper": "The Hindu",
+   "host": "thehindu.com"
+  },
+  "https://www.esakal.com/satara/40-people-contract-dengue-like-illness-in-mundhe-panic-grips-village-pjp78": {
+   "headline": "Dengue-Like Infection : मुंढेत ४० जणांना डेंगीसदृश्य लागण; गावात खळबळ",
+   "paper": "Marathi News Esakal",
+   "host": "esakal.com"
+  },
+  "https://www.eenadu.net/breaking-news/426013421": {
+   "headline": "HCUలో ఫుడ్‌ పాయిజన్‌",
+   "paper": "EENADU",
+   "host": "eenadu.net"
+  },
+  "https://www.ibc24.in/muzaffarnagar/up-40-people-fell-ill-after-eating-carrot-halwa-at-a-wedding-ceremony-in-muzaffarnagar-3837666.html": {
+   "headline": "उप्र : मुजफ्फरनगर में शादी समारोह में ‘गाजर का हलवा’ खाने से 40 लोग बीमार",
+   "paper": "IBC24",
+   "host": "ibc24.in"
+  },
+  "https://www.thehindu.com/news/national/madhya-pradesh/over-100-children-12-adults-hospitalised-after-eating-chowmein-at-village-fair-in-madhya-pradesh/article71730680.ece": {
+   "headline": "Over 100 children, 12 adults hospitalised after eating ‘chowmein’ at village fair in Madhya Pradesh",
+   "paper": "The Hindu",
+   "host": "thehindu.com"
+  },
+  "https://lagatar.in/jharkhand-over-200-people-fall-ill-after-housewarming-feast-in-palamu-dc-ordered-to-treatment-and-an-investigation": {
+   "headline": "झारखंडः पलामू में गृह प्रवेश का भोज खाकर बीमार पड़े 200 से अधिक लोग, इलाज जारी, डीसी ने दिए जांच के निर्देश",
+   "paper": "Lagatar Media Pvt. Ltd.",
+   "host": "lagatar.in"
+  },
+  "https://timesofindia.indiatimes.com/city/jaipur/10-test-positive-for-hepatitis-a-after-water-contamination-in-kota-village/articleshow/136080857.cms": {
+   "headline": "10 test positive for Hepatitis A after water contamination in Kota village",
+   "paper": "The Times of India",
+   "host": "timesofindia.indiatimes.com"
+  },
+  "https://www.utkalpost.com/food-poisoning-in-angul-15-critical-after-consuming-biryani/": {
+   "headline": "Food poisoning in Angul, 15 people said to be critical",
+   "paper": "The Utkal Post",
+   "host": "utkalpost.com"
+  },
+  "https://www.jaimaharashtranews.com/maharashtra-marathi-news/bhiwandi-food-poisoning-incident-after-shawarma-consumption-leaves-seventeen-people-including-children-hospitalized/992291": {
+   "headline": "स्ट्रीट फूड खाताय? सावधान! भिवंडीत शोरमा खाल्ल्याने 17 जणांना विषबाधा, लहान मुलांचाही समावेश",
+   "paper": "jaimaharashtranews",
+   "host": "jaimaharashtranews.com"
+  },
+  "https://www.hmtvlive.com/telugu-news/medak-sangareddy/jogipet-hostel-food-poisoning-15-girls-ill-probe-demanded-217090": {
+   "headline": "Sangareddy: జోగిపేట హాస్టల్‌లో ఫుడ్ పాయిజన్.. 15 మంది విద్యార్థినులకు అస్వస్థత",
+   "paper": "hmtvlive.com",
+   "host": "hmtvlive.com"
+  },
+  "https://www.etvbharat.com/en/state/bundi-food-poisoning-sawamani-feast-leaves-many-hospitalized-panic-in-hindoli-pipaliya-village-enn26112608415": {
+   "headline": "60 Fall Ill After Having Food At Religious Event In Rajasthan's Bundi",
+   "paper": "ETV Bharat News",
+   "host": "etvbharat.com"
+  },
+  "https://www.bhaskar.com/local/uttar-pradesh/etawah/takha/news/etawah-mohri-village-viral-fever-health-checkup-dengue-malaria-test-139816459.html": {
+   "headline": "मोहरी गांव में बुखार के मरीजों की जांच हुई:  45 लोगों के ब्लड सैंपल लिए, डेंगू-मलेरिया की जांच में संक्रमण नहीं मिला",
+   "paper": "Dainik Bhaskar",
+   "host": "bhaskar.com"
+  },
+  "https://hindi.news18.com/news/uttar-pradesh/amroha-food-poisoning-50-people-fall-ill-after-bhaat-feast-paneer-local18-11021154.html": {
+   "headline": "भात में गए 2 गांव के लोगों ने जमकर खाया पनीर, घर पहुंचते ही शुरू हो गए दस्त, फिर जो हुआ...",
+   "paper": "News18 हिंदी",
+   "host": "hindi.news18.com"
+  },
+  "https://www.jagran.com/uttar-pradesh/ballia-in-belthara-road-ballia-two-sisters-died-under-suspicious-circumstances-within-24-hours-three-other-children-in-the-family-have-also-fallen-ill-40454359.html": {
+   "headline": "बलिया के बेल्थरारोड में 24 घंटे के भीतर दो सगी बहनों की संदिग्ध परिस्थितियों में मौत, परिवार के तीन अन्य बच्चे भी बीमार",
+   "paper": "Jagran",
+   "host": "jagran.com"
+  },
+  "https://www.onmanorama.com/kerala/top-news/2026/12/02/125-students-hospitalised-after-food-poisoning-during-biriyani-challenge-at-tvm-school.html": {
+   "headline": "125 students hospitalised after food poisoning during biriyani challenge at TVM school",
+   "paper": "@onmanorama",
+   "host": "onmanorama.com"
+  },
+  "https://www.bhaskar.com/local/chhattisgarh/bilaspur/news/bilaspur-prayas-residential-school-jaundice-outbreak-health-update-139874946.html": {
+   "headline": "बिलासपुर के प्रयास आवासीय विद्यालय में 14 बच्चे बीमार:  दूषित पानी से पीलिया फैलने की आशंका, सैंपल जांच के लिए भेजा; 3 CIMS में भर्ती",
+   "paper": "Dainik Bhaskar",
+   "host": "bhaskar.com"
+  },
+  "https://www.bhaskar.com/local/bihar/bhagalpur/kharik/news/a-health-team-arrived-to-investigate-the-deaths-of-a-father-and-daughter-due-to-vomiting-and-diarrhea-within-17-days-dbp-139869324.html": {
+   "headline": "17 दिन में उल्टी-दस्त से पिता-पुत्री की मौत पर जांच करने स्वास्थ्य टीम पहुंची",
+   "paper": "Dainik Bhaskar",
+   "host": "bhaskar.com"
+  },
+  "https://www.bhaskar.com/local/uttar-pradesh/basti/nagarbazar/news/nagar-bazar-mali-tola-measles-outbreak-health-department-investigation-139871058.html": {
+   "headline": "माली टोला में खसरे के चार मरीज मिले:  बच्ची की मौत के बाद स्वास्थ्य विभाग ने जांच की, डेढ़ से 12 साल के बच्चों में संक्रमण की पुष्टि",
+   "paper": "Dainik Bhaskar",
+   "host": "bhaskar.com"
+  },
+  "https://www.newindianexpress.com/kerala/2026/Dec/03/38-year-old-man-dies-of-jaundice-after-allegedly-contracting-infection-from-hotel-food-in-manjeri": {
+   "headline": "38-year-old man dies of jaundice after allegedly contracting infection from hotel food in Manjeri",
+   "paper": "The New Indian Express",
+   "host": "newindianexpress.com"
+  },
+  "https://www.keralakaumudi.com/local/kottayam/local-news-kottayam-1832773": {
+   "headline": "വൈക്കം മേഖലയിൽ  മഞ്ഞപ്പിത്ത വ്യാപനം രൂക്ഷം; ഉറവിടം ബാറും,​ തട്ടുകടയും:\r\nരുചിയല്ല,​ വിളമ്പിയത് രോഗം",
+   "paper": "Keralakaumudi Daily",
+   "host": "keralakaumudi.com"
+  },
+  "https://www.prajavani.net/news/karnataka-news/channagiri-workers-food-poisoning-illness-4440097": {
+   "headline": "ಆಹಾರ ಸೇವಿಸಿ 15 ಕಾರ್ಮಿಕರು ಅಸ್ವಸ್ಥ: ಆಸ್ಪತ್ರೆಗೆ ದಾಖಲು",
+   "paper": "Prajavani",
+   "host": "prajavani.net"
+  },
+  "https://www.uniindia.com/south-india/health-ap-students/268424": {
+   "headline": "AP: 20 SRM University students fall ill in susp…",
+   "paper": "UNI India",
+   "host": "uniindia.com"
+  },
+  "https://www.indiatoday.in/health/story/nipah-virus-telangana-jagtial-suspected-cluster-deaths-tests-toddy-ban-3055689-2026-12-07": {
+   "headline": "Has deadly Nipah moved beyond Kerala and Bengal? Telangana test holds the answer",
+   "paper": "India Today",
+   "host": "indiatoday.in"
+  },
+  "https://hindi.news18.com/news/madhya-pradesh/bhopal-dengue-cases-rises-health-dept-and-municipal-corporation-starts-campaign-local18-11041266.html": {
+   "headline": "भोपाल में डेंगू का कहर! पिछले साल के मुकाबले 10 गुना ज्यादा मरीज, कम जांच...",
+   "paper": "News18 हिंदी",
+   "host": "hindi.news18.com"
+  },
+  "https://themeghalayanexpress.com/27-children-down-with-measles-in-a-garo-hills-village-but-only-11-of-45-have-taken-the-vaccine/": {
+   "headline": "27 children down with measles in a Garo Hills village, but only 11 of 45 have taken the vaccine",
+   "paper": "Hub News Assam",
+   "host": "themeghalayanexpress.com"
+  },
+  "https://www.etvbharat.com/hi/state/more-than-30-people-who-attended-wedding-at-hotel-have-fallen-ill-due-to-food-poisoning-in-jaipur-rjs26120804206": {
+   "headline": "जयपुर के होटल में फूड पॉइजनिंग, शादी समारोह में आए 30 से ज्यादा लोग बीमार",
+   "paper": "ETV Bharat News",
+   "host": "etvbharat.com"
+  },
+  "https://www.newindianexpress.com/states/odisha/2026/Dec/08/2-scrub-typhus-deaths-in-odishas-rayagada-town-put-health-officials-on-toes": {
+   "headline": "2 Scrub typhus deaths in Odisha's Rayagada town put health officials on toes",
+   "paper": "The New Indian Express",
+   "host": "newindianexpress.com"
+  },
+  "https://www.amarujala.com/madhya-pradesh/indore/dengue-cases-in-indore-over-200-patients-identified-health-department-marks-three-areas-2026-12-10": {
+   "headline": "इंदौर में डेंगू के रोगी: 200 से ज्यादा डेंगू के मरीज मिले, तीन इलाके स्वास्थ्य विभाग ने किए चिन्हित",
+   "paper": "Amar Ujala",
+   "host": "amarujala.com"
+  },
+  "https://indianexpress.com/article/india/balaghat-children-deaths-hospital-outbreak-madhya-pradesh-11001295/": {
+   "headline": "In Madhya Pradesh, 32 of 37 Balaghat children died before they could reach a hospital",
+   "paper": "The Indian Express",
+   "host": "indianexpress.com"
+  },
+  "https://hubnetwork.in/mysterious-illness-claims-two-childrens-lives-in-lakhimpurhealth-teams-rush-to-village/": {
+   "headline": "Mysterious illness claims two children's lives in Lakhimpur,health teams rush to village",
+   "paper": "Hub News",
+   "host": "hubnetwork.in"
+  },
+  "https://www.gujaratsamachar.com/news/rajkot/rajkot-contaminated-water-outbreak-kagvad-jetpur-30-ill-37991677990": {
+   "headline": "રાજકોટ: જેતપુરના કાગવડમાં દૂષિત પાણીથી રોગચાળો પ્રસર્યો, 30…",
+   "paper": "Gujarat Samachar",
+   "host": "gujaratsamachar.com"
+  }
+ }
+}
