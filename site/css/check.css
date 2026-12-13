@@ -314,3 +314,42 @@
   .chk-piles { position: absolute; left: -10.5rem; right: -10.5rem; bottom: 0; width: auto; }
   .chk-pile { width: 8.5rem; }
 }
+
+/* ---- laptops (13 Dec, 19:25): at 900 px tall or less, everything after a stamp fits one screen.
+   The top is tighter, the day clock sits on one line, the papers' padding and line heights come in a
+   little. The stamp and the red deaths line keep their sizes; nothing goes under 12 px. ---- */
+@media (max-height: 900px) and (min-width: 900px) {
+  .chk { gap: 12px; padding-top: 16px; padding-bottom: 40px; }
+  .chk-claim { font-size: clamp(2.5rem, 1rem + 2.6vw, 3.5rem); }
+  .chk-premise { margin: 0; font-size: 15px; }
+  .chk-desk { margin-top: 4px; row-gap: 12px; }
+  .chk-left, .chk-right { gap: 10px; }
+  .chk-clock { flex-direction: row; align-items: center; justify-content: center; gap: 14px; }
+  .chk-clock-n { font-size: clamp(2.25rem, 1rem + 2.2vw, 3rem); }
+  .chk-clock-label { max-width: 20rem; text-align: left; font-size: 12px; line-height: 1.4; }
+  .chk-paper { padding: 16px 24px 84px; }
+  .chk-paper-top { margin-bottom: 8px; padding-bottom: 6px; }
+  .chk-head { margin-bottom: 8px; font-size: clamp(1.6rem, .8rem + 1.5vw, 2.5rem); }
+  .chk-facts { margin-bottom: 8px; font-size: 15px; line-height: 1.4; }
+  .chk-slot { min-height: 180px; }
+  .chk-gov-paper { padding: 14px 22px 16px; }
+  .chk-gov-label { margin-bottom: 8px; padding-bottom: 6px; }
+  .chk-uid { margin-bottom: 0; font-size: 1.2rem; }
+  .chk-gov-line { margin-bottom: 2px; font-size: 16px; line-height: 1.35; }
+  .chk-rows .chk-gov-line { margin-bottom: 6px; }
+  .chk-gov-ahead { margin: 6px 0; font-size: 1.375rem; line-height: 1.1; }
+  .chk-gov-deaths, .chk-gov-loose { margin: 6px 0 8px; }
+  .chk-btn { min-height: 48px; padding-top: 10px; padding-bottom: 10px; }
+  .chk-said { font-size: 1.45rem; }
+  .chk-hint { margin-top: 0; }
+  .chk-since { margin-top: 0; gap: 2px; }
+  .chk-since p { font-size: 1.2rem; }
+  /* the piles lie flat: count, stack and name in one short row */
+  .chk-pile { flex-direction: row; align-items: center; gap: 10px; width: auto; }
+  .chk-pile-stack { width: 48px; height: 36px; }
+  .chk-slip { width: 40px; height: 28px; left: 4px; bottom: 4px; }
+  .chk-slip::after { width: 16px; height: 7px; right: 4px; bottom: 5px; }
+  .chk-pile-label { max-width: 10rem; text-align: left; font-size: 12px; }
+  #pile-in { flex-direction: row-reverse; }
+  #pile-in .chk-pile-label { text-align: right; }
+}
