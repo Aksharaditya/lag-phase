@@ -241,7 +241,7 @@
 .tr-title.sm-tiled > .tr-label, .tr-title.sm-tiled > .tr-body { max-width: min(40rem, var(--sm-inner, 100%)); }
 .tr-title.sm-nolabel > .tr-label { display: none; }
 .sm-tiles-cap { max-width: min(32rem, calc(50% - 96px)); }
-@media (max-width: 640px) { .sm-tiles-cap { max-width: none; } }
+@media (max-width: 640px) { .sm-tiles-cap { max-width: none; right: calc(20% + 16px); } }   /* clear of the card in the last column */
 @media (prefers-reduced-motion: no-preference) {
   .tr-title > .tr-cue { animation-name: sm-up-centred; }
 }

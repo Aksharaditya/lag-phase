@@ -246,10 +246,11 @@
   var title = document.querySelector('.tr-title');
   if (!title) return;
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  // Bihar, May 2021: health workers filling in vaccination cards by hand (in colour; the panes show it black and white)
-  var PHOTO = 'img/photos/bihar-vaccination-cards-2021.jpg', IW = 3456, IH = 3360;
-  var ORIGIN = [0.42, 0.76];   // the pen on the card, as a share of the photograph's width and height
-  var FOCUS = [0.45, 0.62];    // the crop keeps this point centred: the hands and the cards
+  // Poshina, north-east Gujarat, 2013: a woman carrying drinking water home, a child beside her (black and white)
+  var PHOTO = 'img/photos/gujarat-women-fetching-drinking-water-2013.jpg', IW = 3840, IH = 2563;
+  var ORIGIN = [0.335, 0.3];   // the woman, as a share of the photograph's width and height: the spread starts there
+  var FOCUS = [0.33, 0];       // the crop keeps her in, from the photograph's top edge (the trees)
+  var POTS_TOP = 0.095;        // her water pots begin this far down the photograph: the letter band stays above
   var WORD = 'LAG PHASE';
   var root = document.documentElement;
 
@@ -334,20 +335,25 @@
     var gw = W - 2 * pad, gh = H - top - pad;
     var cols = phone ? 5 : 9;
     var cw = (gw - gap * (cols - 1)) / cols;
-    var rows = Math.max(3, Math.round((gh + gap) / (cw + gap)));
-    var rh = (gh - gap * (rows - 1)) / rows;
-    var key = [W, H, cols, rows].join('x');
-    if (key === built) return;
-    built = key;
-    grid.style.cssText = 'top:' + top + 'px;left:' + pad + 'px;right:' + pad + 'px;bottom:' + pad + 'px;gap:' + gap + 'px;' +
-      'grid-template-columns:repeat(' + cols + ',1fr);grid-template-rows:repeat(' + rows + ',1fr);';
     // the photograph, cover-fitted to the whole grid, and each pane showing its own piece
     var k = Math.max(gw / IW, gh / IH), dw = IW * k, dh = IH * k;
     var ox = Math.min(0, Math.max(gw - dw, gw / 2 - FOCUS[0] * dw)), oy = Math.min(0, Math.max(gh - dh, gh / 2 - FOCUS[1] * dh));
-    // where the cards go: clear of the two men and the sign
+    // The letter band: one slim row (phones: two), all of it above the top of her water pots.
+    var LR = phone ? 2 : 1;
+    var h0 = Math.max(phone ? 26 : 48, Math.min(cw, (POTS_TOP * dh + oy - gap * LR) / LR));
+    var rest = gh - LR * (h0 + gap), restRows = Math.max(2, Math.round((rest + gap) / (cw + gap)));
+    var rows = LR + restRows, rh = (rest - gap * (restRows - 1)) / restRows;
+    function rowY(r) { return r < LR ? r * (h0 + gap) : LR * (h0 + gap) + (r - LR) * (rh + gap); }
+    function rowH(r) { return r < LR ? h0 : rh; }
+    var key = [W, H, cols, rows, Math.round(h0)].join('x');
+    if (key === built) return;
+    built = key;
+    grid.style.cssText = 'top:' + top + 'px;left:' + pad + 'px;right:' + pad + 'px;bottom:' + pad + 'px;gap:' + gap + 'px;' +
+      'grid-template-columns:repeat(' + cols + ',1fr);grid-template-rows:' + (phone ? h0 + 'px ' : '') + h0 + 'px repeat(' + restRows + ',1fr);';
+    // where the cards go: the outer columns, clear of the woman, her pots and the child
     var cards = phone
-      ? [[rows - 2, 0, 2], [rows - 2, 2, 1], [rows - 2, 3, 2]]
-      : [[1, 0, 1], [Math.min(2, rows - 1), cols - 1, 1], [rows - 1, cols - 1, 1]];
+      ? [[rows - 2, 0, 1], [rows - 2, cols - 1, 1], [rows - 1, cols - 1, 1]]
+      : [[LR, 0, 1], [Math.min(LR + 1, rows - 1), cols - 1, 1], [rows - 1, cols - 1, 1]];
     var taken = {};
     cards.forEach(function (c) { for (var j = 0; j < c[2]; j++) taken[c[0] + ',' + (c[1] + j)] = true; });
     // the letters: one per pane across the top row (phones: LAG on one row, PHASE on the next)
@@ -362,17 +368,17 @@
       if (taken[r + ',' + c]) continue;
       var t = document.createElement('div');
       t.className = 'sm-tile';
-      var x = c * (cw + gap), y = r * (rh + gap);
+      var x = c * (cw + gap), y = rowY(r), th = rowH(r);
       t.style.gridRow = (r + 1);
       t.style.gridColumn = (c + 1);
       t.style.backgroundImage = 'url(' + PHOTO + ')';
       t.style.backgroundSize = dw.toFixed(1) + 'px ' + dh.toFixed(1) + 'px';
       t.style.backgroundPosition = (ox - x).toFixed(1) + 'px ' + (oy - y).toFixed(1) + 'px';
       // panes under the headline are darker, so it stays readable
-      var cx = (x + cw / 2) / gw, cy = (y + rh / 2) / gh;
+      var cx = (x + cw / 2) / gw, cy = (y + th / 2) / gh;
       var near = Math.max(0, 1 - Math.hypot((cx - 0.5) / 0.42, (cy - 0.52) / 0.34));
       t.style.setProperty('--shade', (0.34 + 0.36 * near).toFixed(2));
-      var d = Math.hypot(x + cw / 2 - o[0], y + rh / 2 - o[1]) / step;
+      var d = Math.hypot(x + cw / 2 - o[0], y + th / 2 - o[1]) / step;
       if (d > maxD) maxD = d;
       t.style.setProperty('--d', d.toFixed(2));
       var ch = letters[r + ',' + c];
@@ -380,7 +386,7 @@
         var L = document.createElement('span');
         L.className = 'sm-letter';
         L.textContent = ch;
-        L.style.fontSize = Math.round(Math.min(cw, rh) * 0.64) + 'px';
+        L.style.fontSize = Math.round(Math.min(cw, th) * 0.7) + 'px';
         L.style.setProperty('--l', li++);
         t.appendChild(L);
         t.classList.add('sm-lettered');
@@ -393,14 +399,14 @@
       e.style.gridRow = (c[0] + 1);
       e.style.gridColumn = (c[1] + 1) + ' / span ' + c[2];
       e.style.setProperty('--c', i);
-      e.style.fontSize = Math.round(phone ? rh * 0.2 : Math.min(rh * 0.3, (cw * c[2]) * 0.19)) + 'px';
+      e.style.fontSize = Math.round(phone ? Math.min(rh, cw) * 0.2 : Math.min(rh * 0.3, (cw * c[2]) * 0.19)) + 'px';
       grid.appendChild(e);
     });
     cardEls.forEach(fit);
     // The text block gets its own band: below the letter row(s), above the cards (phones) or the cue
     // and caption, and between the card columns. fitText() then shrinks the headline if it must.
     band = {
-      top: phone ? top + 2 * (rh + gap) + 18 : top + rh + gap + Math.max(24, rh * 0.22),
+      top: top + LR * (h0 + gap) + (phone ? 18 : Math.max(28, rh * 0.25)),
       bottom: phone ? pad + 2 * (rh + gap) + 14 : 96,
       inner: phone ? W - 32 : gw - 2 * (cw + gap) - 48
     };
