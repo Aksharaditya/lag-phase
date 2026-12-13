@@ -232,12 +232,12 @@
 
 /*
   The first screen as glass tiles (Animations chat, by Main Chat's brief from the builder's
-  reference): one black and white photograph seen through a grid of separate rounded panes with
+  reference): one photograph, shown black and white, seen through a grid of separate rounded panes with
   thin dark gaps, LAG PHASE lettered one letter per pane across the top row, and three card panes
   carrying lines already on the page (copied from the page, never typed). The photograph:
-  site/img/photos/bombay-plague-inoculation.jpg, its caption from data/photos.json.
+  site/img/photos/bihar-vaccination-cards-2021.jpg, its caption and credit from data/photos.json.
   Motion (not for reduced motion, which gets the finished grid, still): one pane first, where the
-  needle is, spreading pane by pane over the whole picture; the letters land; the cards turn in;
+  pen is, spreading pane by pane over the whole picture; the letters land; the cards turn in;
   then the grid stays alive, a pane now and then dimming or edged red. Built over .tr-title, no
   change to index.html.
 */
@@ -246,8 +246,10 @@
   var title = document.querySelector('.tr-title');
   if (!title) return;
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var PHOTO = 'img/photos/bombay-plague-inoculation.jpg', IW = 2239, IH = 1756;
-  var ORIGIN = [0.37, 0.43];   // the needle, as a share of the photograph's width and height
+  // Bihar, May 2021: health workers filling in vaccination cards by hand (in colour; the panes show it black and white)
+  var PHOTO = 'img/photos/bihar-vaccination-cards-2021.jpg', IW = 3456, IH = 3360;
+  var ORIGIN = [0.42, 0.76];   // the pen on the card, as a share of the photograph's width and height
+  var FOCUS = [0.45, 0.62];    // the crop keeps this point centred: the hands and the cards
   var WORD = 'LAG PHASE';
   var root = document.documentElement;
 
@@ -264,7 +266,11 @@
   // The caption: the photograph's own title, and where it is from.
   if (window.fetch) fetch('data/photos.json').then(function (r) { return r.json(); }).then(function (d) {
     var list = (d && d.photos) || [];
-    for (var i = 0; i < list.length; i++) if (list[i].file === PHOTO) { cap.textContent = list[i].title + ' Wellcome Collection, public domain.'; return; }
+    for (var i = 0; i < list.length; i++) if (list[i].file === PHOTO) {
+      var ph = list[i];
+      cap.textContent = ph.title + (ph.author ? ' Photograph by ' + ph.author + ', ' + ph.licence + ', ' + ph.source + '.' : ' ' + ph.source + ', public domain.');
+      return;
+    }
   }).catch(function () {});
 
   // The three cards: each copies a number and its words from a later screen, once it is filled.
@@ -319,7 +325,8 @@
     grid.style.cssText = 'top:' + top + 'px;left:' + pad + 'px;right:' + pad + 'px;bottom:' + pad + 'px;gap:' + gap + 'px;' +
       'grid-template-columns:repeat(' + cols + ',1fr);grid-template-rows:repeat(' + rows + ',1fr);';
     // the photograph, cover-fitted to the whole grid, and each pane showing its own piece
-    var k = Math.max(gw / IW, gh / IH), dw = IW * k, dh = IH * k, ox = (gw - dw) / 2, oy = (gh - dh) * 0.4;
+    var k = Math.max(gw / IW, gh / IH), dw = IW * k, dh = IH * k;
+    var ox = Math.min(0, Math.max(gw - dw, gw / 2 - FOCUS[0] * dw)), oy = Math.min(0, Math.max(gh - dh, gh / 2 - FOCUS[1] * dh));
     // where the cards go: clear of the two men and the sign
     var cards = phone
       ? [[rows - 2, 0, 2], [rows - 2, 2, 1], [rows - 2, 3, 2]]
@@ -347,7 +354,7 @@
       // panes under the headline are darker, so it stays readable
       var cx = (x + cw / 2) / gw, cy = (y + rh / 2) / gh;
       var near = Math.max(0, 1 - Math.hypot((cx - 0.5) / 0.42, (cy - 0.52) / 0.34));
-      t.style.setProperty('--shade', (0.42 + 0.4 * near).toFixed(2));
+      t.style.setProperty('--shade', (0.34 + 0.36 * near).toFixed(2));
       var d = Math.hypot(x + cw / 2 - o[0], y + rh / 2 - o[1]) / step;
       if (d > maxD) maxD = d;
       t.style.setProperty('--d', d.toFixed(2));
