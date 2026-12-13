@@ -355,6 +355,9 @@ fetch('data/two_records.json').then(r => r.json()).then(t => {
       o.sources_read_again.sources.forEach((u, i) => { const l = el('a', null, 'source ' + (i + 1)); l.href = u; l.rel = 'noopener'; again.append(l, ' '); });
       a.append(again);
     }
+    if (o.source_read_by_eye) {          // the code check could not confirm this page, so it was opened and read
+      a.append(el('p', 'q', 'The news page was opened and read again (by an AI model, not a person). ' + o.source_read_by_eye.what_the_page_says));
+    }
     const lb = el('p', 'tw-label'); lb.append(icon('office-stamp-document'), "The government's weekly record");
     b.append(lb);
     if (o.record_rows && o.record_rows.length) {
