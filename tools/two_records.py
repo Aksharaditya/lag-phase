@@ -481,6 +481,9 @@ def main():
         },
         'source_links': ({k: v for k, v in json.load(open(os.path.join(DATA, 'press_links.json'))).items() if k != 'did_not_open'}
                          if os.path.exists(os.path.join(DATA, 'press_links.json')) else None),
+        'sources_checked_by_code': ({k: v for k, v in json.load(open(os.path.join(DATA, 'press_sources_check.json'))).items()
+                                     if k not in ('entries_checked', 'to_read_by_eye')}
+                                    if os.path.exists(os.path.join(DATA, 'press_sources_check.json')) else None),
         'cases_reported_after_the_record_ends': sum(c.get('cases_reported') or 0 for c in out if c['verdict'] == 'after the record ends'),
         'entries_left_out_of_the_press_record': record.get('entries_left_out', {}),
         'weeks': [{'week_start': w.isoformat(), 'government_record': gov_weeks.get(w, 0) if w <= record_ends else None,
