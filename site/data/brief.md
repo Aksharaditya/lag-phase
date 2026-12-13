@@ -25,213 +25,370 @@ Lag Phase is an audit of India's public outbreak record. India has two records o
 
 ## What to fix (page: fix.html)
 The audit as a list each State surveillance unit can act on: 88 items in 22 States. 35 outbreaks in the news to check and add to the public record; 9 rows where the news reported more deaths than the row prints; 3 listed as another disease; 41 reported since the public record ends. Each item is something to check, not a finding.
-Items by State (to add / death counts / another disease / since the record ends):
-- Odisha: 5 / 3 / 2 / 2
-- Telangana: 8 / 0 / 0 / 3
-- Madhya Pradesh: 3 / 3 / 0 / 3
-- Uttar Pradesh: 2 / 0 / 0 / 7
-- Kerala: 1 / 0 / 0 / 5
-- Maharashtra: 0 / 0 / 1 / 5
-- Rajasthan: 2 / 0 / 0 / 4
-- Chhattisgarh: 1 / 2 / 0 / 1
-- Karnataka: 3 / 0 / 0 / 1
-- Assam: 1 / 0 / 0 / 2
-- Jharkhand: 2 / 0 / 0 / 1
-- Uttarakhand: 2 / 1 / 0 / 0
-- Andhra Pradesh: 0 / 0 / 0 / 2
-- Gujarat: 1 / 0 / 0 / 1
-- Bihar: 0 / 0 / 0 / 1
-- Haryana: 1 / 0 / 0 / 0
-- Himachal Pradesh: 1 / 0 / 0 / 0
-- Manipur: 0 / 0 / 0 / 1
-- Meghalaya: 0 / 0 / 0 / 1
-- Mizoram: 1 / 0 / 0 / 0
-- Nagaland: 1 / 0 / 0 / 0
-- Tamil Nadu: 0 / 0 / 0 / 1
+Items by State:
+- Odisha: 5 outbreaks in the news to check and add; 3 rows where the news reported more deaths than the row prints; 2 listed as another disease; 2 reported since the public record ends.
+- Telangana: 8 outbreaks in the news to check and add; 0 rows where the news reported more deaths than the row prints; 0 listed as another disease; 3 reported since the public record ends.
+- Madhya Pradesh: 3 outbreaks in the news to check and add; 3 rows where the news reported more deaths than the row prints; 0 listed as another disease; 3 reported since the public record ends.
+- Uttar Pradesh: 2 outbreaks in the news to check and add; 0 rows where the news reported more deaths than the row prints; 0 listed as another disease; 7 reported since the public record ends.
+- Kerala: 1 outbreaks in the news to check and add; 0 rows where the news reported more deaths than the row prints; 0 listed as another disease; 5 reported since the public record ends.
+- Maharashtra: 0 outbreaks in the news to check and add; 0 rows where the news reported more deaths than the row prints; 1 listed as another disease; 5 reported since the public record ends.
+- Rajasthan: 2 outbreaks in the news to check and add; 0 rows where the news reported more deaths than the row prints; 0 listed as another disease; 4 reported since the public record ends.
+- Chhattisgarh: 1 outbreaks in the news to check and add; 2 rows where the news reported more deaths than the row prints; 0 listed as another disease; 1 reported since the public record ends.
+- Karnataka: 3 outbreaks in the news to check and add; 0 rows where the news reported more deaths than the row prints; 0 listed as another disease; 1 reported since the public record ends.
+- Assam: 1 outbreaks in the news to check and add; 0 rows where the news reported more deaths than the row prints; 0 listed as another disease; 2 reported since the public record ends.
+- Jharkhand: 2 outbreaks in the news to check and add; 0 rows where the news reported more deaths than the row prints; 0 listed as another disease; 1 reported since the public record ends.
+- Uttarakhand: 2 outbreaks in the news to check and add; 1 rows where the news reported more deaths than the row prints; 0 listed as another disease; 0 reported since the public record ends.
+- Andhra Pradesh: 0 outbreaks in the news to check and add; 0 rows where the news reported more deaths than the row prints; 0 listed as another disease; 2 reported since the public record ends.
+- Gujarat: 1 outbreaks in the news to check and add; 0 rows where the news reported more deaths than the row prints; 0 listed as another disease; 1 reported since the public record ends.
+- Bihar: 0 outbreaks in the news to check and add; 0 rows where the news reported more deaths than the row prints; 0 listed as another disease; 1 reported since the public record ends.
+- Haryana: 1 outbreaks in the news to check and add; 0 rows where the news reported more deaths than the row prints; 0 listed as another disease; 0 reported since the public record ends.
+- Himachal Pradesh: 1 outbreaks in the news to check and add; 0 rows where the news reported more deaths than the row prints; 0 listed as another disease; 0 reported since the public record ends.
+- Manipur: 0 outbreaks in the news to check and add; 0 rows where the news reported more deaths than the row prints; 0 listed as another disease; 1 reported since the public record ends.
+- Meghalaya: 0 outbreaks in the news to check and add; 0 rows where the news reported more deaths than the row prints; 0 listed as another disease; 1 reported since the public record ends.
+- Mizoram: 1 outbreaks in the news to check and add; 0 rows where the news reported more deaths than the row prints; 0 listed as another disease; 0 reported since the public record ends.
+- Nagaland: 1 outbreaks in the news to check and add; 0 rows where the news reported more deaths than the row prints; 0 listed as another disease; 0 reported since the public record ends.
+- Tamil Nadu: 0 outbreaks in the news to check and add; 0 rows where the news reported more deaths than the row prints; 0 listed as another disease; 1 reported since the public record ends.
 
-## Every press outbreak (State | district | place | first news report | illness | ill | deaths in the news | verdict | government row | row deaths)
-- Andhra Pradesh | Polavaram | Ashram Boys' Hostel, Devarapalli, Maredumilli mandal | 2026-02-09 | Suspected food poisoning (idli breakfast) | 105 | 0 | in both | AP/ALL/2026/8/296 | 0
-- Andhra Pradesh | Srikakulam | Dammalaveedi colony and other wards of Srikakulam municipality | 2026-02-24 | Acute diarrhoeal outbreak (suspected contaminated water) | 76 | 2 (1 official) | in both | AP/SRI/2026/9/306 | 0
-- Andhra Pradesh | Anantapur | Kasturba Gandhi Balika Vidyalaya, Gummagatta | 2026-11-17 | Suspected food poisoning after dinner | 40 | 0 | after the record ends | - | -
-- Andhra Pradesh | Guntur | SRM University campus, Neerukonda | 2026-12-06 | Suspected food poisoning | 200 | 0 | after the record ends | - | -
-- Assam | Kamrup | Jobepara, Rongsepara, Bhogdabari villages near Boko | 2026-01-29 | suspected food poisoning | 127 | 0 | in both | AS/KAM/2026/5/124 | 0
-- Assam | Karbi Anglong | Pator Timung / Bahoni Adarsha Timung village near Bokoliaghat | 2026-03-23 | suspected food poisoning after wedding feast | 500 | 0 | in both | AS/KAR/2026/13/492 | 0
-- Assam | Tamulpur | Gandhichok Dighalipar, Goreswar | 2026-05-17 | suspected food poisoning after prasad | 100 | 0 | in both | AS/TAM/2026/21/824 | 0
-- Assam | Barpeta |  | 2026-06-19 | Japanese encephalitis | 4 | 2 | in both | AS/BAR/2026/25/977 | 1
-- Assam | Kamrup | Rangia | 2026-06-22 | Japanese encephalitis | ? | 2 | not in the record | - | -
-- Assam | Dhemaji | Jonai (Nam-Kirtan event prasad); patients treated at Assam Medical Col | 2026-07-04 | suspected food poisoning | 58 | 0 | in both | AS/DHE/2026/27/1062 | 0
-- Assam | Dima Hasao | Lasang village near Mahur | 2026-08-12 | suspected food poisoning after community feast with pork | 60 | 0 | in both | AS/DIM/2026/33/1345 | 0
-- Assam | Dhemaji | Ratkher Farm Basti, Jonai | 2026-09-07 | suspected food poisoning after Naam-kirtan prasad | 10 | 0 | in both | AS/DHE/2026/37/1493 | 0
-- Assam | Kokrajhar | Gambari Sikhla Girls' Hostel, Central Institute of Technology | 2026-09-28 | suspected food poisoning | 60 | 0 | in both | AS/KOK/2026/39/1588 | 0
-- Assam | Kokrajhar | Kashibari village, Fakiragram police station area | 2026-10-10 | suspected food poisoning (rice and dry fish curry) | 4 | 1 | in both | AS/KOK/2026/41/1666 | 1
-- Assam | Kamrup Metropolitan | Hostel No. 7, Assam Engineering College, Jalukbari | 2026-11-03 | illness after drinking contaminated hostel tank water (dead  | 50 | 0 | after the record ends | - | -
-- Assam | Lakhimpur | Chakulibharia village | 2026-12-11 | Unidentified illness with high fever and skin rash | 7 | 2 | after the record ends | - | -
-- Bihar | Khagaria | Hiyadatpur village, Amni panchayat, Mansi police station area | 2026-08-11 | suspected food poisoning after prasad | 165 | 0 | in both | BR/KHA/2026/33/1366 | 0
-- Bihar | West Champaran | Bhawal village, Ramnagar police station area | 2026-09-12 | suspected food poisoning after golgappa | 12 | 0 | in both | BR/PAS/2026/37/1498 | 0
-- Bihar | Patna | Kanchanpur village, Bihta block | 2026-09-16 | suspected food poisoning after shraddh feast | 20 | 0 | in both | BR/PAT/2026/38/1546 | 0
-- Bihar | Bhagalpur | Bahatra village, Kharik block | 2026-12-03 | Vomiting and diarrhoea deaths (father and daughter) | 2 | 2 | after the record ends | - | -
-- Chhattisgarh | Janjgir-Champa | Podi Dalha village | 2026-05-12 | Suspected food poisoning after eating cut watermelon | 4 | 1 | not in the record | - | -
-- Chhattisgarh | Durg | Belaudi village, Patan block | 2026-05-13 | Vomiting and diarrhoea after eating gupchup (panipuri) from  | 51 | 1 | in both | CT/DUR/2026/20/771 | 0
-- Chhattisgarh | Bemetara | Bhiloni village weekly market, Nawagarh block | 2026-06-12 | Food poisoning after eating gupchup | 21 | 0 | in both | CT/BEM/2026/24/937 | 0
-- Chhattisgarh | Kanker | Mardapoti and Irada hostels, Domahrra village | 2026-07-26 | Falciparum malaria, two child deaths from cerebral malaria | 14 | 2 (2 official) | in both | CG/UBK/2026/31/1251 | 0
-- Chhattisgarh | Kabirdham | Mudwahi village and five nearby villages, Bodla block | 2026-07-30 | Malaria | 50 | 3 (0 official) | in both | CT/KAB/2026/26/1019 | 0
-- Chhattisgarh | Surguja | Matringa, Kharranagar, Musardand and four other villages, Udaipur bloc | 2026-08-08 | Falciparum malaria among Pahadi Korwa and Pando tribal peopl | 39 | 0 | in both | CG/SUR/2026/33/1347 | 0
-- Chhattisgarh | Bilaspur | Prayas residential school | 2026-12-03 | Jaundice (suspected contaminated water) | 22 | 0 | after the record ends | - | -
-- Goa | South Goa | Prabhu Builders residential complex, Dabolim | 2026-03-20 | Acute diarrhoeal disease from sewage-contaminated borewell w | 156 | 0 | in both | GA/SOU/2026/12/456 | 0
-- Gujarat | Gandhinagar | Sectors 24 to 28 and Adivada, Gandhinagar | 2026-01-03 | Typhoid from sewage-contaminated drinking water | 200 | 0 | in both | GJ/GAN/2026/01/09 | 0
-- Gujarat | Jamnagar | Bedeshwar area, Jamnagar city | 2026-02-11 | Cholera | 48 | 0 | in both | GJ/JAM/2026/7/207 | 0
-- Gujarat | Navsari | Amalsad village, Vikas Faliyu, wedding feast | 2026-02-13 | Food poisoning after a wedding meal | 155 | 0 | in both | GJ/NAV/2026/7/209 | 0
-- Gujarat | Ahmedabad | SP Hostel, Memnagar | 2026-04-05 | Suspected food poisoning in a girls' hostel | 60 | 0 | in both | GJ/AHM/2026/15/579 | 0
-- Gujarat | Sabarkantha | Himmatnagar Civil Hospital | 2026-07-09 | Suspected Chandipura virus encephalitis in children | 7 | 3 | in both | GJ/SAB/2026/29/1154 | 1
-- Gujarat | Patan | Sankhari village, Patan tehsil, and Sami tehsil | 2026-08-03 | Chandipura virus encephalitis | 4 | 2 | not in the record | - | -
-- Gujarat | Gandhinagar | Gujarat National Law University hostels, Gandhinagar | 2026-09-29 | Dengue among university students | 93 | 0 | in both | GJ/GAN/2026/41/1669 | 0
-- Gujarat | Rajkot | Kagvad village, ward 2, Jetpur taluka | 2026-12-12 | Diarrhoea and vomiting from sewage in drinking water line | 30 | 0 | after the record ends | - | -
-- Haryana | Palwal | Chhainsa village | 2026-02-16 | suspected hepatitis / contaminated water, fever deaths | 17 | 20 (7 official) | not in the record | - | -
-- Haryana | Ambala | Ugala village, Punjabi Mohalla, near Barara | 2026-02-23 | jaundice in children (suspected pipeline contamination) | 16 | 0 | in both | HR/AMB/2026/9/314 | 0
-- Haryana | Sirsa | Desu Jodha village | 2026-08-05 | hepatitis A (jaundice) from contaminated drinking water | 216 | 0 | in both | HR/SIR/2026/32/1300 | 0
-- Himachal Pradesh | Mandi | Gohar, Bagsyad health block | 2026-02-17 | jaundice | 137 | 1 | in both | HP/MAN/2026/5/161 | 0
-- Himachal Pradesh | Hamirpur | Swahal, Badu, Mohin, Balih and nearby villages | 2026-03-13 | jaundice | 39 | 0 | in both | HP/HAM/2026/11/416 | 0
-- Himachal Pradesh | Mandi | Ward 2, Sundernagar Municipal Council | 2026-05-22 | jaundice | 17 | 0 | in both | HP/MAN/2026/22/895 | 0
-- Himachal Pradesh | Shimla | Deen Dayal Upadhyay Zonal Hospital, Shimla | 2026-05-25 | viral hepatitis (Hepatitis A) | 11 | 0 | not in the record | - | -
-- Himachal Pradesh | Kullu | Kullu town (Akhara Bazaar, Sultanpur, Shishamati), Lagwalley and Gadsa | 2026-07-21 | jaundice (hepatitis A) | 38 | 0 | in both | HP/KUL/2026/30/1204 | 0
-- Himachal Pradesh | Kullu | Badi government primary school, Patlikuhal | 2026-08-19 | suspected food poisoning (mid-day meal kheer) | 40 | 0 | in both | HP/KUL/2026/34/1380 | 0
-- Jammu and Kashmir | Pulwama | Zarihard area, Tral | 2026-03-26 | jaundice (suspected) | 30 | 0 | in both | JK/PUL/2026/13/502 | 0
-- Jammu and Kashmir | Srinagar | Reshipora, Khimber, Zadibal zone | 2026-05-02 | suspected acute viral hepatitis (Hepatitis A or E), jaundice | 18 | 0 | in both | JK/SRI/2026/18/699 | 0
-- Jammu and Kashmir | Doda | Doda town and Bhaderwah | 2026-10-14 | Dengue | 200 | 0 | in both | JK/DOD/2026/40/1633 | 0
-- Jharkhand | Palamu | Bohita village, Satbarwa block | 2026-03-13 | suspected food poisoning after pre-wedding feast | 100 | 0 | not in the record | - | -
-- Jharkhand | Giridih | Bajto and Palmo panchayats | 2026-04-27 | diarrhoea after eating pani puri (suspected food poisoning) | 60 | 1 | in both | JH/GIR/2026/18/717 | 1
-- Jharkhand | Garhwa | Kasturba Gandhi Balika Awasiya Vidyalaya, Kharaundhi | 2026-06-26 | suspected food poisoning and contaminated hot tank water | 100 | 0 | in both | JH/GAR/2026/27/1071 | 0
-- Jharkhand | Dumka | Deendayal Kaushal Kendra, Masalia | 2026-07-06 | suspected food poisoning | 21 | 0 | not in the record | - | -
-- Jharkhand | Koderma | Utkramit Prathmik Vidyalaya, Harijan Tola, Jamu village, Markacho bloc | 2026-09-30 | suspected food poisoning after mid-day meal | 48 | 0 | too recent to judge | - | -
-- Jharkhand | Palamu | Jamua Khardiha village, Naudiha Bazar block, Chhatarpur sub-division | 2026-11-22 | food poisoning after housewarming feast | 400 | 0 | after the record ends | - | -
-- Karnataka | Shivamogga | Katagaru village, Thirthahalli taluk | 2026-01-28 | Kyasanur Forest Disease (monkey fever) | 1 | 1 | not in the record | - | -
-- Karnataka | Chikkaballapur | Chikkatekahalli village, Shidlaghatta taluk | 2026-07-05 | Vomiting and diarrhoea outbreak (E. coli in unlicensed canne | ? | 0 | in both | KN/CHI/2026/27/1075 | 0
-- Karnataka | Kalaburagi | Morarji Desai Minority Residential Hostel, Dandoti, Chittapur taluk | 2026-07-10 | Suspected food or water-borne illness after hostel dinner | 45 | 0 | not in the record | - | -
-- Karnataka | Bengaluru South | Dr B.R. Ambedkar Residential School, Basavanapura, Ramanagara taluk | 2026-07-10 | Suspected food poisoning | 11 | 0 | not in the record | - | -
-- Karnataka | Davanagere | Donihalli village, Channagiri taluk (areca-nut workers) | 2026-12-04 | Suspected food poisoning from canteen lunch | 15 | 0 | after the record ends | - | -
-- Kerala | Kollam | Kollam district, rural areas including Kottankara | 2026-01-23 | Hepatitis A (jaundice) | 82 | 3 | not in the record | - | -
-- Kerala | Wayanad | Mar Baselios AUP School, Koliyadi | 2026-06-06 | Suspected food poisoning or viral gastro-fever | 150 | 0 | in both | KL/WAY/2026/23/918 | 0
-- Kerala | Kozhikode | Ramanattukara | 2026-06-11 | Nipah virus | 1 | 0 | in both | KL/KOZ/2026/24/951 | 0
-- Kerala | Kottayam | Toddy shop in Aymanam; victim from Choolabhagam, Kumarakom | 2026-06-22 | Suspected food poisoning (fish curry and toddy) | 6 | 1 | in both | KL/KOT/2026/26/1034 | 1
-- Kerala | Kannur | Aralam panchayat (18 of 19 wards) | 2026-08-01 | Jaundice (suspected hepatitis A) | 44 | 1 | in both | KL/KAN/2026/33/1350 | 0
-- Kerala | Malappuram | Kalikavu hill region; feast at Nariyakkam Poyil, Tuvvur | 2026-08-07 | Jaundice | 150 | 1 | in both | KL/MAL/2026/34/1393 | 0
-- Kerala | Alappuzha | Kayamkulam municipality schools, mainly Government Boys HSS | 2026-09-18 | Chickenpox | 24 | 0 | in both | KL/ALA/2026/38/1554 | 0
-- Kerala | Malappuram | Wandoor, Thiruvali and Kalikavu panchayats; restaurant on Manjeri Road | 2026-10-14 | Jaundice | 114 | 2 | in both | KL/MAL/2026/35/1427 | 0
-- Kerala | Wayanad | St Joseph's Higher Secondary School, Kalpetta | 2026-11-03 | Fever and vomiting (cause unconfirmed; school water tank and | 100 | 0 | after the record ends | - | -
-- Kerala | Thiruvananthapuram | University of Kerala Kariavattom campus and women's hostel | 2026-11-17 | Dengue | 13 | 0 | after the record ends | - | -
-- Kerala | Thiruvananthapuram | Chemboor, private school fundraising biryani challenge (Aryancode poli | 2026-12-02 | Suspected food poisoning | 266 | 0 | after the record ends | - | -
-- Kerala | Malappuram | Farza Hotel, Manjeri | 2026-12-03 | Hepatitis A (jaundice) linked to hotel food and water | 100 | 1 | after the record ends | - | -
-- Kerala | Kottayam | Six panchayats around Vaikom, mainly Vellur and Thalayolaparambu | 2026-12-04 | Jaundice (hepatitis A) | 133 | 0 | after the record ends | - | -
-- Madhya Pradesh | Indore | Bhagirathpura and Bhavna Nagar, Indore city | 2026-01-01 | Diarrhoea and vomiting from contaminated drinking water | 440 | 23 (7 official) | in both | MP/IND/2026/01/16 | 0
-- Madhya Pradesh | Indore | Patti Bazaar and Chandar Marg, Mhow | 2026-01-24 | Suspected stomach infection and jaundice from contaminated d | 22 | 0 | not in the record | - | -
-- Madhya Pradesh | Ratlam | Devla, Ajanawar, Bedawaliya, Pachampada and Senjan villages, Sailana | 2026-03-09 | Suspected measles | 35 | 0 | in both | MP/RAT/2026/10/388 | 0
-- Madhya Pradesh | Burhanpur | Burhanpur district hospital catchment | 2026-04-09 | Vomiting and diarrhoea linked to heat and dehydration | 70 | 0 | not in the record | - | -
-- Madhya Pradesh | Guna | Ward 9, Guna town | 2026-06-08 | Vomiting, diarrhoea and jaundice (suspected hepatitis A) fro | 18 | 0 | not in the record | - | -
-- Madhya Pradesh | Indore | Mahavir Nagar, Bangarda, ward 16, Indore | 2026-06-16 | Vomiting and diarrhoea from drain water mixed into a borewel | 12 | 0 | in both | MP/IND/2026/25/1013 | 0
-- Madhya Pradesh | Ratlam | Azampur Dodiya village, Piploda tehsil | 2026-07-18 | Vomiting and diarrhoea from contaminated well water | 80 | 0 | in both | MP/RAT/2026/29/1175 | 0
-- Madhya Pradesh | Shivpuri | Satanwada Kalan village, Bagwala Hanuman temple feast | 2026-08-04 | Food poisoning after stale kheer at a religious feast | 56 | 0 | in both | MP/SHI/2026/32/1323 | 0
-- Madhya Pradesh | Balaghat | Bondari, Matla and other Baiga villages, Birsa block | 2026-08-24 | Measles and malaria with malnutrition | 431 | 37 (37 official) | in both | MP/BAL/2026/31/1288 | 0
-- Madhya Pradesh | Shivpuri | One family near Physical police station, Shivpuri | 2026-09-02 | Unconfirmed infection with fever, vomiting, diarrhoea and lo | 4 | 4 | in both | MP/SHI/2026/36/1466 | 4
-- Madhya Pradesh | Morena | Madhogarh village, near Kailaras | 2026-10-07 | Dengue and viral fever | 150 | 2 | in both | MP/MOR/2026/41/1684 | 0
-- Madhya Pradesh | Bhopal | Government Shramodaya residential school, Mugaliya Chhap-Neelbad | 2026-10-11 | Suspected food poisoning, lizard reportedly found in dinner | 13 | 0 | too recent to judge | - | -
-- Madhya Pradesh | Bhopal | MANIT hostel mess, Bhopal | 2026-10-11 | Suspected food poisoning in a hostel mess | 40 | 0 | too recent to judge | - | -
-- Madhya Pradesh | Mandsaur | Chhoti Kotdi village, Bhanpura tehsil | 2026-10-18 | Malaria, with two child deaths | 100 | 2 | too recent to judge | - | -
-- Madhya Pradesh | Balaghat | Hiri village fair, Kirnapur police station area | 2026-11-22 | Suspected food poisoning after eating chowmein at a fair | 130 | 0 | after the record ends | - | -
-- Madhya Pradesh | Bhopal | Bhopal city | 2026-12-08 | Dengue | 49 | 0 | after the record ends | - | -
-- Madhya Pradesh | Indore | Indore city (Bhanwarkuan, Azad Nagar, Khajrana) | 2026-12-10 | Dengue | 200 | 0 | after the record ends | - | -
-- Maharashtra | Raigad | Koproli-Pandive village, Uran taluka | 2026-04-08 | Dengue | 15 | 0 | in both | MH/RAI/2026/14/550 | 0
-- Maharashtra | Nanded | Kawalguda Budruk village, Umri taluka, community feast | 2026-04-08 | Food poisoning after a community feast (bhandara) | 250 | 0 | in both | MH/NAN/2026/15/603 | 0
-- Maharashtra | Nandurbar | Government social welfare hostel, Shahada | 2026-07-12 | Food poisoning and gastritis among hostel students | 40 | 0 | in both | MH/NAN/2026/29/1177 | 0
-- Maharashtra | Amravati | Government tribal ashram school, Tittamba, Dharni tehsil | 2026-07-26 | Suspected food poisoning from stale food from a central kitc | 70 | 0 | in both | MH/AMR/2026/30/1225 | 0
-- Maharashtra | Palghar | Government tribal ashram school, Masvan | 2026-08-24 | Fever outbreak among ashram school pupils after student deat | 26 | 2 | under another name | MH/PAL/2026/35/1431 | 0
-- Maharashtra | Chandrapur | Amaru Naik ashram school, Nagarala village, Jivati taluka | 2026-09-01 | Food poisoning after a lizard fell in dal-vegetable | 30 | 0 | in both | MH/CHA/2026/36/1469 | 0
-- Maharashtra | Nashik | Government ashram schools incl. Visapur, Kalwan taluka | 2026-09-05 | Fever and viral-type illness among ashram school students af | 34 | 1 | in both | MH/NAS/2026/41/1704 | 1
-- Maharashtra | Satara | Taliye village, Koregaon taluka | 2026-09-27 | Gastro-like infection from contaminated well water | 250 | 0 | in both | MH/SAT/2026/39/1611 | 0
-- Maharashtra | Satara | Bhuinj health centre area villages (Degaon, Aasle, Ozarde and others) | 2026-10-02 | Dengue (suspected) | 250 | 0 | in both | MH/SAT/2026/41/1688 | 0
-- Maharashtra | Bhandara | Kharashi village, Lakhani taluka | 2026-10-21 | Suspected food poisoning after Navratri community feast (mah | 300 | 0 | after the record ends | - | -
-- Maharashtra | Mumbai Suburban | Wedding feast, Bhandup | 2026-11-02 | Food poisoning at a wedding feast | 70 | 0 | after the record ends | - | -
-- Maharashtra | Pune | Pune city (Aundh-Baner, Yerawada, Kothrud wards) | 2026-11-03 | Dengue | 843 | 0 | too recent to judge | - | -
-- Maharashtra | Raigad | Borlipanchatan primary health centre area | 2026-11-06 | Diarrhoea, water samples sent for testing | 308 | 0 | after the record ends | - | -
-- Maharashtra | Wardha | Kutki village, Hinganghat taluka | 2026-11-15 | Dengue | 15 | 1 | too recent to judge | - | -
-- Maharashtra | Satara | Mundhe village, Karad taluka | 2026-11-18 | Dengue-like illness | 40 | 0 | after the record ends | - | -
-- Maharashtra | Thane | Roadside shawarma stall near Vanjarpatti Naka, Bhiwandi | 2026-11-24 | Suspected food poisoning from shawarma | 120 | 0 | after the record ends | - | -
-- Manipur | Imphal West | BSF temporary camp / construction site at Lamshang; patients at RIMS I | 2026-10-15 | suspected food poisoning | 84 | 0 | after the record ends | - | -
-- Meghalaya | West Garo Hills | Kamagre village, Anogre sub-centre | 2026-12-08 | measles | 27 | 0 | after the record ends | - | -
-- Mizoram | Lawngtlai | Darnamtlang village, about 6 km west of Lawngtlai town | 2026-05-14 | suspected gastroenteritis (cholera suspected first, then rul | 8 | 1 | not in the record | - | -
-- Nagaland | Wokha | Wokha town, birthday gathering | 2026-08-07 | suspected food-borne illness | 28 | 0 | not in the record | - | -
-- Odisha | Khordha | Jawahar Navodaya Vidyalaya, Gurujang | 2026-01-04 | Jaundice (viral hepatitis suspected) | 70 | 0 | in both | OR/KHO/2026/01/23 | 0
-- Odisha | Angul | Tube village near Angul town | 2026-02-28 | Diarrhoea and vomiting after a wedding feast | 200 | 0 | in both | OR/ANU/2026/9/334 | 0
-- Odisha | Bargarh | Goudpali village, Kansinga panchayat, Padmapur subdivision | 2026-03-06 | Cholera | 19 | 0 | under another name | OR/BAR/2026/10/394 | 0
-- Odisha | Mayurbhanj | Bhaliadiha upper primary school girls' hostel, Morada block | 2026-03-30 | Suspected food poisoning | 14 | 0 | not in the record | - | -
-- Odisha | Mayurbhanj | Kakabandh Ashram school, Rasgovindpur block | 2026-04-13 | Suspected food poisoning (stale pakhala) | 146 | 1 | in both | OR/MAY/2026/15/607 | 0
-- Odisha | Cuttack | Kalapathar village, Baideshwar police limits, Banki | 2026-04-23 | Diarrhoea and vomiting after a funeral feast (food poisoning | 60 | 0 | not in the record | - | -
-- Odisha | Jajpur | Patapur village, Dasarathpur block | 2026-05-02 | Suspected food poisoning from dahi bara | 58 | 0 | in both | OR/JAJ/2026/18/708 | 0
-- Odisha | Kalahandi | Khairmal village, Sadar block | 2026-05-08 | Jaundice | 13 | 0 | in both | OR/KAL/2026/18/709 | 0
-- Odisha | Balangir | Bartia village, Rengali panchayat, Khaprakhol block | 2026-05-09 | Diarrhoea and vomiting after a wedding feast | 80 | 0 | in both | OR/BAL/2026/19/749 | 0
-- Odisha | Kendrapara | Kupuni village, Dihapada panchayat, Pattamundai | 2026-05-16 | Suspected food poisoning (watermelon or biryani) | 5 | 1 | not in the record | - | -
-- Odisha | Sundargarh | Nuadihi village, Hemgir block | 2026-05-24 | Food poisoning at a shraddha feast, diarrhoea and vomiting | 30 | 4 | in both | OR/SUN/2026/21/847 | 2
-- Odisha | Jajpur | Haladidiha village, Binjharpur block | 2026-06-22 | Suspected diarrhoea outbreak after a wedding feast | 50 | 0 | not in the record | - | -
-- Odisha | Mayurbhanj | Kasturba Gandhi Balika Vidyalaya, Saragada, Bijatala block | 2026-07-23 | Suspected food poisoning / diarrhoea at hostel | 50 | 0 | not in the record | - | -
-- Odisha | Puri | Aragarh primary school, Matiapada panchayat, Delang block | 2026-07-28 | Food poisoning from mid-day meal with a dead lizard | 33 | 0 | in both | OD/PUR/2026/31/1276 | 0
-- Odisha | Balasore | Kharida village, Jaleswar block | 2026-08-06 | Suspected food poisoning at a housewarming feast | 100 | 0 | in both | OD/BAL/2026/32/1332 | 0
-- Odisha | Rayagada | Jubapadar village, Kashipur block | 2026-08-24 | Fever (unknown cause) | 20 | 2 | under another name | OD/RAY/2026/37/1524 | 0
-- Odisha | Bhadrak | Jayanagar Sevashram School, Munsipatna village, Dhamnagar | 2026-09-07 | Food poisoning from mid-day meal with a dead lizard | 130 | 0 | too recent to judge | - | -
-- Odisha | Nabarangpur | Kendughat village (Pujariguda health centre area) | 2026-09-18 | Diarrhoea (cause not determined) | 25 | 1 | too recent to judge | - | -
-- Odisha | Rayagada | Government tribal girls' residential school, Rebadi, Kolnara block | 2026-09-18 | Jaundice (viral hepatitis suspected) | 70 | 0 | in both | OD/RAY/2026/37/1526 | 0
-- Odisha | Ganjam | Marthapur, Rajanapalli (Sanakhemundi block), Patashala (Dharakote bloc | 2026-09-29 | Diarrhoea and vomiting after a funeral-ritual feast | 15 | 4 (0 official) | in both | OD/GAN/2026/40/1654 | 0
-- Odisha | Mayurbhanj | Manatri SSD girls' hostel, Baripada/Badasahi block | 2026-10-08 | Suspected food poisoning or contaminated water | 46 | 0 | in both | OD/MAY/2026/41/1694 | 0
-- Odisha | Mayurbhanj | Chaturisahi village, Bishoi police limits | 2026-10-11 | Suspected food poisoning after a funeral feast | 2 | 2 | in both | OD/MAY/2026/41/1694 | 0
-- Odisha | Khordha | Vani Vihar women's hostels No. 6 and 7, Utkal University | 2026-11-03 | Diarrhoea and suspected jaundice from contaminated hostel wa | 12 | 0 | after the record ends | - | -
-- Odisha | Sambalpur | Vedic College and International School hostels, Sambalpur | 2026-11-04 | Jaundice (suspected contaminated drinking water) | 300 | 0 | too recent to judge | - | -
-- Odisha | Angul | Bhaliabeda (Valiyabeda) village, Kaniha block | 2026-11-22 | Suspected food poisoning after homemade biryani | 20 | 0 | after the record ends | - | -
-- Odisha | Rayagada | Rayagada town (Raniguda, Sai Priya Nagar) | 2026-12-08 | Scrub typhus (suspected) | ? | 3 (2 official) | in both | OD/RAY/2026/37/1524 | 0
-- Punjab | Sangrur | Munak town | 2026-05-27 | suspected food poisoning at wedding reception | 72 | 0 | in both | PB/SAN/2026/22/886 | 0
-- Rajasthan | Jaipur | Sushilpura locality, Civil Lines area | 2026-04-04 | diarrhoea and fever from sewage-contaminated drinking water | 150 | 0 | not in the record | - | -
-- Rajasthan | Salumbar | Ghata, Lalpura, Semari (Lasadiya block) and Parsola | 2026-04-07 | unidentified child illness with fever, vomiting and diarrhoe | 275 | 13 | not in the record | - | -
-- Rajasthan | Sri Ganganagar | Buddha Johad, on the way to a water park near Netewala | 2026-05-14 | suspected food poisoning (lassi, chips) | 48 | 0 | in both | RJ/GAN/2026/20/807 | 0
-- Rajasthan | Kota | Poonia Devli village government upper primary school | 2026-08-25 | suspected food poisoning (mid-day meal) | 27 | 0 | in both | RJ/KOT/2026/35/1438 | 0
-- Rajasthan | Pali | Pyara Chowk, Chhipon ki Dhal | 2026-10-10 | suspected food poisoning at a feast | 250 | 0 | too recent to judge | - | -
-- Rajasthan | Sirohi | Chhitariya Fali, Kala Mahadev Kheda, Bhula area, Pindwara block | 2026-11-15 | Unexplained illness deaths of two children | 3 | 2 | after the record ends | - | -
-- Rajasthan | Kota | Girdharpura village, Kota Municipal Corporation area | 2026-11-22 | Hepatitis A / jaundice from contaminated pipeline water | 97 | 1 | after the record ends | - | -
-- Rajasthan | Bundi | Pipaliya village, Hindoli | 2026-11-26 | suspected food poisoning at religious feast (dal-bati churma | 60 | 0 | after the record ends | - | -
-- Rajasthan | Jaipur | Five-star hotel, Sitapura, during a destination wedding | 2026-12-08 | Suspected food poisoning at a wedding | 150 | 0 | after the record ends | - | -
-- Tamil Nadu | Coimbatore | Odakkalpalayam Government Middle School, Sultanpet union | 2026-01-06 | Suspected food poisoning after midday meal | 33 | 0 | in both | TN/COI/2026/2/51 | 0
-- Tamil Nadu | Coimbatore | Corporation Middle School, Kavundampalayam | 2026-03-11 | Suspected food poisoning after midday meal | 43 | 0 | in both | TN/COI/2026/11/441 | 0
-- Tamil Nadu | Chennai | Chennai city | 2026-09-19 | Dengue | 87 | 0 | too recent to judge | - | -
-- Tamil Nadu | Tiruvallur | Kottaiyur Panchayat Union Middle School near Mappedu | 2026-09-25 | Suspected food poisoning (school breakfast, dead lizard repo | 40 | 0 | too recent to judge | - | -
-- Tamil Nadu | Kancheepuram | Private factory at Orakadam | 2026-12-08 | Suspected food poisoning (lizard reported in the meal) | 15 | 0 | after the record ends | - | -
-- Telangana | Peddapalli | Balasadan children's home, Peddapalli | 2026-02-12 | Suspected food poisoning | 32 | 0 | not in the record | - | -
-- Telangana | Bhadradri Kothagudem | Mahatma Jyotiba Phule BC Gurukul (Girls), Manuguru | 2026-03-09 | Food poisoning (spoiled food) | 28 | 0 | not in the record | - | -
-- Telangana | Hyderabad | Chilkalguda area, Secunderabad (Chintabai, Doodibavi) | 2026-04-15 | Acute diarrhoeal disease (sewage in water pipes) | 65 | 0 | not in the record | - | -
-- Telangana | Hyderabad | Gandhi Medical College undergraduate boys' hostel | 2026-04-16 | Diarrhoea and vomiting from contaminated drinking water, one | 30 | 0 | not in the record | - | -
-- Telangana | Kamareddy | MJP BC Gurukulam School, Biknur | 2026-07-06 | Suspected food poisoning | 12 | 0 | not in the record | - | -
-- Telangana | Nagarkurnool | PVTG Gurukul boys' hostel, Mannanur village, Amrabad mandal | 2026-07-09 | Suspected food poisoning (khichdi) | 40 | 0 | not in the record | - | -
-- Telangana | Warangal | Government Tribal Girls' Ashram School, Wardhannapet | 2026-08-03 | Suspected food poisoning | 27 | 0 | not in the record | - | -
-- Telangana | Nalgonda | AVM School hostel, Nakrekal | 2026-08-03 | Suspected food poisoning | 22 | 0 | not in the record | - | -
-- Telangana | Siddipet | Kasturba Gandhi Balika Vidyalaya (KGBV), Maddur | 2026-08-17 | Suspected food poisoning | 25 | 0 | in both | TS/SID/2026/34/1408 | 0
-- Telangana | Hyderabad | NRS and M-Hostel, University of Hyderabad | 2026-11-20 | Suspected food poisoning in hostel mess | 45 | 0 | after the record ends | - | -
-- Telangana | Sangareddy | Girls' hostel, Jogipet | 2026-11-25 | Suspected food poisoning in hostel | 15 | 0 | after the record ends | - | -
-- Telangana | Jagtial | Atmakur and Raikal villages, Jagtial; spread to a hospital in Karimnag | 2026-12-07 | Nipah virus disease | 7 | 5 (5 official) | after the record ends | - | -
-- Uttar Pradesh | Barabanki | Lalapur locality, Dewa | 2026-03-29 | suspected food poisoning at wedding | 30 | 0 | in both | UP/BAR/2026/14/558 | 0
-- Uttar Pradesh | Jaunpur | Mohalla Nasahi, Nagar Panchayat Jafrabad | 2026-05-14 | chickenpox | 30 | 0 | in both | UP/JAU/2026/21/862 | 0
-- Uttar Pradesh | Mau | District hospital paediatric ward | 2026-06-27 | diarrhoea in children | 31 | 0 | not in the record | - | -
-- Uttar Pradesh | Gautam Buddha Nagar | Saviour Greenarch society, Greater Noida West | 2026-08-06 | gastroenteritis from contaminated water (E. coli) | 25 | 0 | not in the record | - | -
-- Uttar Pradesh | Budaun | Naithu (Nethu) village, Jagat block | 2026-10-08 | fever, dengue suspected | ? | 6 | too recent to judge | - | -
-- Uttar Pradesh | Rampur | Rampur city, several mohallas | 2026-10-12 | Food poisoning from buckwheat (kuttu) flour during Navratri  | 25 | 0 | too recent to judge | - | -
-- Uttar Pradesh | Ghaziabad | Vijay Nagar, Sector 11 | 2026-10-12 | Food poisoning from buckwheat (kuttu) flour during Navratri  | 16 | 0 | too recent to judge | - | -
-- Uttar Pradesh | Varanasi | Mangalpur village, Kashi Vidyapith block | 2026-10-24 | fever with joint pain (dengue/malaria claimed by villagers) | 10 | 4 | too recent to judge | - | -
-- Uttar Pradesh | Amethi | Kotwa village | 2026-10-30 | suspected food poisoning (khasta from a fair) | 102 | 0 | too recent to judge | - | -
-- Uttar Pradesh | Siddharthnagar | Kalanakhor Pedari and nearby villages | 2026-11-08 | suspected food poisoning (golgappa) | 150 | 0 | after the record ends | - | -
-- Uttar Pradesh | Lucknow | Khandsara village, Malihabad | 2026-11-12 | Unexplained fever deaths of three siblings | 3 | 3 | after the record ends | - | -
-- Uttar Pradesh | Muzaffarnagar | Nagwa village, Budhana | 2026-11-21 | Suspected food poisoning from carrot halwa at wedding feast | 100 | 0 | after the record ends | - | -
-- Uttar Pradesh | Etawah | Mohri village, Takha | 2026-11-27 | Viral fever (dengue and malaria tests negative) | 45 | 0 | after the record ends | - | -
-- Uttar Pradesh | Amroha | Shergarh village, Adampur police station area | 2026-11-29 | Suspected food poisoning after paneer at a bhaat feast | 50 | 0 | after the record ends | - | -
-- Uttar Pradesh | Ballia | Bauldi village, Farsatar gram sabha, Belthara Road | 2026-12-01 | Unexplained deaths of two sisters; one neighbour found with  | 4 | 2 | after the record ends | - | -
-- Uttar Pradesh | Basti | Mali Tola ward, Nagar Bazar nagar panchayat | 2026-12-03 | Measles | 10 | 1 | after the record ends | - | -
-- Uttarakhand | Chamoli | Kimoli village, Narayanbagad block | 2026-06-13 | jaundice in children (contaminated water) | 10 | 0 | not in the record | - | -
-- Uttarakhand | Pithoragarh | Kanar village, Bangapani tehsil | 2026-08-05 | viral illness and diarrhoea | 255 | 0 | not in the record | - | -
-- Uttarakhand | Nainital | Jeolikote and nearby villages | 2026-09-07 | jaundice and diarrhoea (suspected water contamination) | 250 | 2 | in both | UK/NAI/2026/33/1361 | 0
-- West Bengal | North 24 Parganas | private hospital, Barasat | 2026-01-29 | Nipah virus infection | 2 | 1 | in both | WB/PAR/2026/3/76 | 1
+## Every press outbreak, State by State, under its verdict
+Each outbreak has exactly one verdict. Each line below is ONE outbreak; a district can have several outbreaks in the year, and their numbers must never be mixed.
+### Andhra Pradesh: 4 press outbreaks
+Andhra Pradesh, NOT IN THE PUBLIC WEEKLY RECORD: none
+Andhra Pradesh, IN BOTH RECORDS: 2
+- Polavaram district, Andhra Pradesh: Ashram Boys' Hostel, Devarapalli, Maredumilli mandal. First news report 9 February 2026. Suspected food poisoning (idli breakfast). 105 people ill, 0 deaths in the news. Government row AP/ALL/2026/8/296 prints 139 cases and 0 deaths.
+- Srikakulam district, Andhra Pradesh: Dammalaveedi colony and other wards of Srikakulam municipality. First news report 24 February 2026. Acute diarrhoeal outbreak (suspected contaminated water). 76 people ill, 2 deaths in the news (1 confirmed by officials). Government row AP/SRI/2026/9/306 prints 172 cases and 0 deaths.
+Andhra Pradesh, IN THE RECORD, LISTED AS ANOTHER DISEASE: none
+Andhra Pradesh, TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record"): none
+Andhra Pradesh, REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record"): 2
+- Anantapur district, Andhra Pradesh: Kasturba Gandhi Balika Vidyalaya, Gummagatta. First news report 17 November 2026. Suspected food poisoning after dinner. 40 people ill, 0 deaths in the news. No government row.
+- Guntur district, Andhra Pradesh: SRM University campus, Neerukonda. First news report 6 December 2026. Suspected food poisoning. 200 people ill, 0 deaths in the news. No government row.
+### Assam: 12 press outbreaks
+Assam, NOT IN THE PUBLIC WEEKLY RECORD: 1
+- Kamrup district, Assam: Rangia. First news report 22 June 2026. Japanese encephalitis. number ill not given, 2 deaths in the news. No government row.
+Assam, IN BOTH RECORDS: 9
+- Kamrup district, Assam: Jobepara, Rongsepara, Bhogdabari villages near Boko. First news report 29 January 2026. suspected food poisoning. 127 people ill, 0 deaths in the news. Government row AS/KAM/2026/5/124 prints 137 cases and 0 deaths.
+- Karbi Anglong district, Assam: Pator Timung / Bahoni Adarsha Timung village near Bokoliaghat. First news report 23 March 2026. suspected food poisoning after wedding feast. 500 people ill, 0 deaths in the news. Government row AS/KAR/2026/13/492 prints 235 cases and 0 deaths.
+- Tamulpur district, Assam: Gandhichok Dighalipar, Goreswar. First news report 17 May 2026. suspected food poisoning after prasad. 100 people ill, 0 deaths in the news. Government row AS/TAM/2026/21/824 prints 32 cases and 0 deaths.
+- Barpeta district, Assam: place not named. First news report 19 June 2026. Japanese encephalitis. 4 people ill, 2 deaths in the news. Government row AS/BAR/2026/25/977 prints 1 cases and 1 deaths.
+- Dhemaji district, Assam: Jonai (Nam-Kirtan event prasad); patients treated at Assam Medical College, Dibr. First news report 4 July 2026. suspected food poisoning. 58 people ill, 0 deaths in the news. Government row AS/DHE/2026/27/1062 prints 58 cases and 0 deaths.
+- Dima Hasao district, Assam: Lasang village near Mahur. First news report 12 August 2026. suspected food poisoning after community feast with pork. 60 people ill, 0 deaths in the news. Government row AS/DIM/2026/33/1345 prints 27 cases and 0 deaths.
+- Dhemaji district, Assam: Ratkher Farm Basti, Jonai. First news report 7 September 2026. suspected food poisoning after Naam-kirtan prasad. 10 people ill, 0 deaths in the news. Government row AS/DHE/2026/37/1493 prints 35 cases and 0 deaths.
+- Kokrajhar district, Assam: Gambari Sikhla Girls' Hostel, Central Institute of Technology. First news report 28 September 2026. suspected food poisoning. 60 people ill, 0 deaths in the news. Government row AS/KOK/2026/39/1588 prints 52 cases and 0 deaths.
+- Kokrajhar district, Assam: Kashibari village, Fakiragram police station area. First news report 10 October 2026. suspected food poisoning (rice and dry fish curry). 4 people ill, 1 deaths in the news. Government row AS/KOK/2026/41/1666 prints 4 cases and 1 deaths.
+Assam, IN THE RECORD, LISTED AS ANOTHER DISEASE: none
+Assam, TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record"): none
+Assam, REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record"): 2
+- Kamrup Metropolitan district, Assam: Hostel No. 7, Assam Engineering College, Jalukbari. First news report 3 November 2026. illness after drinking contaminated hostel tank water (dead monkey fou. 50 people ill, 0 deaths in the news. No government row.
+- Lakhimpur district, Assam: Chakulibharia village. First news report 11 December 2026. Unidentified illness with high fever and skin rash. 7 people ill, 2 deaths in the news. No government row.
+### Bihar: 4 press outbreaks
+Bihar, NOT IN THE PUBLIC WEEKLY RECORD: none
+Bihar, IN BOTH RECORDS: 3
+- Khagaria district, Bihar: Hiyadatpur village, Amni panchayat, Mansi police station area. First news report 11 August 2026. suspected food poisoning after prasad. 165 people ill, 0 deaths in the news. Government row BR/KHA/2026/33/1366 prints 90 cases and 0 deaths.
+- West Champaran district, Bihar: Bhawal village, Ramnagar police station area. First news report 12 September 2026. suspected food poisoning after golgappa. 12 people ill, 0 deaths in the news. Government row BR/PAS/2026/37/1498 prints 29 cases and 0 deaths.
+- Patna district, Bihar: Kanchanpur village, Bihta block. First news report 16 September 2026. suspected food poisoning after shraddh feast. 20 people ill, 0 deaths in the news. Government row BR/PAT/2026/38/1546 prints 35 cases and 0 deaths.
+Bihar, IN THE RECORD, LISTED AS ANOTHER DISEASE: none
+Bihar, TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record"): none
+Bihar, REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record"): 1
+- Bhagalpur district, Bihar: Bahatra village, Kharik block. First news report 3 December 2026. Vomiting and diarrhoea deaths (father and daughter). 2 people ill, 2 deaths in the news. No government row.
+### Chhattisgarh: 7 press outbreaks
+Chhattisgarh, NOT IN THE PUBLIC WEEKLY RECORD: 1
+- Janjgir-Champa district, Chhattisgarh: Podi Dalha village. First news report 12 May 2026. Suspected food poisoning after eating cut watermelon. 4 people ill, 1 deaths in the news. No government row.
+Chhattisgarh, IN BOTH RECORDS: 5
+- Durg district, Chhattisgarh: Belaudi village, Patan block. First news report 13 May 2026. Vomiting and diarrhoea after eating gupchup (panipuri) from a market s. 51 people ill, 1 deaths in the news. Government row CT/DUR/2026/20/771 prints 61 cases and 0 deaths.
+- Bemetara district, Chhattisgarh: Bhiloni village weekly market, Nawagarh block. First news report 12 June 2026. Food poisoning after eating gupchup. 21 people ill, 0 deaths in the news. Government row CT/BEM/2026/24/937 prints 21 cases and 0 deaths.
+- Kanker district, Chhattisgarh: Mardapoti and Irada hostels, Domahrra village. First news report 26 July 2026. Falciparum malaria, two child deaths from cerebral malaria. 14 people ill, 2 deaths in the news (2 confirmed by officials). Government row CG/UBK/2026/31/1251 prints 14 cases and 0 deaths.
+- Kabirdham district, Chhattisgarh: Mudwahi village and five nearby villages, Bodla block. First news report 30 July 2026. Malaria. 50 people ill, 3 deaths in the news (0 confirmed by officials). Government row CT/KAB/2026/26/1019 prints 8 cases and 0 deaths.
+- Surguja district, Chhattisgarh: Matringa, Kharranagar, Musardand and four other villages, Udaipur block. First news report 8 August 2026. Falciparum malaria among Pahadi Korwa and Pando tribal people. 39 people ill, 0 deaths in the news. Government row CG/SUR/2026/33/1347 prints 45 cases and 0 deaths.
+Chhattisgarh, IN THE RECORD, LISTED AS ANOTHER DISEASE: none
+Chhattisgarh, TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record"): none
+Chhattisgarh, REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record"): 1
+- Bilaspur district, Chhattisgarh: Prayas residential school. First news report 3 December 2026. Jaundice (suspected contaminated water). 22 people ill, 0 deaths in the news. No government row.
+### Goa: 1 press outbreaks
+Goa, NOT IN THE PUBLIC WEEKLY RECORD: none
+Goa, IN BOTH RECORDS: 1
+- South Goa district, Goa: Prabhu Builders residential complex, Dabolim. First news report 20 March 2026. Acute diarrhoeal disease from sewage-contaminated borewell water. 156 people ill, 0 deaths in the news. Government row GA/SOU/2026/12/456 prints 86 cases and 0 deaths.
+Goa, IN THE RECORD, LISTED AS ANOTHER DISEASE: none
+Goa, TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record"): none
+Goa, REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record"): none
+### Gujarat: 8 press outbreaks
+Gujarat, NOT IN THE PUBLIC WEEKLY RECORD: 1
+- Patan district, Gujarat: Sankhari village, Patan tehsil, and Sami tehsil. First news report 3 August 2026. Chandipura virus encephalitis. 4 people ill, 2 deaths in the news. No government row.
+Gujarat, IN BOTH RECORDS: 6
+- Gandhinagar district, Gujarat: Sectors 24 to 28 and Adivada, Gandhinagar. First news report 3 January 2026. Typhoid from sewage-contaminated drinking water. 200 people ill, 0 deaths in the news. Government row GJ/GAN/2026/01/09 prints 189 cases and 0 deaths.
+- Jamnagar district, Gujarat: Bedeshwar area, Jamnagar city. First news report 11 February 2026. Cholera. 48 people ill, 0 deaths in the news. Government row GJ/JAM/2026/7/207 prints 22 cases and 0 deaths.
+- Navsari district, Gujarat: Amalsad village, Vikas Faliyu, wedding feast. First news report 13 February 2026. Food poisoning after a wedding meal. 155 people ill, 0 deaths in the news. Government row GJ/NAV/2026/7/209 prints 188 cases and 0 deaths.
+- Ahmedabad district, Gujarat: SP Hostel, Memnagar. First news report 5 April 2026. Suspected food poisoning in a girls' hostel. 60 people ill, 0 deaths in the news. Government row GJ/AHM/2026/15/579 prints 73 cases and 0 deaths.
+- Sabarkantha district, Gujarat: Himmatnagar Civil Hospital. First news report 9 July 2026. Suspected Chandipura virus encephalitis in children. 7 people ill, 3 deaths in the news. Government row GJ/SAB/2026/29/1154 prints 5 cases and 1 deaths.
+- Gandhinagar district, Gujarat: Gujarat National Law University hostels, Gandhinagar. First news report 29 September 2026. Dengue among university students. 93 people ill, 0 deaths in the news. Government row GJ/GAN/2026/41/1669 prints 173 cases and 0 deaths.
+Gujarat, IN THE RECORD, LISTED AS ANOTHER DISEASE: none
+Gujarat, TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record"): none
+Gujarat, REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record"): 1
+- Rajkot district, Gujarat: Kagvad village, ward 2, Jetpur taluka. First news report 12 December 2026. Diarrhoea and vomiting from sewage in drinking water line. 30 people ill, 0 deaths in the news. No government row.
+### Haryana: 3 press outbreaks
+Haryana, NOT IN THE PUBLIC WEEKLY RECORD: 1
+- Palwal district, Haryana: Chhainsa village. First news report 16 February 2026. suspected hepatitis / contaminated water, fever deaths. 17 people ill, 20 deaths in the news (7 confirmed by officials). No government row.
+Haryana, IN BOTH RECORDS: 2
+- Ambala district, Haryana: Ugala village, Punjabi Mohalla, near Barara. First news report 23 February 2026. jaundice in children (suspected pipeline contamination). 16 people ill, 0 deaths in the news. Government row HR/AMB/2026/9/314 prints 37 cases and 0 deaths.
+- Sirsa district, Haryana: Desu Jodha village. First news report 5 August 2026. hepatitis A (jaundice) from contaminated drinking water. 216 people ill, 0 deaths in the news. Government row HR/SIR/2026/32/1300 prints 95 cases and 0 deaths.
+Haryana, IN THE RECORD, LISTED AS ANOTHER DISEASE: none
+Haryana, TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record"): none
+Haryana, REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record"): none
+### Himachal Pradesh: 6 press outbreaks
+Himachal Pradesh, NOT IN THE PUBLIC WEEKLY RECORD: 1
+- Shimla district, Himachal Pradesh: Deen Dayal Upadhyay Zonal Hospital, Shimla. First news report 25 May 2026. viral hepatitis (Hepatitis A). 11 people ill, 0 deaths in the news. No government row.
+Himachal Pradesh, IN BOTH RECORDS: 5
+- Mandi district, Himachal Pradesh: Gohar, Bagsyad health block. First news report 17 February 2026. jaundice. 137 people ill, 1 deaths in the news. Government row HP/MAN/2026/5/161 prints 180 cases and 0 deaths.
+- Hamirpur district, Himachal Pradesh: Swahal, Badu, Mohin, Balih and nearby villages. First news report 13 March 2026. jaundice. 39 people ill, 0 deaths in the news. Government row HP/HAM/2026/11/416 prints 45 cases and 0 deaths.
+- Mandi district, Himachal Pradesh: Ward 2, Sundernagar Municipal Council. First news report 22 May 2026. jaundice. 17 people ill, 0 deaths in the news. Government row HP/MAN/2026/22/895 prints 23 cases and 0 deaths.
+- Kullu district, Himachal Pradesh: Kullu town (Akhara Bazaar, Sultanpur, Shishamati), Lagwalley and Gadsa valley. First news report 21 July 2026. jaundice (hepatitis A). 38 people ill, 0 deaths in the news. Government row HP/KUL/2026/30/1204 prints 172 cases and 0 deaths.
+- Kullu district, Himachal Pradesh: Badi government primary school, Patlikuhal. First news report 19 August 2026. suspected food poisoning (mid-day meal kheer). 40 people ill, 0 deaths in the news. Government row HP/KUL/2026/34/1380 prints 41 cases and 0 deaths.
+Himachal Pradesh, IN THE RECORD, LISTED AS ANOTHER DISEASE: none
+Himachal Pradesh, TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record"): none
+Himachal Pradesh, REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record"): none
+### Jammu and Kashmir: 3 press outbreaks
+Jammu and Kashmir, NOT IN THE PUBLIC WEEKLY RECORD: none
+Jammu and Kashmir, IN BOTH RECORDS: 3
+- Pulwama district, Jammu and Kashmir: Zarihard area, Tral. First news report 26 March 2026. jaundice (suspected). 30 people ill, 0 deaths in the news. Government row JK/PUL/2026/13/502 prints 7 cases and 0 deaths.
+- Srinagar district, Jammu and Kashmir: Reshipora, Khimber, Zadibal zone. First news report 2 May 2026. suspected acute viral hepatitis (Hepatitis A or E), jaundice. 18 people ill, 0 deaths in the news. Government row JK/SRI/2026/18/699 prints 22 cases and 0 deaths.
+- Doda district, Jammu and Kashmir: Doda town and Bhaderwah. First news report 14 October 2026. Dengue. 200 people ill, 0 deaths in the news. Government row JK/DOD/2026/40/1633 prints 47 cases and 0 deaths.
+Jammu and Kashmir, IN THE RECORD, LISTED AS ANOTHER DISEASE: none
+Jammu and Kashmir, TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record"): none
+Jammu and Kashmir, REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record"): none
+### Jharkhand: 6 press outbreaks
+Jharkhand, NOT IN THE PUBLIC WEEKLY RECORD: 2
+- Palamu district, Jharkhand: Bohita village, Satbarwa block. First news report 13 March 2026. suspected food poisoning after pre-wedding feast. 100 people ill, 0 deaths in the news. No government row.
+- Dumka district, Jharkhand: Deendayal Kaushal Kendra, Masalia. First news report 6 July 2026. suspected food poisoning. 21 people ill, 0 deaths in the news. No government row.
+Jharkhand, IN BOTH RECORDS: 2
+- Giridih district, Jharkhand: Bajto and Palmo panchayats. First news report 27 April 2026. diarrhoea after eating pani puri (suspected food poisoning). 60 people ill, 1 deaths in the news. Government row JH/GIR/2026/18/717 prints 31 cases and 1 deaths.
+- Garhwa district, Jharkhand: Kasturba Gandhi Balika Awasiya Vidyalaya, Kharaundhi. First news report 26 June 2026. suspected food poisoning and contaminated hot tank water. 100 people ill, 0 deaths in the news. Government row JH/GAR/2026/27/1071 prints 100 cases and 0 deaths.
+Jharkhand, IN THE RECORD, LISTED AS ANOTHER DISEASE: none
+Jharkhand, TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record"): 1
+- Koderma district, Jharkhand: Utkramit Prathmik Vidyalaya, Harijan Tola, Jamu village, Markacho block. First news report 30 September 2026. suspected food poisoning after mid-day meal. 48 people ill, 0 deaths in the news. No government row.
+Jharkhand, REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record"): 1
+- Palamu district, Jharkhand: Jamua Khardiha village, Naudiha Bazar block, Chhatarpur sub-division. First news report 22 November 2026. food poisoning after housewarming feast. 400 people ill, 0 deaths in the news. No government row.
+### Karnataka: 5 press outbreaks
+Karnataka, NOT IN THE PUBLIC WEEKLY RECORD: 3
+- Shivamogga district, Karnataka: Katagaru village, Thirthahalli taluk. First news report 28 January 2026. Kyasanur Forest Disease (monkey fever). 1 people ill, 1 deaths in the news. No government row.
+- Kalaburagi district, Karnataka: Morarji Desai Minority Residential Hostel, Dandoti, Chittapur taluk. First news report 10 July 2026. Suspected food or water-borne illness after hostel dinner. 45 people ill, 0 deaths in the news. No government row.
+- Bengaluru South district, Karnataka: Dr B.R. Ambedkar Residential School, Basavanapura, Ramanagara taluk. First news report 10 July 2026. Suspected food poisoning. 11 people ill, 0 deaths in the news. No government row.
+Karnataka, IN BOTH RECORDS: 1
+- Chikkaballapur district, Karnataka: Chikkatekahalli village, Shidlaghatta taluk. First news report 5 July 2026. Vomiting and diarrhoea outbreak (E. coli in unlicensed canned drinking. number ill not given, 0 deaths in the news. Government row KN/CHI/2026/27/1075 prints 22 cases and 0 deaths.
+Karnataka, IN THE RECORD, LISTED AS ANOTHER DISEASE: none
+Karnataka, TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record"): none
+Karnataka, REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record"): 1
+- Davanagere district, Karnataka: Donihalli village, Channagiri taluk (areca-nut workers). First news report 4 December 2026. Suspected food poisoning from canteen lunch. 15 people ill, 0 deaths in the news. No government row.
+### Kerala: 13 press outbreaks
+Kerala, NOT IN THE PUBLIC WEEKLY RECORD: 1
+- Kollam district, Kerala: Kollam district, rural areas including Kottankara. First news report 23 January 2026. Hepatitis A (jaundice). 82 people ill, 3 deaths in the news. No government row.
+Kerala, IN BOTH RECORDS: 7
+- Wayanad district, Kerala: Mar Baselios AUP School, Koliyadi. First news report 6 June 2026. Suspected food poisoning or viral gastro-fever. 150 people ill, 0 deaths in the news. Government row KL/WAY/2026/23/918 prints 16 cases and 0 deaths.
+- Kozhikode district, Kerala: Ramanattukara. First news report 11 June 2026. Nipah virus. 1 people ill, 0 deaths in the news. Government row KL/KOZ/2026/24/951 prints 1 cases and 0 deaths.
+- Kottayam district, Kerala: Toddy shop in Aymanam; victim from Choolabhagam, Kumarakom. First news report 22 June 2026. Suspected food poisoning (fish curry and toddy). 6 people ill, 1 deaths in the news. Government row KL/KOT/2026/26/1034 prints 17 cases and 1 deaths.
+- Kannur district, Kerala: Aralam panchayat (18 of 19 wards). First news report 1 August 2026. Jaundice (suspected hepatitis A). 44 people ill, 1 deaths in the news. Government row KL/KAN/2026/33/1350 prints 47 cases and 0 deaths.
+- Malappuram district, Kerala: Kalikavu hill region; feast at Nariyakkam Poyil, Tuvvur. First news report 7 August 2026. Jaundice. 150 people ill, 1 deaths in the news. Government row KL/MAL/2026/34/1393 prints 22 cases and 0 deaths.
+- Alappuzha district, Kerala: Kayamkulam municipality schools, mainly Government Boys HSS. First news report 18 September 2026. Chickenpox. 24 people ill, 0 deaths in the news. Government row KL/ALA/2026/38/1554 prints 31 cases and 0 deaths.
+- Malappuram district, Kerala: Wandoor, Thiruvali and Kalikavu panchayats; restaurant on Manjeri Road (Farsa Ho. First news report 14 October 2026. Jaundice. 114 people ill, 2 deaths in the news. Government row KL/MAL/2026/35/1427 prints 21 cases and 0 deaths.
+Kerala, IN THE RECORD, LISTED AS ANOTHER DISEASE: none
+Kerala, TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record"): none
+Kerala, REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record"): 5
+- Wayanad district, Kerala: St Joseph's Higher Secondary School, Kalpetta. First news report 3 November 2026. Fever and vomiting (cause unconfirmed; school water tank and well undi. 100 people ill, 0 deaths in the news. No government row.
+- Thiruvananthapuram district, Kerala: University of Kerala Kariavattom campus and women's hostel. First news report 17 November 2026. Dengue. 13 people ill, 0 deaths in the news. No government row.
+- Thiruvananthapuram district, Kerala: Chemboor, private school fundraising biryani challenge (Aryancode police area). First news report 2 December 2026. Suspected food poisoning. 266 people ill, 0 deaths in the news. No government row.
+- Malappuram district, Kerala: Farza Hotel, Manjeri. First news report 3 December 2026. Hepatitis A (jaundice) linked to hotel food and water. 100 people ill, 1 deaths in the news. No government row.
+- Kottayam district, Kerala: Six panchayats around Vaikom, mainly Vellur and Thalayolaparambu. First news report 4 December 2026. Jaundice (hepatitis A). 133 people ill, 0 deaths in the news. No government row.
+### Madhya Pradesh: 17 press outbreaks
+Madhya Pradesh, NOT IN THE PUBLIC WEEKLY RECORD: 3
+- Indore district, Madhya Pradesh: Patti Bazaar and Chandar Marg, Mhow. First news report 24 January 2026. Suspected stomach infection and jaundice from contaminated drinking wa. 22 people ill, 0 deaths in the news. No government row.
+- Burhanpur district, Madhya Pradesh: Burhanpur district hospital catchment. First news report 9 April 2026. Vomiting and diarrhoea linked to heat and dehydration. 70 people ill, 0 deaths in the news. No government row.
+- Guna district, Madhya Pradesh: Ward 9, Guna town. First news report 8 June 2026. Vomiting, diarrhoea and jaundice (suspected hepatitis A) from water. 18 people ill, 0 deaths in the news. No government row.
+Madhya Pradesh, IN BOTH RECORDS: 8
+- Indore district, Madhya Pradesh: Bhagirathpura and Bhavna Nagar, Indore city. First news report 1 January 2026. Diarrhoea and vomiting from contaminated drinking water. 440 people ill, 23 deaths in the news (7 confirmed by officials). Government row MP/IND/2026/01/16 prints 227 cases and 0 deaths.
+- Ratlam district, Madhya Pradesh: Devla, Ajanawar, Bedawaliya, Pachampada and Senjan villages, Sailana. First news report 9 March 2026. Suspected measles. 35 people ill, 0 deaths in the news. Government row MP/RAT/2026/10/388 prints 33 cases and 0 deaths.
+- Indore district, Madhya Pradesh: Mahavir Nagar, Bangarda, ward 16, Indore. First news report 16 June 2026. Vomiting and diarrhoea from drain water mixed into a borewell. 12 people ill, 0 deaths in the news. Government row MP/IND/2026/25/1013 prints 40 cases and 0 deaths.
+- Ratlam district, Madhya Pradesh: Azampur Dodiya village, Piploda tehsil. First news report 18 July 2026. Vomiting and diarrhoea from contaminated well water. 80 people ill, 0 deaths in the news. Government row MP/RAT/2026/29/1175 prints 122 cases and 0 deaths.
+- Shivpuri district, Madhya Pradesh: Satanwada Kalan village, Bagwala Hanuman temple feast. First news report 4 August 2026. Food poisoning after stale kheer at a religious feast. 56 people ill, 0 deaths in the news. Government row MP/SHI/2026/32/1323 prints 59 cases and 0 deaths.
+- Balaghat district, Madhya Pradesh: Bondari, Matla and other Baiga villages, Birsa block. First news report 24 August 2026. Measles and malaria with malnutrition. 431 people ill, 37 deaths in the news (37 confirmed by officials). Government row MP/BAL/2026/31/1288 prints 67 cases and 0 deaths.
+- Shivpuri district, Madhya Pradesh: One family near Physical police station, Shivpuri. First news report 2 September 2026. Unconfirmed infection with fever, vomiting, diarrhoea and low platelet. 4 people ill, 4 deaths in the news. Government row MP/SHI/2026/36/1466 prints 195 cases and 4 deaths.
+- Morena district, Madhya Pradesh: Madhogarh village, near Kailaras. First news report 7 October 2026. Dengue and viral fever. 150 people ill, 2 deaths in the news. Government row MP/MOR/2026/41/1684 prints 15 cases and 0 deaths.
+Madhya Pradesh, IN THE RECORD, LISTED AS ANOTHER DISEASE: none
+Madhya Pradesh, TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record"): 3
+- Bhopal district, Madhya Pradesh: Government Shramodaya residential school, Mugaliya Chhap-Neelbad. First news report 11 October 2026. Suspected food poisoning, lizard reportedly found in dinner. 13 people ill, 0 deaths in the news. No government row.
+- Bhopal district, Madhya Pradesh: MANIT hostel mess, Bhopal. First news report 11 October 2026. Suspected food poisoning in a hostel mess. 40 people ill, 0 deaths in the news. No government row.
+- Mandsaur district, Madhya Pradesh: Chhoti Kotdi village, Bhanpura tehsil. First news report 18 October 2026. Malaria, with two child deaths. 100 people ill, 2 deaths in the news. No government row.
+Madhya Pradesh, REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record"): 3
+- Balaghat district, Madhya Pradesh: Hiri village fair, Kirnapur police station area. First news report 22 November 2026. Suspected food poisoning after eating chowmein at a fair. 130 people ill, 0 deaths in the news. No government row.
+- Bhopal district, Madhya Pradesh: Bhopal city. First news report 8 December 2026. Dengue. 49 people ill, 0 deaths in the news. No government row.
+- Indore district, Madhya Pradesh: Indore city (Bhanwarkuan, Azad Nagar, Khajrana). First news report 10 December 2026. Dengue. 200 people ill, 0 deaths in the news. No government row.
+### Maharashtra: 16 press outbreaks
+Maharashtra, NOT IN THE PUBLIC WEEKLY RECORD: none
+Maharashtra, IN BOTH RECORDS: 8
+- Raigad district, Maharashtra: Koproli-Pandive village, Uran taluka. First news report 8 April 2026. Dengue. 15 people ill, 0 deaths in the news. Government row MH/RAI/2026/14/550 prints 10 cases and 0 deaths.
+- Nanded district, Maharashtra: Kawalguda Budruk village, Umri taluka, community feast. First news report 8 April 2026. Food poisoning after a community feast (bhandara). 250 people ill, 0 deaths in the news. Government row MH/NAN/2026/15/603 prints 65 cases and 0 deaths.
+- Nandurbar district, Maharashtra: Government social welfare hostel, Shahada. First news report 12 July 2026. Food poisoning and gastritis among hostel students. 40 people ill, 0 deaths in the news. Government row MH/NAN/2026/29/1177 prints 30 cases and 0 deaths.
+- Amravati district, Maharashtra: Government tribal ashram school, Tittamba, Dharni tehsil. First news report 26 July 2026. Suspected food poisoning from stale food from a central kitchen. 70 people ill, 0 deaths in the news. Government row MH/AMR/2026/30/1225 prints 45 cases and 0 deaths.
+- Chandrapur district, Maharashtra: Amaru Naik ashram school, Nagarala village, Jivati taluka. First news report 1 September 2026. Food poisoning after a lizard fell in dal-vegetable. 30 people ill, 0 deaths in the news. Government row MH/CHA/2026/36/1469 prints 31 cases and 0 deaths.
+- Nashik district, Maharashtra: Government ashram schools incl. Visapur, Kalwan taluka. First news report 5 September 2026. Fever and viral-type illness among ashram school students after a stud. 34 people ill, 1 deaths in the news. Government row MH/NAS/2026/41/1704 prints 6 cases and 1 deaths.
+- Satara district, Maharashtra: Taliye village, Koregaon taluka. First news report 27 September 2026. Gastro-like infection from contaminated well water. 250 people ill, 0 deaths in the news. Government row MH/SAT/2026/39/1611 prints 194 cases and 0 deaths.
+- Satara district, Maharashtra: Bhuinj health centre area villages (Degaon, Aasle, Ozarde and others). First news report 2 October 2026. Dengue (suspected). 250 people ill, 0 deaths in the news. Government row MH/SAT/2026/41/1688 prints 17 cases and 0 deaths.
+Maharashtra, IN THE RECORD, LISTED AS ANOTHER DISEASE: 1
+- Palghar district, Maharashtra: Government tribal ashram school, Masvan. First news report 24 August 2026. Fever outbreak among ashram school pupils after student deaths. 26 people ill, 2 deaths in the news. Government row MH/PAL/2026/35/1431 prints 49 cases and 0 deaths.
+Maharashtra, TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record"): 2
+- Pune district, Maharashtra: Pune city (Aundh-Baner, Yerawada, Kothrud wards). First news report 3 November 2026. Dengue. 843 people ill, 0 deaths in the news. No government row.
+- Wardha district, Maharashtra: Kutki village, Hinganghat taluka. First news report 15 November 2026. Dengue. 15 people ill, 1 deaths in the news. No government row.
+Maharashtra, REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record"): 5
+- Bhandara district, Maharashtra: Kharashi village, Lakhani taluka. First news report 21 October 2026. Suspected food poisoning after Navratri community feast (mahaprasad). 300 people ill, 0 deaths in the news. No government row.
+- Mumbai Suburban district, Maharashtra: Wedding feast, Bhandup. First news report 2 November 2026. Food poisoning at a wedding feast. 70 people ill, 0 deaths in the news. No government row.
+- Raigad district, Maharashtra: Borlipanchatan primary health centre area. First news report 6 November 2026. Diarrhoea, water samples sent for testing. 308 people ill, 0 deaths in the news. No government row.
+- Satara district, Maharashtra: Mundhe village, Karad taluka. First news report 18 November 2026. Dengue-like illness. 40 people ill, 0 deaths in the news. No government row.
+- Thane district, Maharashtra: Roadside shawarma stall near Vanjarpatti Naka, Bhiwandi. First news report 24 November 2026. Suspected food poisoning from shawarma. 120 people ill, 0 deaths in the news. No government row.
+### Manipur: 1 press outbreaks
+Manipur, NOT IN THE PUBLIC WEEKLY RECORD: none
+Manipur, IN BOTH RECORDS: none
+Manipur, IN THE RECORD, LISTED AS ANOTHER DISEASE: none
+Manipur, TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record"): none
+Manipur, REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record"): 1
+- Imphal West district, Manipur: BSF temporary camp / construction site at Lamshang; patients at RIMS Imphal. First news report 15 October 2026. suspected food poisoning. 84 people ill, 0 deaths in the news. No government row.
+### Meghalaya: 1 press outbreaks
+Meghalaya, NOT IN THE PUBLIC WEEKLY RECORD: none
+Meghalaya, IN BOTH RECORDS: none
+Meghalaya, IN THE RECORD, LISTED AS ANOTHER DISEASE: none
+Meghalaya, TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record"): none
+Meghalaya, REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record"): 1
+- West Garo Hills district, Meghalaya: Kamagre village, Anogre sub-centre. First news report 8 December 2026. measles. 27 people ill, 0 deaths in the news. No government row.
+### Mizoram: 1 press outbreaks
+Mizoram, NOT IN THE PUBLIC WEEKLY RECORD: 1
+- Lawngtlai district, Mizoram: Darnamtlang village, about 6 km west of Lawngtlai town. First news report 14 May 2026. suspected gastroenteritis (cholera suspected first, then ruled out). 8 people ill, 1 deaths in the news. No government row.
+Mizoram, IN BOTH RECORDS: none
+Mizoram, IN THE RECORD, LISTED AS ANOTHER DISEASE: none
+Mizoram, TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record"): none
+Mizoram, REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record"): none
+### Nagaland: 1 press outbreaks
+Nagaland, NOT IN THE PUBLIC WEEKLY RECORD: 1
+- Wokha district, Nagaland: Wokha town, birthday gathering. First news report 7 August 2026. suspected food-borne illness. 28 people ill, 0 deaths in the news. No government row.
+Nagaland, IN BOTH RECORDS: none
+Nagaland, IN THE RECORD, LISTED AS ANOTHER DISEASE: none
+Nagaland, TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record"): none
+Nagaland, REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record"): none
+### Odisha: 26 press outbreaks
+Odisha, NOT IN THE PUBLIC WEEKLY RECORD: 5
+- Mayurbhanj district, Odisha: Bhaliadiha upper primary school girls' hostel, Morada block. First news report 30 March 2026. Suspected food poisoning. 14 people ill, 0 deaths in the news. No government row.
+- Cuttack district, Odisha: Kalapathar village, Baideshwar police limits, Banki. First news report 23 April 2026. Diarrhoea and vomiting after a funeral feast (food poisoning). 60 people ill, 0 deaths in the news. No government row.
+- Kendrapara district, Odisha: Kupuni village, Dihapada panchayat, Pattamundai. First news report 16 May 2026. Suspected food poisoning (watermelon or biryani). 5 people ill, 1 deaths in the news. No government row.
+- Jajpur district, Odisha: Haladidiha village, Binjharpur block. First news report 22 June 2026. Suspected diarrhoea outbreak after a wedding feast. 50 people ill, 0 deaths in the news. No government row.
+- Mayurbhanj district, Odisha: Kasturba Gandhi Balika Vidyalaya, Saragada, Bijatala block. First news report 23 July 2026. Suspected food poisoning / diarrhoea at hostel. 50 people ill, 0 deaths in the news. No government row.
+Odisha, IN BOTH RECORDS: 14
+- Khordha district, Odisha: Jawahar Navodaya Vidyalaya, Gurujang. First news report 4 January 2026. Jaundice (viral hepatitis suspected). 70 people ill, 0 deaths in the news. Government row OR/KHO/2026/01/23 prints 63 cases and 0 deaths.
+- Angul district, Odisha: Tube village near Angul town. First news report 28 February 2026. Diarrhoea and vomiting after a wedding feast. 200 people ill, 0 deaths in the news. Government row OR/ANU/2026/9/334 prints 59 cases and 0 deaths.
+- Mayurbhanj district, Odisha: Kakabandh Ashram school, Rasgovindpur block. First news report 13 April 2026. Suspected food poisoning (stale pakhala). 146 people ill, 1 deaths in the news. Government row OR/MAY/2026/15/607 prints 152 cases and 0 deaths.
+- Jajpur district, Odisha: Patapur village, Dasarathpur block. First news report 2 May 2026. Suspected food poisoning from dahi bara. 58 people ill, 0 deaths in the news. Government row OR/JAJ/2026/18/708 prints 12 cases and 0 deaths.
+- Kalahandi district, Odisha: Khairmal village, Sadar block. First news report 8 May 2026. Jaundice. 13 people ill, 0 deaths in the news. Government row OR/KAL/2026/18/709 prints 20 cases and 0 deaths.
+- Balangir district, Odisha: Bartia village, Rengali panchayat, Khaprakhol block. First news report 9 May 2026. Diarrhoea and vomiting after a wedding feast. 80 people ill, 0 deaths in the news. Government row OR/BAL/2026/19/749 prints 30 cases and 0 deaths.
+- Sundargarh district, Odisha: Nuadihi village, Hemgir block. First news report 24 May 2026. Food poisoning at a shraddha feast, diarrhoea and vomiting. 30 people ill, 4 deaths in the news. Government row OR/SUN/2026/21/847 prints 86 cases and 2 deaths.
+- Puri district, Odisha: Aragarh primary school, Matiapada panchayat, Delang block. First news report 28 July 2026. Food poisoning from mid-day meal with a dead lizard. 33 people ill, 0 deaths in the news. Government row OD/PUR/2026/31/1276 prints 38 cases and 0 deaths.
+- Balasore district, Odisha: Kharida village, Jaleswar block. First news report 6 August 2026. Suspected food poisoning at a housewarming feast. 100 people ill, 0 deaths in the news. Government row OD/BAL/2026/32/1332 prints 32 cases and 0 deaths.
+- Rayagada district, Odisha: Government tribal girls' residential school, Rebadi, Kolnara block. First news report 18 September 2026. Jaundice (viral hepatitis suspected). 70 people ill, 0 deaths in the news. Government row OD/RAY/2026/37/1526 prints 32 cases and 0 deaths.
+- Ganjam district, Odisha: Marthapur, Rajanapalli (Sanakhemundi block), Patashala (Dharakote block). First news report 29 September 2026. Diarrhoea and vomiting after a funeral-ritual feast. 15 people ill, 4 deaths in the news (0 confirmed by officials). Government row OD/GAN/2026/40/1654 prints 20 cases and 0 deaths.
+- Mayurbhanj district, Odisha: Manatri SSD girls' hostel, Baripada/Badasahi block. First news report 8 October 2026. Suspected food poisoning or contaminated water. 46 people ill, 0 deaths in the news. Government row OD/MAY/2026/41/1694 prints 21 cases and 0 deaths.
+- Mayurbhanj district, Odisha: Chaturisahi village, Bishoi police limits. First news report 11 October 2026. Suspected food poisoning after a funeral feast. 2 people ill, 2 deaths in the news. Government row OD/MAY/2026/41/1694 prints 21 cases and 0 deaths.
+- Rayagada district, Odisha: Rayagada town (Raniguda, Sai Priya Nagar). First news report 8 December 2026. Scrub typhus (suspected). number ill not given, 3 deaths in the news (2 confirmed by officials). Government row OD/RAY/2026/37/1524 prints 21 cases and 0 deaths.
+Odisha, IN THE RECORD, LISTED AS ANOTHER DISEASE: 2
+- Bargarh district, Odisha: Goudpali village, Kansinga panchayat, Padmapur subdivision. First news report 6 March 2026. Cholera. 19 people ill, 0 deaths in the news. Government row OR/BAR/2026/10/394 prints 20 cases and 0 deaths.
+- Rayagada district, Odisha: Jubapadar village, Kashipur block. First news report 24 August 2026. Fever (unknown cause). 20 people ill, 2 deaths in the news. Government row OD/RAY/2026/37/1524 prints 35 cases and 0 deaths.
+Odisha, TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record"): 3
+- Bhadrak district, Odisha: Jayanagar Sevashram School, Munsipatna village, Dhamnagar. First news report 7 September 2026. Food poisoning from mid-day meal with a dead lizard. 130 people ill, 0 deaths in the news. No government row.
+- Nabarangpur district, Odisha: Kendughat village (Pujariguda health centre area). First news report 18 September 2026. Diarrhoea (cause not determined). 25 people ill, 1 deaths in the news. No government row.
+- Sambalpur district, Odisha: Vedic College and International School hostels, Sambalpur. First news report 4 November 2026. Jaundice (suspected contaminated drinking water). 300 people ill, 0 deaths in the news. No government row.
+Odisha, REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record"): 2
+- Khordha district, Odisha: Vani Vihar women's hostels No. 6 and 7, Utkal University. First news report 3 November 2026. Diarrhoea and suspected jaundice from contaminated hostel water. 12 people ill, 0 deaths in the news. No government row.
+- Angul district, Odisha: Bhaliabeda (Valiyabeda) village, Kaniha block. First news report 22 November 2026. Suspected food poisoning after homemade biryani. 20 people ill, 0 deaths in the news. No government row.
+### Punjab: 1 press outbreaks
+Punjab, NOT IN THE PUBLIC WEEKLY RECORD: none
+Punjab, IN BOTH RECORDS: 1
+- Sangrur district, Punjab: Munak town. First news report 27 May 2026. suspected food poisoning at wedding reception. 72 people ill, 0 deaths in the news. Government row PB/SAN/2026/22/886 prints 81 cases and 0 deaths.
+Punjab, IN THE RECORD, LISTED AS ANOTHER DISEASE: none
+Punjab, TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record"): none
+Punjab, REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record"): none
+### Rajasthan: 9 press outbreaks
+Rajasthan, NOT IN THE PUBLIC WEEKLY RECORD: 2
+- Jaipur district, Rajasthan: Sushilpura locality, Civil Lines area. First news report 4 April 2026. diarrhoea and fever from sewage-contaminated drinking water. 150 people ill, 0 deaths in the news. No government row.
+- Salumbar district, Rajasthan: Ghata, Lalpura, Semari (Lasadiya block) and Parsola. First news report 7 April 2026. unidentified child illness with fever, vomiting and diarrhoea (viral e. 275 people ill, 13 deaths in the news. No government row.
+Rajasthan, IN BOTH RECORDS: 2
+- Sri Ganganagar district, Rajasthan: Buddha Johad, on the way to a water park near Netewala. First news report 14 May 2026. suspected food poisoning (lassi, chips). 48 people ill, 0 deaths in the news. Government row RJ/GAN/2026/20/807 prints 58 cases and 0 deaths.
+- Kota district, Rajasthan: Poonia Devli village government upper primary school. First news report 25 August 2026. suspected food poisoning (mid-day meal). 27 people ill, 0 deaths in the news. Government row RJ/KOT/2026/35/1438 prints 35 cases and 0 deaths.
+Rajasthan, IN THE RECORD, LISTED AS ANOTHER DISEASE: none
+Rajasthan, TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record"): 1
+- Pali district, Rajasthan: Pyara Chowk, Chhipon ki Dhal. First news report 10 October 2026. suspected food poisoning at a feast. 250 people ill, 0 deaths in the news. No government row.
+Rajasthan, REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record"): 4
+- Sirohi district, Rajasthan: Chhitariya Fali, Kala Mahadev Kheda, Bhula area, Pindwara block. First news report 15 November 2026. Unexplained illness deaths of two children. 3 people ill, 2 deaths in the news. No government row.
+- Kota district, Rajasthan: Girdharpura village, Kota Municipal Corporation area. First news report 22 November 2026. Hepatitis A / jaundice from contaminated pipeline water. 97 people ill, 1 deaths in the news. No government row.
+- Bundi district, Rajasthan: Pipaliya village, Hindoli. First news report 26 November 2026. suspected food poisoning at religious feast (dal-bati churma). 60 people ill, 0 deaths in the news. No government row.
+- Jaipur district, Rajasthan: Five-star hotel, Sitapura, during a destination wedding. First news report 8 December 2026. Suspected food poisoning at a wedding. 150 people ill, 0 deaths in the news. No government row.
+### Tamil Nadu: 5 press outbreaks
+Tamil Nadu, NOT IN THE PUBLIC WEEKLY RECORD: none
+Tamil Nadu, IN BOTH RECORDS: 2
+- Coimbatore district, Tamil Nadu: Odakkalpalayam Government Middle School, Sultanpet union. First news report 6 January 2026. Suspected food poisoning after midday meal. 33 people ill, 0 deaths in the news. Government row TN/COI/2026/2/51 prints 38 cases and 0 deaths.
+- Coimbatore district, Tamil Nadu: Corporation Middle School, Kavundampalayam. First news report 11 March 2026. Suspected food poisoning after midday meal. 43 people ill, 0 deaths in the news. Government row TN/COI/2026/11/441 prints 19 cases and 0 deaths.
+Tamil Nadu, IN THE RECORD, LISTED AS ANOTHER DISEASE: none
+Tamil Nadu, TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record"): 2
+- Chennai district, Tamil Nadu: Chennai city. First news report 19 September 2026. Dengue. 87 people ill, 0 deaths in the news. No government row.
+- Tiruvallur district, Tamil Nadu: Kottaiyur Panchayat Union Middle School near Mappedu. First news report 25 September 2026. Suspected food poisoning (school breakfast, dead lizard reported). 40 people ill, 0 deaths in the news. No government row.
+Tamil Nadu, REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record"): 1
+- Kancheepuram district, Tamil Nadu: Private factory at Orakadam. First news report 8 December 2026. Suspected food poisoning (lizard reported in the meal). 15 people ill, 0 deaths in the news. No government row.
+### Telangana: 12 press outbreaks
+Telangana, NOT IN THE PUBLIC WEEKLY RECORD: 8
+- Peddapalli district, Telangana: Balasadan children's home, Peddapalli. First news report 12 February 2026. Suspected food poisoning. 32 people ill, 0 deaths in the news. No government row.
+- Bhadradri Kothagudem district, Telangana: Mahatma Jyotiba Phule BC Gurukul (Girls), Manuguru. First news report 9 March 2026. Food poisoning (spoiled food). 28 people ill, 0 deaths in the news. No government row.
+- Hyderabad district, Telangana: Chilkalguda area, Secunderabad (Chintabai, Doodibavi). First news report 15 April 2026. Acute diarrhoeal disease (sewage in water pipes). 65 people ill, 0 deaths in the news. No government row.
+- Hyderabad district, Telangana: Gandhi Medical College undergraduate boys' hostel. First news report 16 April 2026. Diarrhoea and vomiting from contaminated drinking water, one hepatitis. 30 people ill, 0 deaths in the news. No government row.
+- Kamareddy district, Telangana: MJP BC Gurukulam School, Biknur. First news report 6 July 2026. Suspected food poisoning. 12 people ill, 0 deaths in the news. No government row.
+- Nagarkurnool district, Telangana: PVTG Gurukul boys' hostel, Mannanur village, Amrabad mandal. First news report 9 July 2026. Suspected food poisoning (khichdi). 40 people ill, 0 deaths in the news. No government row.
+- Warangal district, Telangana: Government Tribal Girls' Ashram School, Wardhannapet. First news report 3 August 2026. Suspected food poisoning. 27 people ill, 0 deaths in the news. No government row.
+- Nalgonda district, Telangana: AVM School hostel, Nakrekal. First news report 3 August 2026. Suspected food poisoning. 22 people ill, 0 deaths in the news. No government row.
+Telangana, IN BOTH RECORDS: 1
+- Siddipet district, Telangana: Kasturba Gandhi Balika Vidyalaya (KGBV), Maddur. First news report 17 August 2026. Suspected food poisoning. 25 people ill, 0 deaths in the news. Government row TS/SID/2026/34/1408 prints 27 cases and 0 deaths.
+Telangana, IN THE RECORD, LISTED AS ANOTHER DISEASE: none
+Telangana, TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record"): none
+Telangana, REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record"): 3
+- Hyderabad district, Telangana: NRS and M-Hostel, University of Hyderabad. First news report 20 November 2026. Suspected food poisoning in hostel mess. 45 people ill, 0 deaths in the news. No government row.
+- Sangareddy district, Telangana: Girls' hostel, Jogipet. First news report 25 November 2026. Suspected food poisoning in hostel. 15 people ill, 0 deaths in the news. No government row.
+- Jagtial district, Telangana: Atmakur and Raikal villages, Jagtial; spread to a hospital in Karimnagar. First news report 7 December 2026. Nipah virus disease. 7 people ill, 5 deaths in the news (5 confirmed by officials). No government row.
+### Uttar Pradesh: 16 press outbreaks
+Uttar Pradesh, NOT IN THE PUBLIC WEEKLY RECORD: 2
+- Mau district, Uttar Pradesh: District hospital paediatric ward. First news report 27 June 2026. diarrhoea in children. 31 people ill, 0 deaths in the news. No government row.
+- Gautam Buddha Nagar district, Uttar Pradesh: Saviour Greenarch society, Greater Noida West. First news report 6 August 2026. gastroenteritis from contaminated water (E. coli). 25 people ill, 0 deaths in the news. No government row.
+Uttar Pradesh, IN BOTH RECORDS: 2
+- Barabanki district, Uttar Pradesh: Lalapur locality, Dewa. First news report 29 March 2026. suspected food poisoning at wedding. 30 people ill, 0 deaths in the news. Government row UP/BAR/2026/14/558 prints 54 cases and 0 deaths.
+- Jaunpur district, Uttar Pradesh: Mohalla Nasahi, Nagar Panchayat Jafrabad. First news report 14 May 2026. chickenpox. 30 people ill, 0 deaths in the news. Government row UP/JAU/2026/21/862 prints 9 cases and 0 deaths.
+Uttar Pradesh, IN THE RECORD, LISTED AS ANOTHER DISEASE: none
+Uttar Pradesh, TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record"): 5
+- Budaun district, Uttar Pradesh: Naithu (Nethu) village, Jagat block. First news report 8 October 2026. fever, dengue suspected. number ill not given, 6 deaths in the news. No government row.
+- Rampur district, Uttar Pradesh: Rampur city, several mohallas. First news report 12 October 2026. Food poisoning from buckwheat (kuttu) flour during Navratri fast. 25 people ill, 0 deaths in the news. No government row.
+- Ghaziabad district, Uttar Pradesh: Vijay Nagar, Sector 11. First news report 12 October 2026. Food poisoning from buckwheat (kuttu) flour during Navratri fast. 16 people ill, 0 deaths in the news. No government row.
+- Varanasi district, Uttar Pradesh: Mangalpur village, Kashi Vidyapith block. First news report 24 October 2026. fever with joint pain (dengue/malaria claimed by villagers). 10 people ill, 4 deaths in the news. No government row.
+- Amethi district, Uttar Pradesh: Kotwa village. First news report 30 October 2026. suspected food poisoning (khasta from a fair). 102 people ill, 0 deaths in the news. No government row.
+Uttar Pradesh, REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record"): 7
+- Siddharthnagar district, Uttar Pradesh: Kalanakhor Pedari and nearby villages. First news report 8 November 2026. suspected food poisoning (golgappa). 150 people ill, 0 deaths in the news. No government row.
+- Lucknow district, Uttar Pradesh: Khandsara village, Malihabad. First news report 12 November 2026. Unexplained fever deaths of three siblings. 3 people ill, 3 deaths in the news. No government row.
+- Muzaffarnagar district, Uttar Pradesh: Nagwa village, Budhana. First news report 21 November 2026. Suspected food poisoning from carrot halwa at wedding feast. 100 people ill, 0 deaths in the news. No government row.
+- Etawah district, Uttar Pradesh: Mohri village, Takha. First news report 27 November 2026. Viral fever (dengue and malaria tests negative). 45 people ill, 0 deaths in the news. No government row.
+- Amroha district, Uttar Pradesh: Shergarh village, Adampur police station area. First news report 29 November 2026. Suspected food poisoning after paneer at a bhaat feast. 50 people ill, 0 deaths in the news. No government row.
+- Ballia district, Uttar Pradesh: Bauldi village, Farsatar gram sabha, Belthara Road. First news report 1 December 2026. Unexplained deaths of two sisters; one neighbour found with leptospiro. 4 people ill, 2 deaths in the news. No government row.
+- Basti district, Uttar Pradesh: Mali Tola ward, Nagar Bazar nagar panchayat. First news report 3 December 2026. Measles. 10 people ill, 1 deaths in the news. No government row.
+### Uttarakhand: 3 press outbreaks
+Uttarakhand, NOT IN THE PUBLIC WEEKLY RECORD: 2
+- Chamoli district, Uttarakhand: Kimoli village, Narayanbagad block. First news report 13 June 2026. jaundice in children (contaminated water). 10 people ill, 0 deaths in the news. No government row.
+- Pithoragarh district, Uttarakhand: Kanar village, Bangapani tehsil. First news report 5 August 2026. viral illness and diarrhoea. 255 people ill, 0 deaths in the news. No government row.
+Uttarakhand, IN BOTH RECORDS: 1
+- Nainital district, Uttarakhand: Jeolikote and nearby villages. First news report 7 September 2026. jaundice and diarrhoea (suspected water contamination). 250 people ill, 2 deaths in the news. Government row UK/NAI/2026/33/1361 prints 60 cases and 0 deaths.
+Uttarakhand, IN THE RECORD, LISTED AS ANOTHER DISEASE: none
+Uttarakhand, TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record"): none
+Uttarakhand, REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record"): none
+### West Bengal: 1 press outbreaks
+West Bengal, NOT IN THE PUBLIC WEEKLY RECORD: none
+West Bengal, IN BOTH RECORDS: 1
+- North 24 Parganas district, West Bengal: private hospital, Barasat. First news report 29 January 2026. Nipah virus infection. 2 people ill, 1 deaths in the news. Government row WB/PAR/2026/3/76 prints 2 cases and 1 deaths.
+West Bengal, IN THE RECORD, LISTED AS ANOTHER DISEASE: none
+West Bengal, TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record"): none
+West Bengal, REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record"): none
 
 ## The government record on its own, [2009, 25] to [2026, 41]
 - 904 weekly reports read; 29,041 outbreak rows read; 28,229 outbreaks used.

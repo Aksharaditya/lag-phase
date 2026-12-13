@@ -65,19 +65,40 @@ def main():
     k = f['counts']
     p('The audit as a list each State surveillance unit can act on: %s items in %s States. %s outbreaks in the news to check and add to the public record; %s rows where the news reported more deaths than the row prints; %s listed as another disease; %s reported since the public record ends. Each item is something to check, not a finding.'
       % (n(f['items_in_all']), n(len(f['states'])), n(k['add']), n(k['deaths']), n(k['name']), n(k['since'])))
-    p('Items by State (to add / death counts / another disease / since the record ends):')
+    p('Items by State:')
     for st in f['states']:
-        p('- %s: %s / %s / %s / %s' % (st['state'], st['add'], st['deaths'], st['name'], st['since']))
+        p('- %s: %s outbreaks in the news to check and add; %s rows where the news reported more deaths than the row prints; %s listed as another disease; %s reported since the public record ends.'
+          % (st['state'], st['add'], st['deaths'], st['name'], st['since']))
     p('')
 
-    p('## Every press outbreak (State | district | place | first news report | illness | ill | deaths in the news | verdict | government row | row deaths)')
-    for o in sorted(t['outbreaks'], key=lambda o: (o['state'], o['first_press_date'])):
-        row = (o.get('record_rows') or [{}])[0]
-        p('- %s | %s | %s | %s | %s | %s | %s%s | %s | %s | %s' % (
-            o['state'], o['district'], (o.get('place') or '')[:70], o['first_press_date'], (o.get('disease') or '')[:60],
-            o.get('cases_reported') if o.get('cases_reported') is not None else '?', o.get('deaths_reported') or 0,
-            ' (%s official)' % o['deaths_official'] if o.get('deaths_official') is not None and o.get('deaths_reported') else '',
-            o['verdict'], row.get('uid') or '-', o.get('record_deaths') if row.get('uid') else '-'))
+    # Every press outbreak, State by State, and inside each State sorted under its one verdict. A small model
+    # asked "what is not in the record in Odisha?" reads the answer off one heading, with its count, instead of
+    # picking rows out of a long table by a column (it got that wrong: it added the too-recent ones).
+    groups = [('not in the record', 'NOT IN THE PUBLIC WEEKLY RECORD'),
+              ('in both', 'IN BOTH RECORDS'),
+              ('under another name', 'IN THE RECORD, LISTED AS ANOTHER DISEASE'),
+              ('too recent to judge', 'TOO RECENT TO JUDGE (the record may still list it late; this is not "not in the record")'),
+              ('after the record ends', 'REPORTED AFTER THE PUBLIC RECORD ENDS (cannot be judged yet; this is not "not in the record")')]
+    p('## Every press outbreak, State by State, under its verdict')
+    p('Each outbreak has exactly one verdict. Each line below is ONE outbreak; a district can have several outbreaks in the year, and their numbers must never be mixed.')
+    states = sorted(set(o['state'] for o in t['outbreaks']))
+    for st in states:
+        mine = [o for o in t['outbreaks'] if o['state'] == st]
+        p('### %s: %s press outbreaks' % (st, n(len(mine))))
+        for verdict, title in groups:
+            those = sorted((o for o in mine if o['verdict'] == verdict), key=lambda o: o['first_press_date'])
+            p('%s, %s: %s' % (st, title, n(len(those)) if those else 'none'))
+            for o in those:
+                row = (o.get('record_rows') or [{}])[0]
+                ill = o.get('cases_reported')
+                deaths = '%s deaths in the news' % (o.get('deaths_reported') or 0)
+                if o.get('deaths_official') is not None and o.get('deaths_reported'):
+                    deaths += ' (%s confirmed by officials)' % o['deaths_official']
+                gov = ('Government row %s prints %s cases and %s deaths.' % (row['uid'], n(o.get('record_cases') or 0), n(o.get('record_deaths') or 0))
+                       if row.get('uid') else 'No government row.')
+                p('- %s district, %s: %s. First news report %s. %s. %s, %s. %s' % (
+                    o['district'], st, (o.get('place') or 'place not named')[:80], day(o['first_press_date']), (o.get('disease') or 'illness not named')[:70],
+                    '%s people ill' % n(ill) if ill is not None else 'number ill not given', deaths, gov))
     p('')
 
     p('## The government record on its own, %s to %s' % (s['first_week'][:4], s['last_week'][:4]))
