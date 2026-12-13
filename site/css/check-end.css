@@ -151,3 +151,7 @@
   .lpe, .lpe *, .lpe-marks i { transition: none !important; animation: none !important; }
   .lpe, .lpe-in { translate: none; }
 }
+
+/* On a phone the page's own tally ("Story n of 7") shows the place in the round, and the squares would sit
+   on the two guess buttons, so they are left out (Main Chat, after Better UI's check at 375 px). */
+@media (max-width: 600px) { .lpe-marks { display: none; } }
