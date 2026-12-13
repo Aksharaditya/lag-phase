@@ -45,7 +45,7 @@ const steps = [
   // 3. "So we built an auditor. 904 reports. Six AI readers... village by village."   4. "Of 124... 35 are not... 44 days ahead."
   ['two-records.html', async w => { await sleep(6500); await by(w, 640, 2800); await sleep(6000); await by(w, 600, 2800); await sleep(7500); }],
   // the tool: one clipping dealt, one guess, the stamp
-  ['check.html', async w => { await sleep(4200); press(w, '[data-guess="no"]') || press(w, '#ck-no'); await sleep(5200); }],
+  ['check.html', async w => { await sleep(4200); press(w, '[data-guess="out"]'); await sleep(5200); press(w, '#deal'); await sleep(3000); press(w, '[data-guess="in"]'); await sleep(5200); }],
   // 5. "The districts mostly knew. What comes late is the public record."
   ['map.html?view=two-records&clean=1', async w => { await sleep(14000); }],
   // 6. "So every State gets a to-do list: 88 items in 22 States. Odisha's has 12."
