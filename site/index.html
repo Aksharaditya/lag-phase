@@ -198,60 +198,62 @@
 </div>
 
 <section class="front" id="front" aria-label="The auditor's instruments">
-  <div class="front-grid">
 
-    <!-- a. The Dark Count. The big number is the estimate counted on by the day (js/front.js). -->
-    <article class="panel dark" id="dark" hidden aria-labelledby="dark-title">
-      <h2 class="panel-title" id="dark-title">In the dark right now</h2>
+    <!-- a. The Dark Count, one screen. The big number is the estimate counted on by the day (js/front.js). -->
+    <article class="panel dark tr-screen" id="dark" hidden aria-labelledby="dark-title">
+      <h2 class="tr-label" id="dark-title"><span class="ic" data-ic="view-eye-off" aria-hidden="true"></span>In the dark right now</h2>
       <p class="dark-n"><span class="dark-num" id="dark-num">…</span></p>
-      <p class="dark-line">outbreaks have probably begun in India that are not in the public record yet.</p>
-      <p class="panel-small">The public record ends on <span class="n" id="dark-ends">…</span>. Estimate: about <span class="n" id="dark-about">…</span>, likely between <span class="n" data-k="likely_range.0">…</span> and <span class="n" data-k="likely_range.1">…</span>. Tested by hiding past reports: off by <span class="n" data-k="test.headline.median_error_pct">…</span>% in the middle case.</p>
+      <p class="tr-body dark-line">outbreaks have probably begun in India that are not in the public record yet.</p>
       <figure class="dark-strip">
         <div class="dark-bars" id="dark-bars" aria-hidden="true"></div>
         <div class="dark-axis" aria-hidden="true"><span id="dark-from">…</span><span id="dark-to">…</span></div>
         <figcaption class="dark-key"><span class="dk dk-in">In the record, by week</span><span class="dk dk-out">Expected, not yet listed</span></figcaption>
       </figure>
-      <a class="panel-link" href="method.html#dark-count">How it is made and tested</a>
+      <p class="tr-small">The public record ends on <span class="n" id="dark-ends">…</span>. Estimate: about <span class="n" id="dark-about">…</span>, likely between <span class="n" data-k="likely_range.0">…</span> and <span class="n" data-k="likely_range.1">…</span>. Tested by hiding past reports: off by <span class="n" data-k="test.headline.median_error_pct">…</span>% in the middle case.</p>
+      <p class="tr-links"><a href="method.html#dark-count">How it is made and tested</a></p>
     </article>
 
-    <!-- b. Press against record: the counts, the Jajpur case side by side, then every "not found". -->
+    <!-- b. Press against record, two screens: the counts and Jajpur (the news, then the record), then every "not found". -->
     <article class="panel press" id="press" hidden aria-labelledby="press-title">
-      <h2 class="panel-title" id="press-title">Press against record</h2>
-      <p class="press-head">We checked <span class="n" data-k="outbreaks_checked">…</span> outbreaks the press reported with deaths. <span class="n" data-k="not_found">…</span> are not in the national weekly record. <span class="n" data-k="under_another_name">…</span> are there under another name.</p>
-
-      <div class="vs" id="press-lead" hidden>
-        <p class="vs-place" id="lead-place">…</p>
-        <div class="vs-side vs-press">
-          <p class="vs-label">The press, <span id="lead-when">…</span></p>
-          <p class="vs-big"><span class="vs-num" data-l="deaths_reported">…</span> <span class="vs-unit">deaths reported</span></p>
-          <p class="vs-text">cholera, <span class="n" data-l="deaths_reported">…</span> deaths reported (official count <span class="n" data-l="deaths_official">…</span>), <span class="n" data-l="cases_reported">…</span> ill.</p>
-          <a class="vs-link" id="lead-press-link" target="_blank" rel="noopener">The press report</a>
-        </div>
-        <div class="vs-side vs-record">
-          <p class="vs-label">The national weekly record</p>
-          <p class="vs-big"><span class="vs-num" data-l="record_deaths_any_kind">…</span> <span class="vs-unit">deaths</span></p>
-          <p class="vs-text"><span data-l="record_disease">…</span>. <span class="n" data-l="cases_on_record">…</span> cases. <span class="n" data-l="record_deaths_any_kind">…</span> deaths.</p>
-          <a class="vs-link" id="lead-record-link" target="_blank" rel="noopener">The weekly report page</a>
+      <div class="tr-screen pc-case">
+        <h2 class="tr-label" id="press-title"><span class="ic" data-ic="newspaper-fold" aria-hidden="true"></span>Press against record</h2>
+        <p class="tr-body press-head">We checked <span class="n" data-k="outbreaks_checked">…</span> outbreaks the press reported with deaths. <span class="n" data-k="not_found">…</span> are not in the national weekly record. <span class="n" data-k="under_another_name">…</span> are there under another name.</p>
+        <div class="vs" id="press-lead" hidden>
+          <p class="tr-line tr-place vs-place" id="lead-place">…</p>
+          <div class="vs-side vs-press">
+            <p class="tr-cap">The press, <span id="lead-when">…</span></p>
+            <p class="vs-big"><span class="tr-huge" data-l="deaths_reported">…</span><span class="tr-line">deaths reported</span></p>
+            <p class="tr-small">cholera, <span class="n" data-l="deaths_reported">…</span> deaths reported (official count <span class="n" data-l="deaths_official">…</span>), <span class="n" data-l="cases_reported">…</span> ill.</p>
+            <p class="tr-links"><a id="lead-press-link" target="_blank" rel="noopener">The press report</a></p>
+          </div>
+          <div class="vs-side vs-record">
+            <p class="tr-cap">The national weekly record</p>
+            <p class="vs-big"><span class="tr-huge red" data-l="record_deaths_any_kind">…</span><span class="tr-line">deaths</span></p>
+            <p class="tr-small"><span data-l="record_disease">…</span>. <span class="n" data-l="cases_on_record">…</span> cases. <span class="n" data-l="record_deaths_any_kind">…</span> deaths.</p>
+            <p class="tr-links"><a id="lead-record-link" target="_blank" rel="noopener">The weekly report page</a></p>
+          </div>
         </div>
       </div>
 
-      <h3 class="press-sub">Not in the national weekly record</h3>
-      <ul class="press-list" id="press-missing"></ul>
-      <template id="press-item">
-        <li>
-          <span class="miss-place"><span data-m="district"></span>, <span data-m="state"></span></span>
-          <span class="miss-what"><span data-m="disease"></span>, <span class="m" data-m="year"></span></span>
-          <span class="miss-deaths"><span class="m" data-m="deaths"></span> <span data-m="deaths-w">deaths</span> reported</span>
-          <a class="miss-link" data-m="link" target="_blank" rel="noopener">Press report</a>
-        </li>
-      </template>
-      <p class="panel-small">A chosen list of well-documented outbreaks, not a random sample. A press count can be wrong. The claim is only that the public weekly record does not show it.</p>
-      <a class="panel-link" href="method.html#press">How the press was checked</a>
+      <div class="tr-screen pc-rows">
+        <h3 class="tr-label press-sub">Not in the national weekly record</h3>
+        <ul class="press-list" id="press-missing"></ul>
+        <template id="press-item">
+          <li>
+            <span class="miss-place"><span data-m="district"></span>, <span data-m="state"></span></span>
+            <span class="miss-what"><span data-m="disease"></span>, <span class="m" data-m="year"></span></span>
+            <span class="miss-deaths"><span class="m" data-m="deaths"></span> <span data-m="deaths-w">deaths</span> reported</span>
+            <a class="miss-link" data-m="link" target="_blank" rel="noopener">Press report</a>
+          </li>
+        </template>
+        <p class="tr-small">A chosen list of well-documented outbreaks, not a random sample. A press count can be wrong. The claim is only that the public weekly record does not show it.</p>
+        <p class="tr-links"><a href="method.html#press">How the press was checked</a></p>
+      </div>
     </article>
 
-    <!-- c. Look up a district: goes to app.html with that district chosen. -->
-    <article class="panel look" id="look" aria-labelledby="look-title">
-      <h2 class="panel-title" id="look-title">Look up a district</h2>
+    <!-- c. Look up a district, one screen: goes to app.html with that district chosen. -->
+    <article class="panel look tr-screen" id="look" aria-labelledby="look-title">
+      <h2 class="tr-label" id="look-title"><span class="ic" data-ic="search-magnifier" aria-hidden="true"></span>Look up a district</h2>
       <form class="look-form" id="look-form" action="app.html" autocomplete="off">
         <label class="vh" for="look-q">District</label>
         <input type="search" id="look-q" list="look-list" placeholder="Type a district" spellcheck="false" enterkeyhint="go">
@@ -260,7 +262,6 @@
       </form>
       <p class="look-said" id="look-said" role="status" aria-live="polite"></p>
     </article>
-  </div>
 </section>
 
 <!-- 1. The title: the lettering alone, with the two counts under it.

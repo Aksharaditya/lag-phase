@@ -906,6 +906,8 @@ html:has(body.story), body.story { background: #000; }
 .ic[data-ic="notes-paper"] { --ic: url('../icons/notes-paper.svg'); }
 .ic[data-ic="calendar-date"] { --ic: url('../icons/calendar-date.svg'); }
 .ic[data-ic="archive-drawer-1"] { --ic: url('../icons/archive-drawer-1.svg'); }
+.ic[data-ic="view-eye-off"] { --ic: url('../icons/view-eye-off.svg'); }
+.ic[data-ic="search-magnifier"] { --ic: url('../icons/search-magnifier.svg'); }
 
 .tr-claim {
   margin: 0;
@@ -1041,4 +1043,56 @@ html:has(body.story), body.story { background: #000; }
   .tr-year { padding: 96px 0 40px; }
   .tr-year .lane-gov { height: 34vh; }
   .tr-year .lane-press b { height: 12px; margin-bottom: 2px; }
+}
+
+/* ---------- the instruments below the seven screens, in the same language ----------
+   No cards or borders: each is a full-height screen with a tiny label and one enormous thing. */
+.story .front { max-width: none; margin: 0; padding: 0; }
+.story .front .panel { padding: 96px var(--edge); background: none; border: 0; border-radius: 0; }
+.story .front .panel.press { padding: 0; }
+.story .front .tr-label { margin: 0; }
+
+/* the Dark Count: the estimate as the one enormous number, the weeks edge to edge, small print last */
+.front .dark-n { margin: 0; }
+.front .dark-num { font: 800 clamp(6rem, 2rem + 12vw, 14rem)/.86 var(--cond); letter-spacing: 0; color: var(--red-hot); }
+.front .dark-line { max-width: 34rem; margin: 0; font-size: clamp(1rem, .95rem + .3vw, 1.1875rem); color: var(--ink); }
+.front .dark-strip { align-self: stretch; width: 100%; margin: 16px 0 0; }
+.front .dark-bars { height: clamp(80px, 18vh, 180px); gap: 2px; border-bottom: 1px solid var(--hair); }
+.front .dark-axis, .front .dark-key { justify-content: space-between; font-size: 11px; letter-spacing: .04em; }
+.front .dark-key { justify-content: center; margin-top: 12px; }
+
+/* press against record: Jajpur built like the Indore screen, the news on the left, the record on the right */
+.front .vs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px clamp(32px, 8vw, 120px);
+  width: 100%;
+  max-width: 60rem;
+  margin: 16px 0 0;
+  border: 0;
+}
+.front .vs-place { grid-column: 1 / -1; justify-content: center; padding: 0; }
+.front .vs-side, .front .vs-record { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0; border: 0; }
+.front .vs-big { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 0; }
+.front .vs-big .tr-huge { font-size: clamp(5rem, 2rem + 9vw, 10rem); }
+.front .vs .tr-small { max-width: 22rem; }
+.front .pc-rows { gap: 20px; }
+.front .press-list { width: 100%; max-width: 46rem; margin: 0; text-align: left; }
+.front .press-list li { border-top: 1px solid var(--hair); padding: 16px 0; font-size: 14px; }
+.front .press-list li:last-child { border-bottom: 1px solid var(--hair); }
+.front .miss-place { font: 800 clamp(1.125rem, 1rem + .6vw, 1.5rem)/1.1 var(--cond); text-transform: uppercase; }
+.front .miss-deaths { font: 800 clamp(1.125rem, 1rem + .6vw, 1.5rem)/1.1 var(--cond); text-transform: uppercase; }
+.front .miss-what, .front .miss-link { font-size: 12px; letter-spacing: .02em; }
+
+/* the look-up: one large field */
+.front .look-form { width: 100%; max-width: 36rem; margin: 8px 0 0; }
+.front .look-form input { height: 56px; background: #000; font-size: 1.125rem; }
+.front .look-go { height: 56px; }
+.front .look-said { font-size: 12px; }
+
+@media (max-width: 599px) {
+  .story .front .panel { padding: 88px var(--edge) 72px; }
+  .front .vs { grid-template-columns: minmax(0, 1fr); }
+  .front .press-list li { grid-template-columns: minmax(0, 1fr); }
+  .front .miss-deaths, .front .miss-link { grid-column: 1; grid-row: auto; justify-self: start; text-align: left; }
 }
