@@ -1398,3 +1398,9 @@ html:has(body.story), body.story { background: #000; }
   .starts-note { font-size: 15px; }
 }
 .ic[data-ic="view-eye-1"] { --ic: url('../icons/view-eye-1.svg'); }
+
+/* ---------- the LAG PHASE screen fills the window (13 Dec, 20:05): when a scroll comes to rest near it,
+   the page settles onto it, so no black strip shows above or below. Proximity only, and only this
+   screen is a snap point, so the rest of the page scrolls freely. ---------- */
+html:has(#title.title) { scroll-snap-type: y proximity; }
+#title.title { scroll-snap-align: start; }
