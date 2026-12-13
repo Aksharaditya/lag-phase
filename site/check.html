@@ -8,14 +8,14 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0808'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23c1272d'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/site.css?v=191500">
-<link rel="stylesheet" href="css/app.css?v=191500">
-<link rel="stylesheet" href="css/check.css?v=191500">
-<script src="js/site.js?v=191500" defer></script>
-<script src="js/check.js?v=191500" defer></script>
+<link rel="stylesheet" href="css/site.css?v=192000">
+<link rel="stylesheet" href="css/app.css?v=192000">
+<link rel="stylesheet" href="css/check.css?v=192000">
+<script src="js/site.js?v=192000" defer></script>
+<script src="js/check.js?v=192000" defer></script>
 <!-- the end of the game: its own module (another chat's files) -->
-<link rel="stylesheet" href="css/check-end.css?v=191233">
-<script src="js/check-end.js?v=191500" defer></script>
+<link rel="stylesheet" href="css/check-end.css?v=192000">
+<script src="js/check-end.js?v=192000" defer></script>
 </head>
 <body class="lp-black">
 <header class="site-head">
@@ -43,6 +43,12 @@
   </div>
 
   <div class="chk-desk" id="desk" hidden>
+    <!-- The lag clock: day 0 is the day the news reports it; on the stamp it runs to the day the
+         government's weekly report is made, or to the day the public record ends (js/check.js) -->
+    <div class="chk-clock" id="clock" hidden>
+      <p class="chk-clock-n"><span id="k-n">Day 0</span><span class="chk-clock-plus" id="k-plus" hidden>+</span></p>
+      <p class="chk-clock-label" id="k-label">…</p>
+    </div>
     <!-- LEFT: the clipping from the news, with the stamp that comes down on it -->
     <div class="chk-left">
       <article class="chk-clip" id="clip" aria-live="polite">
@@ -66,6 +72,7 @@
       </div>
       <div class="chk-row">
         <p class="chk-tally" id="tally" hidden>Story <span id="t-n">1</span> of <span id="t-of">7</span> · you called <span id="t-right">0</span></p>
+        <p class="chk-streak" id="streak" hidden><span id="s-n">3</span> in a row</p>
         <label class="chk-from">Deal from: <select id="from"><option value="">All India</option></select></label>
       </div>
     </div>

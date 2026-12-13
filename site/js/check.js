@@ -33,7 +33,8 @@
   function plural(n, one, many) { return num(n) + (Number(n) === 1 ? one : many); }
 
   var RAW = [], ALL = [], POOL = [], DECK = [], DISTRICTS = [], T = {}, at = 0, ENDS = '';
-  var cur = null, answered = false, inRound = 0, rightInRound = 0, dealtAt = 0;
+  var cur = null, answered = false, inRound = 0, rightInRound = 0, dealtAt = 0, streak = 0, RECORD_ENDS = '';
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   /* ---- The clipping ---- */
   function facts(o) {
@@ -86,6 +87,7 @@
     clip.style.translate = '';
     clip.style.rotate = '';
     replay(clip, 'is-dealt');
+    clockStart(o);
 
     // the links follow the outbreak on the desk
     $('l-district').href = 'app.html' + LP.placeHash(o.state, o.district_in_the_record_as || o.district);
@@ -93,6 +95,59 @@
     $('l-state').textContent = o.state;
 
     if (!judged) reveal(null);
+  }
+
+  /* ---- The lag clock: Day 0 is the day the news reports it. On the stamp it runs to the day the
+     government's weekly report is made (a row matched by the place named, the news ahead of it),
+     or, for an outbreak no row lists, to the day the public record ends. Otherwise it greys. ---- */
+  var race = 0;
+  function dayNum(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''));
+    return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) / 86400000 : null;
+  }
+  function clockStart(o) {
+    cancelAnimationFrame(race);
+    var box = $('clock');
+    box.className = 'chk-clock';
+    $('k-plus').hidden = true;
+    if (!o.first_press_date) { box.hidden = true; return; }
+    $('k-n').textContent = 'Day 0';
+    $('k-label').textContent = 'the news reports it \u00b7 ' + LP.fmtDate(o.first_press_date);
+    box.hidden = false;
+  }
+  function clockRun(o) {
+    var box = $('clock'), v = o.verdict, a = o.press_ahead_of_the_report_days, to = null, kind = '';
+    if (box.hidden) return;
+    if (TRUTH[v] === 'in' && o.matched_by === 'the place named' && isN(a) && Number(a) > 0) { to = Number(a); kind = 'report'; }
+    else if (v === 'not in the record') {
+      var d0 = dayNum(o.first_press_date), d1 = dayNum(RECORD_ENDS);
+      if (d0 != null && d1 != null && d1 - d0 > 0) { to = d1 - d0; kind = 'ends'; }
+    }
+    if (to == null) {
+      // a loose match, or nothing to count: the clock greys (and stays out of the way where it has no words)
+      if (TRUTH[v] && o.matched_by !== 'the place named') {
+        box.className = 'chk-clock is-grey';
+        $('k-label').textContent = 'no day count for a loose match';
+      } else box.hidden = true;
+      return;
+    }
+    var label = kind === 'report' ? ' \u00b7 the government\u2019s weekly report is made' : ' \u00b7 the public record ends. No row lists it.';
+    function done() {
+      $('k-n').textContent = 'Day ' + num(to);
+      $('k-label').textContent = 'Day ' + num(to) + label;
+      if (kind === 'ends') { box.className = 'chk-clock is-red'; $('k-plus').hidden = false; }
+    }
+    if (kind === 'ends') box.className = 'chk-clock is-red';
+    if (reduce) { done(); return; }
+    var t0 = null, wait = performance.now() + 200;   // starts as the stamp lands
+    function step(t) {
+      if (t < wait) { race = requestAnimationFrame(step); return; }
+      if (t0 == null) t0 = t;
+      var p = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - p, 3);
+      if (p < 1) { $('k-n').textContent = 'Day ' + num(Math.round(to * e)); race = requestAnimationFrame(step); }
+      else done();
+    }
+    race = requestAnimationFrame(step);
   }
 
   /* ---- The district in the government's reports since 2009 ---- */
@@ -176,12 +231,17 @@
     $('guess').hidden = true;
     $('after').hidden = false;
     replay($('desk'), 'is-jolt');   // the desk takes the stamp's weight
+    clockRun(o);
     var said = $('said');
     said.classList.remove('is-wrong');
     if (guess) {
       var ok = TRUTH[v] === guess;
       inRound++;
       if (ok) rightInRound++;
+      streak = ok ? streak + 1 : 0;
+      $('s-n').textContent = num(streak);
+      $('streak').hidden = streak < 3;
+      if (streak >= 3) replay($('streak'), 'is-in');
       said.textContent = 'You said: ' + GUESS[guess] + '. ' + (ok ? 'Right.' : 'The record says otherwise.');
       said.classList.toggle('is-wrong', !ok);
       tally();
@@ -387,6 +447,7 @@
     T = res[0] || {};
     DISTRICTS = (res[1] && res[1].by_district) || [];
     ENDS = T.record_ends ? LP.fmtDate(T.record_ends) : '';
+    RECORD_ENDS = T.record_ends || '';
     RAW = T.outbreaks || [];
     ALL = RAW.filter(function (o) { return o && o.state && o.verdict; });
     ALL.forEach(function (o) { o._h = hay(o); });

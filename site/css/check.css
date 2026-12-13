@@ -243,3 +243,33 @@
   .chk-find-label { font-size: 18px; }
   .lp-black .chk-find .combo-input { font-size: 22px; }
 }
+
+/* ---- batch 4 (13 Dec, 19:20): the lag clock on the desk, and the streak ---- */
+.chk-desk { grid-template-areas: "left clock" "left right"; grid-template-rows: auto 1fr; }
+.chk-left { grid-area: left; }
+.chk-right { grid-area: right; }
+.chk-clock { grid-area: clock; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; transition: opacity 300ms ease-out, color 300ms ease-out; }
+.chk-clock[hidden] { display: none; }
+.chk-clock-n { margin: 0; font: 400 clamp(3rem, 1.6rem + 3.6vw, 6.5rem)/.92 var(--display); color: var(--white); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chk-clock-plus { margin-left: .06em; }
+.chk-clock-plus[hidden] { display: none; }
+.chk-clock-label { margin: 0; max-width: 34rem; font: 400 clamp(12px, .6rem + .3vw, 16px)/1.5 var(--mono); letter-spacing: .03em; color: var(--quiet); text-wrap: balance; }
+.chk-clock.is-red .chk-clock-n { color: var(--red-hot); }
+.chk-clock.is-grey { opacity: .5; }
+.chk-clock.is-grey .chk-clock-n { color: var(--quiet); }
+.chk-streak { margin: 0; padding: 2px 8px; border: 1px solid var(--red-hot); font: 400 13px/1.4 var(--mono); letter-spacing: .04em; color: var(--red-hot); font-variant-numeric: tabular-nums; }
+.chk-streak[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .chk-clock.is-red .chk-clock-plus { animation: chk-blink 1.4s steps(1, end) infinite; }
+  .chk-streak.is-in { animation: chk-up 240ms cubic-bezier(0.2, 0, 0, 1) both; }
+}
+@keyframes chk-blink { 50% { opacity: 0; } }
+@media (max-width: 899px) {
+  .chk-desk { grid-template-areas: "clock" "left" "right"; grid-template-rows: auto; }
+  .chk-clock-n { font-size: clamp(2.5rem, 1.6rem + 3vw, 4rem); }
+}
+@media (min-width: 2000px) {
+  .chk-clock-n { font-size: 8rem; }
+  .chk-clock-label { font-size: 19px; max-width: 48rem; }
+  .chk-streak { font-size: 18px; }
+}
