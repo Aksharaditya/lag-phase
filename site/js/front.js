@@ -436,8 +436,11 @@
 
   /* The framed row: six photographs, each with the Wellcome Collection's own title as its caption. */
   // modern photographs first (photos.json era "modern"); the archive ones are no longer in this row
-  var FRAMED = ['bihar-vaccination-cards-2021', 'nagpur-vaccination-queue-2021', 'ernakulam-rt-pcr-lab-2020',
-    'kerala-testing-kiosk-2020', 'nagpur-testing-centre-queue', 'waiting-for-second-dose-2021'];
+  var FRAMED = ['howrah-mosquito-fogging-2016', 'rajasthan-village-hand-pump', 'odisha-women-fetching-water-2022',
+    'midday-meal-being-cooked-2014', 'dhenkanal-primary-health-centre-2018', 'sasapasi-primary-health-centre-2018'];
+  // where to centre a crop inside the 4:3 frame (the fogging photograph is tall: keep the man with the
+  // machine and the two men walking)
+  var FOCUS = { 'howrah-mosquito-fogging-2016': '50% 24%' };
   /* Under every photograph: its title, then who made it and under what licence. */
   function credit(ph) {
     return ph.era === 'archive' ? ph.title + ' Wellcome Collection, public domain.'
@@ -456,6 +459,7 @@
       img.alt = ph.title;
       img.loading = 'lazy';
       img.decoding = 'async';
+      if (FOCUS[key]) img.style.objectPosition = FOCUS[key];
       if (LP.isNum(ph.original_width) && LP.isNum(ph.original_height)) { img.width = ph.original_width; img.height = ph.original_height; }
       var link = el('a');
       if (safeUrl(ph.page)) { link.href = ph.page; link.target = '_blank'; link.rel = 'noopener'; }
