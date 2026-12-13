@@ -930,6 +930,17 @@
       var barH = bar ? bar.offsetHeight : 0;
       legend.style.bottom = bar ? (barH + 8) + 'px' : '';
       pad[2] = edge + barH;
+      // The side title card sits a little above the middle, but never down over the legend:
+      // on a short window it moves up until it clears it.
+      hud.style.top = '';
+      hud.style.transform = '';
+      if (side && opt.legend) {
+        var hh = hud.offsetHeight, roomEnd = legend.offsetTop - 20;
+        if (cssH * 0.44 + hh / 2 > roomEnd) {
+          hud.style.top = Math.max(edge, roomEnd - hh) + 'px';
+          hud.style.transform = 'none';
+        }
+      }
       if (side) pad[3] = Math.max(edge, hud.offsetLeft + hud.offsetWidth + edge);
       else if (opt.hud && (!compact || tall)) pad[0] = Math.max(edge, hud.offsetTop + hud.offsetHeight + edge * 0.6);
       if (opt.legend && tall && legend.offsetParent !== null) pad[2] = Math.max(pad[2], cssH - legend.offsetTop + 12);

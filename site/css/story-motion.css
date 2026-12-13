@@ -71,3 +71,79 @@
 @media (prefers-reduced-motion: reduce) {
   .lp-sm .sm-screen > * { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+
+/* ---- Stronger rises everywhere on the front page (the builder: "strong enough to notice").
+   Uses the separate translate property, so a part's own transform (a tilt, a centring) is kept. */
+@media (prefers-reduced-motion: no-preference) {
+  /* the Two records screens, the instruments, the old title and the map screen (story-motion.js) */
+  .lp-sm .sm-screen > * {
+    transition: opacity 700ms cubic-bezier(0.23, 1, 0.32, 1), translate 1000ms cubic-bezier(0.23, 1, 0.32, 1), transform 700ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .lp-sm .sm-screen:not(.sm-in) > * { opacity: 0; transform: none; translate: 0 36px; }
+
+  /* the Indore screen: the clipping lands, then the government's row; the ring is drawn last */
+  .lp-sm .sm-screen .case-cut { transition: opacity 500ms ease-out, translate 700ms cubic-bezier(0.34, 1.4, 0.64, 1), scale 700ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .lp-sm .sm-screen:not(.sm-in) .case-cut { opacity: 0; translate: 0 -40px; scale: 1.06; }
+  .lp-sm .sm-screen .case-ring { transition: opacity 400ms ease-out, scale 600ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .lp-sm .sm-screen:not(.sm-in) .case-ring { opacity: 0; scale: 1.8; }
+
+  /* the old story's screens: js/site.js's reveal, made bigger, and each part's blocks after it */
+  .lp-sm.lp-reveal section.screen > [data-reveal] {
+    transition: opacity 700ms cubic-bezier(0.23, 1, 0.32, 1), transform 1000ms cubic-bezier(0.23, 1, 0.32, 1), filter 700ms ease-out;
+  }
+  .lp-sm.lp-reveal section.screen > [data-reveal]:not(.is-in) { transform: translateY(40px); }
+  .lp-sm.lp-reveal .sm-sub { transition: opacity 600ms cubic-bezier(0.23, 1, 0.32, 1), translate 900ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .lp-sm.lp-reveal section.screen > [data-reveal]:not(.is-in) > .sm-sub { opacity: 0; translate: 0 24px; }
+
+  /* ---- the opening screen: in the moment the page loads (CSS from the first paint; story-motion.js
+     splits the headline into words and keeps it hidden only until it does, 1.6 s at most) */
+  .tr-title { isolation: isolate; }
+  .tr-title > :not(.sm-pings) { animation: sm-up 1000ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .tr-title > .tr-claim { animation: sm-show 500ms ease-out 1.6s both; }
+  .tr-title.sm-open > .tr-claim { animation: none; }
+  .tr-title > .tr-label { animation-delay: 950ms; }
+  .tr-title > .tr-body { animation-delay: 1200ms; }
+  .tr-title > .tr-cue { animation-delay: 1700ms; }
+  .tr-title .sm-w { display: inline-block; animation: sm-word 1100ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+
+  .sm-pings { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .sm-ping {
+    position: absolute;
+    width: 6px; height: 6px; margin: -3px 0 0 -3px;
+    border-radius: 50%;
+    background: var(--red-hot, #c1272d);
+    opacity: 0;
+    animation: sm-ping-dot 5.6s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+  }
+  .sm-ping::after {
+    content: '';
+    position: absolute; inset: 0;
+    border-radius: 50%;
+    border: 1px solid var(--red-hot, #c1272d);
+    opacity: 0;
+    animation: sm-ping-ring 5.6s cubic-bezier(0.23, 1, 0.32, 1) infinite;
+    animation-delay: inherit;
+  }
+  .sm-pings.sm-paused .sm-ping, .sm-pings.sm-paused .sm-ping::after { animation-play-state: paused; }
+
+  /* ---- the year chart (#tr-chart; the look is story.css's): government bars grow week by week,
+     the line at the record's end comes down, the press squares land, those after the line last */
+  .lp-sm.lp-trm .tr-chart .lane-gov i { transition: transform 700ms cubic-bezier(0.23, 1, 0.32, 1) calc(var(--i, 0) * 60ms); }
+  .lp-sm.lp-trm .tr-chart .lane-gov > span.off { transition: opacity 600ms ease-out calc(var(--i, 0) * 60ms + 700ms); }
+  .lp-sm.lp-trm .tr-chart .lane-press b {
+    transition: opacity 300ms ease-out, transform 650ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition-delay: calc(var(--i, 0) * 60ms + var(--j, 0) * 45ms + 250ms);
+  }
+  .lp-sm.lp-trm .tr-chart .lane-press b.after { transition-delay: calc(var(--i, 0) * 60ms + var(--j, 0) * 45ms + 1300ms); }
+  .lp-sm.lp-trm .tr-chart:not(.is-drawn) .lane-press b { transform: translateY(-40px); }
+  .lp-sm.lp-trm .tr-chart .tr-stop { opacity: 1; transform-origin: center top; transition: transform 900ms cubic-bezier(0.77, 0, 0.175, 1) calc(var(--i, 0) * 60ms + 150ms); }
+  .lp-sm.lp-trm .tr-chart:not(.is-drawn) .tr-stop { transform: scaleY(0); }
+  .lp-sm.lp-trm .tr-chart .tr-stop p { transition: opacity 500ms ease-out calc(var(--i, 0) * 60ms + 1000ms); }
+  .lp-sm.lp-trm .tr-chart:not(.is-drawn) .tr-stop p { opacity: 0; }
+}
+
+@keyframes sm-up { from { opacity: 0; translate: 0 28px; } }
+@keyframes sm-show { from { opacity: 0; } }
+@keyframes sm-word { from { opacity: 0; transform: translateY(0.45em); filter: blur(6px); } }
+@keyframes sm-ping-dot { 0% { opacity: 0; transform: scale(0.5); } 6% { opacity: 0.6; transform: scale(1); } 55% { opacity: 0.22; } 100% { opacity: 0; } }
+@keyframes sm-ping-ring { 0% { opacity: 0.55; transform: scale(1); } 60% { opacity: 0; transform: scale(12); } 100% { opacity: 0; transform: scale(12); } }

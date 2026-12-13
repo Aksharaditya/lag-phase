@@ -71,9 +71,12 @@
   // climb from zero to the value front.js wrote. A red number (what the government's record
   // holds, or lacks) climbs last, after the others have landed, so the gap is seen opening.
   // Each number ends on front.js's own text, character for character.
-  var SCREENS = '.tr-case, .tr-one, .tr-deaths, .tr-after, .tr-count';
+  // Also the year screen, the three instruments, the old story's title and its map screen.
+  var SCREENS = '.tr-year, .tr-case, .tr-one, .tr-deaths, .tr-after, .tr-count, #front .tr-screen, section#title, section.map-screen';
   var NUMS = '.tr-huge, .two-n';
-  var RISE_GAPS = [0, 110, 200, 270, 330, 380, 420];   // ms: each part a little after the last, gaps closing
+  var RISE_GAPS = [0, 130, 240, 330, 400, 460, 510];   // ms: each part a little after the last, gaps closing
+  var PAPER_GAP = 450;     // ms between the two pieces of paper on the Indore screen
+  var PAPER_LAND = 700;    // ms for one to land
   var CLIMB = 1100;        // ms for a number to climb
   var RED_AFTER = 250;     // ms after the other numbers land before a red one starts
   var RED_CLIMB = 900;
@@ -119,12 +122,21 @@
       parts[i].style.transitionDelay = at + 'ms';
       parts[i].setAttribute('data-sm-at', at);
     }
+    // Indore: the news clipping lands, then the government's row; the numbers wait for both.
+    var hold = 0, pair = scr.querySelector('.case-pair');
+    if (pair) {
+      var pairAt = +(pair.getAttribute('data-sm-at') || 0), cuts = pair.querySelectorAll('.case-cut');
+      for (var c = 0; c < cuts.length; c++) cuts[c].style.transitionDelay = (pairAt + 150 + c * PAPER_GAP) + 'ms';
+      hold = pairAt + 150 + (cuts.length - 1) * PAPER_GAP + PAPER_LAND;
+      var ring = pair.querySelector('.case-ring');
+      if (ring) ring.style.transitionDelay = (hold + CLIMB + RED_AFTER + 200) + 'ms';
+    }
     // Plain numbers climb as their line arrives; red ones wait for them to land.
     var nums = scr.querySelectorAll(NUMS), reds = [];
     for (var j = 0; j < nums.length; j++) {
       var part = nums[j];
       while (part.parentElement && part.parentElement !== scr) part = part.parentElement;
-      var d = +(part.getAttribute('data-sm-at') || 0) + 150;
+      var d = Math.max(+(part.getAttribute('data-sm-at') || 0) + 150, hold);
       if (isRed(nums[j])) { reds.push([nums[j], d]); continue; }
       climb(nums[j], d, CLIMB);
       lastPlain = Math.max(lastPlain, d + CLIMB);
@@ -145,9 +157,85 @@
     io.observe(scr);
   }
 
+  // ---- The old story's screens (.screen): js/site.js brings each direct part in as it is seen.
+  // Where a part holds several blocks (a list, a quote and its source, a row of numbers), its
+  // blocks follow it one after another, so every screen comes in piece by piece.
+  function subStagger() {
+    var parts = document.querySelectorAll('section.screen > [data-reveal]');
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i], kids = p.children;
+      if (p.tagName === 'FIGURE' || kids.length < 2) continue;   // charts have their own motion
+      var base = parseFloat(p.style.transitionDelay) || 0;
+      for (var k = 0; k < kids.length && k < 14; k++) {
+        if (kids[k].tagName === 'TEMPLATE') continue;
+        kids[k].classList.add('sm-sub');
+        kids[k].style.transitionDelay = Math.round(base + 120 + Math.min(k, 9) * 70) + 'ms';
+      }
+    }
+  }
+
+  // ---- The opening screen: alive the moment the page loads. The headline arrives line by line,
+  // then the label, the sentence and the cue (story-motion.css), over faint red points that
+  // appear and ring out across the dark, like outbreaks being noticed. The points stop while
+  // the screen is out of view.
+  function openTitle() {
+    var t = document.querySelector('.tr-title');
+    if (!t) return;
+    var h = t.querySelector('.tr-claim');
+    if (h && !h.querySelector('.sm-w')) {
+      var walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT, null), texts = [], n;
+      while ((n = walker.nextNode())) texts.push(n);
+      texts.forEach(function (node) {
+        var frag = document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach(function (w) {
+          if (!w) return;
+          if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+          var o = document.createElement('span');
+          o.className = 'sm-w';
+          o.textContent = w;
+          frag.appendChild(o);
+        });
+        node.parentNode.replaceChild(frag, node);
+      });
+      // One line after another: words on the same line share a start, a hair apart.
+      var words = h.querySelectorAll('.sm-w'), top = null, line = -1, inLine = 0;
+      for (var i = 0; i < words.length; i++) {
+        var y = words[i].offsetTop;
+        if (top === null || Math.abs(y - top) > 4) { top = y; line++; inLine = 0; }
+        words[i].style.animationDelay = (120 + line * 170 + inLine * 22) + 'ms';
+        inLine++;
+      }
+    }
+    t.classList.add('sm-open');
+    // the points
+    var box = document.createElement('div');
+    box.className = 'sm-pings';
+    box.setAttribute('aria-hidden', 'true');
+    function place(el) { el.style.left = (4 + Math.random() * 92) + '%'; el.style.top = (6 + Math.random() * 88) + '%'; }
+    for (var p = 0; p < 11; p++) {
+      var dot = document.createElement('i');
+      dot.className = 'sm-ping';
+      place(dot);
+      dot.style.animationDelay = (0.6 + p * 0.47 + Math.random() * 0.3).toFixed(2) + 's';
+      dot.addEventListener('animationiteration', function (e) { if (e.target === e.currentTarget) place(e.currentTarget); });
+      box.appendChild(dot);
+    }
+    t.insertBefore(box, t.firstChild);
+    var io = new IntersectionObserver(function (entries) {
+      box.classList.toggle('sm-paused', !entries[entries.length - 1].isIntersecting);
+    });
+    io.observe(t);
+  }
+
   function ready() {
+    openTitle();
     var screens = document.querySelectorAll(SCREENS);
     for (var s = 0; s < screens.length; s++) armScreen(screens[s]);
+    // The lists are filled once the data arrives, so look again a little later (it is cheap and idempotent).
+    subStagger();
+    setTimeout(subStagger, 1500);
+    setTimeout(subStagger, 4000);
+    window.addEventListener('load', subStagger);
     arm(document.getElementById('years-chart'));
     var plots = document.querySelectorAll('.ba-plot');
     for (var i = 0; i < plots.length; i++) arm(plots[i]);
