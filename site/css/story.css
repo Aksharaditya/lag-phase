@@ -1123,3 +1123,11 @@ html:has(body.story), body.story { background: #000; }
   text-transform: none;
 }
 .front .miss-deaths { font-family: var(--display); font-weight: 400; }
+
+/* the year chart: a clear strip above the bars for the note at the stop line, so no bar can reach it */
+.tr-chart { padding-top: 56px; }
+.tr-stop { top: 0; }
+.tr-stop p { top: 4px; }
+.tr-year { padding-top: 48px; }
+.tr-year .lane-gov { height: 32vh; }
+@media (max-width: 599px) { .tr-year { padding-top: 96px; } .tr-year .lane-gov { height: 30vh; } }
