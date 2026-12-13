@@ -107,8 +107,15 @@
 
 .lp-dark { display: none; margin-top: 16px; pointer-events: auto; }
 .lp-in-dark .lp-count-num, .lp-in-dark .lp-count-label { display: none; }
-.lp-in-dark .lp-dark { display: block; animation: lp-dark-in 400ms var(--lp-ease) both; }
-@keyframes lp-dark-in { from { opacity: 0; } to { opacity: 1; } }
+.lp-in-dark .lp-dark { display: block; }
+/* The lines arrive one after another, once: a rare moment, read slowly. */
+.lp-in-dark .lp-dark > * { animation: lp-dark-in 700ms var(--lp-ease) both; }
+.lp-in-dark .lp-dark > :nth-child(2) { animation-delay: 900ms; }
+.lp-in-dark .lp-dark > :nth-child(3) { animation-delay: 1800ms; }
+.lp-in-dark .lp-dark > :nth-child(4) { animation-delay: 2600ms; }
+.lp-in-dark .lp-dark > :nth-child(5) { animation-delay: 3200ms; }
+.lp-film .lp-stage { cursor: none; }
+@keyframes lp-dark-in { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
 
 .lp-dark p { margin: 0; }
 .lp-dark-line { font-size: 17px; line-height: 24px; color: var(--lp-white); text-wrap: balance; }
@@ -483,7 +490,7 @@
 .lp-compact .lp-count-label { margin-top: 4px; font-size: 12px; line-height: 16px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .lp-in-dark .lp-dark { animation: none; }
+  .lp-in-dark .lp-dark > * { animation: none; }
   .lp-toast { animation: lp-toast-fade 900ms linear both; }
   .lp-controls, .lp-idle .lp-controls { transform: none; }
   .lp-btn:active { transform: none; }

@@ -18,7 +18,7 @@
 </style>
 <script>
   // Decide before anything is drawn, so a recording never flashes the header.
-  if (new URLSearchParams(location.search).get('clean') === '1') document.documentElement.classList.add('map-clean');
+  (function () { var q0 = new URLSearchParams(location.search); if (q0.get('clean') === '1' || q0.get('film') === '1') document.documentElement.classList.add('map-clean'); })();
 </script>
 </head>
 <body class="map-page">
@@ -33,6 +33,7 @@
     ?blind=1          start with blind-spot shading on
     ?compact=1        the small embed look
     ?game=1           open with the Beat the record game
+    ?film=1           the set shot for the video: about 40 seconds into the dark count; no header or controls
     ?quality=ultra    draw at three times screen detail (default high: two times; normal: one, for weak machines)
   Press S to save a still at full drawing resolution.
 -->
@@ -67,7 +68,7 @@
 <script>
   (function () {
     var q = new URLSearchParams(location.search);
-    var clean = q.get('clean') === '1';
+    var clean = q.get('clean') === '1' || q.get('film') === '1';
 
     // The map takes the window's height less the header's.
     var head = document.querySelector('.site-head');
@@ -83,6 +84,7 @@
     if (q.get('compact') === '1') opts.compact = true;
     if (q.get('quality')) opts.quality = q.get('quality');
     if (q.get('game') === '1') opts.game = true;
+    if (q.get('film') === '1') opts.film = true;
     var speed = parseFloat(q.get('speed'));
     if (speed > 0) opts.speed = speed;
     var start = q.get('start');

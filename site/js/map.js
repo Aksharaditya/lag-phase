@@ -484,8 +484,10 @@
       legend: options.legend != null ? options.legend !== false : !compact,
       focusZoom: +options.focusZoom > 0 ? +options.focusZoom : 2.5,
       quality: options.quality === 'normal' || options.quality === 'ultra' ? options.quality : 'high',
-      globalKeys: !!options.globalKeys
+      globalKeys: !!options.globalKeys,
+      film: !!options.film   // a set shot for the video: fast through the years, slowing into the record's end, then the dark
     };
+    if (opt.film) { opt.controls = false; opt.autoplay = true; opt.loop = false; }
     var look = {};
     for (var key in LOOK) look[key] = options.look && options.look[key] != null ? +options.look[key] : LOOK[key];
 
@@ -527,6 +529,7 @@
     // ---- DOM
     root.classList.add('lp-map');
     if (!opt.controls) root.classList.add('lp-clean');
+    if (opt.film) root.classList.add('lp-film');
     if (compact) root.classList.add('lp-compact');
     while (root.firstChild) root.removeChild(root.firstChild);
 
@@ -673,6 +676,7 @@
       rangeStart = model.firstStart;
       endDay = Math.max(model.lastReport, rangeStart) + 1;
       var s = opt.start != null ? parseISO(opt.start) - model.zero : NaN;
+      if (opt.film && !isFinite(s)) s = model.lastReport - 1000;
       loopStart = isFinite(s) ? Math.min(Math.max(s, rangeStart), endDay) : rangeStart;
       clock = loopStart;
       if (pendingSeek != null) { clock = clampDay(toDay(pendingSeek)); pendingSeek = null; }
@@ -1039,7 +1043,7 @@
     function frame(now) {
       rafId = 0;
       if (running()) {
-        var dt = lastNow ? Math.min(0.1, (now - lastNow) / 1000) : 0;
+        var dt = lastNow ? Math.min(opt.film ? 0.5 : 0.1, (now - lastNow) / 1000) : 0;   // the film keeps its schedule on a slow machine (frames skip, time does not stretch)
         lastNow = now;
         playT += dt;   // real seconds of playing: drives the breathing and the camera, so neither jumps after a pause
         advance(dt);
@@ -1052,7 +1056,19 @@
       if (running()) rafId = requestAnimationFrame(frame);
     }
 
+    // Film mode: about 90 days a second far from the record's end, easing down to 8 as the
+    // last weeks of the record arrive, then 6 through the dark stretch, so the ending can be read.
+    var FILM = { far: 90, near: 8, dark: 6, easeDays: 240 };
+    function filmSpeed(d) {
+      var end = isFinite(darkFrom) ? darkFrom : model.lastReport;
+      if (d >= end) return FILM.dark;
+      var r = Math.min(1, (end - d) / FILM.easeDays);
+      var e = r * r * (3 - 2 * r);   // smoothstep
+      return FILM.near + (FILM.far - FILM.near) * e;
+    }
+
     function advance(dt) {
+      if (opt.film && !game) speed = filmSpeed(clock);
       clock += dt * speed;
       if (game && !game.done && clock >= game.end) { clock = game.end; endGame(); return; }
       if (clock >= endDay) {
@@ -1300,7 +1316,7 @@
       ctx.clearRect(0, 0, W, H);
       ctx.setTransform(camS, 0, 0, camS, camTx, camTy);
       if (tintReady && clock >= darkFrom) {
-        ctx.globalAlpha = Math.min(1, (clock - darkFrom) / 7);   // fades in over the first week of the dark stretch
+        ctx.globalAlpha = Math.min(1, (clock - darkFrom) / 21);   // rises over the first three weeks of the dark stretch
         ctx.drawImage(tintCanvas, 0, 0);
         ctx.globalAlpha = 1;
       }
