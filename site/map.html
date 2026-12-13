@@ -4,17 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
 <title>The map · Lag Phase</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0808'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23c1272d'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/map.css">
 <style>
+  /* The look of the other pages: true black, a tiny menu in the corner, no rules or boxes. */
+  html:has(body.map-page), body.map-page { background: #000; }
+  .map-page { --bg: #000; }
+  .map-page .site-head { padding: 16px var(--edge); border-bottom: 0; font-size: 12px; letter-spacing: .04em; }
+  .map-page .site-head nav { gap: 4px 16px; }
+  .map-page .site-head nav a[aria-current="page"] { border-bottom-color: transparent; }
+  .map-page .site-foot { border-top: 0; margin-top: 0; font-size: 12px; letter-spacing: .04em; }
   /* The map fills the window under the shared header; the footer sits just below the fold.
      With ?clean=1 there is no header or footer and the map fills the whole window, for recording. */
   .map-page #map { position: relative; height: calc(100svh - var(--head-h, 64px)); min-height: 420px; }
   .map-clean, .map-clean body { height: 100%; overflow: hidden; }
   .map-clean .site-head, .map-clean .site-foot { display: none; }
   .map-clean #map { position: fixed; inset: 0; height: auto; min-height: 0; }
+  /* Phones, two-records view: the counts and the closing lines take the top, so the map gets its own screen below them. */
+  @media (max-width: 640px) { html:not(.map-clean) .map-page #map.lp-two { min-height: 940px; } }
 </style>
 <script>
   // Decide before anything is drawn, so a recording never flashes the header.

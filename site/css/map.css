@@ -2,14 +2,25 @@
   Lag Phase: the outbreak map (site/js/map.js).
   Scoped under .lp-map. Colours come from the shared palette in css/site.css,
   with fallbacks: --bg, --lift (land), --line (state lines), --white (the one
-  off-white: the count and every outbreak not yet reported), --ink and --quiet
-  (text), --red and --red-hot (reports only).
+  off-white: key numbers, and in the two-records view what came after the
+  record ends), --ink, --dim and --quiet (text; marks once reported), --red-hot
+  (one meaning only: not, or not yet, in the government's record).
 
   Direction: a case file on a night desk. Dark paper, pale ink, one red stamp.
   The map is the only rich thing on screen; everything around it stays quiet.
 */
 
+/* The condensed capitals the other pages use for numbers (Fira Sans Compressed ExtraBold, SIL OFL, fonts/Fira-OFL.txt). */
+@font-face {
+  font-family: 'Fira Sans Extra Condensed';
+  src: url('../fonts/FiraSansCompressed-ExtraBold.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 .lp-map {
+  --lp-cond: var(--cond, 'Fira Sans Extra Condensed', 'Fira Sans Condensed', 'Arial Narrow', sans-serif);
   --lp-white: var(--white, #ece6dc);
   --lp-text: var(--ink, #a8a29e);
   --lp-muted: var(--quiet, #857d78);
@@ -86,11 +97,11 @@
 
 .lp-count-num {
   margin-top: 8px;
-  font-family: var(--lp-mono);
-  font-weight: 400;
-  font-size: clamp(56px, 7vw, 104px);
-  line-height: 1;
-  letter-spacing: -0.03em;
+  font-family: var(--lp-cond);
+  font-weight: 800;
+  font-size: clamp(72px, 9vw, 136px);
+  line-height: 0.86;
+  letter-spacing: 0.01em;
   color: var(--lp-white);
   font-variant-numeric: tabular-nums;
 }
@@ -98,9 +109,10 @@
 .lp-count-label {
   margin-top: 12px;
   text-wrap: balance;
-  font-size: 15px;
-  line-height: 20px;
-  color: var(--lp-text);
+  font-size: 12px;
+  line-height: 17px;
+  letter-spacing: 0.08em;
+  color: var(--lp-muted);
 }
 
 /* ---- after the public record ends: the estimate in place of the count */
@@ -110,10 +122,14 @@
 .lp-in-dark .lp-dark { display: block; }
 /* The lines arrive one after another, once: a rare moment, read slowly. */
 .lp-in-dark .lp-dark > * { animation: lp-dark-in 700ms var(--lp-ease) both; }
-.lp-in-dark .lp-dark > :nth-child(2) { animation-delay: 900ms; }
-.lp-in-dark .lp-dark > :nth-child(3) { animation-delay: 1800ms; }
-.lp-in-dark .lp-dark > :nth-child(4) { animation-delay: 2600ms; }
-.lp-in-dark .lp-dark > :nth-child(5) { animation-delay: 3200ms; }
+.lp-in-dark .lp-dark > :nth-child(3) { animation-delay: 900ms; }
+.lp-in-dark .lp-dark > :nth-child(4) { animation-delay: 1800ms; }
+.lp-in-dark .lp-dark > :nth-child(5) { animation-delay: 2600ms; }
+.lp-in-dark .lp-dark > :nth-child(6) { animation-delay: 3200ms; }
+/* Two-records view: the record's last day first, then its sentences. */
+.lp-two.lp-in-dark .lp-dark > :nth-child(2) { animation-delay: 700ms; }
+.lp-two.lp-in-dark .lp-dark > :nth-child(3) { animation-delay: 1500ms; }
+.lp-two.lp-in-dark .lp-dark > :nth-child(6) { animation-delay: 2400ms; }
 .lp-film .lp-stage { cursor: none; }
 /* No dots are drawn after the record ends, so their legend steps aside. */
 .lp-legend { transition: opacity 600ms var(--lp-ease); }
@@ -289,9 +305,9 @@
   border-radius: 50%;
   box-sizing: border-box;
 }
-.lp-swatch-dark { background: var(--lp-white); opacity: 0.88; }
-.lp-swatch-ontime { background: var(--red, #8f1d1d); }
-.lp-swatch-late { border: 1.5px solid var(--red, #8f1d1d); }
+.lp-swatch-dark { background: var(--red-hot, #c1272d); opacity: 0.88; }
+.lp-swatch-ontime { background: var(--dim, #6b6460); }
+.lp-swatch-late { border: 1.5px solid var(--dim, #6b6460); }
 .lp-swatch-blind { background: var(--red, #8f1d1d); opacity: 0.4; }
 
 /* ---- hover text: a case-file card */
@@ -308,9 +324,9 @@
   font-size: 12px;
   line-height: 20px;
   color: var(--lp-text);
-  background: var(--lift, #120d0d);
+  background: var(--bg, #000);
   border-radius: 8px;
-  box-shadow: 0 0 0 1px var(--lp-hair), 0 8px 24px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
   pointer-events: none;
 }
 .lp-tip-on { display: block; }
@@ -489,7 +505,7 @@
 .lp-compact { min-height: 200px; }
 .lp-compact .lp-hud { top: 12px; left: 12px; transform: none; text-align: left; }
 .lp-compact .lp-date { font-size: 12px; line-height: 16px; }
-.lp-compact .lp-count-num { margin-top: 4px; font-size: 32px; }
+.lp-compact .lp-count-num { margin-top: 4px; font-size: 44px; }
 .lp-compact .lp-count-label { margin-top: 4px; font-size: 12px; line-height: 16px; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -503,25 +519,41 @@
 
 /* ---- Two records, 2026 (map.html?view=two-records): the government's dots and the press record's rings */
 
-.lp-two-title { margin-bottom: 4px; font-size: 13px; line-height: 20px; color: var(--lp-text); }
+.lp-two-title { margin-bottom: 4px; font-size: 12px; line-height: 17px; letter-spacing: 0.08em; color: var(--lp-muted); }
 .lp-two .lp-count-num, .lp-two .lp-count-label { display: none; }
-.lp-two-counts { display: grid; gap: 16px; margin-top: 20px; text-align: left; }
-.lp-two-row { display: grid; grid-template-columns: 12px auto; column-gap: 12px; }
-.lp-two-row .lp-ring { grid-row: 1 / span 2; margin-top: 11px; }
+.lp-two-counts { display: grid; gap: 12px; margin-top: 20px; text-align: left; }
+.lp-two-row { display: flex; align-items: baseline; gap: 12px; }
+.lp-two-row .lp-ring { align-self: center; }
 .lp-two-num {
-  font-family: var(--lp-mono);
-  font-size: clamp(30px, 3.2vw, 46px);
-  line-height: 1;
-  letter-spacing: -0.02em;
+  min-width: 1.5em;
+  font-family: var(--lp-cond);
+  font-weight: 800;
+  font-size: clamp(36px, 3.4vw, 52px);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
   color: var(--lp-white);
   font-variant-numeric: tabular-nums;
 }
-.lp-two-label { grid-column: 2; margin-top: 4px; font-size: 14px; line-height: 18px; color: var(--lp-text); }
+.lp-two-row:nth-child(2) .lp-two-num { color: var(--red-hot, #c1272d); }   /* not in the government record */
+.lp-two-label { font-size: 12px; line-height: 16px; letter-spacing: 0.08em; color: var(--lp-muted); }
+.lp-side.lp-two .lp-hud { width: min(22rem, 30%); }
+/* When the public record ends: its last day, large, in the condensed capitals, the sentences under it. */
+.lp-dark .lp-dark-big {
+  margin-bottom: 12px;
+  font-family: var(--lp-cond);
+  font-weight: 800;
+  font-size: clamp(44px, 4.4vw, 72px);
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--lp-white);
+  text-wrap: balance;
+}
 
 /* The ring keys match the marks on the map. */
 .lp-ring { position: relative; flex: none; display: inline-block; width: 12px; height: 12px; box-sizing: border-box; border: 1.5px solid; border-radius: 50%; }
 .lp-ring-0 { border-width: 1px; border-color: rgba(168, 162, 158, 0.6); }
-.lp-ring-0::after { content: ''; position: absolute; inset: 2.5px; border-radius: 50%; background: var(--red, #8f1d1d); }
+.lp-ring-0::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--dim, #6b6460); }
 .lp-ring-1 { border-width: 2px; border-color: var(--red-hot, #c1272d); }
 .lp-ring-2 { border-color: var(--lp-white); }
 .lp-ring-3 { border-width: 1px; border-color: rgba(168, 162, 158, 0.4); }
@@ -531,3 +563,16 @@
 .lp-two.lp-in-dark .lp-dark { visibility: visible; }
 /* The rings still need their key after the record ends. */
 .lp-two.lp-in-dark .lp-legend { opacity: 1; }
+
+/* Phones: the three counts side by side, so the map keeps its height. */
+@media (max-width: 640px) {
+  .lp-two .lp-hud { width: calc(100% - 32px); }
+  .lp-two-counts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; text-align: center; }
+  .lp-two-row { flex-direction: column; align-items: center; gap: 6px; }
+  .lp-two-num { min-width: 0; }
+  .lp-two-label { letter-spacing: 0.04em; }
+  .lp-dark .lp-dark-big { margin-bottom: 8px; font-size: 34px; }
+  .lp-two .lp-dark-line { font-size: 14px; line-height: 20px; }
+  .lp-two .lp-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; right: 16px; }
+  .lp-two .lp-legend-row + .lp-legend-row { margin-top: 0; }
+}

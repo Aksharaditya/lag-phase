@@ -543,7 +543,7 @@
     var marksCanvas = el('canvas', 'lp-marks');
     outlineCanvas.setAttribute('aria-hidden', 'true');
     marksCanvas.setAttribute('role', 'img');
-    marksCanvas.setAttribute('aria-label', 'Map of India. Each outbreak appears as a dark mark on the day it started and turns red on the day it was reported.');
+    marksCanvas.setAttribute('aria-label', 'Map of India. Each outbreak appears as a red mark on the day it started and turns grey on the day it was reported.');
     stage.appendChild(outlineCanvas);
     stage.appendChild(marksCanvas);
     // The outline is drawn once into a hidden canvas and copied each frame
@@ -601,6 +601,9 @@
     var darkTint = el('p', 'lp-dark-tint', 'Shading: estimated, by state');
     var darkLink = el('a', 'lp-dark-link', 'How this is estimated');
     darkLink.href = 'method.html#dark-count';
+    var darkBig = el('p', 'lp-dark-big');   // two-records view: the record's last day, the one big thing at that moment
+    darkBig.hidden = true;
+    darkNote.appendChild(darkBig);
     darkNote.appendChild(darkL1);
     darkNote.appendChild(darkL2);
     darkNote.appendChild(darkL3);
@@ -1227,7 +1230,7 @@
     }
 
     // ---- "Beat the record"
-    // One year of real outbreaks plays at a set speed. Tap a white mark (an outbreak
+    // One year of real outbreaks plays at a set speed. Tap a red mark (an outbreak
     // already under way that the public record has not listed yet) to spot it; the
     // score is the days between your tap and the day the record listed it.
     function showGameIntro() {
@@ -1236,7 +1239,7 @@
       unpin();
       gameCard.innerHTML = '';
       gameCard.appendChild(el('h2', 'lp-game-title', 'Beat the record'));
-      gameCard.appendChild(el('p', 'lp-game-text', 'A year of real outbreaks plays. White marks have begun but are not in the public record yet. Tap one before it turns red.'));
+      gameCard.appendChild(el('p', 'lp-game-text', 'A year of real outbreaks plays. Red marks have begun but are not in the public record yet. Tap one before it turns grey.'));
       gameCard.appendChild(el('p', 'lp-game-text lp-game-muted', 'You score the days you were ahead of the record.'));
       var row = el('div', 'lp-game-actions');
       row.appendChild(button('Start', startGame));
@@ -1441,6 +1444,8 @@
       rangeStart = y0;
       endDay = isFinite(mo) ? Math.max(mo, last) : last + 2;   // the clock stops on the day the press record was made
       applyFilter();   // the government's outbreaks of the same year only
+      darkBig.textContent = longDay(rs);
+      darkBig.hidden = false;
       darkL1.textContent = 'The government’s public record ends on ' + longDay(rs) + '.';
       darkL2.textContent = 'The press record does not stop: ' + plural(+t.after_the_record_ends || 0, 'outbreak', 'outbreaks') +
         ' since then, ' + fmtInt(+t.cases_reported_after_the_record_ends || 0) + ' people reported ill.';
@@ -1448,7 +1453,7 @@
       darkTint.hidden = true;
       darkLink.textContent = 'The two records, side by side';
       darkLink.href = 'two-records.html';
-      marksCanvas.setAttribute('aria-label', 'Map of India in ' + (+t.year || 2026) + '. Government outbreaks appear as dots; outbreaks in the press record appear as rings on the day the news reported them.');
+      marksCanvas.setAttribute('aria-label', 'Map of India in ' + (+t.year || 2026) + '. Government outbreaks appear as dots, red until reported; outbreaks in the press record appear as rings on the day the news reported them.');
     }
 
     function placeTwo() {
@@ -1493,14 +1498,14 @@
           ctx.stroke();
         }
       }
-      // 2. In both records: the government's dot stays at the ring's centre, dull red.
-      ctx.fillStyle = pal.red;
-      ctx.globalAlpha = 0.8;
+      // 2. In both records: the government's dot stays at the ring's centre, grey (it was reported).
+      ctx.fillStyle = pal.dim;
+      ctx.globalAlpha = 0.85;
       any = false;
       ctx.beginPath();
       for (k = 0; k < n; k++) {
         if (two.kind[k] !== 0) continue;
-        var g = two.gov[k], pr = g >= 0 ? rad[g] : base;
+        var g = two.gov[k], pr = g >= 0 ? Math.min(rad[g], base * 1.4) : base;
         ctx.moveTo(two.x[k] + pr, two.y[k]);
         ctx.arc(two.x[k], two.y[k], pr, 0, TAU);
         any = true;
@@ -1620,9 +1625,9 @@
       // right of it is what the public record showed, which had none of them yet.
       var clipped = clipHappening();
 
-      // 1. Not yet reported: pale marks (they breathe only if LOOK.darkLow < darkHigh), in four groups out of step
+      // 1. Not yet reported: red marks (they breathe only if LOOK.darkLow < darkHigh), in four groups out of step
       //    with each other so the map never pulses as one.
-      ctx.fillStyle = pal.white;
+      ctx.fillStyle = pal.redHot;   // red means one thing: not (yet) in the government's record
       for (g = 0; g < 4; g++) {
         any = false;
         ctx.beginPath();
@@ -1642,7 +1647,7 @@
 
       // 2. The longer one waits, the wider its faint ring, and the stronger
       //    once it has waited past two and six weeks.
-      ctx.strokeStyle = pal.white;
+      ctx.strokeStyle = pal.redHot;
       ctx.lineWidth = dpr;
       for (g = 0; g < 3; g++) {
         any = false;
@@ -1665,11 +1670,11 @@
 
       // 3. Reported, settling: dull red, fading, one path per opacity step
       //    (filled dot = delay measured, hollow ring = listed as late).
-      ctx.fillStyle = pal.red;
-      ctx.strokeStyle = pal.red;
+      ctx.fillStyle = pal.dim;
+      ctx.strokeStyle = pal.dim;
       ctx.lineWidth = 1.4 * dpr;
       for (step = 0; step < FADE_STEPS; step++) {
-        var alpha = look.litAlpha * (step + 0.5) / FADE_STEPS;
+        var alpha = 0.7 * look.litAlpha * (step + 0.5) / FADE_STEPS;   // reported marks stay quiet: red is for what is not yet reported
         for (var pass = 0; pass < 2; pass++) {
           var wantLate = pass === 1, any = false;
           ctx.beginPath();
@@ -1716,7 +1721,7 @@
         ctx.stroke();
       }
       clipped = clipHappening();
-      ctx.fillStyle = pal.white;
+      ctx.fillStyle = pal.redHot;
       ctx.globalAlpha = look.darkHigh;
       any = false;
       ctx.beginPath();
@@ -1749,7 +1754,7 @@
 
       // 4b'. The shockwave: a thin ring running outward from the moment of report,
       //      fast at first, thinning as it goes.
-      ctx.strokeStyle = pal.redHot;
+      ctx.strokeStyle = pal.ink;
       ctx.lineWidth = dpr;
       for (step = 0; step < RING_STEPS && !reduced && look.shock > 0; step++) {
         any = false;
@@ -1770,10 +1775,10 @@
         ctx.stroke();
       }
 
-      // 4c. The flare: hot red, large at first, shrinking to the mark's size.
-      ctx.globalAlpha = look.litAlpha;
-      ctx.fillStyle = pal.redHot;
-      ctx.strokeStyle = pal.redHot;
+      // 4c. The flare: grey, a little larger at first, shrinking to the mark's size.
+      ctx.globalAlpha = 0.55;
+      ctx.fillStyle = pal.ink;
+      ctx.strokeStyle = pal.ink;
       ctx.lineWidth = 1.4 * dpr;
       for (var pass2 = 0; pass2 < 2; pass2++) {
         var late2 = pass2 === 1;
@@ -1784,7 +1789,7 @@
           if ((!two && model.late[id] === 1) !== late2) continue;
           var v2 = flashAfterSnap(id, t, snap);
           if (v2 < 0) continue;
-          var size = rad[id] * (1 + 1.1 * (1 - v2) * (1 - v2));
+          var size = rad[id] * (1 + 0.6 * (1 - v2) * (1 - v2));
           x = px[id]; y = py[id];
           ctx.moveTo(x + size, y);
           ctx.arc(x, y, size, 0, TAU);
@@ -1794,10 +1799,10 @@
         if (late2) ctx.stroke(); else ctx.fill();
       }
 
-      // 4d. Outbreaks the player spotted ahead of the record: a white ring that stays while the mark shows.
+      // 4d. Outbreaks the player spotted ahead of the record: a grey ring that stays while the mark shows.
       if (game && spotted) {
         ctx.globalAlpha = 0.9;
-        ctx.strokeStyle = pal.white;
+        ctx.strokeStyle = pal.ink;
         ctx.lineWidth = 1.5 * dpr;
         any = false;
         ctx.beginPath();
@@ -2297,9 +2302,10 @@
           var rr = r.width / 2 * dpr, cls = sw[i].className;
           g.beginPath();
           g.arc(cx, cy, cls.indexOf('lp-swatch-late') >= 0 ? rr - 0.75 * dpr : rr, 0, TAU);
-          g.globalAlpha = cls.indexOf('lp-swatch-dark') >= 0 ? 0.88 : 1;
-          if (cls.indexOf('lp-swatch-late') >= 0) { g.strokeStyle = pal.red; g.lineWidth = 1.5 * dpr; g.stroke(); }
-          else { g.fillStyle = cls.indexOf('lp-swatch-dark') >= 0 ? pal.white : pal.red; g.fill(); }
+          var scs = getComputedStyle(sw[i]);
+          g.globalAlpha = +scs.opacity || 1;
+          if (cls.indexOf('lp-swatch-late') >= 0) { g.strokeStyle = scs.borderTopColor; g.lineWidth = 1.5 * dpr; g.stroke(); }
+          else { g.fillStyle = scs.backgroundColor; g.fill(); }
           g.globalAlpha = 1;
         }
       }
@@ -2316,7 +2322,7 @@
         g.arc((rc.left + rc.width / 2 - base0.left) * dpr, (rc.top + rc.height / 2 - base0.top) * dpr, (rc.width / 2 - bw / 2) * dpr, 0, TAU);
         g.stroke();
         if (rings[q].classList.contains('lp-ring-0')) {
-          g.fillStyle = pal.red;
+          g.fillStyle = getComputedStyle(rings[q], '::after').backgroundColor;
           g.beginPath();
           g.arc((rc.left + rc.width / 2 - base0.left) * dpr, (rc.top + rc.height / 2 - base0.top) * dpr, rc.width / 6 * dpr, 0, TAU);
           g.fill();
@@ -2354,7 +2360,7 @@
         g.fillStyle = cs.color;
         var ls = parseFloat(cs.letterSpacing);
         if ('letterSpacing' in g) g.letterSpacing = (isFinite(ls) ? ls * dpr : 0) + 'px';
-        var text = t.textContent, re = /\S+/g, m;
+        var text = cs.textTransform === 'uppercase' ? t.textContent.toUpperCase() : t.textContent, re = /\S+/g, m;
         while ((m = re.exec(text))) {
           range.setStart(t, m.index);
           range.setEnd(t, m.index + m[0].length);
