@@ -353,3 +353,21 @@
   #pile-in { flex-direction: row-reverse; }
   #pile-in .chk-pile-label { text-align: right; }
 }
+
+/* Phones (13 Dec, 20:00): the clipping and the two buttons on the first screen, without scrolling */
+@media (max-width: 559px) {
+  .chk { gap: 10px; padding-top: 12px; }
+  .chk .lp-label { font-size: 12px; }
+  .chk-claim { font-size: 2.25rem; }
+  .chk-premise { margin: 0; font-size: 14px; }
+  .chk-desk { margin-top: 2px; row-gap: 14px; }
+  .chk-clock { flex-direction: row; align-items: center; justify-content: center; gap: 12px; }
+  .chk-clock-n { font-size: 2.25rem; }
+  .chk-clock-label { max-width: 11rem; text-align: left; font-size: 12px; line-height: 1.35; }
+  .chk-paper { padding: 14px 18px 84px; }
+  .chk-paper-top { margin-bottom: 8px; padding-bottom: 6px; }
+  .chk-head { margin-bottom: 8px; font-size: 1.5rem; }
+  .chk-facts { margin-bottom: 8px; font-size: 14px; line-height: 1.4; }
+  .chk-left { gap: 12px; }
+  .chk-btn { min-height: 48px; padding-left: 16px; padding-right: 16px; }
+}

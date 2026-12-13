@@ -677,3 +677,23 @@ html:has(body.lp-black), body.lp-black { background: #000; }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
 }
+
+/* Phones (13 Dec, 20:00): the page menu is one line you can swipe, not three, so each page starts
+   higher. The last items fade at the right edge to show there is more. */
+@media (max-width: 600px) {
+  .site-head { padding-top: 14px; padding-bottom: 10px; }
+  .site-head nav, .lp-black .site-head nav, .story .site-head nav {
+    flex-wrap: nowrap;
+    width: calc(100% + var(--edge));
+    margin-right: calc(-1 * var(--edge));
+    padding-right: var(--edge);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    white-space: nowrap;
+    -webkit-mask-image: linear-gradient(to right, #000 82%, transparent);
+    mask-image: linear-gradient(to right, #000 82%, transparent);
+  }
+  .site-head nav::-webkit-scrollbar { display: none; }
+  .site-head nav a { flex: none; }
+}
