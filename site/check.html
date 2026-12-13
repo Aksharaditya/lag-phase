@@ -8,14 +8,14 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0808'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23c1272d'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/site.css?v=190500">
-<link rel="stylesheet" href="css/app.css?v=190500">
-<link rel="stylesheet" href="css/check.css?v=190500">
-<script src="js/site.js?v=190500" defer></script>
-<script src="js/check.js?v=190500" defer></script>
+<link rel="stylesheet" href="css/site.css?v=191500">
+<link rel="stylesheet" href="css/app.css?v=191500">
+<link rel="stylesheet" href="css/check.css?v=191500">
+<script src="js/site.js?v=191500" defer></script>
+<script src="js/check.js?v=191500" defer></script>
 <!-- the end of the game: its own module (another chat's files) -->
-<link rel="stylesheet" href="css/check-end.css?v=190500">
-<script src="js/check-end.js?v=190500" defer></script>
+<link rel="stylesheet" href="css/check-end.css?v=191500">
+<script src="js/check-end.js?v=191500" defer></script>
 </head>
 <body class="lp-black">
 <header class="site-head">
@@ -38,14 +38,8 @@
 <main class="chk" id="chk">
   <p class="lp-label"><span class="ic" data-ic="office-stamp-document" aria-hidden="true"></span>Check a story</p>
   <h1 class="lp-claim chk-claim">Is it in the record?</h1>
+  <p class="chk-premise">Seven real news stories from 2026. Call each one before the stamp does.</p>
 
-  <div class="chk-find">
-    <label class="vh" id="q-label" for="q">or type a district or place</label>
-    <div class="combo">
-      <input type="text" id="q" class="combo-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-list" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="or type a district or place">
-      <ul id="q-list" class="combo-list" role="listbox" aria-labelledby="q-label" hidden></ul>
-      <p id="q-none" class="combo-none" hidden>No outbreak in the news matches that.</p>
-    </div>
   </div>
 
   <div class="chk-desk" id="desk" hidden>
@@ -71,7 +65,7 @@
         <button type="button" class="chk-btn chk-deal" id="deal">Deal another</button>
       </div>
       <div class="chk-row">
-        <p class="chk-tally" id="tally" hidden>You <span id="t-right">0</span> of <span id="t-played">0</span></p>
+        <p class="chk-tally" id="tally" hidden>Story <span id="t-n">1</span> of <span id="t-of">7</span> · you called <span id="t-right">0</span></p>
         <label class="chk-from">Deal from: <select id="from"><option value="">All India</option></select></label>
       </div>
     </div>
@@ -102,6 +96,14 @@
     <p id="since-line">…</p>
     <a id="l-district" href="app.html">This district's whole history</a>
   </div>
+
+  <div class="chk-find">
+    <label class="chk-find-label" id="q-label" for="q">or check a place yourself</label>
+    <div class="combo">
+      <input type="text" id="q" class="combo-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="q-list" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" placeholder="District or place">
+      <ul id="q-list" class="combo-list" role="listbox" aria-labelledby="q-label" hidden></ul>
+      <p id="q-none" class="combo-none" hidden>No outbreak in the news matches that.</p>
+    </div>
 
   <footer class="chk-foot">
     <p>A press count can be wrong. 'Not in the record' means the public weekly record.</p>

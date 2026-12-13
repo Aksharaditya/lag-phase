@@ -161,8 +161,6 @@
 @media (min-width: 2000px) {
   .chk { gap: 28px; }
   .chk-claim { font-size: 8rem; }
-  .chk-find { width: min(46rem, 100%); }
-  .lp-black .chk-find .combo-input { font-size: 2.5rem; }
   .chk-desk { width: min(100%, 136rem); }
   .chk-clip { max-width: 60rem; }
   .chk-paper { padding: 44px 52px 170px; }
@@ -227,3 +225,21 @@
 .chk-gov-loose { margin: 12px 0; font: 400 clamp(12px, .6rem + .3vw, 16px)/1.5 var(--mono); color: #4a4843; }
 .chk-gov-loose[hidden] { display: none; }
 @media (min-width: 2000px) { .chk-gov-loose { font-size: 19px; } }
+
+/* ---- batch 3 (13 Dec, 19:15): the premise, the search below the desk, the jolt, the round tally ---- */
+.chk-premise { margin: -4px 0 4px; max-width: 36rem; font: 400 clamp(15px, .8rem + .35vw, 20px)/1.5 var(--sans); color: var(--quiet); text-wrap: balance; }
+.chk-find { display: flex; flex-direction: column; align-items: center; gap: 6px; width: min(26rem, 100%); margin-top: 24px; }
+.chk-find-label { font: 400 13px/1.4 var(--mono); letter-spacing: .04em; color: var(--quiet); }
+.lp-black .chk-find .combo-input { font: 400 16px/1.4 var(--sans); padding-top: 8px; padding-bottom: 8px; text-align: center; }
+.chk-find .combo-list { text-align: left; }
+.chk-said.is-wrong { color: var(--red-hot); }
+@media (prefers-reduced-motion: no-preference) {
+  .chk-desk.is-jolt { animation: chk-jolt 140ms ease-out 210ms 1; }
+}
+@keyframes chk-jolt { 50% { translate: 0 3px; } }
+@media (min-width: 2000px) {
+  .chk-premise { font-size: 24px; max-width: 48rem; }
+  .chk-find { width: min(34rem, 100%); }
+  .chk-find-label { font-size: 18px; }
+  .lp-black .chk-find .combo-input { font-size: 22px; }
+}

@@ -23,6 +23,8 @@
   function ahead(n) { return 'The news was at least ' + n + ' days ahead of this report.'; }
   // the verdicts a guess can be held against, and what each one means for the guess
   var TRUTH = { 'in both': 'in', 'under another name': 'in', 'not in the record': 'out' };
+  var ROUND = 7;                // stories in a round (the game's rule; js/check-end.js ends each round)
+  var KEY_HOLD = 350;           // ms after a deal in which a guess key is not taken as a guess
   var FIRST_STATE = 'Odisha';   // first in "Deal from", after All India (the judges are in Odisha)
 
   var $ = function (id) { return document.getElementById(id); };
@@ -31,7 +33,7 @@
   function plural(n, one, many) { return num(n) + (Number(n) === 1 ? one : many); }
 
   var RAW = [], ALL = [], POOL = [], DECK = [], DISTRICTS = [], T = {}, at = 0, ENDS = '';
-  var cur = null, answered = false, right = 0, played = 0;
+  var cur = null, answered = false, inRound = 0, rightInRound = 0, dealtAt = 0;
 
   /* ---- The clipping ---- */
   function facts(o) {
@@ -45,6 +47,16 @@
     }
     return bits.join(' · ');
   }
+
+  /* "Story n of 7 · you called r": the story on the desk, in this round of seven */
+  function tally() {
+    $('t-n').textContent = Math.min(ROUND, inRound + (answered ? 0 : 1));
+    $('t-of').textContent = ROUND;
+    $('t-right').textContent = rightInRound;
+    $('tally').hidden = false;
+  }
+  // after the seventh call the ending (js/check-end.js) rises; keys do not deal under it
+  function endingDue() { return inRound >= ROUND && !!document.querySelector('.lpe-marks'); }
 
   function replay(node, cls) {
     node.classList.remove(cls);
@@ -163,17 +175,20 @@
 
     $('guess').hidden = true;
     $('after').hidden = false;
+    replay($('desk'), 'is-jolt');   // the desk takes the stamp's weight
+    var said = $('said');
+    said.classList.remove('is-wrong');
     if (guess) {
       var ok = TRUTH[v] === guess;
-      played++;
-      if (ok) right++;
-      $('said').textContent = 'You said: ' + GUESS[guess] + '. ' + (ok ? 'Right.' : 'The record says otherwise.');
-      $('t-right').textContent = right;
-      $('t-played').textContent = played;
-      $('tally').hidden = false;
+      inRound++;
+      if (ok) rightInRound++;
+      said.textContent = 'You said: ' + GUESS[guess] + '. ' + (ok ? 'Right.' : 'The record says otherwise.');
+      said.classList.toggle('is-wrong', !ok);
+      tally();
       tell('guess', o, { guess: guess, right: ok });
     }
-    $('deal').focus({ preventScroll: true });
+    if (endingDue()) { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); }
+    else $('deal').focus({ preventScroll: true });
   }
 
   /* ---- The hook for the end of the game (js/check-end.js, its own module): an 'lp:check' event
@@ -193,7 +208,10 @@
     if (!DECK.length) return;
     if (at >= DECK.length) { shuffle(DECK); at = 0; }
     var o = DECK[at++];
+    if (inRound >= ROUND) { inRound = 0; rightInRound = 0; }   // a deal after the seventh call starts a new round
     show(o, true);
+    dealtAt = Date.now();
+    tally();
     tell('deal', o);
     var b = document.querySelector('#guess .chk-btn');
     if (b) b.focus({ preventScroll: true });
@@ -237,7 +255,12 @@
     var i = DECK.indexOf(o);
     if (i !== -1) { DECK.splice(i, 1); if (i < at) at--; DECK.splice(at, 0, o); at++; }
     show(o, !!TRUTH[o.verdict]);
-    if (TRUTH[o.verdict]) tell('deal', o);
+    if (TRUTH[o.verdict]) {
+      if (inRound >= ROUND) { inRound = 0; rightInRound = 0; }
+      dealtAt = Date.now();
+      tally();
+      tell('deal', o);
+    }
     if (TRUTH[o.verdict]) { var b = document.querySelector('#guess .chk-btn'); if (b) b.focus({ preventScroll: true }); }
     return true;
   }
@@ -321,7 +344,11 @@
 
   function wire() {
     Array.prototype.forEach.call(document.querySelectorAll('#guess .chk-btn'), function (b) {
-      b.addEventListener('click', function () { if (!answered && cur) reveal(b.getAttribute('data-guess')); });
+      b.addEventListener('click', function (e) {
+        if (answered || !cur) return;
+        if (e.detail === 0 && Date.now() - dealtAt < KEY_HOLD) return;   // Enter still held from the deal
+        reveal(b.getAttribute('data-guess'));
+      });
     });
     $('deal').addEventListener('click', deal);
     var q = $('q');
@@ -334,17 +361,21 @@
       else if (e.key === 'Escape') { close(); }
     });
     document.addEventListener('keydown', function (e) {
-      var t = e.target, tag = t && t.tagName;
+      var t = e.target, tag = t && t.tagName, k = e.key;
+      if (e.defaultPrevented || document.querySelector('.lpe')) return;   // the ending's own layer has the keys
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.altKey || e.ctrlKey || e.metaKey) return;
-      // arrows guess while a clipping waits: right = in the record, left = not in the record
-      if (!answered && cur && !$('guess').hidden && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+      var arrow = k === 'ArrowRight' || k === 'ArrowLeft';
+      // before the stamp: right = in the record, left = not in the record
+      if (!answered && cur && !$('guess').hidden && arrow) {
         e.preventDefault();
-        reveal(e.key === 'ArrowRight' ? 'in' : 'out');
+        if (Date.now() - dealtAt < KEY_HOLD) return;
+        reveal(k === 'ArrowRight' ? 'in' : 'out');
         return;
       }
-      // Space or Enter deals another once the stamp is down (buttons and links keep their own keys)
-      if (!answered || (e.key !== ' ' && e.key !== 'Enter')) return;
-      if (tag === 'BUTTON' || tag === 'A') return;
+      // after the stamp: Space, Enter, Left or Right deals the next one (a focused button or link keeps Space and Enter)
+      if (!answered || !(arrow || k === ' ' || k === 'Enter')) return;
+      if (!arrow && (tag === 'BUTTON' || tag === 'A')) return;
+      if (endingDue()) return;
       e.preventDefault();
       deal();
     });
