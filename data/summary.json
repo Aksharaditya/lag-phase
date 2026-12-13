@@ -2,7 +2,7 @@
  "made_on": "2026-12-13",
  "receipts": {
   "tests": {
-   "run": 59,
+   "run": 63,
    "failed": 0
   },
   "check_against_original_pages": {
@@ -18903,6 +18903,317 @@
     "median_days_at_least": 53
    }
   }
+ },
+ "from_the_notes": {
+  "about": "Read by fixed rules from the free-text note printed with each outbreak. Counts are floors: a note that names no setting or source is \"not named\", and the reader keeps only part of many notes.",
+  "by_setting": [
+   {
+    "name": "not named",
+    "outbreaks": 23251,
+    "on_time": 17008,
+    "late": 6243,
+    "late_share_pct": 26.9,
+    "on_time_median_days": 1.0,
+    "on_time_same_day_pct": 27.4,
+    "on_time_within_7_days_pct": 94.1,
+    "late_median_at_least_days": 13,
+    "late_p90_at_least_days": 46,
+    "over_7_days_at_least_pct": 23.9,
+    "over_30_days_at_least_pct": 5.3,
+    "cases": 840884,
+    "deaths": 5643,
+    "deaths_in_late": 2221
+   },
+   {
+    "name": "school or hostel",
+    "outbreaks": 3679,
+    "on_time": 2979,
+    "late": 700,
+    "late_share_pct": 19.0,
+    "on_time_median_days": 1,
+    "on_time_same_day_pct": 26.5,
+    "on_time_within_7_days_pct": 96.1,
+    "late_median_at_least_days": 12.5,
+    "late_p90_at_least_days": 43,
+    "over_7_days_at_least_pct": 16.4,
+    "over_30_days_at_least_pct": 3.3,
+    "cases": 169419,
+    "deaths": 609,
+    "deaths_in_late": 228
+   },
+   {
+    "name": "wedding, feast or other gathering",
+    "outbreaks": 1219,
+    "on_time": 1057,
+    "late": 162,
+    "late_share_pct": 13.3,
+    "on_time_median_days": 1,
+    "on_time_same_day_pct": 29.0,
+    "on_time_within_7_days_pct": 97.3,
+    "late_median_at_least_days": 11.5,
+    "late_p90_at_least_days": 35,
+    "over_7_days_at_least_pct": 11.5,
+    "over_30_days_at_least_pct": 2.0,
+    "cases": 80157,
+    "deaths": 137,
+    "deaths_in_late": 33
+   },
+   {
+    "name": "jail or other institution",
+    "outbreaks": 80,
+    "on_time": 58,
+    "late": 22,
+    "late_share_pct": 27.5,
+    "on_time_median_days": 1.5,
+    "on_time_same_day_pct": 29.3,
+    "on_time_within_7_days_pct": 93.1,
+    "late_median_at_least_days": 11.0,
+    "late_p90_at_least_days": 35,
+    "over_7_days_at_least_pct": 22.5,
+    "over_30_days_at_least_pct": 5.0,
+    "cases": 2173,
+    "deaths": 22,
+    "deaths_in_late": 5
+   }
+  ],
+  "by_source_named": [
+   {
+    "name": "not named",
+    "outbreaks": 20908,
+    "on_time": 15175,
+    "late": 5733,
+    "late_share_pct": 27.4,
+    "on_time_median_days": 1,
+    "on_time_same_day_pct": 28.7,
+    "on_time_within_7_days_pct": 94.2,
+    "late_median_at_least_days": 13,
+    "late_p90_at_least_days": 46,
+    "over_7_days_at_least_pct": 24.1,
+    "over_30_days_at_least_pct": 5.7,
+    "cases": 707520,
+    "deaths": 4711,
+    "deaths_in_late": 1963
+   },
+   {
+    "name": "water",
+    "outbreaks": 3622,
+    "on_time": 2954,
+    "late": 668,
+    "late_share_pct": 18.4,
+    "on_time_median_days": 2.0,
+    "on_time_same_day_pct": 24.1,
+    "on_time_within_7_days_pct": 95.4,
+    "late_median_at_least_days": 11.0,
+    "late_p90_at_least_days": 32,
+    "over_7_days_at_least_pct": 16.2,
+    "over_30_days_at_least_pct": 2.0,
+    "cases": 187736,
+    "deaths": 803,
+    "deaths_in_late": 208
+   },
+   {
+    "name": "food",
+    "outbreaks": 2630,
+    "on_time": 2294,
+    "late": 336,
+    "late_share_pct": 12.8,
+    "on_time_median_days": 1.0,
+    "on_time_same_day_pct": 27.3,
+    "on_time_within_7_days_pct": 97.6,
+    "late_median_at_least_days": 11.0,
+    "late_p90_at_least_days": 41,
+    "over_7_days_at_least_pct": 10.6,
+    "over_30_days_at_least_pct": 1.9,
+    "cases": 151652,
+    "deaths": 473,
+    "deaths_in_late": 72
+   },
+   {
+    "name": "mosquitoes",
+    "outbreaks": 1253,
+    "on_time": 831,
+    "late": 422,
+    "late_share_pct": 33.7,
+    "on_time_median_days": 3,
+    "on_time_same_day_pct": 13.4,
+    "on_time_within_7_days_pct": 88.2,
+    "late_median_at_least_days": 14.0,
+    "late_p90_at_least_days": 48,
+    "over_7_days_at_least_pct": 35.3,
+    "over_30_days_at_least_pct": 6.1,
+    "cases": 57461,
+    "deaths": 450,
+    "deaths_in_late": 249
+   }
+  ]
+ },
+ "reporting_status": {
+  "about": "Printed on the first page of each weekly report. \"Reported\" includes NIL reports.",
+  "reports_with_the_figure": 856,
+  "by_year": [
+   {
+    "year": 2009,
+    "reports": 28,
+    "reports_with_the_figure": 28,
+    "median_reported": 20.0,
+    "fewest_reported": 15,
+    "median_nil": 9.0,
+    "median_with_an_outbreak": 10.0
+   },
+   {
+    "year": 2010,
+    "reports": 53,
+    "reports_with_the_figure": 51,
+    "median_reported": 20,
+    "fewest_reported": 13,
+    "median_nil": 10,
+    "median_with_an_outbreak": 10
+   },
+   {
+    "year": 2011,
+    "reports": 52,
+    "reports_with_the_figure": 52,
+    "median_reported": 23.0,
+    "fewest_reported": 15,
+    "median_nil": 11.5,
+    "median_with_an_outbreak": 12.0
+   },
+   {
+    "year": 2012,
+    "reports": 52,
+    "reports_with_the_figure": 52,
+    "median_reported": 26.0,
+    "fewest_reported": 16,
+    "median_nil": 14.0,
+    "median_with_an_outbreak": 12.5
+   },
+   {
+    "year": 2013,
+    "reports": 52,
+    "reports_with_the_figure": 52,
+    "median_reported": 31.0,
+    "fewest_reported": 25,
+    "median_nil": 17.0,
+    "median_with_an_outbreak": 13.0
+   },
+   {
+    "year": 2014,
+    "reports": 52,
+    "reports_with_the_figure": 51,
+    "median_reported": 34,
+    "fewest_reported": 19,
+    "median_nil": 16,
+    "median_with_an_outbreak": 16
+   },
+   {
+    "year": 2015,
+    "reports": 53,
+    "reports_with_the_figure": 53,
+    "median_reported": 32,
+    "fewest_reported": 25,
+    "median_nil": 12,
+    "median_with_an_outbreak": 20
+   },
+   {
+    "year": 2016,
+    "reports": 52,
+    "reports_with_the_figure": 52,
+    "median_reported": 33.0,
+    "fewest_reported": 22,
+    "median_nil": 12.0,
+    "median_with_an_outbreak": 21.0
+   },
+   {
+    "year": 2017,
+    "reports": 52,
+    "reports_with_the_figure": 46,
+    "median_reported": 31.0,
+    "fewest_reported": 26,
+    "median_nil": 12.0,
+    "median_with_an_outbreak": 19.0
+   },
+   {
+    "year": 2018,
+    "reports": 52,
+    "reports_with_the_figure": 49,
+    "median_reported": 30,
+    "fewest_reported": 19,
+    "median_nil": 14,
+    "median_with_an_outbreak": 15
+   },
+   {
+    "year": 2019,
+    "reports": 52,
+    "reports_with_the_figure": 40,
+    "median_reported": 30.0,
+    "fewest_reported": 22,
+    "median_nil": 11.0,
+    "median_with_an_outbreak": 19.0
+   },
+   {
+    "year": 2020,
+    "reports": 53,
+    "reports_with_the_figure": 45,
+    "median_reported": 21,
+    "fewest_reported": 13,
+    "median_nil": 11,
+    "median_with_an_outbreak": 8
+   },
+   {
+    "year": 2021,
+    "reports": 52,
+    "reports_with_the_figure": 50,
+    "median_reported": 18.0,
+    "fewest_reported": 10,
+    "median_nil": 11.0,
+    "median_with_an_outbreak": 8.0
+   },
+   {
+    "year": 2022,
+    "reports": 52,
+    "reports_with_the_figure": 47,
+    "median_reported": 15,
+    "fewest_reported": 11,
+    "median_nil": 4,
+    "median_with_an_outbreak": 11
+   },
+   {
+    "year": 2023,
+    "reports": 52,
+    "reports_with_the_figure": 43,
+    "median_reported": 17,
+    "fewest_reported": 8,
+    "median_nil": 2,
+    "median_with_an_outbreak": 14
+   },
+   {
+    "year": 2024,
+    "reports": 52,
+    "reports_with_the_figure": 52,
+    "median_reported": 21.0,
+    "fewest_reported": 12,
+    "median_nil": 3.0,
+    "median_with_an_outbreak": 18.0
+   },
+   {
+    "year": 2025,
+    "reports": 52,
+    "reports_with_the_figure": 52,
+    "median_reported": 16.5,
+    "fewest_reported": 10,
+    "median_nil": 1.0,
+    "median_with_an_outbreak": 16.0
+   },
+   {
+    "year": 2026,
+    "reports": 41,
+    "reports_with_the_figure": 41,
+    "median_reported": 17,
+    "fewest_reported": 12,
+    "median_nil": 1,
+    "median_with_an_outbreak": 16
+   }
+  ]
  },
  "same_day": {
   "slow_onset_diseases": [

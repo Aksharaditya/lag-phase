@@ -98,6 +98,16 @@
   <p class="small">An AI model read the news for outbreaks reported with deaths and was told not to open the weekly reports. Plain code then looked each one up, and every "not in the record" was read by eye on the government pages. A chosen list of well-documented outbreaks, not a random sample. A press count can be wrong. The claim is only that the public weekly record does not show it. <a href="method.html#press">The full table and how it was checked</a></p>
 </section>
 
+<section class="panel" aria-labelledby="silent-h">
+  <h2 id="silent-h">Who reported at all</h2>
+  <div class="big" id="silent-n">…</div>
+  <p class="after-big" id="silent-after">…</p>
+  <svg id="silent-chart" viewBox="0 0 720 220" role="img" aria-label="States and Union Territories that sent a weekly report, by year: all that reported, and those with an outbreak to report" style="width:100%;max-width:46rem;height:auto;display:block;margin:1rem 0 .4rem"></svg>
+  <p class="key"><span><i style="background:var(--white)"></i>sent a report, typical week</span><span><i></i>had an outbreak to report</span><span>the gap between them: "nothing to report" returns</span></p>
+  <p class="small" id="silent-line">…</p>
+  <p class="small">Printed on the first page of every weekly report. The reports do not say why the "nothing to report" returns stopped; it may be a change in what is counted. Either way the record can no longer tell a State where nothing happened from a State that did not report. <a href="method.html#silence">How it was read</a></p>
+</section>
+
 <section class="panel" aria-labelledby="look-h">
   <h2 id="look-h">Look up a district</h2>
   <p class="small">Every outbreak on record for one district, how long each took to be reported, and a link from each to the page of the government report it was read from. <a href="app.html">Open the look-up</a> · <a href="map.html">Watch the map</a></p>
@@ -148,6 +158,26 @@ fetch('data/nowcast.json').then(r => r.json()).then(n => {
   });
   set('dark-span', 'Weeks of ' + day(weeks[0].week_start) + ' to ' + day(weeks[weeks.length - 1].week_start));
 }).catch(() => set('dark-n', '(data not loaded)'));
+
+Promise.all([fetch('data/summary.json').then(r => r.json()), fetch('data/reporting_status.json').then(r => r.json())]).then(([s, rs]) => {
+  const years = s.reporting_status.by_year.filter(y => y.median_reported != null);
+  const last = rs.weeks.filter(w => w.reported != null).pop();
+  const peak = years.reduce((a, y) => (y.median_reported > a.median_reported ? y : a));
+  const now = years[years.length - 1];
+  set('silent-n', last.reported + ' of 36');
+  set('silent-after', 'States and Union Territories sent in an outbreak report for week ' + last.week + ' of ' + last.year + ', the newest on record.');
+  set('silent-line', 'In ' + peak.year + ' a typical week had ' + peak.median_reported + ' reporting in, ' + peak.median_nil + ' of them to say "nothing to report". In ' + now.year + ' a typical week has ' + now.median_reported + ', with ' + now.median_nil + ' saying "nothing to report".');
+  const W = 720, H = 220, L = 34, R = 26, T = 10, B = 26, top = 36;
+  const x = i => L + (W - L - R) * i / (years.length - 1), y = v => T + (H - T - B) * (1 - v / top);
+  const svg = document.getElementById('silent-chart'), NS = 'http://www.w3.org/2000/svg';
+  const add = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; svg.append(e); return e; };
+  [0, 12, 24, 36].forEach(v => { add('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: 'var(--line)' }); add('text', { x: L - 6, y: y(v) + 4, 'text-anchor': 'end', fill: 'var(--ink)', 'font-size': 11, 'font-family': 'var(--mono)' }, v); });
+  years.forEach((yr, i) => { if (i % 3 === 0 || i === years.length - 1) add('text', { x: x(i), y: H - 6, 'text-anchor': 'middle', fill: 'var(--ink)', 'font-size': 11, 'font-family': 'var(--mono)' }, yr.year); });
+  const path = f => years.map((yr, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(f(yr)).toFixed(1)).join(' ');
+  add('path', { d: path(yr => yr.median_reported) + ' ' + years.map((yr, i) => 'L' + x(years.length - 1 - i).toFixed(1) + ' ' + y(years[years.length - 1 - i].median_with_an_outbreak).toFixed(1)).join(' ') + ' Z', fill: 'var(--red)', opacity: .35 });
+  add('path', { d: path(yr => yr.median_with_an_outbreak), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 2 });
+  add('path', { d: path(yr => yr.median_reported), fill: 'none', stroke: 'var(--white)', 'stroke-width': 2 });
+}).catch(() => set('silent-n', '(data not loaded)'));
 
 fetch('data/press_check.json').then(r => r.json()).then(p => {
   set('press-lead', 'We checked ' + p.outbreaks_checked + ' outbreaks that the press, journals or officials reported with deaths.');

@@ -77,6 +77,17 @@
 <p>The newest year is not complete, and its later weeks came out slower: for <span class="n" data-n="publication.newest_year.year" data-f="raw">…</span>, at least <span class="n" data-n="publication.newest_year.weeks_1_to_26.median_days_at_least">…</span> days for weeks 1 to 26 and at least <span class="n" data-n="publication.newest_year.weeks_27_on.median_days_at_least">…</span> days for the weeks after.</p>
 <p class="note">The newest report on the government list when this site was last built (<span class="n" data-n="made_on" data-f="raw">…</span>) covers <span class="n" data-n="last_week">…</span>. This is why the site is a record of how fast reporting has been, and not a warning of what is happening now.</p>
 
+<h2 id="silence">Who reported at all</h2>
+<p>The first page of every weekly report prints how many States and Union Territories sent in an outbreak report that week, and how many of those sent a "NIL" report, meaning nothing to report. Read from all the reports (<span class="n" data-n="reporting_status.reports_with_the_figure">…</span> print the figure as text), year by year:</p>
+<div class="scroll"><table id="status-years"><tr><th>Year</th><th>Reported in, typical week</th><th>of which said "NIL"</th><th>With an outbreak to report</th><th>Fewest in any week</th></tr></table></div>
+<p>The number of States with an outbreak to report has stayed in the same range. What changed is the "NIL" reports: they were about a dozen a week until 2021 and have almost stopped since. India has 36 States and Union Territories. When about thirty answered each week, a State missing from the list had said so. Now about half answer, and the record cannot tell a State where nothing happened from a State that did not report.</p>
+<p class="note">The reports do not say why. The move to a digital reporting system in 2021 may have ended the "NIL" return, so this may be a change in what is counted, not in what States do. Either way the printed record lost the ability to show silence.</p>
+
+<h2 id="notes">What the notes say</h2>
+<p>Each outbreak is printed with a short note from the investigators. Two facts are read from it by fixed rules, with no guessing: where the outbreak happened, when the note names a school or hostel, a wedding, feast or other gathering, or a jail or similar institution; and what the investigators named as the source: food, water or mosquitoes. Both are columns in the data file.</p>
+<div class="scroll"><table id="notes-table"><tr><th>From the note</th><th>Outbreaks</th><th>Cases</th><th>Deaths</th><th>Listed as reported late</th></tr></table></div>
+<p class="note">These counts are floors. A note that names nothing is counted as "not named", and the reader keeps only part of many notes, so some settings and sources are missed. The rules look for words; they do not judge whether the investigators were right.</p>
+
 <h2>Reported the day it began</h2>
 <p>An outbreak "reported on the day it started" is easy to believe for food poisoning: people fall ill within hours of one meal. It is harder to believe for measles, dengue, chickenpox or hepatitis, where cases build up over days before anyone can call it an outbreak. So we split the same-day share by kind of disease and by period.</p>
 <div class="scroll"><table id="same-day"><tr><th>Reports of</th><th>Food poisoning: same-day share</th><th>Slow-building diseases: same-day share</th><th>All outbreaks with both dates</th></tr></table></div>
@@ -187,6 +198,9 @@ fetch('data/summary.json').then(r => r.json()).then(s => {
   document.getElementById('wrong-link').textContent = (s.reports_with_a_wrong_link || []).join('; ') || 'none found';
   const row = (id, cells) => { const tr = document.getElementById(id).insertRow(); cells.forEach((c, i) => { const td = tr.insertCell(); td.textContent = c == null ? '(not available)' : c; if (i) td.className = 'num'; }); };
   ((s.publication || {}).by_year || []).forEach(y => row('publication', [y.name, y.reports, y.median_days_at_least]));
+  ((s.reporting_status || {}).by_year || []).forEach(y => row('status-years', [y.year, y.median_reported, y.median_nil, y.median_with_an_outbreak, y.fewest_reported]));
+  const fn = s.from_the_notes || {};
+  [['Where it happened', fn.by_setting], ['Source named', fn.by_source_named]].forEach(([label, groups]) => (groups || []).filter(g => g.name !== 'not named').forEach(g => row('notes-table', [label + ': ' + g.name, g.outbreaks.toLocaleString('en-IN'), g.cases.toLocaleString('en-IN'), g.deaths.toLocaleString('en-IN'), g.late_share_pct + '%'])));
   const wm = s.report_weeks_moved || {};
   document.getElementById('weeks-moved').textContent = Object.values(wm).reduce((x, y) => x + y, 0);
   const sd = s.same_day || {};

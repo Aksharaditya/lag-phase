@@ -428,5 +428,30 @@ class PressAgainstRecord(unittest.TestCase):
         self.assertEqual(out['verdict'], 'not found')
 
 
+class FrontPageAndNotes(unittest.TestCase):
+    """How many States reported, from page 1; and the setting and source named in a note."""
+    def test_states_that_reported(self):
+        import read_reporting_status as rs
+        text = 'Reporting Status of States/UT\u2019s No. of States/UT\u2019s Submitted outbreak report ( including NIL report) 27 No. of States/UT\u2019s Submitted \u2018NIL\u2019 outbreak report 07 INTEGRATED'
+        self.assertEqual(rs.status(text), (27, 7))
+
+    def test_a_figure_that_is_not_printed_stays_blank(self):
+        import read_reporting_status as rs
+        self.assertEqual(rs.status('Submitted outbreak report ( including NIL report) No. of States/UT\u2019s Submitted \u2018NIL\u2019 outbreak report INTEGRATED'), (None, None))
+        self.assertEqual(rs.status('Submitted outbreak report (including NIL report) 12 No. of States Submitted "NIL" outbreak report 22 Sham Nath Marg'), (12, None))
+
+    def test_setting_and_source_from_a_note(self):
+        import read_notes as rn
+        note = 'Cases reported from Girls Hostel, Village X. All cases had consumed food at a marriage function. 2 water samples found non-potable.'
+        self.assertEqual(rn.setting(note), 'school or hostel')
+        self.assertEqual(rn.source(note), 'food + water')
+        self.assertEqual(rn.source('House index was 12. Aedes larvae found in containers.'), 'mosquitoes')
+
+    def test_a_note_that_names_nothing(self):
+        import read_notes as rn
+        note = 'Cases reported from Village Y. District RRT investigated the outbreak. Water samples collected from tube well, result awaited.'
+        self.assertEqual((rn.setting(note), rn.source(note)), ('not named', 'not named'))
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -23,6 +23,8 @@ import os
 import re
 import statistics as st
 
+import read_notes
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
 EPOCH = dt.date(2009, 1, 1)
@@ -296,6 +298,46 @@ def describe(rows):
     }
 
 
+def from_the_notes(used):
+    """Outbreaks grouped by what the government's note says about where it happened and what the source
+    was. Floors: a note that names nothing may simply have been cut short by the reader."""
+    def table(field, split=False):
+        groups = collections.defaultdict(list)
+        for r in used:
+            for name in (r[field].split(' + ') if split else [r[field]]):
+                groups[name].append(r)
+        return sorted(({'name': k, **describe(v)} for k, v in groups.items()), key=lambda g: -g['outbreaks'])
+    return {'about': 'Read by fixed rules from the free-text note printed with each outbreak. Counts are floors: '
+                     'a note that names no setting or source is "not named", and the reader keeps only part of many notes.',
+            'by_setting': table('setting'), 'by_source_named': table('source_named', split=True)}
+
+
+def reporting_status(files):
+    """How many States and UTs sent in a weekly outbreak report, and how many of those said "NIL",
+    as printed on the first page of each report (tools/read_reporting_status.py)."""
+    path = os.path.join(DATA, 'reporting_status.json')
+    if not os.path.exists(path):
+        return None
+    printed = json.load(open(path))
+    week_no = {e['file']: (int(e['year']), int(e['week'])) for e in json.load(open(os.path.join(DATA, 'reports.json'))) if e.get('file')}
+    weeks = sorted((week_no[f][0], week_no[f][1], v['reported'], v['nil']) for f, v in printed.items() if f in week_no)
+    by_year = []
+    for year in sorted({w[0] for w in weeks}):
+        rep = [w[2] for w in weeks if w[0] == year and w[2] is not None]
+        both = [(w[2], w[3]) for w in weeks if w[0] == year and w[2] is not None and w[3] is not None]
+        by_year.append({'year': year, 'reports': sum(w[0] == year for w in weeks), 'reports_with_the_figure': len(rep),
+                        'median_reported': st.median(rep) if rep else None,
+                        'fewest_reported': min(rep) if rep else None,
+                        'median_nil': st.median([n for _, n in both]) if both else None,
+                        'median_with_an_outbreak': st.median([r - n for r, n in both]) if both else None})
+    with open(os.path.join(ROOT, 'site', 'data', 'reporting_status.json'), 'w') as fh:
+        json.dump({'about': 'States and Union Territories that sent in a weekly outbreak report, and how many of those were '
+                            '"NIL" reports, as printed on the first page of each weekly report. null: not printed as text.',
+                   'weeks': [{'year': y, 'week': w, 'reported': r, 'nil': n} for y, w, r, n in weeks]}, fh, separators=(',', ':'))
+    return {'about': 'Printed on the first page of each weekly report. "Reported" includes NIL reports.',
+            'reports_with_the_figure': sum(w[2] is not None for w in weeks), 'by_year': by_year}
+
+
 def dates_on_the_final_table(rows):
     """The dates the second reader wrote down in every check round, compared again with the table as it
     stands now. The rounds were run on earlier readings; this shows what holds for the final one.
@@ -559,6 +601,7 @@ def main():
             'delay_days': delay if kind == 'on_time' else None,
             'delay_min_days': delay_min if kind == 'late' else None,
             'left_out_because': why, 'flags': ';'.join(sorted(flags)), 'source': r['source'], 'page': r['page'],
+            'setting': read_notes.setting(r.get('comment', '')), 'source_named': read_notes.source(r.get('comment', '')),
             'comment': r.get('comment', ''),
         })
 
@@ -816,6 +859,8 @@ def main():
                    'dates_compared_again_with_the_final_table': dates_again} if check else None),
         'by_district': sorted(districts, key=lambda d: -d['outbreaks']),
         'publication': publication,
+        'from_the_notes': from_the_notes(used),
+        'reporting_status': reporting_status(files),
         'same_day': {'slow_onset_diseases': sorted(slow_onset), 'by_period': same_day_table,
                      'by_quarter_since_2021': same_day_quarters},
         'late_deaths_like_with_like': like_with_like,

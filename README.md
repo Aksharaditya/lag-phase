@@ -11,6 +11,7 @@ The name: in biology, the lag phase is the quiet stretch before growth takes off
 ## What is in it
 
 - **The Dark Count.** A live estimate of how many outbreaks have begun in India that the public record does not show yet, built from seventeen years of measured delays and tested by hiding past reports and counting what later ones revealed.
+- **Who reported at all.** From the first page of every report: how many States sent in a weekly report. About thirty of 36 answered each week in 2019; about seventeen do now, and "nothing to report" returns have almost stopped.
 - **Press against record.** An AI model searched the news for outbreaks reported with deaths, without sight of the weekly reports; plain code then looked each one up in the record. Some are there, some are there under another name (cholera in Jajpur, Odisha, in June 2025 is filed as food poisoning with no deaths), and some are not there at all. Every entry links to the press page and to the government page.
 - **A map** where every outbreak appears the day it began and stays dark until the day it was reported.
 - **A district lookup.** Type a district: its record, its case files, and a link from each case to the page of the government report it was read from.
@@ -50,6 +51,8 @@ tools/blindspot.py       the blind-spot score and its test on unseen years
 tools/read_week_headers.py   the week each report says it covers, from the line printed at its top
 tools/merge_readings.py  settle two readings of the same reports cell by cell (the value that can be checked wins)
 tools/nowcast.py         the Dark Count and its test (about two minutes)
+tools/read_reporting_status.py   how many States sent a report each week, from page 1 of every report
+tools/read_notes.py      the setting and the source named in each outbreak's note, by fixed rules
 tools/press_check.py     look up press-reported outbreaks (data/press_outbreaks.json) in the record
 tools/update.py          the weekly job: read only the reports that are new on the government list, then rebuild
 tools/sample_for_check.py, tools/blind_check.py, tools/score_check.py   the check of the reading against the original pages
