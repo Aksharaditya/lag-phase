@@ -1331,31 +1331,48 @@ html:has(body.story), body.story { background: #000; }
 .tr-triple p { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0; max-width: 14rem; }
 .tr-triple .tr-huge { font-size: clamp(4rem, 2rem + 7vw, 9rem); }
 
-/* ---------- framed photographs (his reference 4): off-white frames, a little tilted, a red drop on each ----------
-   The tilt uses the individual "rotate" property only; transform, translate, scale and opacity stay free
-   for the Animations chat (story-motion), keyed on .frames and .frame (with --i). */
+/* ---------- "Where they start" (13 Dec, 16:00): three large photographs on pinned paper, each a way an
+   outbreak of 2026 began, with its count from two_records.json (js/front.js). Off-white frames, a little
+   tilted, a red drop on each (his reference 4). The tilt uses the individual "rotate" property only;
+   transform, translate, scale and opacity stay free for the Animations chat (story-motion), keyed on
+   .frames and .frame (with --i). Red on the paper means only "not in the government's record". */
+.starts-claim { max-width: 24ch; font-size: clamp(2.25rem, 1rem + 3.4vw, 4.5rem); }
 .frames {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+  gap: clamp(32px, 3.4vw, 64px);
   width: 100%;
-  max-width: 72rem;
-  margin: 8px 0;
+  max-width: 100rem;
+  margin: 16px 0 8px;
 }
 .frame {
+  /* the paper: dark ink on off-white */
+  --white: #17130f;
+  --ink: #2e2822;
+  --quiet: #5c544b;
   position: relative;
   margin: 0;
-  padding: 12px 12px 16px;
+  padding: 14px 14px 16px;
   background: #ece6dc;
   box-shadow: 0 18px 30px rgba(0, 0, 0, .7), 0 2px 0 rgba(0, 0, 0, .4);
   text-align: left;
+  color: var(--ink);
 }
-.frame:nth-child(3n + 1) { rotate: -1.6deg; }
-.frame:nth-child(3n + 2) { rotate: 1.1deg; }
+.frame:nth-child(3n + 1) { rotate: -1.4deg; }
+.frame:nth-child(3n + 2) { rotate: 1deg; margin-top: 40px; }
 .frame:nth-child(3n + 3) { rotate: -.6deg; }
 .frame a { display: block; }
 .frame img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; filter: grayscale(1) contrast(1.08); }
-.frame figcaption { margin-top: 10px; font: 400 11px/1.45 var(--sans); color: #3a332c; }
+.start-body { display: flex; flex-direction: column; gap: 8px; padding: 20px 6px 0; }
+.start-n { display: flex; align-items: baseline; gap: 12px; margin: 0; }
+.start-n .tr-huge { font-size: clamp(4.5rem, 2.4rem + 4.4vw, 8rem); line-height: .86; color: var(--white); }
+.start-unit { font: 400 13px/1 var(--mono); letter-spacing: .02em; color: var(--quiet); }
+.start-title { margin: 4px 0 0; font: italic 400 clamp(2rem, 1.4rem + 1.2vw, 2.75rem)/1 var(--serif-display); color: var(--white); }
+.start-line { margin: 0; max-width: 32rem; font: 400 16px/1.5 var(--sans); color: var(--ink); text-wrap: pretty; }
+.start-ill { margin: 4px 0 0; font: 400 12px/1.6 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; text-wrap: pretty; }
+.start-gap { color: var(--red); }
+.frame figcaption { margin: 16px 6px 0; padding-top: 12px; border-top: 1px solid rgba(23, 19, 15, .16); font: 400 11px/1.45 var(--sans); color: var(--quiet); }
 /* the red drop at the top edge, where a pin would go */
 .frame::before {
   content: '';
@@ -1369,6 +1386,15 @@ html:has(body.story), body.story { background: #000; }
   border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
   box-shadow: 0 3px 6px rgba(0, 0, 0, .5);
 }
-@media (max-width: 899px) { .frames { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 559px) { .frames { grid-template-columns: minmax(0, 1fr); max-width: 22rem; } }
+.starts-note { margin: 16px 0 0; max-width: 44rem; font: 400 16px/1.6 var(--sans); color: var(--ink); text-wrap: pretty; }
+@media (max-width: 1099px) {
+  .frames { grid-template-columns: minmax(0, 1fr); max-width: 34rem; gap: 64px; }
+  .frame:nth-child(3n + 2) { margin-top: 0; }
+}
+@media (max-width: 559px) {
+  .frames { gap: 48px; }
+  .frame { padding: 10px 10px 14px; }
+  .start-line { font-size: 15px; }
+  .starts-note { font-size: 15px; }
+}
 .ic[data-ic="view-eye-1"] { --ic: url('../icons/view-eye-1.svg'); }

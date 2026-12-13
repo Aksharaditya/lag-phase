@@ -434,43 +434,80 @@
   }
   LP.load('fix_list.json').then(fillFix).catch(function () {});
 
-  /* The framed row: six photographs, each with the Wellcome Collection's own title as its caption. */
-  // modern photographs first (photos.json era "modern"); the archive ones are no longer in this row
-  var FRAMED = ['howrah-mosquito-fogging-2016', 'rajasthan-village-hand-pump', 'odisha-women-fetching-water-2022',
-    'midday-meal-being-cooked-2014', 'dhenkanal-primary-health-centre-2018', 'sasapasi-primary-health-centre-2018'];
-  // where to centre a crop inside the 4:3 frame (the fogging photograph is tall: keep the man with the
+  /* "Where they start": three framed photographs, one for each way the news outbreaks of 2026 began.
+     Every number is added up here from two_records.json (by_kind); the words are Main Chat's.
+     The photographs show the kind of place, never an outbreak (the line under the row says so). */
+  var STARTS = [
+    { photo: 'midday-meal-being-cooked-2014', kinds: ['food_poisoning'], title: 'A shared meal',
+      line: 'Food poisoning: a school lunch, a hostel mess, a wedding feast.' },
+    { photo: 'rajasthan-village-hand-pump', kinds: ['cholera_diarrhoea', 'hepatitis'], title: 'Drinking water',
+      line: 'Cholera, diarrhoea and jaundice: illnesses that travel in drinking water.' },
+    { photo: 'howrah-mosquito-fogging-2016', kinds: ['dengue', 'malaria'], title: 'Standing water',
+      line: 'Dengue and malaria: the mosquitoes that carry them breed in it.' }
+  ];
+  // where to centre a crop inside the frame (the fogging photograph is tall: keep the man with the
   // machine and the two men walking)
   var FOCUS = { 'howrah-mosquito-fogging-2016': '50% 24%' };
-  /* Under every photograph: its title, then who made it and under what licence. */
+  /* Under every photograph: its title, then who made it and under what licence (the licence asks for it). */
   function credit(ph) {
     return ph.era === 'archive' ? ph.title + ' Wellcome Collection, public domain.'
       : ph.title + ' Photograph by ' + ph.author + ', ' + ph.licence + ', ' + (ph.source || 'Wikimedia Commons') + '.';
   }
-  function fillFrames(P) {
-    var box = $('frames'), list = (P && P.photos) || [];
+  function fillStarts(res) {
+    var P = res[0], T = res[1];
+    var box = $('frames'), photos = (P && P.photos) || [], kinds = (T && T.by_kind) || [];
     if (!box) return;
-    var n = 0;
-    FRAMED.forEach(function (key) {
-      var ph = list.filter(function (x) { return String(x.file).indexOf(key) !== -1; })[0];
-      if (!ph) return;
-      var fig = el('figure', 'frame'), img = el('img'), cap = el('figcaption', null, credit(ph));
+    var total = 0, n = 0;
+    STARTS.forEach(function (c) {
+      var ph = photos.filter(function (x) { return String(x.file).indexOf(c.photo) !== -1; })[0];
+      var rows = c.kinds.map(function (k) { return kinds.filter(function (r) { return r.kind === k; })[0]; });
+      if (!ph || rows.some(function (r) { return !r || !LP.isNum(r.outbreaks); })) return;
+      var sum = function (f) {
+        return rows.every(function (r) { return LP.isNum(r[f]); })
+          ? rows.reduce(function (a, r) { return a + r[f]; }, 0) : null;
+      };
+      var outbreaks = sum('outbreaks'), ill = sum('people_reported_ill'), gap = sum('not_in_the_record');
+      total += outbreaks;
+
+      var fig = el('figure', 'frame start'), img = el('img'), body = el('div', 'start-body');
       fig.style.setProperty('--i', n++);
       img.src = ph.file;
       img.alt = ph.title;
       img.loading = 'lazy';
       img.decoding = 'async';
-      if (FOCUS[key]) img.style.objectPosition = FOCUS[key];
+      if (FOCUS[c.photo]) img.style.objectPosition = FOCUS[c.photo];
       if (LP.isNum(ph.original_width) && LP.isNum(ph.original_height)) { img.width = ph.original_width; img.height = ph.original_height; }
       var link = el('a');
       if (safeUrl(ph.page)) { link.href = ph.page; link.target = '_blank'; link.rel = 'noopener'; }
       link.appendChild(img);
+
+      var big = el('p', 'start-n');
+      big.appendChild(el('span', 'tr-huge', LP.num(outbreaks)));
+      big.appendChild(el('span', 'start-unit', outbreaks === 1 ? 'outbreak' : 'outbreaks'));
+      body.appendChild(big);
+      body.appendChild(el('h3', 'start-title', c.title));
+      body.appendChild(el('p', 'start-line', c.line));
+      if (ill != null) {
+        var meta = el('p', 'start-ill', LP.num(ill) + ' people reported ill');
+        if (gap > 0) meta.appendChild(el('span', 'start-gap', ' · ' + LP.num(gap) + ' not in the government’s public weekly record'));
+        body.appendChild(meta);
+      }
+
       fig.appendChild(link);
-      fig.appendChild(cap);
+      fig.appendChild(body);
+      fig.appendChild(el('figcaption', null, credit(ph)));
       box.appendChild(fig);
     });
-    $('tr-photos').hidden = n === 0;
+    if (!n) return;
+    var part = $('starts-part'), all = $('starts-all'), sentence = $('starts-share');
+    if (n === STARTS.length && LP.isNum(T.press_record_outbreaks)) {
+      part.textContent = LP.num(total);
+      all.textContent = LP.num(T.press_record_outbreaks);
+    } else if (sentence) sentence.hidden = true;
+    $('tr-photos').hidden = false;
   }
-  LP.load('photos.json').then(fillFrames).catch(function () {});
+  Promise.all([LP.load('photos.json'), LP.load('two_records.json')]).then(fillStarts)
+    .catch(function (e) { if (window.console) console.warn(e); });
 
   LP.load('summary.json').then(fillLook).catch(function (e) { if (window.console) console.warn(e); });
 })();
