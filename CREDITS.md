@@ -14,6 +14,9 @@
 - PyMuPDF (reading the tables in the PDF reports), AGPL 3.0. Used as a tool at build time; not shipped in the site.
 - Python standard library for everything else.
 
+## Icons
+- **Freehand free icons** by Streamline (https://www.streamlinehq.com), Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Sixteen icons, in `site/icons/`, taken unchanged from the open set at https://github.com/webalys-hq/streamline-vectors through the Iconify API, and shown in the site's red.
+
 ## AI
 - Code written with Claude (Anthropic) under the builder's direction. See the README.
 
@@ -21,3 +24,6 @@
 ## Press and other reports used in "Press against record"
 
 Each entry in `data/press_outbreaks.json` names the page it came from (newspapers, journals and official statements, 2015 to 2026). They are linked from the table on the "How we read it" page. Nothing from those pages is reproduced: only the date, the place, the disease and the counts they report. The list was compiled by an AI model (Claude Sonnet) and the counts are the sources', not ours.
+
+## Press reports used in "Two records"
+- The source page of every outbreak in the press record of 2026 is listed with its entry in `data/press_record_2026.json` and linked from the Two records page. No article text is copied; only the place, the dates and the counts each report gives.
