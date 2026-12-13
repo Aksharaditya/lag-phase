@@ -359,7 +359,9 @@ def main():
         first = group[0]
         for later in group[1:]:          # the government rows are the same: keep the first report, and the highest counts
             folded += 1
-            first.setdefault('later_press_reports', []).append({'date': later['first_press_date'], 'url': later['first_press_url']})
+            first.setdefault('later_press_reports', []).append({'date': later['first_press_date'], 'url': later['first_press_url'],
+                                                                'disease': later['disease'], 'deaths_reported': later.get('deaths_reported')})
+            first.setdefault('counts_in_the_first_report', {k: first.get(k) for k in ('cases_reported', 'deaths_reported', 'deaths_official')})
             for k in ('cases_reported', 'deaths_reported'):
                 if (later.get(k) or 0) > (first.get(k) or 0):
                     first[k], first['peak_url'], first['peak_date'] = later[k], later.get('peak_url') or later['first_press_url'], later.get('peak_date') or later['first_press_date']

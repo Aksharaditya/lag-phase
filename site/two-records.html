@@ -338,6 +338,13 @@ fetch('data/two_records.json').then(r => r.json()).then(t => {
     const link = el('a', null, 'Open the news report'); link.href = o.first_press_url; link.rel = 'noopener'; src.append(link);
     a.append(la, el('p', 'fig', ill(o.cases_reported) + '. ' + dead(o.deaths_reported) + '.'), src);
     if (o.note) a.append(el('p', 'q', o.note));
+    if (o.later_press_reports && o.counts_in_the_first_report) {
+      const c0 = o.counts_in_the_first_report, later = o.later_press_reports[o.later_press_reports.length - 1];
+      const p2 = el('p', 'q', `The first report gave ${dead(c0.deaths_reported)}` + (c0.deaths_official != null ? ` (${num(c0.deaths_official)} confirmed by officials)` : '') +
+        `. The higher count is from a later report, of ${day(later.date)}, on "${later.disease}". `);
+      const l2 = el('a', null, 'Open the later report'); l2.href = later.url; l2.rel = 'noopener'; p2.append(l2);
+      a.append(p2);
+    }
     if (o.sources_read_again) {
       const again = el('p', 'q', 'Sources read again by hand: ' + o.sources_read_again.what_the_sources_say + ' ');
       o.sources_read_again.sources.forEach((u, i) => { const l = el('a', null, 'source ' + (i + 1)); l.href = u; l.rel = 'noopener'; again.append(l, ' '); });
