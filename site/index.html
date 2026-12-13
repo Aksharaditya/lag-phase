@@ -10,15 +10,15 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0808'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23c1272d'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/Anton-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="fonts/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=150800">
-<link rel="stylesheet" href="css/map.css?v=150800">
-<link rel="stylesheet" href="css/story.css?v=150800">
-<link rel="stylesheet" href="css/story-motion.css?v=150800">
-<script src="js/site.js?v=150800" defer></script>
-<script src="js/front.js?v=150800" defer></script>
-<script src="js/map.js?v=150800" defer></script>
-<script src="js/story.js?v=150800" defer></script>
-<script src="js/story-motion.js?v=150800" defer></script>
+<link rel="stylesheet" href="css/site.css?v=151200">
+<link rel="stylesheet" href="css/map.css?v=151200">
+<link rel="stylesheet" href="css/story.css?v=151200">
+<link rel="stylesheet" href="css/story-motion.css?v=151200">
+<script src="js/site.js?v=151200" defer></script>
+<script src="js/front.js?v=151200" defer></script>
+<script src="js/map.js?v=151200" defer></script>
+<script src="js/story.js?v=151200" defer></script>
+<script src="js/story-motion.js?v=151200" defer></script>
 </head>
 <body class="story">
 
@@ -91,6 +91,7 @@
   <a class="brand" href="index.html">Lag Phase</a>
   <nav aria-label="Pages">
     <a href="two-records.html">Two records</a>
+    <a href="fix.html">What to fix</a>
     <a href="index.html" aria-current="page">The story</a>
     <a href="app.html">The tool</a>
     <a href="map.html">The map</a>
@@ -220,6 +221,28 @@
     </div>
     <p class="tr-small" id="two-limits">…</p>
     <p class="tr-links"><a href="two-records.html">See every outbreak in both records</a></p>
+  </section>
+
+  <!-- 8. What to fix (Main Chat's words; numbers from data/fix_list.json counts, filled by js/front.js). -->
+  <section class="tr-screen tr-fix" id="tr-fix" hidden>
+    <p class="tr-label"><span class="ic" data-ic="notes-paper" aria-hidden="true"></span>What to fix</p>
+    <p class="tr-claim tr-fix-line">So here is the list.</p>
+    <div class="tr-triple">
+      <p><span class="tr-huge red" id="fix-add">…</span><span class="tr-cap">outbreaks to check and add</span></p>
+      <p><span class="tr-huge" id="fix-deaths">…</span><span class="tr-cap">death counts to check</span></p>
+      <p><span class="tr-huge" id="fix-since">…</span><span class="tr-cap">reported since the public record ends</span></p>
+    </div>
+    <p class="tr-body">Each State gets its own sheet, with the news page and the government page for every item.</p>
+    <p class="tr-links"><a href="fix.html">Open your State's list</a></p>
+  </section>
+
+  <!-- 9. Framed photographs (data/photos.json: Wellcome Collection, public domain; captions are the
+       Wellcome titles). Outbreaks in India in the 1890s and 1910s, never shown as the 2026 outbreaks.
+       Each .frame carries --i (left to right, top to bottom) for the motion. -->
+  <section class="tr-screen tr-photos" id="tr-photos" hidden>
+    <p class="tr-label"><span class="ic" data-ic="view-eye-1" aria-hidden="true"></span>Photographs</p>
+    <div class="frames" id="frames"></div>
+    <p class="tr-small">Photographs: outbreaks in India in the 1890s and 1910s. Wellcome Collection, public domain.</p>
   </section>
 </div>
 
@@ -566,6 +589,7 @@
 <footer class="site-foot">
   <nav aria-label="Site">
     <a href="two-records.html">Two records</a>
+    <a href="fix.html">What to fix</a>
     <a href="index.html">The story</a>
     <a href="app.html">The tool</a>
     <a href="map.html">The map</a>

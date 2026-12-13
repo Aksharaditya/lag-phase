@@ -423,5 +423,44 @@
   }
   LP.load('summary.json').then(fillTitleWall).catch(function () {});
 
+  /* What to fix: three numbers from fix_list.json. */
+  function fillFix(F) {
+    var c = (F && F.counts) || {}, box = $('tr-fix');
+    if (!box || !LP.isNum(c.add)) return;
+    $('fix-add').textContent = LP.num(c.add);
+    $('fix-deaths').textContent = LP.num(c.deaths);
+    $('fix-since').textContent = LP.num(c.since);
+    box.hidden = false;
+  }
+  LP.load('fix_list.json').then(fillFix).catch(function () {});
+
+  /* The framed row: six photographs, each with the Wellcome Collection's own title as its caption. */
+  var FRAMED = ['karachi-man-injected-by-doctor', 'bombay-plague-hospital-stretcher-carriers', 'karachi-staff-disinfecting-patients',
+    'kasauli-patients-awaiting-treatment', 'karachi-examining-post', 'karachi-patients-about-to-be-discharged'];
+  function fillFrames(P) {
+    var box = $('frames'), list = (P && P.photos) || [];
+    if (!box) return;
+    var n = 0;
+    FRAMED.forEach(function (key) {
+      var ph = list.filter(function (x) { return String(x.file).indexOf(key) !== -1; })[0];
+      if (!ph) return;
+      var fig = el('figure', 'frame'), img = el('img'), cap = el('figcaption', null, ph.title);
+      fig.style.setProperty('--i', n++);
+      img.src = ph.file;
+      img.alt = ph.title;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      if (LP.isNum(ph.original_width) && LP.isNum(ph.original_height)) { img.width = ph.original_width; img.height = ph.original_height; }
+      var link = el('a');
+      if (safeUrl(ph.page)) { link.href = ph.page; link.target = '_blank'; link.rel = 'noopener'; }
+      link.appendChild(img);
+      fig.appendChild(link);
+      fig.appendChild(cap);
+      box.appendChild(fig);
+    });
+    $('tr-photos').hidden = n === 0;
+  }
+  LP.load('photos.json').then(fillFrames).catch(function () {});
+
   LP.load('summary.json').then(fillLook).catch(function (e) { if (window.console) console.warn(e); });
 })();
