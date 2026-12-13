@@ -650,3 +650,15 @@ html:has(body.lp-black), body.lp-black { background: #000; }
 .lp-black table.data th[aria-sort] button { color: var(--white); text-decoration: underline; text-decoration-color: var(--red-hot); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .lp-black .files { border: 0; border-radius: 0; padding: 20px 0; border-top: 1px solid var(--hair); }
 .lp-black .files h2 { font: italic 400 clamp(1.75rem, 1.2rem + 2vw, 3rem)/.96 var(--serif-display); letter-spacing: -.012em; text-transform: none; }
+
+/* Page to page: a soft cross-fade, with the menu holding still. Cross-document view transitions;
+   browsers without them just change page as before. Off for reduced motion. (From the Animations chat.) */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) {
+  animation-duration: 260ms;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+.site-head { view-transition-name: site-head; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
