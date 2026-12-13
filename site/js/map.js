@@ -2372,6 +2372,7 @@
         var parent = t.parentElement;
         if (!parent || parent.offsetParent === null) continue;
         var cs = getComputedStyle(parent);
+        if (cs.visibility !== 'visible') continue;   // held space, not shown (the two-records closing lines before the record ends)
         g.font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + (parseFloat(cs.fontSize) * dpr) + 'px ' + cs.fontFamily;
         g.fillStyle = cs.color;
         var ls = parseFloat(cs.letterSpacing);
