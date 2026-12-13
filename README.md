@@ -52,7 +52,8 @@ tools/read_week_headers.py   the week each report says it covers, from the line 
 tools/merge_readings.py  settle two readings of the same reports cell by cell (the value that can be checked wins)
 tools/nowcast.py         the Dark Count and its test (about two minutes)
 tools/read_reporting_status.py   how many States sent a report each week, from page 1 of every report
-tools/read_notes.py      the setting and the source named in each outbreak's note, by fixed rules
+tools/read_full_notes.py  recover each outbreak's full note for 2016 onward from the words on the page
+tools/read_notes.py      the setting, the source and the lab result named in each outbreak's note, by fixed rules
 tools/press_check.py     look up press-reported outbreaks (data/press_outbreaks.json) in the record
 tools/update.py          the weekly job: read only the reports that are new on the government list, then rebuild
 tools/sample_for_check.py, tools/blind_check.py, tools/score_check.py   the check of the reading against the original pages

@@ -308,8 +308,8 @@ def from_the_notes(used):
                 groups[name].append(r)
         return sorted(({'name': k, **describe(v)} for k, v in groups.items()), key=lambda g: -g['outbreaks'])
     return {'about': 'Read by fixed rules from the free-text note printed with each outbreak. Counts are floors: '
-                     'a note that names no setting or source is "not named", and the reader keeps only part of many notes.',
-            'by_setting': table('setting'), 'by_source_named': table('source_named', split=True)}
+                     'a note that names no setting or source is "not named", and the rules miss anything said in other words.',
+            'by_setting': table('setting'), 'by_source_named': table('source_named', split=True), 'by_lab': table('lab')}
 
 
 def reporting_status(files):
@@ -433,9 +433,18 @@ def main():
     code_district = {c: v.most_common(1)[0][0] for c, v in district_votes.items()
                      if sum(v.values()) >= 3 and v.most_common(1)[0][1] >= 0.6 * sum(v.values())}
 
+    # Full notes for 2016 onward, recovered from the page words (tools/read_full_notes.py). The reader kept
+    # only the first line or two of many notes; a recovered note begins with the same words and is longer.
+    notes_path = os.path.join(DATA, 'notes_full.json')
+    full_notes = json.load(open(notes_path)) if os.path.exists(notes_path) else {}
+
     rows, seen, seen_code = [], {}, {}
     for r in raw:
         flags = set(f for f in r['flags'].split(';') if f)
+        whole_note = full_notes.get(r['source'] + '|' + r['uid'].replace(' ', '')) if r['uid'] else None
+        if whole_note and len(whole_note) > len(r.get('comment', '')):
+            r = dict(r, comment=whole_note)
+            flags.add('note_recovered')
         moved = shift_of(r['source'])
         if moved:
             r = dict(r, week_start=(dt.date.fromisoformat(r['week_start']) + dt.timedelta(days=7 * moved)).isoformat(),
@@ -602,6 +611,7 @@ def main():
             'delay_min_days': delay_min if kind == 'late' else None,
             'left_out_because': why, 'flags': ';'.join(sorted(flags)), 'source': r['source'], 'page': r['page'],
             'setting': read_notes.setting(r.get('comment', '')), 'source_named': read_notes.source(r.get('comment', '')),
+            'lab': read_notes.lab(r.get('comment', '')),
             'comment': r.get('comment', ''),
         })
 
@@ -869,6 +879,11 @@ def main():
         'two_readings': {
             'rows_with_a_cell_from_the_earlier_reading': sum('from_earlier_reading' in r['flags'] for r in rows),
             'rows_whose_district_cell_was_lost_and_named_from_the_code': sum('district_cell_was_lost' in r['flags'] for r in rows)},
+        'notes': {'outbreaks_with_a_note': sum(len(r['comment']) >= 25 for r in used),
+                  'notes_recovered_in_full_from_the_page': sum('note_recovered' in r['flags'] for r in used),
+                  'median_length_in_characters': int(st.median([len(r['comment']) for r in used if len(r['comment']) >= 25] or [0])),
+                  'notes_ending_in_a_full_stop_pct': pct(sum(r['comment'].rstrip().endswith(('.', ')')) for r in used if len(r['comment']) >= 25),
+                                                         sum(len(r['comment']) >= 25 for r in used))},
         'longest_late': [case_file(r) for r in longest_late],
         'longest_on_time': [case_file(r) for r in longest_on],
         'deadliest_late': [case_file(r) for r in deadliest_late],

@@ -453,5 +453,27 @@ class FrontPageAndNotes(unittest.TestCase):
         self.assertEqual((rn.setting(note), rn.source(note)), ('not named', 'not named'))
 
 
+class FullNotes(unittest.TestCase):
+    """The lab result named in a note, and the pieces that recover a full note from the page."""
+    def test_lab_result(self):
+        import read_notes as rn
+        self.assertEqual(rn.lab('5 serum samples sent to NIV; 3 tested positive for Measles (IgM ELISA).'), 'positive result')
+        self.assertEqual(rn.lab('Food samples tested at RIMS, shown growth of Staphylococcus aureus.'), 'positive result')
+        self.assertEqual(rn.lab('2 stool samples sent to DPHL; result awaited.'), 'result awaited')
+        self.assertEqual(rn.lab('Stool samples did not show growth of any pathogenic organism.'), 'no positive result')
+        self.assertEqual(rn.lab('District RRT investigated the outbreak. Health education given.'), 'no samples mentioned')
+
+    def test_outbreak_codes_are_recognised(self):
+        import read_full_notes as rf
+        for code in ('OR/JAJ/2025/24/1042', 'UP/SLT/2016/4/0133', 'DD/DMN//2017/8/0236'):
+            self.assertTrue(rf.CODE.match(code), code)
+        self.assertFalse(rf.CODE.match('Cases/reported/2019'))
+
+    def test_words_are_put_back_into_printed_lines(self):
+        import read_full_notes as rf
+        words = [(50, 20, 80, 30, 'from'), (10, 20, 40, 30, 'Cases'), (10, 34, 40, 44, 'Village'), (50, 35, 80, 45, 'X.')]
+        self.assertEqual([' '.join(w[4] for w in ws) for _, ws in rf.lines_of(words)], ['Cases from', 'Village X.'])
+
+
 if __name__ == '__main__':
     unittest.main()
