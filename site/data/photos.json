@@ -1,6 +1,123 @@
 {
- "about": "Photographs shown on the site. All are from the Wellcome Collection under the Public Domain Mark. Each caption on the site is the title the Wellcome Collection gives the photograph. They show outbreaks in India in the 1890s and 1910s, not the outbreaks of 2026.",
+ "about": "Photographs shown on the site, each with its source, licence and a caption that says what it really shows. The modern ones (era \"modern\") are from Wikimedia Commons under the licence named, shown in black and white by the page's styles (the files are unchanged). The archive ones are from the Wellcome Collection under the Public Domain Mark. None is a picture of an outbreak of 2026: they show vaccination, testing and hospital work in India in 2020 and 2021, and outbreak work in the 1890s and 1910s.",
  "photos": [
+  {
+   "file": "img/photos/bihar-vaccination-cards-2021.jpg",
+   "era": "modern",
+   "title": "Frontline workers filling out COVID-19 vaccination cards in Bihar before a vaccination, May 2021.",
+   "author": "DiplomatTesterMan",
+   "date": "2021-05-13 1",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Frontline_workers_filling_out_COVID19_vaccination_cards_in_Bihar.jpg",
+   "original_width": 3456,
+   "original_height": 3360,
+   "title_as_given_by_the_photographer": "Frontline workers filling out COVID19 vaccination cards in Bihar before a vaccination in May 2021"
+  },
+  {
+   "file": "img/photos/bihar-vaccine-vial-2021.jpg",
+   "era": "modern",
+   "title": "A vial of Covaxin in use in a sub-district of Bihar, May 2021.",
+   "author": "DTM",
+   "date": "2021-05-13 1",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:BBV152.jpg",
+   "original_width": 3525,
+   "original_height": 2168,
+   "title_as_given_by_the_photographer": "A 5ml vial of Covaxin BBV152 being used in a sub-district of Bihar"
+  },
+  {
+   "file": "img/photos/nagpur-vaccination-queue-2021.jpg",
+   "era": "modern",
+   "title": "A COVID-19 vaccination queue in Nagpur on 1 May 2021, the day vaccination opened to ages 18 to 45.",
+   "author": "Ganesh Dhamodkar",
+   "date": "1 May 2021 (",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:COVID-19_vaccination_queue_01052021.jpg",
+   "original_width": 4128,
+   "original_height": 1908,
+   "title_as_given_by_the_photographer": "Covid-19 vaccination queue on 1st May 2021, the day when vaccination rolled out for age 18-45."
+  },
+  {
+   "file": "img/photos/nagpur-testing-centre-queue.jpg",
+   "era": "modern",
+   "title": "People queuing at a COVID-19 testing centre at the Urban Primary Health Centre, Bidipeth, Nagpur.",
+   "author": "Ganesh Dhamodkar",
+   "date": "21 September",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:Urban_Primary_Health_Centre_Ayushman_Bharat_Bidipeth_Nagpur.jpg",
+   "original_width": 4128,
+   "original_height": 2322,
+   "title_as_given_by_the_photographer": "People queuing up at a COVID testing centre at Urban Primary Health Centre, Bidipeth, Nagpur."
+  },
+  {
+   "file": "img/photos/ernakulam-rt-pcr-lab-2020.jpg",
+   "era": "modern",
+   "title": "The RT-PCR laboratory at Government Medical College, Ernakulam, set up for COVID-19 testing, April 2020.",
+   "author": "Gokulsanjeevan",
+   "date": "2020-04-16",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:RT-PCR_Lab_EMC.jpg",
+   "original_width": 6000,
+   "original_height": 4000,
+   "title_as_given_by_the_photographer": "Biocabinet of the RT-PCR lab setup in Government Medical College Ernakulam for testing Covid 19 infection."
+  },
+  {
+   "file": "img/photos/kerala-testing-kiosk-2020.jpg",
+   "era": "modern",
+   "title": "A COVID-19 testing kiosk in Kerala, June 2020.",
+   "author": "Shabeer KPO",
+   "date": "2020-06-11 1",
+   "licence": "CC0",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:COVID-19_testing_kiosk_1.jpg",
+   "original_width": 3000,
+   "original_height": 4000,
+   "title_as_given_by_the_photographer": "COVID-19 testing kiosk in Kerala, India"
+  },
+  {
+   "file": "img/photos/kolkata-rg-kar-hospital-2020.jpg",
+   "era": "modern",
+   "title": "R. G. Kar Medical College and Hospital, Kolkata, during the COVID-19 crisis, May 2020.",
+   "author": "Indrajit Das",
+   "date": "2020-05-18 1",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:R._G._Kar_Medical_College_%26_Hospital_during_Covid-19_01.jpg",
+   "original_width": 4032,
+   "original_height": 3024,
+   "title_as_given_by_the_photographer": "R. G. Kar Medical College & Hospital during Corona crisis in Kolkata, West Bengal, India."
+  },
+  {
+   "file": "img/photos/waiting-for-second-dose-2021.jpg",
+   "era": "modern",
+   "title": "People waiting for a second dose of vaccine, August 2021.",
+   "author": "Sumita Roy Dutta",
+   "date": "2021-08-02 1",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:People_waiting_for_2nd_dose_of_vaccination_to_prevent_spreading_of_COVID-19_pandemic-Abahan_KMC_Kolkata_West_Bengal-August_2021_IMG_20210802_122417.jpg",
+   "original_width": 4160,
+   "original_height": 3120,
+   "title_as_given_by_the_photographer": "People waiting for 2nd dose of vaccination"
+  },
+  {
+   "file": "img/photos/warora-antigen-testing-centre-2020.jpg",
+   "era": "modern",
+   "title": "A COVID-19 antigen testing centre at Warora, Maharashtra, September 2020.",
+   "author": "Ganesh Dhamodkar",
+   "date": "2020-09-02 1",
+   "licence": "CC BY-SA 4.0",
+   "source": "Wikimedia Commons",
+   "page": "https://commons.wikimedia.org/wiki/File:COVID-19_antigen_testing_centre_Warora_Maharashtra_India.jpg",
+   "original_width": 3993,
+   "original_height": 2246,
+   "title_as_given_by_the_photographer": "COVID-19 antigen testing centre Warora, Maharashtra, India."
+  },
   {
    "file": "img/photos/bombay-plague-inoculation.jpg",
    "title": "Bombay plague epidemic, 1896-1897: inoculation against plague. Photograph attributed to Clifton & Co.",
@@ -9,7 +126,9 @@
    "page": "https://wellcomecollection.org/works/w8qna525",
    "original_width": 2239,
    "original_height": 1756,
-   "iiif": "https://iiif.wellcomecollection.org/image/V0030463"
+   "iiif": "https://iiif.wellcomecollection.org/image/V0030463",
+   "era": "archive",
+   "author": ""
   },
   {
    "file": "img/photos/karachi-man-injected-by-doctor.jpg",
@@ -19,7 +138,9 @@
    "page": "https://wellcomecollection.org/works/fer536p9",
    "original_width": 3306,
    "original_height": 2180,
-   "iiif": "https://iiif.wellcomecollection.org/image/V0029287"
+   "iiif": "https://iiif.wellcomecollection.org/image/V0029287",
+   "era": "archive",
+   "author": ""
   },
   {
    "file": "img/photos/bombay-plague-hospital-interior.jpg",
@@ -29,7 +150,9 @@
    "page": "https://wellcomecollection.org/works/qh3s5xg6",
    "original_width": 3100,
    "original_height": 2351,
-   "iiif": "https://iiif.wellcomecollection.org/image/V0030464"
+   "iiif": "https://iiif.wellcomecollection.org/image/V0030464",
+   "era": "archive",
+   "author": ""
   },
   {
    "file": "img/photos/bombay-plague-hospital-stretcher-carriers.jpg",
@@ -39,7 +162,9 @@
    "page": "https://wellcomecollection.org/works/hh7wy3sw",
    "original_width": 3104,
    "original_height": 2424,
-   "iiif": "https://iiif.wellcomecollection.org/image/V0030461"
+   "iiif": "https://iiif.wellcomecollection.org/image/V0030461",
+   "era": "archive",
+   "author": ""
   },
   {
    "file": "img/photos/karachi-plague-house-marked.jpg",
@@ -49,7 +174,9 @@
    "page": "https://wellcomecollection.org/works/fk83d8qq",
    "original_width": 3252,
    "original_height": 2623,
-   "iiif": "https://iiif.wellcomecollection.org/image/V0029299"
+   "iiif": "https://iiif.wellcomecollection.org/image/V0029299",
+   "era": "archive",
+   "author": ""
   },
   {
    "file": "img/photos/karachi-staff-disinfecting-patients.jpg",
@@ -59,7 +186,9 @@
    "page": "https://wellcomecollection.org/works/vhsmutfu",
    "original_width": 3071,
    "original_height": 2361,
-   "iiif": "https://iiif.wellcomecollection.org/image/V0029290"
+   "iiif": "https://iiif.wellcomecollection.org/image/V0029290",
+   "era": "archive",
+   "author": ""
   },
   {
    "file": "img/photos/kasauli-patients-awaiting-treatment.jpg",
@@ -69,7 +198,9 @@
    "page": "https://wellcomecollection.org/works/m5gkfc6t",
    "original_width": 3081,
    "original_height": 2266,
-   "iiif": "https://iiif.wellcomecollection.org/image/V0030175"
+   "iiif": "https://iiif.wellcomecollection.org/image/V0030175",
+   "era": "archive",
+   "author": ""
   },
   {
    "file": "img/photos/karachi-examining-post.jpg",
@@ -79,7 +210,9 @@
    "page": "https://wellcomecollection.org/works/jmy483bk",
    "original_width": 3069,
    "original_height": 2430,
-   "iiif": "https://iiif.wellcomecollection.org/image/V0029249"
+   "iiif": "https://iiif.wellcomecollection.org/image/V0029249",
+   "era": "archive",
+   "author": ""
   },
   {
    "file": "img/photos/karachi-patients-about-to-be-discharged.jpg",
@@ -89,7 +222,10 @@
    "page": "https://wellcomecollection.org/works/zqbuywvd",
    "original_width": 3071,
    "original_height": 2421,
-   "iiif": "https://iiif.wellcomecollection.org/image/V0029281"
+   "iiif": "https://iiif.wellcomecollection.org/image/V0029281",
+   "era": "archive",
+   "author": ""
   }
- ]
+ ],
+ "hero": "img/photos/bihar-vaccination-cards-2021.jpg"
 }
