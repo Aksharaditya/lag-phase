@@ -46,9 +46,9 @@ const steps = [
   ['two-records.html', async w => { await sleep(6500); await by(w, 640, 2800); await sleep(6000); await by(w, 600, 2800); await sleep(7500); }],
   // the tool: one clipping dealt, one guess, the stamp
   ['check.html#deal=MP/IND/2026/01/16', async w => {
-    await sleep(4600); press(w, '[data-guess="in"]'); await sleep(7500);          // Indore: the row beside the clipping, and the deaths line
+    await sleep(9500); press(w, '[data-guess="in"]'); await sleep(9500);          // Indore: the row beside the clipping, and the deaths line
     for (let i = 0; i < 6; i++) { w.LPCheck ? w.LPCheck.deal() : press(w, '#deal'); await sleep(1200); press(w, i % 3 === 0 ? '[data-guess="out"]' : '[data-guess="in"]'); await sleep(1500); }
-    await sleep(12500);                                                           // the ending rises two seconds after the seventh guess
+    await sleep(10500);                                                           // the ending rises two seconds after the seventh guess
   }],
   // 5. "The districts mostly knew. What comes late is the public record."
   ['map.html?view=two-records&clean=1', async w => { await sleep(14000); }],
