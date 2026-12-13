@@ -673,3 +673,9 @@ html:has(body.lp-black), body.lp-black { background: #000; }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
 }
+
+
+/* The stamp beside "The government's weekly record" is green, the colour of an office stamp (the builder's call,
+   13 Dec). Every other icon stays red. Covers icons set by data-ic and icons set by an inline --ic. */
+:root { --stamp-green: #3f9b62; }
+.ic[data-ic="office-stamp-document"], .ic[style*="office-stamp-document"] { background-color: var(--stamp-green) !important; }
