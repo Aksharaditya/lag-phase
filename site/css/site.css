@@ -34,7 +34,34 @@
   font-display: swap;
 }
 
+/* The display pairing (13 Dec, pairing A): Instrument Serif italic for headlines, claims, place and page
+   names; Anton for the enormous numbers and the short capital lines beside them. SIL OFL
+   (fonts/InstrumentSerif-OFL.txt, fonts/Anton-OFL.txt). Anton has one weight: always ask for 400. */
+@font-face {
+  font-family: 'Anton';
+  src: url('../fonts/Anton-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('../fonts/InstrumentSerif-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  src: url('../fonts/InstrumentSerif-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
+  --display: 'Anton', 'Fira Sans Extra Condensed', Impact, 'Arial Narrow', sans-serif;
+  --serif-display: 'Instrument Serif', Baskerville, 'Libre Baskerville', Georgia, serif;
   --bg: #0a0808;
   --ink: #a8a29e;
   --dim: #6b6460;
