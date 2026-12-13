@@ -23,7 +23,7 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.join(HERE, '..', 'site')
 # Free models on OpenRouter, tried in this order (the builder's choice: no paid model). Set ASK_MODEL to put another first.
-MODEL = os.environ.get('ASK_MODEL', 'nvidia/nemotron-3-ultra-550b-a55b:free')
+MODEL = os.environ.get('ASK_MODEL', 'nvidia/nemotron-3.5-lightning:free')
 FALLBACK = ['meta/muse-ember-1.1:free', 'google/gemma-4-31b-it:free']
 MUST_REASON = ('meta/muse-ember',)          # models that refuse a request with reasoning switched off
 RULES = """You are the assistant on Lag Phase, a site that audits India's public outbreak record. Journalists, health officials and students ask you about it.

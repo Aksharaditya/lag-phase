@@ -1,7 +1,7 @@
 // The hosted twin of tools/ask_server.py: POST /api/ask on Vercel.
 // The key is an environment variable on the host (OPENROUTER_API_KEY); it is never in the page or the repository.
 // The model answers only from site/data/brief.md, which tools/make_brief.py prints from the site's data.
-const MODEL = process.env.ASK_MODEL || 'nvidia/nemotron-3-ultra-550b-a55b:free';
+const MODEL = process.env.ASK_MODEL || 'nvidia/nemotron-3.5-lightning:free';
 const FALLBACK = ['meta/muse-ember-1.1:free', 'google/gemma-4-31b-it:free'];
 const MUST_REASON = ['meta/muse-ember'];   // models that refuse a request with reasoning switched off
 const RULES = `You are the assistant on Lag Phase, a site that audits India's public outbreak record. Journalists, health officials and students ask you about it.
