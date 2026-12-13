@@ -312,9 +312,29 @@ def merge_inbox(places):
     return record
 
 
+def read_by_eye():
+    """Entries whose news page was opened and read after the code check could not confirm it."""
+    path = os.path.join(DATA, 'press_sources_read_by_eye.json')
+    return json.load(open(path)) if os.path.exists(path) else {'entries': {}}
+
+
+def correct(record):
+    """Where a page was read and prints a different count from the entry, the entry takes the page's count."""
+    read, before = read_by_eye()['entries'], json.dumps(record, sort_keys=True)
+    for e in record['outbreaks']:
+        fix = (read.get('|'.join((e['state'], e['district'], e['first_press_url']))) or {}).get('corrected')
+        if fix:
+            for k, v in fix.items():
+                e[k] = v['now']
+            e['corrected_after_reading_the_page'] = fix
+    if json.dumps(record, sort_keys=True) != before:
+        json.dump(record, open(RECORD, 'w'), indent=1, ensure_ascii=False)
+    return record
+
+
 def main():
     places = bd.Places()
-    record = merge_inbox(places) or json.load(open(RECORD))
+    record = correct(merge_inbox(places) or json.load(open(RECORD)))
     compiled_on = dt.date.fromisoformat(record['compiled_on'])
     if os.path.exists(SECOND_LOOK):
         LOOKED.update(json.load(open(SECOND_LOOK)))
@@ -386,6 +406,11 @@ def main():
             note = notes.get('|'.join((c['state'], c['district'], c['first_press_url'])))
             if note:
                 c['sources_read_again'] = note
+    eye = read_by_eye()
+    for c in out:                        # pages the code check could not confirm, opened and read
+        seen = eye['entries'].get('|'.join((c['state'], c['district'], c['first_press_url'])))
+        if seen:
+            c['source_read_by_eye'] = {k: seen[k] for k in ('finding', 'what_the_page_says', 'corrected') if k in seen}
 
     urls = {e['file']: e['url'] for e in json.load(open(os.path.join(DATA, 'reports.json'))) if e.get('file')}
     for c in out:
@@ -486,6 +511,7 @@ def main():
         'sources_checked_by_code': ({k: v for k, v in json.load(open(os.path.join(DATA, 'press_sources_check.json'))).items()
                                      if k not in ('entries_checked', 'to_read_by_eye')}
                                     if os.path.exists(os.path.join(DATA, 'press_sources_check.json')) else None),
+        'sources_read_by_eye': ({k: eye[k] for k in ('about', 'read_on', 'read_by', 'entries_read', 'findings')} if eye['entries'] else None),
         'cases_reported_after_the_record_ends': sum(c.get('cases_reported') or 0 for c in out if c['verdict'] == 'after the record ends'),
         'entries_left_out_of_the_press_record': record.get('entries_left_out', {}),
         'weeks': [{'week_start': w.isoformat(), 'government_record': gov_weeks.get(w, 0) if w <= record_ends else None,

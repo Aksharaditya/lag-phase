@@ -1753,12 +1753,18 @@
    "first_press_url": "https://navbharatlive.com/maharashtra/amravati/melghat-70-80-tribal-students-suffer-food-poisoning-at-government-ashram-school-dharni-1889083.html",
    "peak_date": "2026-07-26",
    "peak_url": "https://navbharatlive.com/maharashtra/amravati/melghat-70-80-tribal-students-suffer-food-poisoning-at-government-ashram-school-dharni-1889083.html",
-   "cases_reported": 75,
+   "cases_reported": 70,
    "deaths_reported": 0,
    "deaths_official": null,
    "source_language": "Hindi",
    "note": "Around 70 to 80 tribal students fell ill at a Melghat ashram school after being served allegedly stale food from a central kitchen.",
-   "region_read": "Centre and west"
+   "region_read": "Centre and west",
+   "corrected_after_reading_the_page": {
+    "cases_reported": {
+     "was": 75,
+     "now": 70
+    }
+   }
   },
   {
    "state": "Chhattisgarh",
@@ -2633,12 +2639,18 @@
    "first_press_url": "https://www.prameyanews7.com/diarrhea-outbreak-in-the-village",
    "peak_date": "2026-10-01",
    "peak_url": "https://www.prameyanews7.com/concerns-over-an-outbreak-of-diarrhea-in-marthapur",
-   "cases_reported": 19,
+   "cases_reported": 15,
    "deaths_reported": 4,
    "note": "Villagers fell ill with diarrhoea and vomiting after a funeral feast; local press counted four deaths while the chief district medical officer said none was from diarrhoea, with cholera feared.",
    "deaths_official": 0,
    "source_language": "Odia",
-   "region_read": "Odisha"
+   "region_read": "Odisha",
+   "corrected_after_reading_the_page": {
+    "cases_reported": {
+     "was": 19,
+     "now": 15
+    }
+   }
   },
   {
    "state": "Jharkhand",

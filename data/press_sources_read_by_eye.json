@@ -1,0 +1,240 @@
+{
+ "about": "The code check of the news sources (press_sources_check.json) could not confirm the count on 16 pages, and 5 pages did not open for it. Each of those 21 was then opened and read. Most carry the count in a form the code does not read: in words, in Odia, Assamese or Hindi numerals or words, on the entry's later page, or in the page's summary line. Where the entry held a figure the page does not print, the entry was changed to what the page prints, and the old figure is kept here.",
+ "read_on": "2026-12-13",
+ "read_by": "Claude (Anthropic), the model that wrote the code, reading the text of each page as fetched. Not a person.",
+ "entries_read": 21,
+ "findings": {
+  "the page refuses automatic readers": 1,
+  "the count is on the page": 18,
+  "the entry is corrected to what the page prints": 2
+ },
+ "entries": {
+  "Chhattisgarh|Janjgir-Champa|https://www.theweek.in/news/india/2026/05/12/teen-dies-after-eating-watermelon-in-chhattisgarh-three-more-hospitalised-probe-underway.html": {
+   "district": "Janjgir-Champa",
+   "state": "Chhattisgarh",
+   "first_press_date": "2026-05-12",
+   "finding": "the page refuses automatic readers",
+   "what_the_page_says": "The page would not open for the code or for a second try by hand. Its own address reads: a teen dies after eating watermelon in Chhattisgarh, three more hospitalised. That is the entry's one death and four ill.",
+   "pages_read": [
+    "https://www.theweek.in/news/india/2026/05/12/teen-dies-after-eating-watermelon-in-chhattisgarh-three-more-hospitalised-probe-underway.html"
+   ]
+  },
+  "Gujarat|Gandhinagar|https://www.tribuneindia.com/news/india/gandhinagar-typhoid-surge-over-100-persons-hospitalised-amit-shah-reviews-situation/": {
+   "district": "Gandhinagar",
+   "state": "Gujarat",
+   "first_press_date": "2026-01-03",
+   "finding": "the count is on the page",
+   "what_the_page_says": "The first page gives 104 patients admitted to the paediatric ward. The later page (which the code could not follow through a redirect) says the number of affected patients is 'now crossing 200'.",
+   "pages_read": [
+    "https://www.tribuneindia.com/news/india/gandhinagar-typhoid-surge-over-100-persons-hospitalised-amit-shah-reviews-situation/",
+    "https://english.gujaratsamachar.com/news/gujarat/typhoid-outbreak-worsens-in-gandhinagar-patient-count-crosses-200-22074688047.html"
+   ]
+  },
+  "Telangana|Peddapalli|https://telanganatoday.com/peddapalli-over-30-balasadan-students-fall-ill-four-hospitalised": {
+   "district": "Peddapalli",
+   "state": "Telangana",
+   "first_press_date": "2026-02-12",
+   "finding": "the count is on the page",
+   "what_the_page_says": "The count is written in words: 'Thirty-two students of Balasadan in Peddapalli were rushed to the government hospital'.",
+   "pages_read": [
+    "https://telanganatoday.com/peddapalli-over-30-balasadan-students-fall-ill-four-hospitalised"
+   ]
+  },
+  "Odisha|Angul|https://www.dharitri.com/more-than-200-fall-ill-after-eating-wedding-feast/": {
+   "district": "Angul",
+   "state": "Odisha",
+   "first_press_date": "2026-02-28",
+   "finding": "the count is on the page",
+   "what_the_page_says": "In Odia, in words and Odia numerals: more than two hundred people ill after a wedding feast in Tube village near Angul; more than 30 in the district hospital.",
+   "pages_read": [
+    "https://www.dharitri.com/more-than-200-fall-ill-after-eating-wedding-feast/"
+   ]
+  },
+  "Odisha|Balangir|https://www.dharitri.com/over-80-people-infected-after-eating-at-wedding-feast-in-balangir/": {
+   "district": "Balangir",
+   "state": "Odisha",
+   "first_press_date": "2026-05-09",
+   "finding": "the count is on the page",
+   "what_the_page_says": "In Odia numerals: more than 80 ill after a wedding feast in Bartia village, Rengali panchayat, Khaprakhol block.",
+   "pages_read": [
+    "https://www.dharitri.com/over-80-people-infected-after-eating-at-wedding-feast-in-balangir/"
+   ]
+  },
+  "Madhya Pradesh|Guna|https://www.aajtak.in/madhya-pradesh/story/mp-guna-municipal-negligence-ward-9-kids-suffer-jaundice-hepatitis-a-ntc-dhrj-rpti-2573070-2026-06-08": {
+   "district": "Guna",
+   "state": "Madhya Pradesh",
+   "first_press_date": "2026-06-08",
+   "finding": "the count is on the page",
+   "what_the_page_says": "In Hindi, in words: about 'a dozen and a half' children admitted from ward 9 of Guna town, which is 18.",
+   "pages_read": [
+    "https://www.aajtak.in/madhya-pradesh/story/mp-guna-municipal-negligence-ward-9-kids-suffer-jaundice-hepatitis-a-ntc-dhrj-rpti-2573070-2026-06-08"
+   ]
+  },
+  "Uttarakhand|Chamoli|https://www.amarujala.com/uttarakhand/chamoli/many-children-in-kimoli-village-are-suffering-from-jaundice-karnpryag-news-c-48-1-kpg1001-124524-2026-06-13": {
+   "district": "Chamoli",
+   "state": "Uttarakhand",
+   "first_press_date": "2026-06-13",
+   "finding": "the count is on the page",
+   "what_the_page_says": "In Hindi, in words: the village head says 'more than ten children aged seven to ten' are still ill in Kimoli village, Narayanbagad block.",
+   "pages_read": [
+    "https://www.amarujala.com/uttarakhand/chamoli/many-children-in-kimoli-village-are-suffering-from-jaundice-karnpryag-news-c-48-1-kpg1001-124524-2026-06-13"
+   ]
+  },
+  "Madhya Pradesh|Indore|https://www.amarujala.com/madhya-pradesh/indore/indore-after-bhagirathpura-a-borehole-in-the-bangarda-area-has-now-spewed-contaminated-water-leaving-more-t-2026-06-16": {
+   "district": "Indore",
+   "state": "Madhya Pradesh",
+   "first_press_date": "2026-06-16",
+   "finding": "the count is on the page",
+   "what_the_page_says": "The first page says more than 10 people ill in Mahavir Nagar, Bangarda. The later page says 'more than a dozen', in ward 16.",
+   "pages_read": [
+    "https://www.amarujala.com/madhya-pradesh/indore/indore-after-bhagirathpura-a-borehole-in-the-bangarda-area-has-now-spewed-contaminated-water-leaving-more-t-2026-06-16",
+    "https://www.patrika.com/indore-news/uproar-in-indore-contaminated-water-case-dozens-fall-ill-in-mahavir-nagar-20674059"
+   ]
+  },
+  "Jharkhand|Garhwa|https://www.prabhatkhabar.com/state/jharkhand/garhwa/kasturba-school-garhwa-food-poisoning-100-girls-hospitalized": {
+   "district": "Garhwa",
+   "state": "Jharkhand",
+   "first_press_date": "2026-06-26",
+   "finding": "the count is on the page",
+   "what_the_page_says": "In Hindi with the figure in digits: more than 100 girls of the Kasturba Gandhi school at Kharaundhi ill, two of them seriously.",
+   "pages_read": [
+    "https://www.prabhatkhabar.com/state/jharkhand/garhwa/kasturba-school-garhwa-food-poisoning-100-girls-hospitalized"
+   ]
+  },
+  "Maharashtra|Amravati|https://navbharatlive.com/maharashtra/amravati/melghat-70-80-tribal-students-suffer-food-poisoning-at-government-ashram-school-dharni-1889083.html": {
+   "district": "Amravati",
+   "state": "Maharashtra",
+   "first_press_date": "2026-07-26",
+   "finding": "the entry is corrected to what the page prints",
+   "what_the_page_says": "The page says 'about 70 to 80' students of the government tribal ashram school at Tittamba, Dharni tehsil. The entry held 75, a figure the page does not print; it now holds 70, the least the page says.",
+   "pages_read": [
+    "https://navbharatlive.com/maharashtra/amravati/melghat-70-80-tribal-students-suffer-food-poisoning-at-government-ashram-school-dharni-1889083.html"
+   ],
+   "corrected": {
+    "cases_reported": {
+     "was": 75,
+     "now": 70
+    }
+   }
+  },
+  "Odisha|Balasore|https://knewsodisha.com/state/over-70-people-hospitalized-with-diarrhea-and-vomiting-after-a-feast-784327": {
+   "district": "Balasore",
+   "state": "Odisha",
+   "first_press_date": "2026-08-06",
+   "finding": "the count is on the page",
+   "what_the_page_says": "The first page, in Odia numerals, says more than 70 ill at Kharida village, Jaleswar block. The later page says 'Over 100 people reportedly fell ill'.",
+   "pages_read": [
+    "https://knewsodisha.com/state/over-70-people-hospitalized-with-diarrhea-and-vomiting-after-a-feast-784327",
+    "https://odishatv.in/odisha/celebration-turns-nightmare-as-over-100-fall-sick-after-feast-in-odishas-balasore-12238713"
+   ]
+  },
+  "Assam|Dhemaji|https://www.headline8.news/as/assam/10-seriously-ill-due-to-food-poisoning-in-jonai-14903/": {
+   "district": "Dhemaji",
+   "state": "Assam",
+   "first_press_date": "2026-09-07",
+   "finding": "the count is on the page",
+   "what_the_page_says": "In Assamese numerals: 10 people seriously ill after prasad at Ratkher Farm Basti, Jonai.",
+   "pages_read": [
+    "https://www.headline8.news/as/assam/10-seriously-ill-due-to-food-poisoning-in-jonai-14903/"
+   ]
+  },
+  "Odisha|Nabarangpur|https://knewsodisha.com/state/diarrhoea-outbreak-in-nabarangpur-over-20-affected-790929": {
+   "district": "Nabarangpur",
+   "state": "Odisha",
+   "first_press_date": "2026-09-18",
+   "finding": "the count is on the page",
+   "what_the_page_says": "In Odia numerals: one child dead and more than 25 ill at Kendughat.",
+   "pages_read": [
+    "https://knewsodisha.com/state/diarrhoea-outbreak-in-nabarangpur-over-20-affected-790929"
+   ]
+  },
+  "Odisha|Ganjam|https://www.prameyanews7.com/diarrhea-outbreak-in-the-village": {
+   "district": "Ganjam",
+   "state": "Odisha",
+   "first_press_date": "2026-09-29",
+   "finding": "the entry is corrected to what the page prints",
+   "what_the_page_says": "The later page's headline, in Odia numerals: four lives lost and more than 15 ill at Marthapur. The same page quotes the district's chief medical officer saying nobody died of diarrhoea (the entry already carries that as 0 deaths confirmed by officials). The entry held 19 ill, a figure the page does not print; it now holds 15.",
+   "pages_read": [
+    "https://www.prameyanews7.com/diarrhea-outbreak-in-the-village",
+    "https://www.prameyanews7.com/concerns-over-an-outbreak-of-diarrhea-in-marthapur"
+   ],
+   "corrected": {
+    "cases_reported": {
+     "was": 19,
+     "now": 15
+    }
+   }
+  },
+  "Madhya Pradesh|Balaghat|https://www.thehindu.com/news/national/madhya-pradesh/over-100-children-12-adults-hospitalised-after-eating-chowmein-at-village-fair-in-madhya-pradesh/article71730680.ece": {
+   "district": "Balaghat",
+   "state": "Madhya Pradesh",
+   "first_press_date": "2026-11-22",
+   "finding": "the count is on the page",
+   "what_the_page_says": "The page's summary line says 'Over 130 hospitalized, including 118 children and 12 adults'; the story gives the 118 and the 12.",
+   "pages_read": [
+    "https://www.thehindu.com/news/national/madhya-pradesh/over-100-children-12-adults-hospitalised-after-eating-chowmein-at-village-fair-in-madhya-pradesh/article71730680.ece"
+   ]
+  },
+  "Bihar|Bhagalpur|https://www.bhaskar.com/local/bihar/bhagalpur/kharik/news/a-health-team-arrived-to-investigate-the-deaths-of-a-father-and-daughter-due-to-vomiting-and-diarrhea-within-17-days-dbp-139869324.html": {
+   "district": "Bhagalpur",
+   "state": "Bihar",
+   "first_press_date": "2026-12-03",
+   "finding": "the count is on the page",
+   "what_the_page_says": "In Hindi, without a figure: a father and his daughter died of vomiting and diarrhoea within 17 days in Bahatra village, Kharik block. That is the entry's two deaths.",
+   "pages_read": [
+    "https://www.bhaskar.com/local/bihar/bhagalpur/kharik/news/a-health-team-arrived-to-investigate-the-deaths-of-a-father-and-daughter-due-to-vomiting-and-diarrhea-within-17-days-dbp-139869324.html",
+    "https://www.livehindustan.com/bihar/bhagalpur/story-diarrhea-deaths-in-bahattara-health-team-investigates-suspected-contamination-201796239625445.html"
+   ]
+  },
+  "Gujarat|Jamnagar|https://english.gujaratsamachar.com/news/gujarat/15-cholera-cases-confirmed-in-jamnagar-31-hospitalised-25664837259.html": {
+   "district": "Jamnagar",
+   "state": "Gujarat",
+   "first_press_date": "2026-02-11",
+   "finding": "the count is on the page",
+   "what_the_page_says": "The page did not open for the code; it opened by hand. 'Officials said more than 48 suspected cases have been reported in the past two days', in the Bedeshwar area of Jamnagar city.",
+   "pages_read": [
+    "https://english.gujaratsamachar.com/news/gujarat/15-cholera-cases-confirmed-in-jamnagar-31-hospitalised-25664837259.html"
+   ]
+  },
+  "Odisha|Bargarh|https://pragativadi.com/bargarh-cholera-outbreak-19-infected-three-critical-in-goudpali/": {
+   "district": "Bargarh",
+   "state": "Odisha",
+   "first_press_date": "2026-03-06",
+   "finding": "the count is on the page",
+   "what_the_page_says": "The page did not open for the code; it opened by hand. 'A cholera outbreak in Bargarh's Goudpali village infected 19 people'.",
+   "pages_read": [
+    "https://pragativadi.com/bargarh-cholera-outbreak-19-infected-three-critical-in-goudpali/"
+   ]
+  },
+  "Mizoram|Lawngtlai|https://article.wn.com/view/2026/05/14/Suspected_gastroenteritis_kills_53yearold_in_Mizoram_s_Lawng/": {
+   "district": "Lawngtlai",
+   "state": "Mizoram",
+   "first_press_date": "2026-05-14",
+   "finding": "the count is on the page",
+   "what_the_page_says": "The page did not open for the code; it opened by hand. A 53-year-old man died and seven others fell ill at Darnamtlang village: eight ill, one death.",
+   "pages_read": [
+    "https://article.wn.com/view/2026/05/14/Suspected_gastroenteritis_kills_53yearold_in_Mizoram_s_Lawng/"
+   ]
+  },
+  "Odisha|Rayagada|https://odishatv.in/odisha/fever-outbreak-in-odishas-rayagada-2-children-die-quack-treatment-under-scanner-12425193": {
+   "district": "Rayagada",
+   "state": "Odisha",
+   "first_press_date": "2026-08-24",
+   "finding": "the count is on the page",
+   "what_the_page_says": "The page did not open for the code; it opened by hand. Two children died and more than 20 people have fever in Jubapadar village, Kashipur block.",
+   "pages_read": [
+    "https://odishatv.in/odisha/fever-outbreak-in-odishas-rayagada-2-children-die-quack-treatment-under-scanner-12425193"
+   ]
+  },
+  "Kerala|Thiruvananthapuram|https://www.keralakaumudi.com/en/kerala/general/kariavattom-campus-closed-following-dengue-outbreak-1827281": {
+   "district": "Thiruvananthapuram",
+   "state": "Kerala",
+   "first_press_date": "2026-11-17",
+   "finding": "the count is on the page",
+   "what_the_page_says": "The page did not open for the code; it opened by hand. 'Within the span of a week, 13 individuals were confirmed to have contracted the disease' on the Kariavattom campus.",
+   "pages_read": [
+    "https://www.keralakaumudi.com/en/kerala/general/kariavattom-campus-closed-following-dengue-outbreak-1827281"
+   ]
+  }
+ }
+}
