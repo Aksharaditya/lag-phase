@@ -56,3 +56,18 @@
   .lp-sm .sm-wait rect, .lp-sm .sm-wait text, .lp-sm .sm-wait .cut,
   .lp-sm .sm-wait .step-bar, .lp-sm .sm-wait .step-v { transform: none !important; opacity: 1 !important; }
 }
+
+/* ---- The Two records screens on the front page (.tr-case to .tr-count).
+   Until a screen is first seen its parts wait just below their place, unseen; then they come
+   up one after another (delays from story-motion.js), with a strong ease-out so each arrives
+   at once and settles. Transform and opacity only. Without JavaScript, or with reduced
+   motion, nothing is hidden. */
+.lp-sm .sm-screen > * {
+  transition: opacity 600ms cubic-bezier(0.23, 1, 0.32, 1), transform 700ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.lp-sm .sm-screen:not(.sm-in) > * { opacity: 0; transform: translateY(14px); }
+.lp-sm .sm-screen .tr-huge, .lp-sm .sm-screen .two-n { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-sm .sm-screen > * { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
