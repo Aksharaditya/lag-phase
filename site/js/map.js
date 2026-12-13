@@ -2022,7 +2022,7 @@
 
       var base0 = stage.getBoundingClientRect();
       if (opt.hud) writeText(g, hud, base0);
-      if (opt.legend) {
+      if (opt.legend && !inDark) {
         writeText(g, legend, base0);
         var sw = legend.querySelectorAll('.lp-swatch');
         for (var i = 0; i < sw.length; i++) {
