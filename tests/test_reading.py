@@ -539,6 +539,8 @@ class TwoRecords(unittest.TestCase):
         a, b = dict(self.item), dict(self.item, place='Kasturba hostel, Ramganj Mandi')
         self.assertFalse(self.t.same_place(a, b))
         self.assertTrue(self.t.same_place(a, dict(self.item, place='Puniya Devari school')))
+        self.assertTrue(self.t.same_place(dict(a, place='Chakulibharia village'), dict(a, place='Sukulibhariya ME School')))
+        self.assertFalse(self.t.same_place(a, dict(a, place=''), if_unnamed=False))
 
     def test_a_seasons_count_for_a_district_is_not_an_outbreak(self):
         season = dict(self.item, first_press_url='https://example.org/a', disease='Dengue surge', place='Kota city',

@@ -2,7 +2,7 @@
  "about": "A press record of disease outbreaks in India in 2026. Compiled on 2026-12-13 by AI models (Claude Sonnet) reading the news region by region, in English and in local languages, told not to open the weekly outbreak reports. Each entry names the page it came from. It is what the models found, not every story printed.",
  "readers": 6,
  "entries_left_out": {
-  "same outbreak found twice (kept once)": 14,
+  "same outbreak found twice (kept once)": 16,
   "a season's count for a whole district or city, not one outbreak": 11
  },
  "outbreaks": [
@@ -3131,37 +3131,13 @@
    "began": "2026-11",
    "first_press_date": "2026-11-03",
    "first_press_url": "https://knewsodisha.com/state/diarrhoea-outbreak-at-vani-vihar-womens-hostel-798086",
-   "cases_reported": 10,
+   "cases_reported": 12,
    "deaths_reported": 0,
    "source_language": "Odia",
    "note": "More than ten women students fell ill after drinking hostel water, some with jaundice symptoms, and one was admitted to hospital.",
    "deaths_official": null,
-   "peak_date": "2026-11-03",
-   "peak_url": "https://knewsodisha.com/state/diarrhoea-outbreak-at-vani-vihar-womens-hostel-798086",
-   "region_read": "Odisha"
-  },
-  {
-   "state": "Odisha",
-   "district": "Khordha",
-   "district_other_names": [
-    "Bhubaneswar",
-    "Khurda",
-    "Utkal University",
-    "Vani Vihar"
-   ],
-   "place": "Utkal University hostels 6 and 7, Bhubaneswar",
-   "disease": "Hepatitis A / jaundice (faecal contamination of campus water)",
-   "disease_family": "hepatitis",
-   "began": "2026-10",
-   "first_press_date": "2026-11-03",
-   "first_press_url": "https://argusenglish.in/odisha/jaundice-scare-at-utkal-university-two-students-infected-hostels-under-health-surveillance",
    "peak_date": "2026-11-06",
    "peak_url": "https://www.newindianexpress.com/cities/bhubaneswar/2026/Nov/06/jaundice-case-faecal-matter-found-in-2-water-samples-at-utkal-university",
-   "cases_reported": 12,
-   "deaths_reported": 0,
-   "deaths_official": null,
-   "source_language": "English",
-   "note": "Jaundice among hostel girls was first reported with 2 cases on 3 Nov and reached at least 12 (hepatitis A) by 4-6 Nov; two of 19 campus water samples showed faecal contamination.",
    "region_read": "Odisha"
   },
   {
@@ -4011,34 +3987,12 @@
    "first_press_date": "2026-12-11",
    "first_press_url": "https://hubnetwork.in/mysterious-illness-claims-two-childrens-lives-in-lakhimpurhealth-teams-rush-to-village/",
    "peak_date": "2026-12-11",
-   "peak_url": "https://hubnetwork.in/mysterious-illness-claims-two-childrens-lives-in-lakhimpurhealth-teams-rush-to-village/",
-   "cases_reported": null,
-   "deaths_reported": 2,
-   "deaths_official": null,
-   "source_language": "English",
-   "note": "Two school students from one village died within a week after severe fever and rashes, and a health and ICMR team went to survey the school.",
-   "region_read": "East and north-east"
-  },
-  {
-   "state": "Assam",
-   "district": "Lakhimpur",
-   "district_other_names": [
-    "North Lakhimpur",
-    "Sukulibhariya"
-   ],
-   "place": "Sukulibhariya ME School, North Lakhimpur",
-   "disease": "unidentified infectious illness with fever, boils and sores (family called it pox)",
-   "disease_family": "fever_unknown",
-   "began": "2026-11",
-   "first_press_date": "2026-12-11",
-   "first_press_url": "https://nenow.in/north-east-news/assam/assam-two-schoolchildren-die-within-eight-days-amid-suspected-disease-outbreak-in-lakhimpur.html",
-   "peak_date": "2026-12-11",
    "peak_url": "https://nenow.in/north-east-news/assam/assam-two-schoolchildren-die-within-eight-days-amid-suspected-disease-outbreak-in-lakhimpur.html",
    "cases_reported": 7,
    "deaths_reported": 2,
    "deaths_official": null,
    "source_language": "English",
-   "note": "Two pupils died on 1 and 9 December and at least five others, including a mother and 27-day-old baby on ventilators, had similar symptoms; the school was shut for two days.",
+   "note": "Two school students from one village died within a week after severe fever and rashes, and a health and ICMR team went to survey the school.",
    "region_read": "East and north-east"
   },
   {

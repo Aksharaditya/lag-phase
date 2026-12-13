@@ -208,9 +208,11 @@ def compare(e, rows, places, spellings, made, everyday=frozenset()):
     return c
 
 
-def same_place(a, b):
+def same_place(a, b, if_unnamed=True):
     mine, theirs = words(a.get('place')), words(b.get('place'))
-    return not mine or not theirs or any(difflib.SequenceMatcher(None, w, t).ratio() >= 0.85 for w in mine for t in theirs)
+    if not mine or not theirs:
+        return if_unnamed
+    return any(difflib.SequenceMatcher(None, w, t).ratio() >= 0.8 for w in mine for t in theirs)
 
 
 def tidy(entry, region):
@@ -261,8 +263,10 @@ def merge_inbox(places):
             when = pc.as_date(e['first_press_date'])
             # the same outbreak found by two readers: same district and kind, reports within three weeks, and a
             # place name in common. Two schools in one district in one week are two outbreaks.
-            same = [k for k in kept if k[:3] == (pc.norm(e['state']), canon, e['disease_family'])
-                    and abs((k[3] - when).days) <= 21 and same_place(kept[k], e)]
+            same = [k for k in kept if k[:2] == (pc.norm(e['state']), canon)
+                    and ((k[2] == e['disease_family'] and abs((k[3] - when).days) <= 21 and same_place(kept[k], e))
+                         # one hostel, one week, reported once as diarrhoea and once as jaundice: one outbreak
+                         or (abs((k[3] - when).days) <= 7 and same_place(kept[k], e, if_unnamed=False)))]
             if same:
                 old = kept.pop(same[0])
                 dropped['same outbreak found twice (kept once)'] += 1
