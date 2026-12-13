@@ -1096,3 +1096,30 @@ html:has(body.story), body.story { background: #000; }
   .front .press-list li { grid-template-columns: minmax(0, 1fr); }
   .front .miss-deaths, .front .miss-link { grid-column: 1; grid-row: auto; justify-self: start; text-align: left; }
 }
+
+/* ---------- display pairing A (13 Dec): Instrument Serif italic for headlines and place names,
+   Anton 400 for the enormous numbers and the short capital lines beside them (site.css tokens) ---------- */
+.tr-claim {
+  max-width: 17ch;
+  font: italic 400 clamp(2.75rem, 1rem + 5.8vw, 7.5rem)/.96 var(--serif-display);
+  letter-spacing: -.012em;
+  text-transform: none;
+}
+.tr-huge, .tr-mega, .two-n, .front .dark-num, .tr-line {
+  font-family: var(--display);
+  font-weight: 400;
+}
+.tr-huge, .tr-mega, .front .dark-num { line-height: .92; }
+.tr-mega { font-size: clamp(5.5rem, 2rem + 14vw, 16rem); }
+.tr-line.tr-place, .front .vs-place {
+  font: italic 400 clamp(1.75rem, 1rem + 2.6vw, 3.25rem)/.96 var(--serif-display);
+  letter-spacing: -.012em;
+  text-transform: none;
+  color: var(--white);
+}
+.front .miss-place {
+  font: italic 400 clamp(1.25rem, 1rem + .9vw, 1.75rem)/1 var(--serif-display);
+  letter-spacing: -.012em;
+  text-transform: none;
+}
+.front .miss-deaths { font-family: var(--display); font-weight: 400; }
