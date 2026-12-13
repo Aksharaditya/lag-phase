@@ -12,6 +12,7 @@ is never written to the repository. Calls follow Adaption's Python SDK (written 
     pip install "adaption>=0.9.0"
     python3 tools/adaption_run.py            # asks Adaption what the job would cost; starts nothing
     python3 tools/adaption_run.py --go       # runs it, waits, saves data/adaption/
+    python3 tools/adaption_run.py --go --grounded   # the same, with each answer's facts given as context
 """
 import csv
 import json
@@ -57,20 +58,35 @@ def wait_for_rows(client, dataset_id):
 
 
 def numbers_kept(adapted_path):
-    """How many adapted answers still hold every number of the answer the code wrote."""
-    ours = list(csv.DictReader(open(SET)))
-    theirs = list(csv.DictReader(open(adapted_path)))
-    column = next((c for c in (theirs[0].keys() if theirs else []) if c.lower() in ('answer', 'completion', 'adapted_completion', 'response')), None)
-    if not column or len(theirs) != len(ours):
-        return {'rows_sent': len(ours), 'rows_back': len(theirs), 'answer_column': column, 'checked': 0, 'kept_every_number': None}
-    kept = sum(all(n in b[column] for n in NUMBER.findall(a['answer'])) for a, b in zip(ours, theirs))
-    return {'rows_sent': len(ours), 'rows_back': len(theirs), 'answer_column': column, 'checked': len(ours), 'kept_every_number': kept}
+    """How many adapted answers still hold every number of the answer the code wrote. Rows are matched by question."""
+    ours = {r['prompt']: r['answer'] for r in csv.DictReader(open(SET))}
+    theirs = [r for r in csv.DictReader(open(adapted_path)) if r.get('prompt') in ours]
+    column = next((c for c in ('enhanced_completion', 'adapted_completion', 'completion') if theirs and c in theirs[0]), None)
+    if not column:
+        return {'rows_sent': len(ours), 'rows_back': len(theirs), 'answer_column': None, 'checked': 0, 'kept_every_number': None}
+    kept = sum(all(n in r[column] for n in NUMBER.findall(ours[r['prompt']])) for r in theirs)
+    said_yes = [r for r in theirs if ours[r['prompt']].startswith('Yes')]
+    turned = sum(bool(re.search(r'does not appear|no record|not (?:been )?(?:listed|recorded|found)', r[column][:400], re.I)) for r in said_yes)
+    return {'rows_sent': len(ours), 'rows_back': len(theirs), 'answer_column': column, 'checked': len(theirs),
+            'kept_every_number': kept, 'answers_that_said_yes': len(said_yes), 'of_those_now_saying_it_is_not_there': turned}
 
 
 def main():
     from adaption import Adaption
     client = Adaption(api_key=key())
-    upload = client.datasets.upload_file(SET)
+    grounded = '--grounded' in sys.argv
+    name = 'grounded' if grounded else 'plain'
+    path = SET
+    if grounded:   # the same set, with each answer's facts also given as context, and Adaption's hallucination guard on
+        rows = list(csv.DictReader(open(SET)))
+        path = os.path.join(os.path.dirname(SET), 'ask_set_grounded.csv')
+        with open(path, 'w', newline='') as fh:
+            wr = csv.DictWriter(fh, fieldnames=['kind', 'prompt', 'answer', 'facts'])
+            wr.writeheader()
+            wr.writerows(dict(r, facts=r['answer']) for r in rows)
+        ASK['column_mapping'] = dict(MAPPING, context=['facts'])
+        ASK['brand_controls'] = {'blueprint': KEEP + ' Answer only from the context given.', 'hallucination_mitigation': True, 'length': 'concise'}
+    upload = client.datasets.upload_file(path)
     rows = wait_for_rows(client, upload.dataset_id)
     ASK['job_specification'] = {'max_rows': rows}
     estimate = client.datasets.adapt(upload.dataset_id, estimate=True, **ASK)
@@ -82,7 +98,7 @@ def main():
     client.datasets.adapt(upload.dataset_id, **ASK)
     client.datasets.wait_for_completion(upload.dataset_id, timeout=3600)
     os.makedirs(OUT, exist_ok=True)
-    adapted = os.path.join(OUT, 'ask_set_adapted.csv')
+    adapted = os.path.join(OUT, 'ask_set_adapted_%s.csv' % name)
     client.datasets.download(upload.dataset_id, file_format='csv').write_to_file(adapted)
     quality = None
     for _ in range(90):
@@ -92,9 +108,9 @@ def main():
                 quality = evaluation.quality.model_dump(exclude_none=True)
             break
         time.sleep(10)
-    receipt = {'dataset_id': upload.dataset_id, 'job': dict(ASK['job_specification'], **RECIPES['recipes']),
-               'instruction_given': KEEP, 'adaption_quality': quality, 'our_check': numbers_kept(adapted)}
-    json.dump(receipt, open(os.path.join(OUT, 'receipt.json'), 'w'), indent=1)
+    receipt = {'run': name, 'dataset_id': upload.dataset_id, 'job': dict(ASK['job_specification'], **RECIPES['recipes']),
+               'instruction_given': ASK['brand_controls']['blueprint'], 'hallucination_mitigation': ASK['brand_controls']['hallucination_mitigation'], 'adaption_quality': quality, 'our_check': numbers_kept(adapted)}
+    json.dump(receipt, open(os.path.join(OUT, 'receipt_%s.json' % name), 'w'), indent=1)
     print(json.dumps(receipt, indent=1))
 
 
