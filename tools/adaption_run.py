@@ -1,24 +1,34 @@
 #!/usr/bin/env python3
-"""Send data/ask_set.csv to Adaption's Adaptive Data, wait for the adapted set, and save what came back.
+"""Send data/ask_set.csv to Adaption's Adaptive Data, and save what comes back and whether the numbers survived.
 
-The question-and-answer set is made by plain code from the site's data (tools/make_ask_set.py). Adaptive Data
-rephrases and grades it; the adapted set and its quality grade are written to data/adaption/.
-Needs an Adaption account and its key in the environment (ADAPTION_API_KEY) or in ../cache/secrets.env.
-The key is never written to the repository. The calls follow Adaption's own example for its Python SDK.
+The question-and-answer set is made by plain code from the site's data (tools/make_ask_set.py), so every answer is
+right before it goes. Adaptive Data rephrases the set and scores it. Adaption rewrites text, and a rewrite can
+change a number, so this script then checks by code that every number in each original answer is still in the
+adapted answer, and writes that count beside Adaption's own score.
 
-    pip install adaption
-    python3 tools/adaption_run.py            # asks Adaption for the cost first and prints it
-    python3 tools/adaption_run.py --go       # runs the job
+Needs an Adaption account and its key in the environment (ADAPTION_API_KEY) or in ../cache/secrets.env. The key
+is never written to the repository. Calls follow Adaption's Python SDK (adaption 0.9 or later).
+
+    pip install "adaption>=0.9.0"
+    python3 tools/adaption_run.py            # asks Adaption what the job would cost; starts nothing
+    python3 tools/adaption_run.py --go       # runs it, waits, saves data/adaption/
 """
+import csv
 import json
 import os
+import re
 import sys
 import time
-import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SET = os.path.join(HERE, '..', 'data', 'ask_set.csv')
 OUT = os.path.join(HERE, '..', 'data', 'adaption')
+KEEP = ('Rephrase the questions the way a journalist, a health officer or a student would ask them. Keep every '
+        'number, date, place name, outbreak reference and the words "at least" exactly as they are. Do not add '
+        'facts. Never use the words hidden, covered up, undetected, missed or first.')
+MAPPING = {'prompt': 'prompt', 'completion': 'answer'}
+SPEC = {'max_rows': 300, 'prompt_rephrase': True, 'hallucination_mitigation': False, 'brand_controls': {'blueprint': KEEP}}
+NUMBER = re.compile(r'\d[\d,]*(?:\.\d+)?')
 
 
 def key():
@@ -33,28 +43,55 @@ def key():
     sys.exit('No ADAPTION_API_KEY in the environment or in ../cache/secrets.env.')
 
 
+def wait_for_rows(client, dataset_id):
+    while True:
+        status = client.datasets.get_status(dataset_id)
+        if getattr(status, 'status', None) == 'failed':
+            sys.exit('Adaption could not read the file.')
+        if status.row_count is not None:
+            return status.row_count
+        time.sleep(2)
+
+
+def numbers_kept(adapted_path):
+    """How many adapted answers still hold every number of the answer the code wrote."""
+    ours = list(csv.DictReader(open(SET)))
+    theirs = list(csv.DictReader(open(adapted_path)))
+    column = next((c for c in (theirs[0].keys() if theirs else []) if c.lower() in ('answer', 'completion', 'adapted_completion', 'response')), None)
+    if not column or len(theirs) != len(ours):
+        return {'rows_sent': len(ours), 'rows_back': len(theirs), 'answer_column': column, 'checked': 0, 'kept_every_number': None}
+    kept = sum(all(n in b[column] for n in NUMBER.findall(a['answer'])) for a, b in zip(ours, theirs))
+    return {'rows_sent': len(ours), 'rows_back': len(theirs), 'answer_column': column, 'checked': len(ours), 'kept_every_number': kept}
+
+
 def main():
     from adaption import Adaption
     client = Adaption(api_key=key())
     upload = client.datasets.upload_file(SET)
-    while client.datasets.get_status(upload.dataset_id).row_count is None:
-        time.sleep(2)
-    job = client.datasets.run(upload.dataset_id, column_mapping={'prompt': 'prompt', 'completion': 'answer'},
-                              job_specification={'max_rows': 300})
-    print('Estimated: about %s minutes, %s credits' % (job.estimated_minutes, job.estimated_credits_consumed))
+    rows = wait_for_rows(client, upload.dataset_id)
+    estimate = client.datasets.adapt(upload.dataset_id, column_mapping=MAPPING, job_specification=SPEC, estimate=True)
+    print('Rows read by Adaption:', rows)
+    print('Estimate:', estimate)
     if '--go' not in sys.argv:
-        print('Nothing was run past the estimate. Add --go to wait for the adapted set.')
+        print('Nothing was started. Add --go to run the job.')
         return
+    client.datasets.adapt(upload.dataset_id, column_mapping=MAPPING, job_specification=SPEC)
     client.datasets.wait_for_completion(upload.dataset_id, timeout=3600)
-    dataset = client.datasets.get(upload.dataset_id)
     os.makedirs(OUT, exist_ok=True)
-    summary = dataset.evaluation_summary
-    receipt = {'dataset_id': upload.dataset_id, 'rows_sent': sum(1 for _ in open(SET)) - 1,
-               'grade_before': getattr(summary, 'grade_before', None), 'grade_after': getattr(summary, 'grade_after', None),
-               'improvement_percent': getattr(summary, 'improvement_percent', None)}
+    adapted = os.path.join(OUT, 'ask_set_adapted.csv')
+    client.datasets.download(upload.dataset_id, file_format='csv').write_to_file(adapted)
+    quality = None
+    for _ in range(90):
+        evaluation = client.datasets.get_evaluation(upload.dataset_id)
+        if getattr(evaluation, 'status', None) in ('succeeded', 'failed', 'skipped'):
+            if getattr(evaluation, 'quality', None) is not None:
+                quality = evaluation.quality.model_dump(exclude_none=True)
+            break
+        time.sleep(10)
+    receipt = {'dataset_id': upload.dataset_id, 'job': {k: v for k, v in SPEC.items() if k != 'brand_controls'},
+               'instruction_given': KEEP, 'adaption_quality': quality, 'our_check': numbers_kept(adapted)}
     json.dump(receipt, open(os.path.join(OUT, 'receipt.json'), 'w'), indent=1)
-    urllib.request.urlretrieve(client.datasets.download(upload.dataset_id), os.path.join(OUT, 'ask_set_adapted.csv'))
-    print(receipt)
+    print(json.dumps(receipt, indent=1))
 
 
 if __name__ == '__main__':
