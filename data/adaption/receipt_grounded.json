@@ -1,0 +1,29 @@
+{
+ "run": "grounded",
+ "dataset_id": "22895e20-12f4-41b7-96cf-857e383aa114",
+ "job": {
+  "max_rows": 241,
+  "prompt_rephrase": true,
+  "deduplication": false,
+  "reasoning_traces": false
+ },
+ "instruction_given": "Rephrase the questions the way a journalist, a health officer or a student would ask them. Keep every number, date, place name, outbreak reference and the words \"at least\" exactly as they are. Do not add facts. Never use the words hidden, covered up, undetected, missed or first. Answer only from the context given.",
+ "hallucination_mitigation": true,
+ "adaption_quality": {
+  "grade_before": "D",
+  "grade_after": "D",
+  "score_before": 5.0,
+  "score_after": 4.7,
+  "percentile_after": 13.5,
+  "improvement_percent": -6.0
+ },
+ "our_check": {
+  "rows_sent": 241,
+  "rows_back": 241,
+  "answer_column": "enhanced_completion",
+  "checked": 241,
+  "kept_every_number": 199,
+  "answers_that_said_yes": 89,
+  "of_those_now_saying_it_is_not_there": 1
+ }
+}
