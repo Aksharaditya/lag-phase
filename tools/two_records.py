@@ -338,6 +338,13 @@ def main():
     if folded:
         record['entries_left_out']['a later report of an outbreak already listed (kept once)'] = folded
 
+    for c in out:                    # where to draw it on the map: the district's point, as for the government's rows
+        for name in [c['district']] + c.get('district_other_names', []):
+            spot = places.find(c['state'], name)
+            if spot[3] in ('exact', 'close'):
+                c['lat'], c['lon'] = spot[1], spot[2]
+                break
+
     urls = {e['file']: e['url'] for e in json.load(open(os.path.join(DATA, 'reports.json'))) if e.get('file')}
     for c in out:
         for r in c.get('record_rows', []):
