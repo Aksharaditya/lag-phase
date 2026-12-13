@@ -1257,3 +1257,41 @@ html:has(body.story), body.story { background: #000; }
   color: var(--ink);
   text-align: center;
 }
+
+/* ---------- the year chart, clearer (14:40): each kind of square plainly different, labelled lanes ----------
+   Government bars in a dull stone grey; the news squares each with a hard black edge so they read as
+   separate squares: in both records = light grey, not in the record = red, too recent = dashed outline,
+   after the record ends = off-white. Red stays for one thing only. Ids and structure unchanged for the motion. */
+.tr-year .lane-gov i { background: #5e5752; }
+.tr-year .lane-press b { box-shadow: inset 0 0 0 1px #000; border-radius: 2px; }
+.tr-year .lane-press b.both { background: #8a837c; }
+.tr-year .lane-press b.missing { background: var(--red-hot); box-shadow: inset 0 0 0 1px #000, 0 0 0 1px rgba(193, 39, 45, .5); }
+.tr-year .lane-press b.open { background: none; box-shadow: none; outline: 1.5px dashed #b9b2aa; outline-offset: -2px; }
+.tr-year .lane-press b.after { background: var(--white); }
+.lane-tag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 0 0 8px;
+  font: 500 13px/1.4 var(--sans);
+  letter-spacing: .04em;
+  color: var(--white);
+  text-align: left;
+}
+.lane-tag span { font-weight: 400; color: var(--quiet); }
+.lane-tag-press { margin: 10px 0 0; }
+.tr-year .two-key { gap: 10px 28px; max-width: 64rem; margin-top: 8px; font-size: 13px; letter-spacing: .02em; color: var(--ink); }
+.tr-year .two-key b, .tr-year .two-key i { width: 16px; height: 16px; margin-right: 10px; vertical-align: -3px; border-radius: 2px; }
+.tr-year .two-key i.k-gov { background: #5e5752; }
+.tr-year .two-key b.both { background: #8a837c; }
+.tr-year .two-key b.missing { background: var(--red-hot); }
+.tr-year .two-key b.open { background: none; box-shadow: none; outline: 1.5px dashed #b9b2aa; outline-offset: -2px; }
+.tr-year .two-key b.after { background: var(--white); }
+@media (max-width: 599px) {
+  .lane-tag span { display: none; }
+  .tr-year .two-key { font-size: 12px; gap: 8px 16px; justify-content: flex-start; }
+}
+.tr-year .lane-gov { height: 27vh; }
+.tr-year .lane-press b { height: clamp(9px, 1.8vh, 18px); }
+@media (max-width: 599px) { .tr-year .lane-gov { height: 26vh; } .tr-year .lane-press b { height: 11px; } }
