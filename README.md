@@ -12,7 +12,7 @@
 
 Project page: [Lag Phase on Devfolio](https://devfolio.co/projects/lag-phase-21a7)
 
-**Please check the [channel](https://www.youtube.com/@aksharaditabaghel6065/videos) for the full video.** A second, fuller video (the tour of the site, the game and the fix list) took a minute or two longer to record, so it is posted there.
+**▶ [Watch the full video (3 min 41 s)](https://youtu.be/1Uwu1YSJU6c).** This second, fuller video (the tour of the site, the game and the fix list) took a minute or two longer to record than the first. Both are on the [channel](https://www.youtube.com/@aksharaditabaghel6065/videos).
 
 | Open this | What you see |
 |---|---|
